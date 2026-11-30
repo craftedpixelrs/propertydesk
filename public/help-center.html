@@ -36,324 +36,488 @@
       content="Operativni Help Center: prijava, projekti, rezervacije, KYC, provizije, agencijski portal."
     />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
     <link rel="stylesheet" href="/assets/pd-docs.css" />
     <style>
       :root {
-        --topbar-h: 3.5rem;
-        --content-max: 1120px;
-        --side-w: 248px;
+        --font-sans:
+          "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, Consolas, "Liberation Mono", monospace;
+
+        --ink: #0a1b3d;
+        --ink-950: #06122b;
+        --ink-800: #132a55;
+        --tide: #0b9aa2;
+        --tide-700: #08727a;
+        --tide-300: #5fd2d8;
+        --tide-100: #d3f1f2;
+        --tide-50: #ecf8f8;
+        --paper: #f4f6fa;
+        --line: #dde4ee;
+        --mute: #4a5873;
+        --faint: #66758f;
+
+        /* Isti tokeni koje koristi pd-docs.css, prebojeni u paletu landiga. */
+        --surface: #ffffff;
+        --surface-muted: var(--paper);
+        --surface-inset: #e8eef5;
+        --fg: var(--ink);
+        --fg-muted: var(--mute);
+        --fg-subtle: var(--faint);
+        --border: var(--line);
+        --border-strong: #c5d0df;
+        --brand-50: var(--tide-50);
+        --brand-100: var(--tide-100);
+        --brand-200: #9ee4e8;
+        --brand-300: var(--tide-300);
+        --brand-500: var(--tide);
+        --brand-600: var(--tide);
+        --brand-700: var(--tide-700);
+        --brand-800: #065e64;
+
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+        --radius-xl: 24px;
+        --shadow-sm: 0 1px 2px rgba(10, 27, 61, 0.05);
+        --shadow-md: 0 18px 40px -28px rgba(10, 27, 61, 0.55);
+
+        --topbar-h: 4.25rem;
+        --content-max: 1200px;
+        --side-w: 260px;
       }
 
       body {
         font-family: var(--font-sans);
-        font-optical-sizing: auto;
-        font-feature-settings:
-          "cv02" 1,
-          "cv03" 1,
-          "cv04" 1;
+        color: var(--ink);
+        background:
+          linear-gradient(to right, rgba(10, 27, 61, 0.045) 1px, transparent 1px) center top / 56px
+            56px,
+          linear-gradient(to bottom, rgba(10, 27, 61, 0.045) 1px, transparent 1px) center top / 56px
+            56px,
+          var(--paper);
+        font-feature-settings: "ss01" 1;
       }
 
-      /* —— Topbar —— */
+      .shell {
+        width: min(var(--content-max), 100%);
+        margin-inline: auto;
+        padding-inline: 1.5rem;
+      }
+
+      /* —— Zaglavlje, isto kao na landingu —— */
       .topbar {
         position: sticky;
         top: 0;
         z-index: 50;
-        height: var(--topbar-h);
+        height: auto;
+        padding: 0;
+        background: rgba(244, 246, 250, 0.82);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(16px);
+      }
+      .topbar-inner {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        padding: 0 1.25rem;
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
+        height: var(--topbar-h);
       }
-      .brand {
+      .brand,
+      .brand:link,
+      .brand:visited,
+      .brand:hover {
         display: inline-flex;
         align-items: center;
-        gap: 0.55rem;
+        gap: 0.7rem;
+        color: var(--ink);
         font-weight: 700;
-        font-size: 0.95rem;
-        color: var(--fg);
+        font-size: 1.05rem;
+        letter-spacing: -0.03em;
         text-decoration: none;
-        letter-spacing: -0.02em;
         white-space: nowrap;
       }
-      .brand:hover {
-        text-decoration: none;
-        color: var(--fg);
+      .brand-mark {
+        display: grid;
+        width: 2.35rem;
+        height: 2.35rem;
+        place-items: center;
+        padding: 0.2rem;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
       }
-      .brand small {
-        color: var(--fg-subtle);
-        font-weight: 500;
-        margin-left: 0.15rem;
+      .brand-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
       }
       .top-links {
         display: flex;
-        gap: 0.25rem;
-        flex-wrap: wrap;
-        justify-content: flex-end;
+        align-items: center;
+        gap: 0.15rem;
       }
       .top-links a,
       .top-links a:link,
       .top-links a:visited {
-        color: var(--fg-muted);
-        font-size: 0.87rem;
-        padding: 0.35rem 0.7rem;
-        border-radius: var(--radius-sm);
+        color: var(--mute);
+        font-size: 0.9rem;
+        font-weight: 500;
+        padding: 0.45rem 0.75rem;
+        border-radius: 10px;
         text-decoration: none;
       }
       .top-links a:hover {
-        background: var(--surface-inset);
-        color: var(--fg);
-        text-decoration: none;
+        background: rgba(10, 27, 61, 0.05);
+        color: var(--ink);
+      }
+      .btn-ink,
+      .btn-ink:link,
+      .btn-ink:visited,
+      .top-links a.btn-ink,
+      .top-links a.btn-ink:visited {
+        display: inline-flex;
+        align-items: center;
+        height: 2.5rem;
+        margin-left: 0.35rem;
+        padding: 0 1rem;
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.875rem;
+        letter-spacing: -0.01em;
+        background: var(--ink);
+        border-radius: 12px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.12),
+          0 10px 24px -14px rgba(10, 27, 61, 0.9);
+      }
+      .btn-ink:hover,
+      .top-links a.btn-ink:hover {
+        color: #fff;
+        background: var(--ink-800);
       }
 
-      /* —— Hero —— */
+      /* —— Uvod, kao PageIntro na landingu —— */
       .hero {
-        background: linear-gradient(180deg, var(--brand-50) 0%, var(--surface-muted) 100%);
-        border-bottom: 1px solid var(--border);
-        padding: 2.75rem 1.25rem 2.25rem;
-        text-align: center;
+        position: relative;
+        overflow: hidden;
+        padding: 3.25rem 0 2.75rem;
+        text-align: left;
+        background: transparent;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -16rem;
+        right: -8%;
+        width: 46rem;
+        height: 32rem;
+        border-radius: 999px;
+        background: radial-gradient(closest-side, rgba(11, 154, 162, 0.16), transparent);
+        pointer-events: none;
+      }
+      .hero-inner {
+        position: relative;
+      }
+      .trail {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+        margin: 0;
+        color: var(--faint);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .trail a,
+      .trail a:link,
+      .trail a:visited {
+        color: var(--faint);
+        text-decoration: none;
+      }
+      .trail a:hover {
+        color: var(--ink);
+      }
+      .trail .here {
+        color: var(--tide-700);
       }
       .hero h1 {
-        font-size: clamp(1.75rem, 4vw, 2.45rem);
-        margin: 0 0 0.5rem;
+        max-width: 16ch;
+        margin: 1.15rem 0 0;
+        color: var(--ink);
+        font-size: clamp(2.3rem, 5vw, 3.35rem);
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.045em;
       }
-      .hero > p {
-        color: var(--fg-muted);
-        max-width: 36rem;
-        margin: 0 auto 1.4rem;
+      .hero .lead {
+        max-width: 40rem;
+        margin: 1rem 0 0;
+        color: var(--mute);
+        font-size: 1.05rem;
+        line-height: 1.55;
       }
       .search-box {
-        max-width: 560px;
-        margin: 0 auto;
+        max-width: 640px;
+        margin: 1.6rem 0 0;
         display: flex;
         align-items: center;
         gap: 0.75rem;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 0.85rem 1.1rem;
-        box-shadow: var(--shadow-sm);
+        padding: 0.85rem 1.05rem;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 18px 40px -32px rgba(10, 27, 61, 0.55);
+      }
+      .search-box:focus-within {
+        border-color: var(--tide);
+        box-shadow: 0 0 0 4px rgba(11, 154, 162, 0.14);
       }
       .search-box span {
-        color: var(--fg-subtle);
-        flex-shrink: 0;
+        color: var(--tide-700);
+        font-size: 1.15rem;
+        line-height: 1;
       }
       .search-box input {
         border: 0;
         outline: 0;
         background: transparent;
         font: inherit;
-        color: var(--fg);
+        color: var(--ink);
         flex: 1;
         min-width: 0;
         font-size: 1rem;
       }
+      .search-box input::placeholder {
+        color: var(--faint);
+      }
       .search-hint {
-        margin-top: 0.65rem;
-        font-size: 0.8rem;
-        color: var(--fg-subtle);
+        margin: 0.7rem 0 0;
+        color: var(--faint);
+        font-size: 0.82rem;
       }
 
-      /* —— Container —— */
       .container {
         max-width: var(--content-max);
         margin: 0 auto;
-        padding: 1.75rem 1.25rem 4rem;
+        padding: 1.75rem 1.5rem 4.5rem;
       }
 
-      /* —— Audience tabs —— */
+      /* —— Publika —— */
       .audience-tabs {
         display: flex;
-        gap: 0.35rem;
+        gap: 0.25rem;
         flex-wrap: wrap;
-        margin-bottom: 1.5rem;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 0.35rem;
+        margin-bottom: 1.35rem;
         width: fit-content;
         max-width: 100%;
+        padding: 0.3rem;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
       }
       .audience-tabs button {
         border: 0;
         background: transparent;
         padding: 0.5rem 1rem;
-        border-radius: var(--radius-md);
+        border-radius: 12px;
         font: inherit;
-        font-weight: 500;
-        font-size: 0.9rem;
-        color: var(--fg-muted);
+        font-weight: 600;
+        font-size: 0.88rem;
+        color: var(--mute);
         cursor: pointer;
       }
       .audience-tabs button:hover {
-        color: var(--fg);
+        color: var(--ink);
       }
       .audience-tabs button.active {
-        background: var(--brand-50);
-        color: var(--brand-700);
-        font-weight: 600;
+        background: var(--ink);
+        color: var(--tide-300);
       }
 
-      /* —— Category cards —— */
+      /* —— Kategorije —— */
       .cat-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 0.9rem;
+        gap: 0.85rem;
         margin-bottom: 2.25rem;
       }
       .cat-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 1.15rem 1.25rem;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 1.2rem 1.25rem 1.15rem;
         cursor: pointer;
-        transition:
-          border-color 0.15s,
-          box-shadow 0.15s;
         text-align: left;
         font: inherit;
         color: inherit;
         width: 100%;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
       }
       .cat-card:hover {
-        border-color: var(--brand-300);
-        box-shadow: var(--shadow-md);
+        transform: translateY(-3px);
+        border-color: transparent;
+        box-shadow: 0 18px 40px -26px rgba(10, 27, 61, 0.5);
       }
       .cat-card .icon {
+        display: grid;
         width: 2.15rem;
         height: 2.15rem;
-        border-radius: var(--radius-md);
-        background: var(--brand-50);
-        color: var(--brand-700);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 700;
-        font-size: 0.95rem;
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.8rem;
+        place-items: center;
+        color: var(--tide-300);
+        font-family: var(--font-mono);
+        font-weight: 500;
+        font-size: 0.85rem;
+        background: var(--ink);
+        border-radius: 10px;
       }
       .cat-card strong {
         display: block;
-        margin-bottom: 0.25rem;
-        font-size: 0.98rem;
-        color: var(--fg);
+        margin-bottom: 0.3rem;
+        color: var(--ink);
+        font-size: 1.02rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
       }
       .cat-card p {
-        color: var(--fg-subtle);
-        font-size: 0.86rem;
         margin: 0;
+        color: var(--mute);
+        font-size: 0.88rem;
         line-height: 1.45;
       }
       .cat-card .count {
         display: inline-block;
-        margin-top: 0.7rem;
-        font-size: 0.76rem;
-        font-weight: 600;
-        color: var(--brand-600);
+        margin-top: 0.8rem;
+        color: var(--tide-700);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
       }
 
-      /* —— Layout: side-nav + articles —— */
+      /* —— Sadržaj + članci —— */
       .layout {
         display: grid;
         grid-template-columns: var(--side-w) minmax(0, 1fr);
-        gap: 2rem;
+        gap: 1.5rem;
         align-items: start;
       }
       .side-nav {
         position: sticky;
-        top: calc(var(--topbar-h) + 0.75rem);
-        max-height: calc(100vh - var(--topbar-h) - 1.5rem);
+        top: calc(var(--topbar-h) + 0.85rem);
+        max-height: calc(100vh - var(--topbar-h) - 1.7rem);
         overflow-y: auto;
         overscroll-behavior: contain;
-        padding-right: 0.35rem;
+        padding: 0.85rem 0.65rem;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid var(--line);
+        border-radius: 20px;
       }
       .side-nav h4 {
-        font-size: 0.7rem;
+        margin: 1rem 0.55rem 0.35rem;
+        color: var(--tide-700);
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--fg-subtle);
-        margin: 1rem 0 0.35rem;
-        font-weight: 600;
       }
       .side-nav h4:first-child {
-        margin-top: 0;
+        margin-top: 0.25rem;
       }
       .side-nav a,
       .side-nav a:link,
       .side-nav a:visited {
         display: block;
-        padding: 0.35rem 0.5rem;
+        padding: 0.38rem 0.6rem;
+        color: var(--mute);
         font-size: 0.86rem;
-        color: var(--fg-muted);
-        border-radius: var(--radius-sm);
-        text-decoration: none;
+        font-weight: 500;
         line-height: 1.35;
+        text-decoration: none;
+        border-radius: 9px;
       }
       .side-nav a:hover,
       .side-nav a.active,
       .side-nav a:hover:visited,
       .side-nav a.active:visited {
-        background: var(--brand-50);
-        color: var(--brand-700);
+        background: var(--tide-50);
+        color: var(--ink);
         font-weight: 600;
         text-decoration: none;
       }
-
-      .article a,
-      .article a:link,
-      .article a:visited {
-        color: var(--brand-600);
-        text-decoration: underline;
-        text-decoration-color: color-mix(in srgb, var(--brand-600) 40%, transparent);
-        text-underline-offset: 0.15em;
-      }
-      .article a:hover {
-        color: var(--brand-700);
-        text-decoration-color: var(--brand-700);
-      }
-      .side-nav a[hidden] {
+      .side-nav a[hidden],
+      .side-nav h4[hidden] {
         display: none !important;
       }
 
       .articles {
         min-width: 0;
       }
-
       .article {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-xl);
-        padding: clamp(1.25rem, 3vw, 2rem);
-        margin-bottom: 1.15rem;
+        margin-bottom: 1rem;
+        padding: clamp(1.3rem, 3vw, 1.85rem);
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 24px;
         scroll-margin-top: calc(var(--topbar-h) + 1rem);
+        overflow-x: auto;
       }
       .article[hidden] {
         display: none !important;
       }
       .article .meta {
         display: flex;
-        gap: 0.45rem;
         flex-wrap: wrap;
-        margin-bottom: 0.7rem;
+        gap: 0.4rem;
+        margin-bottom: 0.75rem;
       }
       .article h2 {
-        font-size: 1.35rem;
         margin: 0 0 0.55rem;
+        color: var(--ink);
+        font-size: 1.45rem;
+        font-weight: 800;
+        letter-spacing: -0.035em;
       }
       .article h3 {
-        font-size: 1.05rem;
         margin: 1.45rem 0 0.5rem;
+        color: var(--ink);
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
       }
-      .article p {
-        color: var(--fg-muted);
-        margin: 0 0 0.75rem;
+      .article p,
+      .article li {
+        color: var(--mute);
+      }
+      .article a,
+      .article a:link,
+      .article a:visited {
+        color: var(--tide-700);
+        text-decoration-color: rgba(8, 114, 122, 0.35);
+        text-underline-offset: 0.15em;
+      }
+      .article a:hover {
+        color: var(--ink);
+        text-decoration-color: var(--ink);
       }
       .article ul,
       .article ol:not(.steps) {
-        margin: 0 0 0.9rem 1.2rem;
-        color: var(--fg-muted);
+        margin: 0 0 0.9rem 1.15rem;
         padding: 0;
       }
       .article li {
@@ -361,164 +525,211 @@
       }
       .article table {
         width: 100%;
+        margin: 0.75rem 0 1rem;
         border-collapse: collapse;
         font-size: 0.88rem;
-        margin: 0.75rem 0 1rem;
+        border: 1px solid var(--line);
+        border-radius: 14px;
       }
       .article th,
       .article td {
-        border: 1px solid var(--border);
-        padding: 0.5rem 0.65rem;
+        padding: 0.55rem 0.7rem;
         text-align: left;
         vertical-align: top;
+        border-bottom: 1px solid var(--line);
+      }
+      .article tr:last-child td {
+        border-bottom: 0;
       }
       .article th {
-        background: var(--surface-muted);
-        color: var(--fg);
-        font-weight: 600;
+        color: var(--faint);
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        background: var(--paper);
       }
       .article td {
-        color: var(--fg-muted);
+        color: var(--mute);
       }
       .path {
         display: inline-flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 0.35rem;
-        flex-wrap: wrap;
-        font-size: 0.86rem;
-        color: var(--fg-muted);
         margin-bottom: 0.85rem;
-      }
-      .path code {
-        font-size: 0.82em;
+        color: var(--faint);
+        font-size: 0.84rem;
       }
 
-      /* Numbered steps */
+      .chip.brand {
+        background: var(--tide-50);
+        color: var(--tide-700);
+      }
+      .callout {
+        background: var(--tide-50);
+        border: 1px solid var(--tide-100);
+        border-left: 3px solid var(--tide);
+        border-radius: 14px;
+        color: var(--ink);
+      }
+      .callout strong {
+        color: var(--tide-700);
+      }
+
       .steps {
-        counter-reset: step;
-        list-style: none;
         margin: 0 0 1rem !important;
         padding: 0;
+        list-style: none;
+        counter-reset: step;
       }
       .steps > li {
         position: relative;
-        padding: 0.85rem 0.9rem 0.85rem 3.2rem;
-        background: var(--surface-muted);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
         margin-bottom: 0.55rem;
-        color: var(--fg-muted);
+        padding: 0.9rem 1rem 0.9rem 3.3rem;
+        color: var(--mute);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
       }
       .steps > li::before {
-        counter-increment: step;
         content: counter(step);
+        counter-increment: step;
         position: absolute;
-        left: 0.8rem;
         top: 0.9rem;
-        width: 1.55rem;
-        height: 1.55rem;
-        border-radius: 50%;
-        background: var(--brand-600);
-        color: #fff;
-        font-weight: 700;
-        font-size: 0.82rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        left: 0.8rem;
+        display: grid;
+        width: 1.6rem;
+        height: 1.6rem;
+        place-items: center;
+        color: var(--tide-300);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
         line-height: 1;
+        background: var(--ink);
+        border-radius: 8px;
       }
       .steps > li strong {
         display: block;
-        color: var(--fg);
         margin-bottom: 0.2rem;
-        font-weight: 600;
+        color: var(--ink);
+        font-weight: 700;
       }
       .steps > li ul {
         margin: 0.4rem 0 0 1.1rem;
       }
 
-      .tip-list {
-        margin: 0.5rem 0 0.9rem 1.1rem;
-        color: var(--fg-muted);
-      }
-
       .empty {
-        text-align: center;
-        padding: 3rem 1rem;
-        color: var(--fg-subtle);
         display: none;
-        background: var(--surface);
-        border: 1px dashed var(--border-strong);
-        border-radius: var(--radius-xl);
+        padding: 2.5rem 1.25rem;
+        text-align: center;
+        color: var(--faint);
+        background: #fff;
+        border: 1px dashed rgba(10, 27, 61, 0.28);
+        border-radius: 24px;
       }
       .empty.show {
         display: block;
       }
       .empty strong {
         display: block;
-        color: var(--fg);
         margin-bottom: 0.35rem;
+        color: var(--ink);
         font-size: 1.05rem;
       }
 
+      /* —— Podnožje —— */
       footer.doc-footer {
-        border-top: 1px solid var(--border);
-        background: var(--surface);
-        padding: 2rem 1.25rem;
-        text-align: center;
-        color: var(--fg-subtle);
-        font-size: 0.88rem;
+        position: relative;
+        padding: 2.75rem 0 1.75rem;
+        text-align: left;
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 0.92rem;
+        background:
+          linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px) center top /
+            56px 56px,
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px) center top /
+            56px 56px,
+          var(--ink-950);
+        border-top: 0;
+      }
+      .footer-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.15rem;
+        letter-spacing: -0.03em;
+      }
+      .footer-brand .brand-mark {
+        background: #fff;
+      }
+      .footer-blurb {
+        max-width: 28rem;
+        margin: 0.7rem 0 0;
+        color: rgba(255, 255, 255, 0.62);
+        line-height: 1.5;
+      }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.15rem;
       }
       footer.doc-footer a,
       footer.doc-footer a:link,
       footer.doc-footer a:visited {
-        margin: 0 0.45rem;
-        color: var(--brand-600);
-        text-decoration: none;
+        color: rgba(255, 255, 255, 0.62);
         font-weight: 500;
+        text-decoration: none;
+      }
+      .footer-links a {
+        padding: 0.35rem 0.6rem;
       }
       footer.doc-footer a:hover {
-        color: var(--brand-700);
-        text-decoration: underline;
-        text-underline-offset: 0.15em;
+        color: #fff;
+        text-decoration: none;
       }
-      footer.doc-footer .support {
-        margin-bottom: 0.55rem;
-        color: var(--fg-muted);
-      }
-      footer.doc-footer .footer-brand {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.4rem;
-        margin-top: 0.75rem;
+      .footer-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.25rem;
+        margin: 1.15rem 0 0;
+        color: rgba(255, 255, 255, 0.4);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
       }
 
       @media (max-width: 860px) {
         .layout {
           grid-template-columns: 1fr;
-          gap: 1.25rem;
+          gap: 1.1rem;
         }
         .side-nav {
           position: static;
           max-height: none;
           overflow: visible;
-          padding: 0.85rem;
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-radius: var(--radius-lg);
         }
         .side-nav-inner {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-          gap: 0 0.5rem;
+          gap: 0 0.35rem;
         }
         .side-nav h4 {
           grid-column: 1 / -1;
-          margin-top: 0.75rem;
-        }
-        .side-nav h4:first-child {
-          margin-top: 0;
         }
         .top-links a:not(.keep-mobile) {
           display: none;
@@ -526,59 +737,77 @@
       }
 
       @media (max-width: 520px) {
+        .shell,
+        .container {
+          padding-inline: 1rem;
+        }
         .hero {
-          padding: 2rem 1rem 1.75rem;
+          padding-top: 2.25rem;
         }
         .audience-tabs {
           width: 100%;
         }
         .audience-tabs button {
           flex: 1;
+          padding: 0.45rem 0.4rem;
+          font-size: 0.8rem;
           text-align: center;
-          padding: 0.45rem 0.5rem;
-          font-size: 0.82rem;
+        }
+        .footer-top {
+          align-items: flex-start;
         }
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cat-card {
+          transition: none;
+        }
+      }
+
     </style>
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#top">
-        <img
-          src="/images/landing/logo.png"
-          alt="PropertyDesk"
-          class="logo"
-          width="32"
-          height="32"
-        />
-        PropertyDesk <small>help center</small>
-      </a>
-      <nav class="top-links" aria-label="Brzi linkovi">
-        <a href="/">Sajt</a>
-        <a href="/demo" class="keep-mobile">Demo</a>
-        <a href="/pomoc">Šta radi</a>
-        <a href="#faq" class="keep-mobile">FAQ</a>
-        <a href="/privatnost">Privatnost</a>
-      </nav>
+      <div class="topbar-inner shell">
+        <a class="brand" href="/">
+          <span class="brand-mark">
+            <img src="/images/landing/logo.png" alt="" width="32" height="32" />
+          </span>
+          PropertyDesk
+        </a>
+        <nav class="top-links" aria-label="Brzi linkovi">
+          <a href="/">Sajt</a>
+          <a href="/pomoc">Šta radi danas</a>
+          <a href="#faq">FAQ</a>
+          <a href="/demo" class="btn-ink keep-mobile">Zakažite demo</a>
+        </nav>
+      </div>
     </header>
 
     <section class="hero" id="top">
-      <h1>Help Center</h1>
-      <p>
-        Korak-po-korak vodiči za investitore i agencije — od prijave do isplate provizije, sa tačnim
-        putanjama u aplikaciji.
-      </p>
-      <div class="search-box">
-        <span aria-hidden="true">⌕</span>
-        <input
-          type="search"
-          id="search"
-          placeholder="Pretražite: rezervacija, ugovor, IPS QR, KYC, floor plan…"
-          autocomplete="off"
-          aria-label="Pretraga članaka"
-        />
+      <div class="hero-inner shell">
+        <p class="trail">
+          <a href="/">Početna</a>
+          <span aria-hidden="true">/</span>
+          <span class="here">Pomoć</span>
+        </p>
+        <h1>Detaljan vodič za rad u aplikaciji.</h1>
+        <p class="lead">
+          Korak po korak, od prijave do isplate provizije. Svaki članak ima tačnu putanju u
+          aplikaciji, za investitora i za agenciju.
+        </p>
+        <div class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="search"
+            placeholder="Pretražite: rezervacija, ugovor, IPS QR, KYC…"
+            autocomplete="off"
+            aria-label="Pretraga članaka"
+          />
+        </div>
+        <p class="search-hint">Pretraga radi po naslovu, tagovima i tekstu članka.</p>
       </div>
-      <p class="search-hint">Pretraga radi po naslovu, tagovima i tekstu članka.</p>
     </section>
 
     <main class="container">
@@ -4180,29 +4409,33 @@
     </main>
 
     <footer class="doc-footer">
-      <p class="support">
-        Podrška:
-        <!--email_off--><a href="mailto:hello@propertydesk.app">hello@propertydesk.app</a
-        ><!--/email_off-->
-      </p>
-      <p>
-        <a href="/">Sajt</a>
-        <a href="/pomoc">Šta radi danas</a>
-        <a href="/privatnost">Privatnost</a>
-        <a href="/uslovi">Uslovi</a>
-        <a href="#top">Nazad na vrh</a>
-      </p>
-      <p class="footer-brand">
-        <img
-          src="/images/landing/logo.png"
-          alt=""
-          class="logo sm"
-          width="22"
-          height="22"
-          aria-hidden="true"
-        />
-        <span>PropertyDesk Help Center</span>
-      </p>
+      <div class="shell">
+        <div class="footer-top">
+          <div>
+            <p class="footer-brand">
+              <span class="brand-mark">
+                <img src="/images/landing/logo.png" alt="" width="28" height="28" />
+              </span>
+              PropertyDesk
+            </p>
+            <p class="footer-blurb">
+              Operativni sistem za prodaju novogradnje. Vodič prati ono što je danas u aplikaciji.
+            </p>
+          </div>
+          <nav class="footer-links" aria-label="Podnožje">
+            <a href="/">Sajt</a>
+            <a href="/pomoc">Šta radi danas</a>
+            <a href="/demo">Demo</a>
+            <a href="/privatnost">Privatnost</a>
+            <a href="/uslovi">Uslovi</a>
+            <a href="#top">Nazad na vrh</a>
+          </nav>
+        </div>
+        <p class="footer-meta">
+          <span>Podrška: <a href="mailto:hello@propertydesk.app">hello@propertydesk.app</a></span>
+          <span>PropertyDesk razvija CraftedPixel</span>
+        </p>
+      </div>
     </footer>
 
     <script>
