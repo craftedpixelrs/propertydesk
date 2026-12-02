@@ -374,6 +374,15 @@ export const managerSr = {
     action: "Predaj upravniku",
     title: "Predaja projekta upravniku",
     body: "Pokrećete predaju projekta upravniku zgrade. Posle prihvatanja, upravnik dobija svoju kopiju strukture i vlasnika. JMBG i drugi lični identifikatori se NE prenose.",
+    investorSubtitle:
+      "Predaja završenog projekta upravniku. Ovde je status svakog zahteva.",
+    managerSubtitle:
+      "Zahtevi investitora da preuzmete zgradu. Prihvatanje kopira strukturu i vlasnike u vaš nalog.",
+    emptyInvestor:
+      "Još nema predaja. Predaju pokrećete na stranici projekta, dugmetom Predaj upravniku. Ovde zatim vidite da li upravnik čeka, prihvatio je ili odbio.",
+    emptyManager:
+      "Nema predaja upućenih vašoj firmi. Kad investitor pošalje zahtev na vaš email, pojaviće se ovde.",
+    openProjects: "Otvori projekte",
     targetEmail: "Email upravnika",
     targetName: "Naziv upravnika (opciono)",
     targetTax: "PIB upravnika (opciono)",
@@ -1186,6 +1195,14 @@ export const managerEn: Leaves<typeof managerSr> = {
     action: "Hand over to manager",
     title: "Hand over project to a building manager",
     body: "You're starting a handover. After acceptance, the manager receives their own copy of the structure and owners. JMBG and other personal identifiers are NEVER transferred.",
+    investorSubtitle: "Handing a finished project to a building manager. Each request status is here.",
+    managerSubtitle:
+      "Investor requests for you to take over a building. Accepting copies the structure and owners into your account.",
+    emptyInvestor:
+      "No handovers yet. Start one from the project page with Hand over to manager. This list then shows whether the manager is waiting, accepted, or declined.",
+    emptyManager:
+      "No handovers addressed to your firm. When an investor sends a request to your email, it shows up here.",
+    openProjects: "Open projects",
     targetEmail: "Manager email",
     targetName: "Manager name (optional)",
     targetTax: "Manager tax number (optional)",

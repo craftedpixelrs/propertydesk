@@ -8,6 +8,8 @@ import { listTargetHandovers } from "@/server/services/manager/handover.service"
 import { formatDate } from "@/lib/formatters";
 import { createT } from "@/lib/i18n";
 
+export const dynamic = "force-dynamic";
+
 const STATUS_TONE: Record<BuildingHandoverStatus, string> = {
   PENDING: "bg-amber-100 text-amber-700",
   ACCEPTED: "bg-emerald-100 text-emerald-700",
@@ -29,13 +31,15 @@ export default async function ManagerHandoversPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold">{t("nav.handovers")}</h1>
-        <p className="text-sm text-[var(--color-foreground-muted)]">{t("manager.handover.body")}</p>
+        <p className="text-sm text-[var(--color-foreground-muted)]">
+          {t("manager.handover.managerSubtitle")}
+        </p>
       </div>
 
       {rows.length === 0 ? (
         <Card>
           <CardContent className="py-10 text-center text-sm text-[var(--color-foreground-muted)]">
-            —
+            <p className="mx-auto max-w-md">{t("manager.handover.emptyManager")}</p>
           </CardContent>
         </Card>
       ) : (
