@@ -447,9 +447,11 @@ export async function commitRows(input: {
       continue;
     }
     const basePrice = data.basePrice != null ? new Decimal(data.basePrice) : null;
-    const finalPrice = data.finalPrice != null ? new Decimal(data.finalPrice) : null;
+    const importedFinal = data.finalPrice != null ? new Decimal(data.finalPrice) : null;
     const totalArea = new Decimal(data.totalArea);
-    const priced = finalPrice ?? basePrice;
+    const priced = importedFinal ?? basePrice;
+    const finalPrice =
+      priced && !totalArea.isZero() ? priced.div(totalArea).mul(totalArea).toDecimalPlaces(2) : priced;
     pending.push({
       organizationId: input.organizationId,
       projectId: input.projectId,

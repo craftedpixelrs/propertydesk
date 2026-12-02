@@ -285,8 +285,11 @@ export async function createUnit(input: CreateUnitInput) {
       : input.basePrice == null
         ? null
         : new Decimal(input.basePrice);
-  const finalPrice = toDecimalOrNull(input.finalPrice);
-  const ppsm = enteredPerM2 ?? pricePerSquareMeter(finalPrice ?? basePrice, totalArea);
+  const ppsm = enteredPerM2 ?? pricePerSquareMeter(basePrice, totalArea);
+  const finalPrice =
+    ppsm != null && !totalArea.isZero()
+      ? totalFromPricePerSquareMeter(ppsm, totalArea)
+      : basePrice;
 
   const created = await prisma.unit.create({
     data: {
@@ -366,11 +369,6 @@ export async function updateUnit(input: UpdateUnitInput) {
       : (existing.totalArea as Decimal);
   const areaChanged =
     input.patch.totalArea != null && !newTotalArea.eq(existing.totalArea as Decimal);
-  const newFinal =
-    input.patch.finalPrice !== undefined
-      ? toDecimalOrNull(input.patch.finalPrice)
-      : (existing.finalPrice as Decimal | null);
-
   let newBase: Decimal | null =
     input.patch.basePrice != null
       ? new Decimal(input.patch.basePrice)
@@ -395,19 +393,32 @@ export async function updateUnit(input: UpdateUnitInput) {
     ppsm = existing.pricePerSquareMeter as Decimal;
     newBase = totalFromPricePerSquareMeter(ppsm, newTotalArea);
   } else {
-    ppsm = pricePerSquareMeter(newFinal ?? newBase, newTotalArea);
+    ppsm = pricePerSquareMeter(newBase, newTotalArea);
   }
+
+  const explicitBaseChanged =
+    input.patch.basePrice != null &&
+    (existing.basePrice == null ||
+      !new Decimal(input.patch.basePrice).eq(existing.basePrice as Decimal));
+  const priceInputsTouched = perM2Changed || areaChanged || explicitBaseChanged;
+  const newFinal = priceInputsTouched
+    ? ppsm != null && !newTotalArea.isZero()
+      ? totalFromPricePerSquareMeter(ppsm, newTotalArea)
+      : newBase
+    : (existing.finalPrice as Decimal | null);
 
   const baseChanged =
     (newBase == null) !== (existing.basePrice == null) ||
     (newBase != null && existing.basePrice != null && !newBase.eq(existing.basePrice as Decimal));
 
-  const priceChanged =
-    perM2Changed ||
-    baseChanged ||
-    (input.patch.finalPrice != null &&
-      (existing.finalPrice == null ||
-        !new Decimal(input.patch.finalPrice).eq(existing.finalPrice)));
+  const finalChanged =
+    priceInputsTouched &&
+    ((newFinal == null) !== (existing.finalPrice == null) ||
+      (newFinal != null &&
+        existing.finalPrice != null &&
+        !newFinal.eq(existing.finalPrice as Decimal)));
+
+  const priceChanged = perM2Changed || baseChanged || finalChanged;
 
   if (priceChanged && !input.priceChangeReason?.trim()) {
     throw DomainErrors.badRequest("Razlog promene cene je obavezan.");
@@ -445,10 +456,7 @@ export async function updateUnit(input: UpdateUnitInput) {
             : undefined,
         orientation: input.patch.orientation !== undefined ? input.patch.orientation : undefined,
         basePrice: baseChanged ? newBase : undefined,
-        finalPrice:
-          input.patch.finalPrice !== undefined
-            ? toDecimalOrNull(input.patch.finalPrice)
-            : undefined,
+        finalPrice: priceInputsTouched ? newFinal : undefined,
         pricePerSquareMeter: ppsm,
         currency: input.patch.currency ?? undefined,
         vatRate:

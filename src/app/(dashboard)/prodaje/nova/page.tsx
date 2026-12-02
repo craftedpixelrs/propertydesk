@@ -9,6 +9,7 @@ import { formatDate, formatMoney } from "@/lib/formatters";
 import type { SupportedCurrency } from "@/lib/constants/app";
 import { prisma } from "@/server/db/prisma";
 import { createT } from "@/lib/i18n";
+import { listedUnitTotal } from "@/server/services/unit-price";
 
 export const dynamic = "force-dynamic";
 
@@ -34,7 +35,15 @@ export default async function NovaProdajaPage({ searchParams }: PageProps) {
       where: { id: reservationId, organizationId: ctx.activeOrganization.id },
       include: {
         unit: {
-          select: { id: true, code: true, basePrice: true, finalPrice: true, currency: true },
+          select: {
+            id: true,
+            code: true,
+            totalArea: true,
+            basePrice: true,
+            finalPrice: true,
+            pricePerSquareMeter: true,
+            currency: true,
+          },
         },
         buyer: { select: { firstName: true, lastName: true } },
         project: { select: { name: true } },
@@ -63,7 +72,7 @@ export default async function NovaProdajaPage({ searchParams }: PageProps) {
       );
     }
     const currency = (reservation.unit.currency ?? "EUR") as SupportedCurrency;
-    const listedPrice = reservation.unit.finalPrice ?? reservation.unit.basePrice;
+    const listedPrice = listedUnitTotal(reservation.unit);
     const listPrice = listedPrice ? listedPrice.toString() : "";
     return (
       <div className="space-y-6">

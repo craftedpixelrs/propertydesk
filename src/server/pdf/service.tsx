@@ -18,6 +18,7 @@ import { InvoicePdf } from "./documents/invoice";
 import type { SaleContractPdfData } from "./documents/sale-contract";
 import { SaleContractPdf } from "./documents/sale-contract";
 import { renderPdf } from "./render";
+import { listedUnitTotal } from "@/server/services/unit-price";
 import { renderSaleContractHtml } from "@/server/services/sales/contracts.service";
 import { serbianIpsQrProvider } from "@/server/services/billing/ips-qr";
 import {
@@ -89,10 +90,7 @@ export async function renderUnitOfferPdf(input: {
       floor: unit.floor?.label ?? (unit.floor?.number != null ? String(unit.floor.number) : null),
       projectName: unit.project.name,
       buildingName: unit.building?.name ?? null,
-      price:
-        (unit.finalPrice ?? unit.basePrice)
-          ? toDecimal((unit.finalPrice ?? unit.basePrice)!).toString()
-          : null,
+      price: listedUnitTotal(unit)?.toString() ?? null,
       currency: unit.currency as SupportedCurrency,
       description: unit.publicDescription ?? null,
     },
@@ -164,8 +162,7 @@ export async function renderPriceListPdf(input: {
       rooms: u.roomCount ? toDecimal(u.roomCount).toString() : null,
       floor: u.floor?.label ?? (u.floor?.number != null ? String(u.floor.number) : null),
       status: u.status,
-      price:
-        (u.finalPrice ?? u.basePrice) ? toDecimal((u.finalPrice ?? u.basePrice)!).toString() : null,
+      price: listedUnitTotal(u)?.toString() ?? null,
       currency: u.currency as SupportedCurrency,
     })),
   };

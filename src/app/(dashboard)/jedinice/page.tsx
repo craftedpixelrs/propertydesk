@@ -4,6 +4,7 @@ import Decimal from "decimal.js";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PermissionGuard } from "@/components/app/permission-guard";
+import { BuyerPreviewButton } from "@/features/buyers/buyer-preview-drawer";
 import { UnitsFilterBar } from "@/features/units/units-filter-bar";
 import { UnitsImportButton } from "@/features/units/units-import-button";
 import { loadUserContext, requireTenantPage } from "@/server/auth/context";
@@ -64,25 +65,6 @@ function shownTotalPrice(unit: {
   }
   const listed = unit.finalPrice ?? unit.basePrice;
   return listed ? new Decimal(listed.toString()) : null;
-}
-
-function BuyerLink({
-  buyer,
-}: {
-  buyer: {
-    id: string;
-    firstName: string;
-    lastName: string;
-    legalName: string | null;
-  } | null;
-}) {
-  if (!buyer) return <span className="text-[var(--color-foreground-muted)]">—</span>;
-  const name = buyer.legalName?.trim() || `${buyer.firstName} ${buyer.lastName}`.trim();
-  return (
-    <Link href={`/kupci/${buyer.id}`} className="text-[var(--color-brand-700)] hover:underline">
-      {name}
-    </Link>
-  );
 }
 
 export default async function UnitsPage({ searchParams }: PageProps) {
@@ -241,7 +223,7 @@ export default async function UnitsPage({ searchParams }: PageProps) {
                         : "—"}
                     </td>
                     <td className="px-4 py-3">
-                      <BuyerLink buyer={u.buyer} />
+                      <BuyerPreviewButton buyer={u.buyer} />
                     </td>
                     <td className="px-4 py-3">
                       <span
@@ -278,7 +260,7 @@ export default async function UnitsPage({ searchParams }: PageProps) {
                     {u.building ? ` · ${u.building.name || u.building.code}` : ""} ·{" "}
                     {unitTypeLabel(u.type, t)}
                   </div>
-                  <BuyerLink buyer={u.buyer} />
+                  <BuyerPreviewButton buyer={u.buyer} />
                   <div className="flex items-center justify-between text-sm">
                     <span>{u.totalArea.toString()} m²</span>
                     <span className="text-[var(--color-foreground-muted)]">

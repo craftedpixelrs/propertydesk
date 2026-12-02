@@ -5,6 +5,7 @@ import Decimal from "decimal.js";
 
 import { prisma } from "@/server/db/prisma";
 import { toDecimal, sumMoney } from "@/lib/formatters/money";
+import { listedUnitTotal } from "@/server/services/unit-price";
 
 /**
  * Report service — investor-side operational + financial reports.
@@ -91,6 +92,7 @@ async function buildCurrentInventoryReport(
         totalArea: true,
         basePrice: true,
         finalPrice: true,
+        pricePerSquareMeter: true,
         currency: true,
         project: { select: { name: true } },
       },
@@ -121,7 +123,7 @@ async function buildCurrentInventoryReport(
       code: u.code,
       status: u.status,
       area: toDecimal(u.totalArea).toString(),
-      price: toDecimal(u.finalPrice ?? u.basePrice ?? 0).toString(),
+      price: (listedUnitTotal(u) ?? toDecimal(0)).toString(),
       currency: u.currency,
     })),
   );
@@ -143,6 +145,7 @@ async function buildInventoryReportAsOf(
         totalArea: true,
         basePrice: true,
         finalPrice: true,
+        pricePerSquareMeter: true,
         currency: true,
         projectId: true,
         project: { select: { name: true } },
@@ -182,7 +185,7 @@ async function buildInventoryReportAsOf(
   const detail = units.map((unit) => {
     const status = statusAt(unit.id, unit.status);
     const area = toDecimal(unit.totalArea);
-    const price = toDecimal(unit.finalPrice ?? unit.basePrice ?? 0);
+    const price = listedUnitTotal(unit) ?? toDecimal(0);
     const key = `${unit.projectId}|${status}|${unit.currency}`;
     const existing = buckets.get(key);
     if (existing) {

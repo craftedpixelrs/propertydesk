@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { Card, CardContent } from "@/components/ui/card";
@@ -61,10 +61,8 @@ export function NewUnitForm({
   const t = useT();
   const router = useRouter();
   const isEdit = mode === "edit";
-  const [values, setValues] = useState<Record<string, string>>(
-    initialValues && Object.keys(initialValues).length > 0
-      ? { type: "APARTMENT", currency: "EUR", ...initialValues }
-      : { type: "APARTMENT", currency: "EUR" },
+  const [values, setValues] = useState<Record<string, string>>(() =>
+    withListedFinal(initialValues),
   );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -74,10 +72,13 @@ export function NewUnitForm({
   const selectedBuilding = structure.find((b) => b.id === values.buildingId);
   const selectedEntrance = selectedBuilding?.entrances.find((e) => e.id === values.entranceId);
 
-  const initialBasePrice = initialValues?.basePrice ?? "";
-  const initialPerM2 = initialValues?.pricePerSquareMeter ?? "";
-  const basePriceChanged = isEdit && (values.basePrice ?? "") !== initialBasePrice;
-  const perM2Changed = isEdit && (values.pricePerSquareMeter ?? "") !== initialPerM2;
+  const [savedBasePrice, setSavedBasePrice] = useState(initialValues?.basePrice ?? "");
+  const [savedPerM2, setSavedPerM2] = useState(initialValues?.pricePerSquareMeter ?? "");
+  const [version, setVersion] = useState(expectedVersion);
+  const [syncingPrice, setSyncingPrice] = useState(false);
+  const priceRequest = useRef(0);
+  const basePriceChanged = isEdit && (values.basePrice ?? "") !== savedBasePrice;
+  const perM2Changed = isEdit && (values.pricePerSquareMeter ?? "") !== savedPerM2;
   const priceChanged = basePriceChanged || perM2Changed;
 
   function setValue(name: string, value: string) {
@@ -93,15 +94,68 @@ export function NewUnitForm({
       if (name === "pricePerSquareMeter" || name === "totalArea") {
         const areaRaw = name === "totalArea" ? value : (next.totalArea ?? "");
         const perM2Raw = name === "pricePerSquareMeter" ? value : (next.pricePerSquareMeter ?? "");
-        const area = Number(areaRaw.replace(",", "."));
-        const perM2 = Number(perM2Raw.replace(",", "."));
-        if (perM2Raw.trim() !== "" && Number.isFinite(area) && area > 0 && Number.isFinite(perM2)) {
-          next.basePrice = (area * perM2).toFixed(2);
+        const total = listedTotal(areaRaw, perM2Raw);
+        if (total != null) {
+          next.basePrice = total;
+          next.finalPrice = total;
         }
       }
       return next;
     });
   }
+
+  useEffect(() => {
+    if (!isEdit || !unitId || !priceChanged || priceChangeReason.trim().length === 0) return;
+    const total = listedTotal(values.totalArea ?? "", values.pricePerSquareMeter ?? "");
+    if (total == null) return;
+    const area = Number((values.totalArea ?? "").replace(",", "."));
+    const perM2 = Number((values.pricePerSquareMeter ?? "").replace(",", "."));
+    const reason = priceChangeReason.trim();
+    const perM2Text = values.pricePerSquareMeter ?? "";
+    const seq = ++priceRequest.current;
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (!active) return;
+      setSyncingPrice(true);
+      apiClient
+        .patch<{ finalPrice: unknown; basePrice: unknown; version: number }>(`/units/${unitId}`, {
+          totalArea: area,
+          pricePerSquareMeter: perM2,
+          basePrice: Number(total),
+          expectedVersion: version,
+          priceChangeReason: reason,
+        })
+        .then((updated) => {
+          if (!active || seq !== priceRequest.current) return;
+          setSavedBasePrice(total);
+          setSavedPerM2(perM2Text);
+          setVersion(updated.version);
+          setValues((prev) => ({
+            ...prev,
+            basePrice: moneyString(updated.basePrice) || total,
+            finalPrice: moneyString(updated.finalPrice) || total,
+          }));
+        })
+        .catch(() => {
+          // The locked field already shows the product. The next save persists it.
+        })
+        .finally(() => {
+          if (active && seq === priceRequest.current) setSyncingPrice(false);
+        });
+    }, 600);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [
+    isEdit,
+    unitId,
+    priceChanged,
+    priceChangeReason,
+    values.totalArea,
+    values.pricePerSquareMeter,
+    version,
+  ]);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -139,8 +193,8 @@ export function NewUnitForm({
         payload.orientation = values.orientation || null;
         payload.publicDescription = values.publicDescription || null;
         payload.internalNotes = values.internalNotes || null;
-        if (typeof expectedVersion === "number") {
-          payload.expectedVersion = expectedVersion;
+        if (typeof version === "number") {
+          payload.expectedVersion = version;
         }
         if (priceChanged && priceChangeReason.trim().length > 0) {
           payload.priceChangeReason = priceChangeReason.trim();
@@ -325,7 +379,13 @@ export function NewUnitForm({
         label={t("units.fields.finalPrice")}
         type="number"
         value={values.finalPrice ?? ""}
-        onChange={(v) => setValue("finalPrice", v)}
+        onChange={() => {}}
+        disabled
+        hint={
+          syncingPrice
+            ? `${t("units.fields.finalPriceLocked")} ${t("common.saving")}`
+            : t("units.fields.finalPriceLocked")
+        }
       />
       <Field
         name="currency"
@@ -432,6 +492,28 @@ export function NewUnitForm({
       <CardContent className="p-4 sm:p-6">{form}</CardContent>
     </Card>
   );
+}
+
+function withListedFinal(initial?: Record<string, string>): Record<string, string> {
+  const next: Record<string, string> = { type: "APARTMENT", currency: "EUR", ...(initial ?? {}) };
+  const total = listedTotal(next.totalArea ?? "", next.pricePerSquareMeter ?? "");
+  if (total != null) next.finalPrice = total;
+  return next;
+}
+
+function listedTotal(areaRaw: string, perM2Raw: string): string | null {
+  if (perM2Raw.trim() === "") return null;
+  const area = Number(areaRaw.replace(",", "."));
+  const perM2 = Number(perM2Raw.replace(",", "."));
+  if (!Number.isFinite(area) || area <= 0 || !Number.isFinite(perM2)) return null;
+  return (area * perM2).toFixed(2);
+}
+
+function moneyString(value: unknown): string {
+  if (value == null || value === "") return "";
+  const raw = typeof value === "number" ? String(value) : String(value);
+  const amount = Number(raw);
+  return Number.isFinite(amount) ? amount.toFixed(2) : "";
 }
 
 function Field({

@@ -6,6 +6,7 @@ import { prisma } from "@/server/db/prisma";
 import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 import { referralUnlocksProject } from "@/server/services/agencies/referral-catalog.service";
+import { listedUnitTotal } from "@/server/services/unit-price";
 
 /**
  * Share-link service — creates opaque public tokens for the `/p/[token]`
@@ -297,6 +298,7 @@ export async function resolvePublicUnitOffer(token: string): Promise<PublicUnitO
         publicDescription: true,
         finalPrice: true,
         basePrice: true,
+        pricePerSquareMeter: true,
         currency: true,
         status: true,
         project: {
@@ -344,7 +346,7 @@ export async function resolvePublicUnitOffer(token: string): Promise<PublicUnitO
   if (!unit) return null;
   if (!PUBLICLY_VISIBLE_STATUSES.has(unit.status)) return null;
 
-  const listedPrice = unit.finalPrice ?? unit.basePrice;
+  const listedPrice = listedUnitTotal(unit);
   const price = link.showPrice && listedPrice != null ? listedPrice.toString() : null;
 
   return {
@@ -576,6 +578,7 @@ export async function resolvePublicProjectSite(
         orientation: true,
         finalPrice: true,
         basePrice: true,
+        pricePerSquareMeter: true,
         currency: true,
         status: true,
       },
@@ -653,7 +656,7 @@ export async function resolvePublicProjectSite(
       bedrooms: u.bedrooms,
       bathrooms: u.bathrooms,
       orientation: u.orientation,
-      price: (u.finalPrice ?? u.basePrice)?.toString() ?? null,
+      price: listedUnitTotal(u)?.toString() ?? null,
       currency: u.currency,
       status: u.status,
       coverDocumentId: coverByUnit.get(u.id) ?? null,

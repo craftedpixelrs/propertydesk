@@ -532,6 +532,7 @@ export const en: Dictionary = {
       finalPrice: "Final price",
       pricePerSquareMeter: "Price per m²",
       pricePerSquareMeterHint: "Total price = area × price per m².",
+      finalPriceLocked: "Locked. Final price is area × price per m².",
       currency: "Currency",
       vatRate: "VAT (%)",
       vatIncluded: "VAT included",

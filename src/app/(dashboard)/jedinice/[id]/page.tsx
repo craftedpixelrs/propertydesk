@@ -10,6 +10,7 @@ import { listDocuments } from "@/server/services/documents.service";
 import { listShareLinksForEntity } from "@/server/services/sharing/share-links.service";
 import { isDomainError } from "@/lib/errors";
 import { formatMoney, formatDateTime } from "@/lib/formatters";
+import { listedUnitTotal } from "@/server/services/unit-price";
 import { createT, unitStatusLabel, unitTypeLabel } from "@/lib/i18n";
 import { UnitStatusChanger } from "@/features/units/unit-status-changer";
 import { PhotoGallery, type PhotoItem } from "@/features/documents/photo-gallery";
@@ -122,8 +123,8 @@ export default async function UnitDetail({ params }: Props) {
               {t("units.detail.pricing")}
             </div>
             <div className="text-2xl font-semibold tabular-nums">
-              {(unit.finalPrice ?? unit.basePrice)
-                ? formatMoney((unit.finalPrice ?? unit.basePrice)!, unit.currency as "EUR" | "RSD")
+              {listedUnitTotal(unit)
+                ? formatMoney(listedUnitTotal(unit)!, unit.currency as "EUR" | "RSD")
                 : "—"}
             </div>
             {unit.pricePerSquareMeter ? (

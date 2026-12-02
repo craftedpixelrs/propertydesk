@@ -537,6 +537,7 @@ export const srLatn = {
       finalPrice: "Konačna cena",
       pricePerSquareMeter: "Cena po m²",
       pricePerSquareMeterHint: "Ukupna cena = površina × cena po m².",
+      finalPriceLocked: "Zaključano. Konačna cena je površina × cena po m².",
       currency: "Valuta",
       vatRate: "PDV (%)",
       vatIncluded: "PDV uključen",
