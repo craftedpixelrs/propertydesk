@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { useT } from "@/components/app/i18n-provider";
+import { isImageUpload } from "@/lib/uploads/mime";
 
 /**
  * Small upload UI for a floor plan raster (PNG / JPG / SVG).
@@ -26,7 +27,7 @@ interface Props {
   onUploaded?: () => void;
 }
 
-const ACCEPTED_MIME = "image/png,image/jpeg,image/jpg,image/webp,image/svg+xml";
+const ACCEPTED_MIME = "image/png,image/jpeg,image/jpg,image/webp,image/svg+xml,.webp,.svg";
 
 export function FloorPlanUpload({ floorId, variant, onUploaded }: Props) {
   const t = useT();
@@ -38,7 +39,7 @@ export function FloorPlanUpload({ floorId, variant, onUploaded }: Props) {
   async function handleFiles(files: FileList | null) {
     const file = files?.[0];
     if (!file) return;
-    if (!file.type.startsWith("image/")) {
+    if (!isImageUpload(file)) {
       setError(t("inventory.floorPlan.mustBeImage"));
       return;
     }

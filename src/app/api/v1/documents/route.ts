@@ -6,6 +6,7 @@ import { paginate } from "@/lib/api/query";
 import { requirePermission } from "@/server/permissions/require";
 import { listDocuments, uploadDocument } from "@/server/services/documents.service";
 import { DomainErrors } from "@/lib/errors";
+import { resolveUploadMime } from "@/lib/uploads/mime";
 
 const CATEGORIES = [
   "PROJECT",
@@ -105,7 +106,7 @@ export const POST = apiHandler({}, async ({ req }) => {
     entityId,
     visibility,
     fileName: file.name,
-    mimeType: file.type || "application/octet-stream",
+    mimeType: resolveUploadMime(file.name, file.type),
     buffer,
   });
   return { data: doc, status: 201 };

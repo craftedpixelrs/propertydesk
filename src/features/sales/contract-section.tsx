@@ -256,7 +256,7 @@ export function ContractSection(props: {
                 <input
                   ref={signedFileRef}
                   type="file"
-                  accept="application/pdf,image/jpeg,image/png"
+                  accept="application/pdf,image/jpeg,image/png,image/webp,.webp"
                   className="text-xs"
                 />
               </label>

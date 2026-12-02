@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/app/empty-state";
 import { useT } from "@/components/app/i18n-provider";
 import { cn } from "@/lib/utils";
+import { IMAGE_FILE_ACCEPT, isImageUpload } from "@/lib/uploads/mime";
 
 export interface PhotoItem {
   id: string;
@@ -66,7 +67,7 @@ export function PhotoGallery({
     setError(null);
     try {
       for (const file of Array.from(files)) {
-        if (!file.type.startsWith("image/")) {
+        if (!isImageUpload(file)) {
           throw new Error(t("ops.gallery.notImage", { name: file.name }));
         }
         const form = new FormData();
@@ -164,7 +165,7 @@ export function PhotoGallery({
               <input
                 ref={inputRef}
                 type="file"
-                accept="image/*"
+                accept={IMAGE_FILE_ACCEPT}
                 multiple
                 className="hidden"
                 onChange={(e) => handleUpload(e.target.files)}

@@ -47,7 +47,7 @@ export function SalePortalProof(props: { token: string }) {
       <input
         name="file"
         type="file"
-        accept="application/pdf,image/jpeg,image/png"
+        accept="application/pdf,image/jpeg,image/png,image/webp,.webp"
         className="block w-full text-sm"
         required
       />

@@ -19,6 +19,7 @@ import { Building2, Handshake, ImagePlus, Package, Users } from "lucide-react";
 import { useT } from "@/components/app/i18n-provider";
 import type { TranslationKey } from "@/lib/i18n";
 import { planAllowsWhiteLabel, withLogoCacheBust } from "@/lib/billing/white-label";
+import { resolveUploadMime } from "@/lib/uploads/mime";
 import {
   isAgencyProfileComplete,
   isInvestorProfileComplete,
@@ -26,13 +27,12 @@ import {
   normalizeWebsite,
 } from "@/server/services/organization-profile-completeness";
 
-const LOGO_ACCEPT = "image/png,image/jpeg,image/webp,image/svg+xml,.svg";
+const LOGO_ACCEPT = "image/png,image/jpeg,image/webp,image/svg+xml,.svg,.webp";
 const MAX_LOGO_BYTES = 2 * 1024 * 1024;
 const LOGO_MIME = new Set(["image/png", "image/jpeg", "image/webp", "image/svg+xml", "image/svg"]);
 
 function isAllowedLogoFile(file: File): boolean {
-  if (LOGO_MIME.has(file.type)) return true;
-  return file.name.toLowerCase().endsWith(".svg");
+  return LOGO_MIME.has(resolveUploadMime(file.name, file.type));
 }
 
 interface OrganizationProfileFormProps {

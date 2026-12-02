@@ -4,8 +4,10 @@ import { useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useT } from "@/components/app/i18n-provider";
+import { resolveUploadMime } from "@/lib/uploads/mime";
 
-const ACCEPT = "image/png,image/jpeg,image/webp";
+const ACCEPT = "image/png,image/jpeg,image/webp,.webp,.jpg,.jpeg,.png";
+const COVER_MIME = new Set(["image/png", "image/jpeg", "image/webp"]);
 
 interface Props {
   value: string;
@@ -26,7 +28,7 @@ export function CoverImageField({ value, projectId, onChange, error }: Props) {
   async function handleFiles(files: FileList | null) {
     const file = files?.[0];
     if (!file) return;
-    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+    if (!COVER_MIME.has(resolveUploadMime(file.name, file.type))) {
       setLocalError(t("inventory.form.coverMustBeImage"));
       return;
     }

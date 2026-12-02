@@ -401,7 +401,7 @@ export function UploadTicketPhotoButton({ ticketId }: { ticketId: string }) {
       {() => (
         <input
           type="file"
-          accept="image/*"
+          accept="image/*,.webp"
           onChange={(e) => setFile(e.currentTarget.files?.[0] ?? null)}
           className="block w-full text-sm"
         />

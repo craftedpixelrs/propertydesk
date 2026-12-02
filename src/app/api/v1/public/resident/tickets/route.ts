@@ -5,6 +5,7 @@ import { requireResidentSession } from "@/server/auth/resident-guard";
 import { listResidentUnitsForSession } from "@/server/auth/resident-session";
 import { createMaintenanceTicket } from "@/server/services/manager/maintenance.service";
 import { uploadDocument } from "@/server/services/documents.service";
+import { isImageUpload, resolveUploadMime } from "@/lib/uploads/mime";
 
 /**
  * Resident-facing endpoint: lets a signed-in resident file a ticket with
@@ -42,7 +43,7 @@ export async function POST(req: Request): Promise<Response> {
 
     const photos = form.getAll("photos").filter((f): f is File => f instanceof File);
     for (const photo of photos.slice(0, 5)) {
-      if (!photo.type.startsWith("image/")) continue;
+      if (!isImageUpload(photo)) continue;
       const buffer = Buffer.from(await photo.arrayBuffer());
       await uploadDocument({
         organizationId: match.organizationId,
@@ -53,7 +54,7 @@ export async function POST(req: Request): Promise<Response> {
         entityId: ticket.id,
         visibility: "INTERNAL",
         fileName: photo.name,
-        mimeType: photo.type,
+        mimeType: resolveUploadMime(photo.name, photo.type),
         buffer,
       });
     }

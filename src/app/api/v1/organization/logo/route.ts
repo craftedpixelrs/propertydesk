@@ -8,6 +8,7 @@ import {
   removeOrganizationLogo,
   uploadOrganizationLogo,
 } from "@/server/services/organization-logo.service";
+import { resolveUploadMime } from "@/lib/uploads/mime";
 
 function refreshAppChrome() {
   revalidatePath("/", "layout");
@@ -31,7 +32,7 @@ export const POST = apiHandler({}, async ({ req, searchParams }) => {
     organizationId: ctx.organization.organizationId,
     actorUserId: ctx.session.user.id,
     fileName: file.name,
-    mimeType: file.type || "application/octet-stream",
+    mimeType: resolveUploadMime(file.name, file.type),
     buffer: Buffer.from(await file.arrayBuffer()),
     variant,
   });

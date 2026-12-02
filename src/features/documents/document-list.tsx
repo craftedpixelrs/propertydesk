@@ -67,7 +67,7 @@ interface Props {
 }
 
 const DEFAULT_ACCEPT =
-  "application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,image/*,text/plain";
+  "application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,image/*,.webp,text/plain";
 
 function iconFor(mimeType: string) {
   if (mimeType.startsWith("image/")) return FileImage;

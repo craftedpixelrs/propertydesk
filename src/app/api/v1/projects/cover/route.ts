@@ -2,6 +2,7 @@ import { apiHandler } from "@/lib/api/handler";
 import { DomainErrors } from "@/lib/errors";
 import { requirePermission } from "@/server/permissions/require";
 import { uploadProjectCoverImage } from "@/server/services/projects/cover-image.service";
+import { resolveUploadMime } from "@/lib/uploads/mime";
 
 export const POST = apiHandler({}, async ({ req }) => {
   const ctx = await requirePermission("project.update").catch(() =>
@@ -21,7 +22,7 @@ export const POST = apiHandler({}, async ({ req }) => {
     actorUserId: ctx.session.user.id,
     projectId: projectIdRaw || undefined,
     fileName: file.name,
-    mimeType: file.type || "application/octet-stream",
+    mimeType: resolveUploadMime(file.name, file.type),
     buffer: Buffer.from(await file.arrayBuffer()),
   });
 

@@ -119,7 +119,7 @@ export function NewTicketForm({
           id="photos"
           type="file"
           multiple
-          accept="image/*"
+          accept="image/*,.webp"
           onChange={(e) => setPhotos(e.currentTarget.files)}
           className="block w-full text-sm"
         />
