@@ -22,6 +22,8 @@ export const permissionStatement = {
     "export",
     // Extra paragraphs appended to buyer emails.
     "templates",
+    // Investor owner turns Viber payment notices on or off.
+    "viber",
   ],
   project: ["create", "read", "update", "delete", "archive", "handover_manager"],
   // `inventory.price` and `inventory.status` split the manage right so that

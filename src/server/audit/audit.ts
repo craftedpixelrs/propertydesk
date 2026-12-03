@@ -199,6 +199,8 @@ export type AuditAction =
   | "sale.handover_saved"
   | "sale.handover_completed"
   | "organization.message_templates_saved"
+  | "organization.viber_updated"
+  | "organization.viber_tested"
   | "reservation_request.created"
   | "reservation_request.confirmed"
   | "reservation_request.declined"

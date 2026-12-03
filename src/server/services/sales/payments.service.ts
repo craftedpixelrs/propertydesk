@@ -7,8 +7,19 @@ import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 import { toDecimal, sumMoney } from "@/lib/formatters/money";
 import { logger } from "@/server/logger";
+import { sendEmail } from "@/server/auth/email";
 import { buyerPaymentReceiptEmail } from "@/server/email/templates";
+import {
+  formatNoticeDay,
+  normalizeViberPhone,
+  paymentMethodSr,
+  paymentNoticeLines,
+  viberNoticeText,
+} from "@/lib/messaging/payment-notice";
+import { appOrigin } from "@/server/http/app-origin";
 import { messageExtra, sendBuyerNoticeOnce } from "@/server/services/messaging/buyer-mail.service";
+import { loadViberSender } from "@/server/services/messaging/viber-settings.service";
+import { sendViberBusinessText } from "@/server/services/messaging/viber-client";
 
 import { propagatePlanStatusFromInstallments } from "./payment-plans.service";
 import { propagateSaleStatusFromPayments } from "./sales.service";
@@ -226,13 +237,9 @@ export async function recordPayment(input: RecordPaymentInput) {
     },
   });
 
-  await emailBuyerAboutPayment({
+  await notifyBuyerAboutPayment({
     organizationId: input.organizationId,
-    saleId: payment.saleId,
     paymentId: payment.id,
-    amount: payment.amount.toString(),
-    currency: payment.currency,
-    reversed: false,
   });
 
   return payment;
@@ -281,62 +288,196 @@ export async function reversePayment(input: ReversePaymentInput) {
       amount: reversed.amount.toString(),
     },
   });
-  await emailBuyerAboutPayment({
+  await notifyBuyerAboutPayment({
     organizationId: input.organizationId,
-    saleId: reversed.saleId,
     paymentId: reversed.id,
-    amount: reversed.amount.toString(),
-    currency: reversed.currency,
-    reversed: true,
-    reason: input.reason,
   });
   return reversed;
 }
 
-async function emailBuyerAboutPayment(input: {
+export async function notifyBuyerAboutPayment(input: {
   organizationId: string;
-  saleId: string;
   paymentId: string;
-  amount: string;
-  currency: string;
-  reversed: boolean;
-  reason?: string | null;
+  channel?: "EMAIL" | "VIBER";
 }) {
   try {
-    const sale = await prisma.sale.findFirst({
-      where: { id: input.saleId, organizationId: input.organizationId },
+    const payment = await prisma.payment.findFirst({
+      where: { id: input.paymentId, organizationId: input.organizationId },
       select: {
-        buyer: { select: { id: true, firstName: true, lastName: true, email: true } },
-        unit: { select: { code: true } },
-        project: { select: { name: true } },
+        id: true,
+        amount: true,
+        currency: true,
+        paymentDate: true,
+        paymentMethod: true,
+        referenceNumber: true,
+        reversedAt: true,
+        reversalReason: true,
+        installment: { select: { sequenceNumber: true, name: true } },
+        sale: {
+          select: {
+            id: true,
+            finalPrice: true,
+            currency: true,
+            buyer: {
+              select: { id: true, firstName: true, lastName: true, email: true, phone: true },
+            },
+            unit: { select: { code: true } },
+            project: { select: { name: true } },
+            payments: {
+              where: { reversedAt: null },
+              select: { amount: true, currency: true },
+            },
+          },
+        },
       },
     });
-    if (!sale) return;
-    const extra = input.reversed
-      ? null
-      : await messageExtra(input.organizationId, "payment_receipt");
-    await sendBuyerNoticeOnce({
-      organizationId: input.organizationId,
-      buyerId: sale.buyer.id,
-      kind: input.reversed ? "payment_reversal" : "payment_receipt",
-      entityId: input.paymentId,
-      email: sale.buyer.email,
-      message: buyerPaymentReceiptEmail({
-        buyerName: `${sale.buyer.firstName} ${sale.buyer.lastName}`,
-        unitCode: sale.unit.code,
-        projectName: sale.project.name,
-        amount: input.amount,
-        currency: input.currency,
-        reversed: input.reversed,
-        reason: input.reason,
-        extra,
-      }),
+    if (!payment) return { email: false, viber: false };
+    const sale = payment.sale;
+    const reversed = payment.reversedAt != null;
+    const paid = sumMoney(
+      sale.payments
+        .filter((row) => row.currency === sale.currency)
+        .map((row) => row.amount),
+    );
+    const remaining = toDecimal(sale.finalPrice).minus(paid);
+    const link = await prisma.shareLink.findFirst({
+      where: {
+        organizationId: input.organizationId,
+        entityType: "Sale",
+        entityId: sale.id,
+        revokedAt: null,
+      },
+      select: { token: true, expiresAt: true },
     });
+    const portalUrl =
+      link && (!link.expiresAt || link.expiresAt.getTime() > Date.now())
+        ? `${appOrigin()}/p/kupac/${link.token}`
+        : null;
+    const lines = paymentNoticeLines({
+      reversed,
+      unitCode: sale.unit.code,
+      projectName: sale.project.name,
+      amount: payment.amount.toString(),
+      currency: payment.currency,
+      paidOn: formatNoticeDay(payment.paymentDate),
+      methodLabel: paymentMethodSr(payment.paymentMethod),
+      referenceNumber: payment.referenceNumber,
+      installmentLabel: payment.installment
+        ? `${payment.installment.sequenceNumber}. ${payment.installment.name}`
+        : "Nije vezana za ratu",
+      contracted: sale.finalPrice.toString(),
+      paid: paid.toString(),
+      remaining: remaining.toString(),
+      reason: payment.reversalReason,
+      portalUrl,
+    });
+    const buyerName = `${sale.buyer.firstName} ${sale.buyer.lastName}`.trim();
+    const kind = reversed ? "payment_reversal" : "payment_receipt";
+    const extra = await messageExtra(
+      input.organizationId,
+      reversed ? "payment_reversal" : "payment_receipt",
+    );
+    const intro = reversed ? "Evidentirali smo storno uplate." : "Evidentirali smo Vašu uplatu.";
+    let email = false;
+    let viber = false;
+    if (input.channel !== "VIBER") {
+      email = await sendChannel({
+        organizationId: input.organizationId,
+        buyerId: sale.buyer.id,
+        kind,
+        paymentId: payment.id,
+        channel: "EMAIL",
+        destination: sale.buyer.email,
+        deliver: async () => {
+          const message = buyerPaymentReceiptEmail({
+            buyerName,
+            unitCode: sale.unit.code,
+            reversed,
+            lines,
+            extra,
+          });
+          await sendEmail({ ...message, to: sale.buyer.email!.trim() });
+        },
+      });
+    }
+    if (input.channel !== "EMAIL") {
+      viber = await sendViberChannel({
+        organizationId: input.organizationId,
+        buyerId: sale.buyer.id,
+        kind,
+        paymentId: payment.id,
+        phone: sale.buyer.phone,
+        text: viberNoticeText(`Poštovani/a ${buyerName}, ${intro}`, lines, extra),
+      });
+    }
+    return { email, viber };
   } catch (err) {
-    logger.error("payment.buyer_email_failed", {
+    logger.error("payment.buyer_notice_failed", {
       paymentId: input.paymentId,
       error: (err as Error)?.message,
     });
+    return { email: false, viber: false };
+  }
+}
+
+async function sendChannel(input: {
+  organizationId: string;
+  buyerId: string;
+  kind: string;
+  paymentId: string;
+  channel: "EMAIL" | "VIBER";
+  destination: string | null | undefined;
+  deliver: () => Promise<void | { providerMessageId?: string | null }>;
+}): Promise<boolean> {
+  try {
+    return await sendBuyerNoticeOnce({
+      organizationId: input.organizationId,
+      buyerId: input.buyerId,
+      kind: input.kind,
+      entityId: input.paymentId,
+      channel: input.channel,
+      destination: input.destination,
+      deliver: input.deliver,
+    });
+  } catch (err) {
+    logger.error("payment.buyer_notice_channel_failed", {
+      paymentId: input.paymentId,
+      channel: input.channel,
+      error: (err as Error)?.message,
+    });
+    return false;
+  }
+}
+
+async function sendViberChannel(input: {
+  organizationId: string;
+  buyerId: string;
+  kind: string;
+  paymentId: string;
+  phone: string | null | undefined;
+  text: string;
+}): Promise<boolean> {
+  try {
+    const sender = await loadViberSender(input.organizationId);
+    if (!sender) return false;
+    const phone = normalizeViberPhone(input.phone);
+    if (!phone) return false;
+    return await sendChannel({
+      organizationId: input.organizationId,
+      buyerId: input.buyerId,
+      kind: input.kind,
+      paymentId: input.paymentId,
+      channel: "VIBER",
+      destination: phone,
+      deliver: () => sendViberBusinessText({ token: sender.token, phone, text: input.text }),
+    });
+  } catch (err) {
+    logger.error("payment.buyer_notice_channel_failed", {
+      paymentId: input.paymentId,
+      channel: "VIBER",
+      error: (err as Error)?.message,
+    });
+    return false;
   }
 }
 

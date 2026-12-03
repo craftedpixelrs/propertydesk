@@ -186,14 +186,13 @@ Dve opcije: ručno i CSV/XLSX uvoz.
 | Polje | Vrednosti / napomena |
 | --- | --- |
 | **Šifra** | Jedinstvena po projektu (npr. `A-3-04`) |
-| **Vrsta** | `APARTMAN`, `LOKAL`, `GARAŽA`, `OSTAVA`, `STUDIO`, `PENTHOUSE`, `KUĆA`, `ZEMLJIŠTE` |
+| **Vrsta** | Stan, Garaža, Parking mesto, Ostava, Poslovni prostor, Kuća, Ostalo |
 | **Objekat / Ulaz / Sprat** | Ako imaš hijerarhiju |
 | **Površina (m²)** | Numerička |
 | **Broj soba** | Numerička (može decimalna, npr. 2.5) |
 | **Orijentacija** | Slobodan tekst (`Jug`, `SI`, …) |
-| **Katalog cena / m²** | Ukupna cena se autopopunjava (površina × cena/m²) |
-| **Ukupna cena** | Može se ručno override-ovati |
-| **Status** | `DOSTUPNA`, `REZERVISANA`, `PRODATA`, `POVUČENA`, `ARHIVIRANA` |
+| **Cena po m²** | Konačna cena je zaključana: površina × cena po m². Ručni unos nije moguć |
+| **Status** | Slobodna, Privremeno zadržana, Rezervisana, Kaparisana, Ugovorena, Prodata, Blokirana, Nije u prodaji |
 | **Napomene** | Za internu upotrebu (nije vidljivo kupcu) |
 
 ### 3.2. CSV / XLSX uvoz (preporučeno za >10 jedinica)
@@ -297,7 +296,7 @@ Dva puta:
 | Polje | Napomena |
 | --- | --- |
 | Kupac | Već izabran ili iz liste |
-| Jedinica | Već izabrana ili iz liste (samo `DOSTUPNA`) |
+| Jedinica | Već izabrana ili iz liste (samo Slobodna) |
 | Datum rezervacije | Default: danas |
 | Trajanje (dana) | Podrazumevano iz podešavanja projekta |
 | Depozit | Iznos + valuta; može biti 0 |
@@ -305,7 +304,7 @@ Dva puta:
 
 ### 5.2. Šta se dešava kada rezervišeš
 
-1. Jedinica: `DOSTUPNA` → `REZERVISANA`
+1. Jedinica: Slobodna → Rezervisana
 2. Rezervacija: status `AKTIVNA`
 3. Ako je unesen depozit — kreira se `Payment` sa `type=DEPOZIT` (kada se konvertuje u prodaju, automatski se pripiše na prvu ratu)
 4. Kupac dobija automatski email potvrde
@@ -324,7 +323,7 @@ Dva puta:
 ### 5.4. Ručne akcije na rezervaciji (`/rezervacije/{id}`)
 
 - **Produži** — dodaje X dana rezervaciji (uz razlog, audit)
-- **Otkaži** — postavlja `OTKAZANA` status i vraća jedinicu na `DOSTUPNA` (uz razlog)
+- **Otkaži** — status rezervacije postaje Otkazana i vraća jedinicu na Slobodna (uz razlog)
 - **Konvertuj u prodaju** — glavni sledeći korak (v. tačku 6)
 - Povraćaj depozita se ne radi sam — nema dugmeta koje automatski stornira depozit
 
@@ -397,12 +396,12 @@ Tabovi:
 
 - **Izmeni prodaju** — ograničeno na non-financial polja (napomena, broj ugovora)
 - **Izmeni plan otplate** — može se izmeniti iznos i datum rate, uz obavezan razlog (audit); zaključana ako su rate već delimično uplaćene bez `sale.plan_edit_paid` dozvole
-- **Otkaži prodaju** — samo ako nije uplaćeno ništa; vraća jedinicu na `DOSTUPNA`, rezervaciju možeš ponovo otvoriti
+- **Otkaži prodaju** — samo ako nije uplaćeno ništa; vraća jedinicu na Slobodna, rezervaciju možeš ponovo otvoriti
 - **Storniraj prodaju** — ako je bilo uplata: storno svih uplata, vraća stanje pre prodaje, obavezan razlog
 
 ### 6.5. Direktna prodaja bez rezervacije
 
-Iz detalja jedinice: **"Prodaj direktno"** (dostupno samo dok je jedinica `DOSTUPNA`). Wizard je isti kao 6.1 samo bez koraka rezervacije.
+Iz detalja jedinice: **"Prodaj direktno"** (dostupno samo dok je jedinica Slobodna). Wizard je isti kao 6.1 samo bez koraka rezervacije.
 
 Koristi se kad kupac uplaćuje u kešu i preskače proces rezervacije.
 
@@ -500,7 +499,7 @@ tek posle verifikacije. Pun inventar i dalje ide preko konekcije.
 Agent se uloguje → **Sidebar → Moji kupci** → **"Registruj interesenta"** (`/moji-kupci`):
 
 - Bira **projekat** (samo one za koje ima pristup)
-- Unosi kupca (JMBG obavezan zbog jedinstvenosti zaštite)
+- Unosi kupca. Konflikt se gleda po telefonu i emailu, ne po JMBG-u
 - Sistem proverava:
   - Da li već postoji zaštita nad istim kupcem od drugog agenta ⇒ `CONFLICT_REVIEW`
   - Da li ima prethodni ugovor sa investorom ⇒ `CONFLICT_REVIEW`
@@ -511,8 +510,8 @@ Agent se uloguje → **Sidebar → Moji kupci** → **"Registruj interesenta"** 
 **`/agencije/registracije`** — svi zahtevi:
 
 - Klik na zahtev → detalj → **"Odobri"** ili **"Odbij"** (uz razlog)
-- Odobreni prelazi u `APPROVED` sa važenjem **60 dana** (podešava se globalno)
-- Za sve prodaje unutar 60 dana tom kupcu → automatski se veže za agenta i provizija ide agenciji
+- Odobreni prelazi u odobreno. Rok je broj dana na toj saradnji. Ako nije unet, traje **30 dana**
+- Prodaja tom kupcu u tom roku vezuje se za agenciju i ulazi u proviziju
 
 ### 8.4. Provizijska pravila
 
@@ -1001,6 +1000,7 @@ platforma i ne Property Desk.
 | `sale.settlement` | vlasnik, admin, menadžer prodaje, finansije |
 | `commission.statement` | sve uloge koje vide provizije, i agencija |
 | `organization.templates` | vlasnik i admin investitora, vlasnik agencije |
+| `organization.viber` | vlasnik investitora. Uključuje Viber potvrde uplate |
 | `buyer.anonymize` | vlasnik i admin investitora |
 
 Agencija nema `sale.*`. Demo i staging dele demo bazu, pa sačuvana ćelija
@@ -1216,9 +1216,8 @@ se popunjavaju iz ove kartice. Šablon sam ima if-blok tipa
 
 - Kolona **Prosečan broj dana do prodaje** — po projektu i tipu
   jedinice.
-- Formula: `AVG(Sale.contractDate − Unit.createdAt) WHERE
-  Unit.projectId = X AND Unit.type = Y AND Sale.status IN
-  ('UGOVORENA', 'ZAVRŠENA')`.
+- Dani od nastanka jedinice do datuma ugovora (ako datuma nema, do datuma prodaje).
+  Broj, prosek, medijana i p90. Statusi: Ugovorena, Plaćanje u toku, Plaćena, Primopredato.
 - Sortira se automatski od najsporije do najbrže — pomaže da vidiš
   koji tip jedinice "seče" iz zaliha.
 
@@ -1241,11 +1240,9 @@ vidljivo označava P&L kao "nepotpun".
 **`/izvestaji/prodaje` — sekcija *Marža po projektu*:**
 
 - Tabela sa kolonama: Projekat, Prihod, Troškovi, Marža (€), Marža (%).
-- Prihod: `SUM(Sale.finalPrice WHERE status IN ('UGOVORENA',
-  'ZAVRŠENA'))`.
-- Marža: `Prihod − (landCost + constructionCost + marketingCost +
-  otherCost)`.
-- Boja: zelena marža > 15%, žuta 5–15%, crvena < 5%.
+- Prihod: zbir ugovorenih cena prodaja u statusima Ugovorena, Plaćanje u toku, Plaćena i Primopredato.
+- Trošak: zemljište + gradnja + marketing + ostalo + provizija.
+- Marža: prihod minus trošak. Dok troškovi nisu uneti, panel kaže da ih nema. Nema pragova boja.
 
 Ovo je jedini live P&L u aplikaciji — namerno pojednostavljen jer
 je namenjen investitoru koji sam vodi projekat, ne CFO-u velikog
@@ -1268,7 +1265,7 @@ developera.
 
 - Sam projekat (bez `id`, sa novom šifrom i imenom).
 - Sve `Building`, `Entrance`, `Floor` (celi hijerarhijski skelet).
-- Sve `Unit` sa **statusom resetovanim na `PLANIRANA`** i praznom
+- Sve jedinice sa **statusom Slobodna** i praznom
   istorijom (`UnitPriceHistory`, `UnitStatusHistory` nisu kopirani).
 
 **Šta se NE kopira:** rezervacije, prodaje, uplate, provizije,

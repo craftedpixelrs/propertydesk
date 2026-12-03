@@ -15,7 +15,7 @@ import { ac } from "./access-control";
 // -----------------------------------------------------------------------------
 
 export const INVESTOR_OWNER = ac.newRole({
-  organization: ["manage", "members:manage", "suspend", "read", "export", "templates"],
+  organization: ["manage", "members:manage", "suspend", "read", "export", "templates", "viber"],
   project: ["create", "read", "update", "delete", "archive", "handover_manager"],
   inventory: ["read", "manage", "price", "status", "reopen_sold", "import", "export", "bulk"],
   lead: ["read", "manage"],
@@ -282,7 +282,7 @@ export const MANAGER_VIEWER = ac.newRole({
 // -----------------------------------------------------------------------------
 
 export const SUPER_ADMIN = ac.newRole({
-  organization: ["manage", "members:manage", "suspend", "read", "export", "templates"],
+  organization: ["manage", "members:manage", "suspend", "read", "export", "templates", "viber"],
   project: ["create", "read", "update", "delete", "archive", "handover_manager"],
   inventory: ["read", "manage", "price", "status", "reopen_sold", "import", "export", "bulk"],
   lead: ["read", "manage"],

@@ -3,335 +3,521 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PropertyDesk — Help Center</title>
+    <title>Help Center — PropertyDesk</title>
     <meta
       name="description"
-      content="Detaljan Help Center za PropertyDesk: prijava, projekti, rezervacije, prodaje, KYC, agencije i FAQ."
+      content="Detaljan Help Center za PropertyDesk: prijava, projekti, rezervacije, prodaje, KYC, agencije i FAQ. Za javnu stranicu šta sistem radi danas pogledajte /pomoc."
     />
+    <!--
+      Help Center is a long internal product reference. We canonicalize
+      to the SEO-optimised /pomoc page and keep this file noindex so it
+      does not compete for the same queries. The link to this file from
+      /pomoc still works for operators.
+    -->
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://propertydesk.app/pomoc" />
+
+    <!-- Open Graph (Ahrefs: previously flagged as missing) -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PropertyDesk" />
+    <meta property="og:title" content="Help Center — PropertyDesk" />
+    <meta
+      property="og:description"
+      content="Operativni Help Center: prijava, projekti, rezervacije, KYC, provizije, agencijski portal."
+    />
+    <meta property="og:url" content="https://propertydesk.app/help-center.html" />
+    <meta property="og:locale" content="sr_RS" />
+
+    <!-- Twitter card (Ahrefs: previously flagged as missing) -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Help Center — PropertyDesk" />
+    <meta
+      name="twitter:description"
+      content="Operativni Help Center: prijava, projekti, rezervacije, KYC, provizije, agencijski portal."
+    />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     />
-    <link rel="stylesheet" href="assets/pd-docs.css" />
+    <link rel="stylesheet" href="/assets/pd-docs.css" />
     <style>
       :root {
-        --topbar-h: 3.5rem;
-        --content-max: 1120px;
-        --side-w: 248px;
+        --font-sans:
+          "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, Consolas, "Liberation Mono", monospace;
+
+        --ink: #0a1b3d;
+        --ink-950: #06122b;
+        --ink-800: #132a55;
+        --tide: #0b9aa2;
+        --tide-700: #08727a;
+        --tide-300: #5fd2d8;
+        --tide-100: #d3f1f2;
+        --tide-50: #ecf8f8;
+        --paper: #f4f6fa;
+        --line: #dde4ee;
+        --mute: #4a5873;
+        --faint: #66758f;
+
+        /* Isti tokeni koje koristi pd-docs.css, prebojeni u paletu landiga. */
+        --surface: #ffffff;
+        --surface-muted: var(--paper);
+        --surface-inset: #e8eef5;
+        --fg: var(--ink);
+        --fg-muted: var(--mute);
+        --fg-subtle: var(--faint);
+        --border: var(--line);
+        --border-strong: #c5d0df;
+        --brand-50: var(--tide-50);
+        --brand-100: var(--tide-100);
+        --brand-200: #9ee4e8;
+        --brand-300: var(--tide-300);
+        --brand-500: var(--tide);
+        --brand-600: var(--tide);
+        --brand-700: var(--tide-700);
+        --brand-800: #065e64;
+
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+        --radius-xl: 24px;
+        --shadow-sm: 0 1px 2px rgba(10, 27, 61, 0.05);
+        --shadow-md: 0 18px 40px -28px rgba(10, 27, 61, 0.55);
+
+        --topbar-h: 4.25rem;
+        --content-max: 1200px;
+        --side-w: 260px;
       }
 
       body {
         font-family: var(--font-sans);
-        font-optical-sizing: auto;
-        font-feature-settings:
-          "cv02" 1,
-          "cv03" 1,
-          "cv04" 1;
+        color: var(--ink);
+        background:
+          linear-gradient(to right, rgba(10, 27, 61, 0.045) 1px, transparent 1px) center top / 56px
+            56px,
+          linear-gradient(to bottom, rgba(10, 27, 61, 0.045) 1px, transparent 1px) center top / 56px
+            56px,
+          var(--paper);
+        font-feature-settings: "ss01" 1;
       }
 
-      /* —— Topbar —— */
+      .shell {
+        width: min(var(--content-max), 100%);
+        margin-inline: auto;
+        padding-inline: 1.5rem;
+      }
+
+      /* —— Zaglavlje, isto kao na landingu —— */
       .topbar {
         position: sticky;
         top: 0;
         z-index: 50;
-        height: var(--topbar-h);
+        height: auto;
+        padding: 0;
+        background: rgba(244, 246, 250, 0.82);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(16px);
+      }
+      .topbar-inner {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        padding: 0 1.25rem;
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
+        height: var(--topbar-h);
       }
-      .brand {
+      .brand,
+      .brand:link,
+      .brand:visited,
+      .brand:hover {
         display: inline-flex;
         align-items: center;
-        gap: 0.55rem;
+        gap: 0.7rem;
+        color: var(--ink);
         font-weight: 700;
-        font-size: 0.95rem;
-        color: var(--fg);
+        font-size: 1.05rem;
+        letter-spacing: -0.03em;
         text-decoration: none;
-        letter-spacing: -0.02em;
         white-space: nowrap;
       }
-      .brand:hover {
-        text-decoration: none;
-        color: var(--fg);
+      .brand-mark {
+        display: grid;
+        width: 2.35rem;
+        height: 2.35rem;
+        place-items: center;
+        padding: 0.2rem;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
       }
-      .brand small {
-        color: var(--fg-subtle);
-        font-weight: 500;
-        margin-left: 0.15rem;
+      .brand-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
       }
       .top-links {
         display: flex;
-        gap: 0.25rem;
-        flex-wrap: wrap;
-        justify-content: flex-end;
+        align-items: center;
+        gap: 0.15rem;
       }
       .top-links a,
       .top-links a:link,
       .top-links a:visited {
-        color: var(--fg-muted);
-        font-size: 0.87rem;
-        padding: 0.35rem 0.7rem;
-        border-radius: var(--radius-sm);
+        color: var(--mute);
+        font-size: 0.9rem;
+        font-weight: 500;
+        padding: 0.45rem 0.75rem;
+        border-radius: 10px;
         text-decoration: none;
       }
       .top-links a:hover {
-        background: var(--surface-inset);
-        color: var(--fg);
-        text-decoration: none;
+        background: rgba(10, 27, 61, 0.05);
+        color: var(--ink);
+      }
+      .btn-ink,
+      .btn-ink:link,
+      .btn-ink:visited,
+      .top-links a.btn-ink,
+      .top-links a.btn-ink:visited {
+        display: inline-flex;
+        align-items: center;
+        height: 2.5rem;
+        margin-left: 0.35rem;
+        padding: 0 1rem;
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.875rem;
+        letter-spacing: -0.01em;
+        background: var(--ink);
+        border-radius: 12px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.12),
+          0 10px 24px -14px rgba(10, 27, 61, 0.9);
+      }
+      .btn-ink:hover,
+      .top-links a.btn-ink:hover {
+        color: #fff;
+        background: var(--ink-800);
       }
 
-      /* —— Hero —— */
+      /* —— Uvod, kao PageIntro na landingu —— */
       .hero {
-        background: linear-gradient(180deg, var(--brand-50) 0%, var(--surface-muted) 100%);
-        border-bottom: 1px solid var(--border);
-        padding: 2.75rem 1.25rem 2.25rem;
-        text-align: center;
+        position: relative;
+        overflow: hidden;
+        padding: 3.25rem 0 2.75rem;
+        text-align: left;
+        background: transparent;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -16rem;
+        right: -8%;
+        width: 46rem;
+        height: 32rem;
+        border-radius: 999px;
+        background: radial-gradient(closest-side, rgba(11, 154, 162, 0.16), transparent);
+        pointer-events: none;
+      }
+      .hero-inner {
+        position: relative;
+      }
+      .trail {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+        margin: 0;
+        color: var(--faint);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .trail a,
+      .trail a:link,
+      .trail a:visited {
+        color: var(--faint);
+        text-decoration: none;
+      }
+      .trail a:hover {
+        color: var(--ink);
+      }
+      .trail .here {
+        color: var(--tide-700);
       }
       .hero h1 {
-        font-size: clamp(1.75rem, 4vw, 2.45rem);
-        margin: 0 0 0.5rem;
+        max-width: 16ch;
+        margin: 1.15rem 0 0;
+        color: var(--ink);
+        font-size: clamp(2.3rem, 5vw, 3.35rem);
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.045em;
       }
-      .hero > p {
-        color: var(--fg-muted);
-        max-width: 36rem;
-        margin: 0 auto 1.4rem;
+      .hero .lead {
+        max-width: 40rem;
+        margin: 1rem 0 0;
+        color: var(--mute);
+        font-size: 1.05rem;
+        line-height: 1.55;
       }
       .search-box {
-        max-width: 560px;
-        margin: 0 auto;
+        max-width: 640px;
+        margin: 1.6rem 0 0;
         display: flex;
         align-items: center;
         gap: 0.75rem;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 0.85rem 1.1rem;
-        box-shadow: var(--shadow-sm);
+        padding: 0.85rem 1.05rem;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 18px 40px -32px rgba(10, 27, 61, 0.55);
+      }
+      .search-box:focus-within {
+        border-color: var(--tide);
+        box-shadow: 0 0 0 4px rgba(11, 154, 162, 0.14);
       }
       .search-box span {
-        color: var(--fg-subtle);
-        flex-shrink: 0;
+        color: var(--tide-700);
+        font-size: 1.15rem;
+        line-height: 1;
       }
       .search-box input {
         border: 0;
         outline: 0;
         background: transparent;
         font: inherit;
-        color: var(--fg);
+        color: var(--ink);
         flex: 1;
         min-width: 0;
         font-size: 1rem;
       }
+      .search-box input::placeholder {
+        color: var(--faint);
+      }
       .search-hint {
-        margin-top: 0.65rem;
-        font-size: 0.8rem;
-        color: var(--fg-subtle);
+        margin: 0.7rem 0 0;
+        color: var(--faint);
+        font-size: 0.82rem;
       }
 
-      /* —— Container —— */
       .container {
         max-width: var(--content-max);
         margin: 0 auto;
-        padding: 1.75rem 1.25rem 4rem;
+        padding: 1.75rem 1.5rem 4.5rem;
       }
 
-      /* —— Audience tabs —— */
+      /* —— Publika —— */
       .audience-tabs {
         display: flex;
-        gap: 0.35rem;
+        gap: 0.25rem;
         flex-wrap: wrap;
-        margin-bottom: 1.5rem;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 0.35rem;
+        margin-bottom: 1.35rem;
         width: fit-content;
         max-width: 100%;
+        padding: 0.3rem;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
       }
       .audience-tabs button {
         border: 0;
         background: transparent;
         padding: 0.5rem 1rem;
-        border-radius: var(--radius-md);
+        border-radius: 12px;
         font: inherit;
-        font-weight: 500;
-        font-size: 0.9rem;
-        color: var(--fg-muted);
+        font-weight: 600;
+        font-size: 0.88rem;
+        color: var(--mute);
         cursor: pointer;
       }
       .audience-tabs button:hover {
-        color: var(--fg);
+        color: var(--ink);
       }
       .audience-tabs button.active {
-        background: var(--brand-50);
-        color: var(--brand-700);
-        font-weight: 600;
+        background: var(--ink);
+        color: var(--tide-300);
       }
 
-      /* —— Category cards —— */
+      /* —— Kategorije —— */
       .cat-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 0.9rem;
+        gap: 0.85rem;
         margin-bottom: 2.25rem;
       }
       .cat-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        padding: 1.15rem 1.25rem;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 1.2rem 1.25rem 1.15rem;
         cursor: pointer;
-        transition:
-          border-color 0.15s,
-          box-shadow 0.15s;
         text-align: left;
         font: inherit;
         color: inherit;
         width: 100%;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
       }
       .cat-card:hover {
-        border-color: var(--brand-300);
-        box-shadow: var(--shadow-md);
+        transform: translateY(-3px);
+        border-color: transparent;
+        box-shadow: 0 18px 40px -26px rgba(10, 27, 61, 0.5);
       }
       .cat-card .icon {
+        display: grid;
         width: 2.15rem;
         height: 2.15rem;
-        border-radius: var(--radius-md);
-        background: var(--brand-50);
-        color: var(--brand-700);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 700;
-        font-size: 0.95rem;
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.8rem;
+        place-items: center;
+        color: var(--tide-300);
+        font-family: var(--font-mono);
+        font-weight: 500;
+        font-size: 0.85rem;
+        background: var(--ink);
+        border-radius: 10px;
       }
       .cat-card strong {
         display: block;
-        margin-bottom: 0.25rem;
-        font-size: 0.98rem;
-        color: var(--fg);
+        margin-bottom: 0.3rem;
+        color: var(--ink);
+        font-size: 1.02rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
       }
       .cat-card p {
-        color: var(--fg-subtle);
-        font-size: 0.86rem;
         margin: 0;
+        color: var(--mute);
+        font-size: 0.88rem;
         line-height: 1.45;
       }
       .cat-card .count {
         display: inline-block;
-        margin-top: 0.7rem;
-        font-size: 0.76rem;
-        font-weight: 600;
-        color: var(--brand-600);
+        margin-top: 0.8rem;
+        color: var(--tide-700);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
       }
 
-      /* —— Layout: side-nav + articles —— */
+      /* —— Sadržaj + članci —— */
       .layout {
         display: grid;
         grid-template-columns: var(--side-w) minmax(0, 1fr);
-        gap: 2rem;
+        gap: 1.5rem;
         align-items: start;
       }
       .side-nav {
         position: sticky;
-        top: calc(var(--topbar-h) + 0.75rem);
-        max-height: calc(100vh - var(--topbar-h) - 1.5rem);
+        top: calc(var(--topbar-h) + 0.85rem);
+        max-height: calc(100vh - var(--topbar-h) - 1.7rem);
         overflow-y: auto;
         overscroll-behavior: contain;
-        padding-right: 0.35rem;
+        padding: 0.85rem 0.65rem;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid var(--line);
+        border-radius: 20px;
       }
       .side-nav h4 {
-        font-size: 0.7rem;
+        margin: 1rem 0.55rem 0.35rem;
+        color: var(--tide-700);
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--fg-subtle);
-        margin: 1rem 0 0.35rem;
-        font-weight: 600;
       }
       .side-nav h4:first-child {
-        margin-top: 0;
+        margin-top: 0.25rem;
       }
       .side-nav a,
       .side-nav a:link,
       .side-nav a:visited {
         display: block;
-        padding: 0.35rem 0.5rem;
+        padding: 0.38rem 0.6rem;
+        color: var(--mute);
         font-size: 0.86rem;
-        color: var(--fg-muted);
-        border-radius: var(--radius-sm);
-        text-decoration: none;
+        font-weight: 500;
         line-height: 1.35;
+        text-decoration: none;
+        border-radius: 9px;
       }
       .side-nav a:hover,
       .side-nav a.active,
       .side-nav a:hover:visited,
       .side-nav a.active:visited {
-        background: var(--brand-50);
-        color: var(--brand-700);
+        background: var(--tide-50);
+        color: var(--ink);
         font-weight: 600;
         text-decoration: none;
       }
-
-      .article a,
-      .article a:link,
-      .article a:visited {
-        color: var(--brand-600);
-        text-decoration: underline;
-        text-decoration-color: color-mix(in srgb, var(--brand-600) 40%, transparent);
-        text-underline-offset: 0.15em;
-      }
-      .article a:hover {
-        color: var(--brand-700);
-        text-decoration-color: var(--brand-700);
-      }
-      .side-nav a[hidden] {
+      .side-nav a[hidden],
+      .side-nav h4[hidden] {
         display: none !important;
       }
 
       .articles {
         min-width: 0;
       }
-
       .article {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-xl);
-        padding: clamp(1.25rem, 3vw, 2rem);
-        margin-bottom: 1.15rem;
+        margin-bottom: 1rem;
+        padding: clamp(1.3rem, 3vw, 1.85rem);
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 24px;
         scroll-margin-top: calc(var(--topbar-h) + 1rem);
+        overflow-x: auto;
       }
       .article[hidden] {
         display: none !important;
       }
       .article .meta {
         display: flex;
-        gap: 0.45rem;
         flex-wrap: wrap;
-        margin-bottom: 0.7rem;
+        gap: 0.4rem;
+        margin-bottom: 0.75rem;
       }
       .article h2 {
-        font-size: 1.35rem;
         margin: 0 0 0.55rem;
+        color: var(--ink);
+        font-size: 1.45rem;
+        font-weight: 800;
+        letter-spacing: -0.035em;
       }
       .article h3 {
-        font-size: 1.05rem;
         margin: 1.45rem 0 0.5rem;
+        color: var(--ink);
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
       }
-      .article p {
-        color: var(--fg-muted);
-        margin: 0 0 0.75rem;
+      .article p,
+      .article li {
+        color: var(--mute);
+      }
+      .article a,
+      .article a:link,
+      .article a:visited {
+        color: var(--tide-700);
+        text-decoration-color: rgba(8, 114, 122, 0.35);
+        text-underline-offset: 0.15em;
+      }
+      .article a:hover {
+        color: var(--ink);
+        text-decoration-color: var(--ink);
       }
       .article ul,
       .article ol:not(.steps) {
-        margin: 0 0 0.9rem 1.2rem;
-        color: var(--fg-muted);
+        margin: 0 0 0.9rem 1.15rem;
         padding: 0;
       }
       .article li {
@@ -339,164 +525,211 @@
       }
       .article table {
         width: 100%;
+        margin: 0.75rem 0 1rem;
         border-collapse: collapse;
         font-size: 0.88rem;
-        margin: 0.75rem 0 1rem;
+        border: 1px solid var(--line);
+        border-radius: 14px;
       }
       .article th,
       .article td {
-        border: 1px solid var(--border);
-        padding: 0.5rem 0.65rem;
+        padding: 0.55rem 0.7rem;
         text-align: left;
         vertical-align: top;
+        border-bottom: 1px solid var(--line);
+      }
+      .article tr:last-child td {
+        border-bottom: 0;
       }
       .article th {
-        background: var(--surface-muted);
-        color: var(--fg);
-        font-weight: 600;
+        color: var(--faint);
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        background: var(--paper);
       }
       .article td {
-        color: var(--fg-muted);
+        color: var(--mute);
       }
       .path {
         display: inline-flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 0.35rem;
-        flex-wrap: wrap;
-        font-size: 0.86rem;
-        color: var(--fg-muted);
         margin-bottom: 0.85rem;
-      }
-      .path code {
-        font-size: 0.82em;
+        color: var(--faint);
+        font-size: 0.84rem;
       }
 
-      /* Numbered steps */
+      .chip.brand {
+        background: var(--tide-50);
+        color: var(--tide-700);
+      }
+      .callout {
+        background: var(--tide-50);
+        border: 1px solid var(--tide-100);
+        border-left: 3px solid var(--tide);
+        border-radius: 14px;
+        color: var(--ink);
+      }
+      .callout strong {
+        color: var(--tide-700);
+      }
+
       .steps {
-        counter-reset: step;
-        list-style: none;
         margin: 0 0 1rem !important;
         padding: 0;
+        list-style: none;
+        counter-reset: step;
       }
       .steps > li {
         position: relative;
-        padding: 0.85rem 0.9rem 0.85rem 3.2rem;
-        background: var(--surface-muted);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
         margin-bottom: 0.55rem;
-        color: var(--fg-muted);
+        padding: 0.9rem 1rem 0.9rem 3.3rem;
+        color: var(--mute);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
       }
       .steps > li::before {
-        counter-increment: step;
         content: counter(step);
+        counter-increment: step;
         position: absolute;
-        left: 0.8rem;
         top: 0.9rem;
-        width: 1.55rem;
-        height: 1.55rem;
-        border-radius: 50%;
-        background: var(--brand-600);
-        color: #fff;
-        font-weight: 700;
-        font-size: 0.82rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        left: 0.8rem;
+        display: grid;
+        width: 1.6rem;
+        height: 1.6rem;
+        place-items: center;
+        color: var(--tide-300);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
         line-height: 1;
+        background: var(--ink);
+        border-radius: 8px;
       }
       .steps > li strong {
         display: block;
-        color: var(--fg);
         margin-bottom: 0.2rem;
-        font-weight: 600;
+        color: var(--ink);
+        font-weight: 700;
       }
       .steps > li ul {
         margin: 0.4rem 0 0 1.1rem;
       }
 
-      .tip-list {
-        margin: 0.5rem 0 0.9rem 1.1rem;
-        color: var(--fg-muted);
-      }
-
       .empty {
-        text-align: center;
-        padding: 3rem 1rem;
-        color: var(--fg-subtle);
         display: none;
-        background: var(--surface);
-        border: 1px dashed var(--border-strong);
-        border-radius: var(--radius-xl);
+        padding: 2.5rem 1.25rem;
+        text-align: center;
+        color: var(--faint);
+        background: #fff;
+        border: 1px dashed rgba(10, 27, 61, 0.28);
+        border-radius: 24px;
       }
       .empty.show {
         display: block;
       }
       .empty strong {
         display: block;
-        color: var(--fg);
         margin-bottom: 0.35rem;
+        color: var(--ink);
         font-size: 1.05rem;
       }
 
+      /* —— Podnožje —— */
       footer.doc-footer {
-        border-top: 1px solid var(--border);
-        background: var(--surface);
-        padding: 2rem 1.25rem;
-        text-align: center;
-        color: var(--fg-subtle);
-        font-size: 0.88rem;
+        position: relative;
+        padding: 2.75rem 0 1.75rem;
+        text-align: left;
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 0.92rem;
+        background:
+          linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px) center top /
+            56px 56px,
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px) center top /
+            56px 56px,
+          var(--ink-950);
+        border-top: 0;
+      }
+      .footer-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.15rem;
+        letter-spacing: -0.03em;
+      }
+      .footer-brand .brand-mark {
+        background: #fff;
+      }
+      .footer-blurb {
+        max-width: 28rem;
+        margin: 0.7rem 0 0;
+        color: rgba(255, 255, 255, 0.62);
+        line-height: 1.5;
+      }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.15rem;
       }
       footer.doc-footer a,
       footer.doc-footer a:link,
       footer.doc-footer a:visited {
-        margin: 0 0.45rem;
-        color: var(--brand-600);
-        text-decoration: none;
+        color: rgba(255, 255, 255, 0.62);
         font-weight: 500;
+        text-decoration: none;
+      }
+      .footer-links a {
+        padding: 0.35rem 0.6rem;
       }
       footer.doc-footer a:hover {
-        color: var(--brand-700);
-        text-decoration: underline;
-        text-underline-offset: 0.15em;
+        color: #fff;
+        text-decoration: none;
       }
-      footer.doc-footer .support {
-        margin-bottom: 0.55rem;
-        color: var(--fg-muted);
-      }
-      footer.doc-footer .footer-brand {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.4rem;
-        margin-top: 0.75rem;
+      .footer-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.25rem;
+        margin: 1.15rem 0 0;
+        color: rgba(255, 255, 255, 0.4);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
       }
 
       @media (max-width: 860px) {
         .layout {
           grid-template-columns: 1fr;
-          gap: 1.25rem;
+          gap: 1.1rem;
         }
         .side-nav {
           position: static;
           max-height: none;
           overflow: visible;
-          padding: 0.85rem;
-          background: var(--surface);
-          border: 1px solid var(--border);
-          border-radius: var(--radius-lg);
         }
         .side-nav-inner {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-          gap: 0 0.5rem;
+          gap: 0 0.35rem;
         }
         .side-nav h4 {
           grid-column: 1 / -1;
-          margin-top: 0.75rem;
-        }
-        .side-nav h4:first-child {
-          margin-top: 0;
         }
         .top-links a:not(.keep-mobile) {
           display: none;
@@ -504,54 +737,77 @@
       }
 
       @media (max-width: 520px) {
+        .shell,
+        .container {
+          padding-inline: 1rem;
+        }
         .hero {
-          padding: 2rem 1rem 1.75rem;
+          padding-top: 2.25rem;
         }
         .audience-tabs {
           width: 100%;
         }
         .audience-tabs button {
           flex: 1;
+          padding: 0.45rem 0.4rem;
+          font-size: 0.8rem;
           text-align: center;
-          padding: 0.45rem 0.5rem;
-          font-size: 0.82rem;
+        }
+        .footer-top {
+          align-items: flex-start;
         }
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cat-card {
+          transition: none;
+        }
+      }
+
     </style>
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#top">
-        <img src="assets/logo.png" alt="PropertyDesk" class="logo" width="32" height="32" />
-        PropertyDesk <small>help center</small>
-      </a>
-      <nav class="top-links" aria-label="Brzi linkovi">
-        <a href="#pocetak">Početak</a>
-        <a href="#projekti">Projekti</a>
-        <a href="#crm">Kupci</a>
-        <a href="#faq" class="keep-mobile">FAQ</a>
-        <a href="documents-ops.html" class="keep-mobile">SQL ops</a>
-        <a href="dev-portal.html" class="keep-mobile">Developer</a>
-      </nav>
+      <div class="topbar-inner shell">
+        <a class="brand" href="/">
+          <span class="brand-mark">
+            <img src="/images/landing/logo.png" alt="" width="32" height="32" />
+          </span>
+          PropertyDesk
+        </a>
+        <nav class="top-links" aria-label="Brzi linkovi">
+          <a href="/">Sajt</a>
+          <a href="/pomoc">Šta radi danas</a>
+          <a href="#faq">FAQ</a>
+          <a href="/demo" class="btn-ink keep-mobile">Zakažite demo</a>
+        </nav>
+      </div>
     </header>
 
     <section class="hero" id="top">
-      <h1>Help Center</h1>
-      <p>
-        Korak-po-korak vodiči za investitore i agencije — od prijave do isplate provizije, sa tačnim
-        putanjama u aplikaciji.
-      </p>
-      <div class="search-box">
-        <span aria-hidden="true">⌕</span>
-        <input
-          type="search"
-          id="search"
-          placeholder="Pretražite: rezervacija, ugovor, IPS QR, KYC, floor plan…"
-          autocomplete="off"
-          aria-label="Pretraga članaka"
-        />
+      <div class="hero-inner shell">
+        <p class="trail">
+          <a href="/">Početna</a>
+          <span aria-hidden="true">/</span>
+          <span class="here">Pomoć</span>
+        </p>
+        <h1>Detaljan vodič za rad u aplikaciji.</h1>
+        <p class="lead">
+          Korak po korak, od prijave do isplate provizije. Svaki članak ima tačnu putanju u
+          aplikaciji, za investitora i za agenciju.
+        </p>
+        <div class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="search"
+            placeholder="Pretražite: rezervacija, ugovor, IPS QR, KYC…"
+            autocomplete="off"
+            aria-label="Pretraga članaka"
+          />
+        </div>
+        <p class="search-hint">Pretraga radi po naslovu, tagovima i tekstu članka.</p>
       </div>
-      <p class="search-hint">Pretraga radi po naslovu, tagovima i tekstu članka.</p>
     </section>
 
     <main class="container">
@@ -616,7 +872,7 @@
         <button type="button" class="cat-card" data-jump="#dashboard">
           <div class="icon">7</div>
           <strong>Izveštaji</strong>
-          <p>Dashboard KPI, cash-flow, P&amp;L, time-to-sale.</p>
+          <p>Šest izveštaja: zalihe, prodaje, kupci, rezervacije, uplate, agencije.</p>
           <span class="count">1 članak</span>
         </button>
         <button type="button" class="cat-card" data-jump="#ogranicenja">
@@ -660,7 +916,7 @@
             <h4>Kupci</h4>
             <a href="#crm" data-nav-for="crm">CRM i kontakt</a>
             <a href="#kyc" data-nav-for="kyc">KYC checklist</a>
-            <a href="#protection" data-nav-for="protection">Buyer protection</a>
+            <a href="#protection" data-nav-for="protection">Zaštita kupca</a>
 
             <h4>Tim i kupci</h4>
             <a href="#zadaci" data-nav-for="zadaci">Zadaci</a>
@@ -900,13 +1156,13 @@
                 </tr>
                 <tr>
                   <td><code>MANAGER_ACCOUNTANT</code></td>
-                  <td>Finansije, izveštaji i dokumenti. Prijave samo čita</td>
-                  <td>Računovodstvo stambenih zajednica. Ne dodaje stanare ni izvođače</td>
+                  <td>Finansije (zaduženja, uplate, opomene, uvoz izvoda)</td>
+                  <td>Računovodstvo stambenih zajednica</td>
                 </tr>
                 <tr>
                   <td><code>MANAGER_TECHNICIAN</code></td>
-                  <td>Prijave, fotografije, dokumenti i izvođači</td>
-                  <td>Rešava kvarove. Nema finansije, skupštine ni obaveštenja</td>
+                  <td>Kvarovi i izvođači</td>
+                  <td>Prijem i rešavanje prijava kvarova</td>
                 </tr>
                 <tr>
                   <td><code>MANAGER_VIEWER</code></td>
@@ -919,12 +1175,15 @@
             <div class="callout">
               <strong>Upravnici zgrada (MANAGER tenant, Faza 11).</strong>
               Modul za profesionalne upravnike dolazi uz posebne menije:
-              <code>/zgrade</code>, <code>/zgrade/stanari</code>, <code>/zgrade/zaduzenja</code>,
+              <code>/zgrade</code>, <code>/zgrade/zaduzenja</code>, <code>/zgrade/duznici</code>,
               <code>/zgrade/kvarovi</code>, <code>/zgrade/izvodjaci</code>,
-              <code>/zgrade/skupstine</code>, <code>/zgrade/obavestenja</code> i izveštaje pod
-              <code>/izvestaji/upravljanje/*</code>. Stanar se upisuje na posebni deo, pa dobija
-              link za portal <code>/stanar/*</code> bez naloga u firmi. Dokumenti zgrade biraju da
-              li ih stanar vidi. Više u <code>docs/upravnici.md</code>.
+              <code>/zgrade/skupstine</code>, <code>/zgrade/obavestenja</code>,
+              <code>/zgrade/stanari</code>, <code>/zgrade/predaje</code> i izveštaje
+              <code>/izvestaji/upravljanje/finansije</code>, <code>duznici</code>,
+              <code>troskovi</code>, <code>odrzavanje</code>, <code>godisnji</code>. Investitor
+              predaju zgrade vidi na <code>/projekti/predaje</code>. Stanari imaju sopstveni portal na
+              <code>/stanar/*</code> (magic-link, nisu nalozi u sistemu). Više u razvojnoj
+              dokumentaciji u fajlu <code>docs/upravnici.md</code>.
             </div>
 
             <div class="callout warn">
@@ -1141,8 +1400,15 @@
             <div class="callout success">
               <strong>Brzi start — Duplikat projekta</strong>
               Na detalju projekta → <em>Duplikat</em>. Kopira strukturu
-              (Objekat/Ulaz/Sprat/Jedinica) sa statusom jedinica <code>PLANIRANA</code>. Ne kopira
+              (Objekat/Ulaz/Sprat/Jedinica) sa statusom jedinica <strong>Slobodna</strong>. Ne kopira
               kupce, rezervacije ni prodaje. Opciono: kopiraj cene i floor planove.
+            </div>
+            <div class="callout">
+              <strong>Predaja upravniku</strong>
+              Na projektu dugme <em>Predaj upravniku</em> šalje zahtev. Lista zahteva je
+              <code>/projekti/predaje</code>. Upravnik ih vidi na <code>/zgrade/predaje</code>.
+              Posle prihvata dobija kopiju strukture i vlasnika. JMBG, broj lične karte i PIB se ne
+              prenose. Ovo nije lista prodatih stanova.
             </div>
             <div class="callout warn">
               <strong>Šta ako ne mogu da obrišem objekat?</strong>
@@ -1234,10 +1500,14 @@
 
             <h3>Statusi jedinice</h3>
             <p>
-              Tipičan tok: <code>PLANIRANA</code> → <code>DOSTUPNA</code> →
-              <code>REZERVISANA</code> / <code>ON_HOLD</code> → <code>PRODATA</code>. Postoje i
-              <code>POVUČENA</code> / <code>ARHIVIRANA</code> / blokade. Prelazi idu kroz servis i
-              ostavljaju <em>UnitStatusHistory</em>.
+              U listi stoje tačno ovi: <strong>Slobodna</strong>, <strong>Privremeno zadržana</strong>,
+              <strong>Rezervisana</strong>, <strong>Kaparisana</strong>, <strong>Ugovorena</strong>,
+              <strong>Prodata</strong>, <strong>Blokirana</strong>, <strong>Nije u prodaji</strong>.
+            </p>
+            <p>
+              Tok prodaje: Slobodna → Privremeno zadržana (javni zahtev drži stan) → Rezervisana →
+              Kaparisana → Ugovorena → Prodata. Blokirana i Nije u prodaji nisu koraci te prodaje.
+              Svaki prelaz ide kroz servis i ostavlja istoriju statusa.
             </p>
 
             <ol class="steps">
@@ -1247,9 +1517,10 @@
               </li>
               <li>
                 <strong>Promena cene</strong>
-                <em>Izmeni jedinicu</em> → promenite osnovnu / konačnu cenu ili cenu/m². Forma traži
-                <strong>razlog promene cene</strong> — upisuje se u istoriju cena sa akterom i
-                vremenom.
+                <em>Izmeni jedinicu</em> → površina i cena po m². <strong>Konačna cena je zaključana</strong>:
+                površina × cena po m², na dve decimale. Menja se sama čim se promeni površina ili cena
+                po m² i upiše razlog. Ručni unos konačne cene nije moguć. Razlog, akter i vreme ostaju
+                u istoriji cena.
               </li>
               <li>
                 <strong>Optimističko zaključavanje</strong>
@@ -1504,8 +1775,10 @@
             <ol class="steps">
               <li>
                 <strong>Novi kupac</strong>
-                Tip: fizičko lice, pravno lice ili stranac (pasoš umesto JMBG). Unesite kontakt i
-                izvor (<code>WEB</code>, <code>AGENCIJA</code>, <code>SAJAM</code>…).
+                Dugme na <code>/kupci</code> otvara isti skup polja kao izmena. Odmah su tu kontakt,
+                budžet, izvor, napomena i identitet: fizičko lice (JMBG, broj lične karte) ili pravno
+                lice (naziv, PIB), plus adresa, grad, poštanski broj i država. Stranac ostaje fizičko
+                lice bez JMBG-a.
               </li>
               <li>
                 <strong>Reagujte na duplikat</strong>
@@ -1527,12 +1800,26 @@
                 <strong>Aktivnosti i zadaci</strong>
                 Beležite pozive, mailove, sastanke; zakazujte zadatke sa rokom i prioritetom.
               </li>
+              <li>
+                <strong>Šta se vidi na kartonu</strong>
+                <code>/kupci/{id}</code> ima rezervacije, <strong>kupljene stanove</strong> i
+                <strong>uplate</strong>. Kupljeni stan pokazuje šifru, projekat, status, datum,
+                zaključanu cenu (cena sa cenovnika u trenutku prodaje) i ugovorenu cenu. Uplate su
+                grupisane po stanu: ugovoreno, uplaćeno, preostalo, pa svaka uplata posebno — iznos,
+                datum, način, rata, poziv na broj, napomena, ko je evidentirao i da li je stornirana.
+                Otkazana prodaja nije kupljeni stan. Storno ne ulazi u uplaćeno.
+              </li>
+              <li>
+                <strong>Sa liste jedinica</strong>
+                Ime kupca otvara bočni panel sa kontaktom, KYC stanjem, rezervacijama i kupljenim
+                stanovima. Ceo profil je link na dnu panela.
+              </li>
             </ol>
 
             <div class="callout warn">
               <strong>Šta ako imam dva kartona istog kupca?</strong>
-              Koristite akciju objedinjavanja (merge) sa detalja kupca — ne brišite ručno istoriju
-              rezervacija.
+              Nema spajanja kartona. Upozorenje na duplikat nudi postojeći karton ili nastavak.
+              Drugi karton ne otvarajte ako je to isto lice.
             </div>
             <div class="callout">
               <strong>GDPR</strong>
@@ -1558,8 +1845,8 @@
             <ol class="steps">
               <li>
                 <strong>Izaberite tip entiteta</strong>
-                Fizičko lice (<code>NATURAL</code>) ili pravno (<code>LEGAL</code>). Forma sakriva
-                nebitna polja.
+                Fizičko lice ili pravno lice. Isti izbor je i na formi za novog kupca. Forma pokazuje
+                JMBG i broj lične karte, ili naziv i PIB.
               </li>
               <li>
                 <strong>Unesite identifikatore</strong>
@@ -1633,17 +1920,18 @@
             class="article"
             id="protection"
             data-audience="agencija"
-            data-tags="buyer protection zaštita kupca 60 dana conflict review agencija"
+            data-tags="buyer protection zaštita kupca dana konekcija conflict review agencija"
           >
             <div class="meta">
               <span class="chip brand">CRM</span>
               <span class="chip">Agencija</span>
             </div>
-            <h2>Buyer protection — 60 dana (za agencije)</h2>
+            <h2>Zaštita kupca — broj dana je na saradnji sa agencijom</h2>
             <p>
-              Kada agencija registruje interesenta kod investitora, sistem štiti tog kupca odmah —
-              tipično <strong>60 dana</strong> (podesivo po konekciji). U tom periodu prodaja tom
-              kupcu vezuje se za agenciju i ulazi u obračun provizije.
+              Kad agencija prijavi kupca na projekat i investitor prijavi odobri, zaštita traje
+              onoliko dana koliko piše na toj saradnji (<code>defaultProtectionDays</code>). Ako broj
+              nije unet, rok je <strong>30 dana</strong>. Nije fiksnih 60 dana. Dok zaštita traje,
+              prodaja tom kupcu na tom projektu pripada toj agenciji i ulazi u proviziju.
             </p>
             <ol class="steps">
               <li>
@@ -1695,7 +1983,7 @@
             <ol class="steps">
               <li>
                 <strong>Pokrenite rezervaciju</strong>
-                Jedinica mora biti <code>DOSTUPNA</code> ili <code>ON_HOLD</code>. Izaberite kupca.
+                Jedinica mora biti Slobodna ili Privremeno zadržana. Izaberite kupca.
                 Rok se ne upisuje pri kreiranju.
               </li>
               <li>
@@ -1704,8 +1992,7 @@
               </li>
               <li>
                 <strong>Potvrdite</strong>
-                Rezervacija je <code>Na čekanju</code> (<code>REQUESTED</code>), jedinica
-                <code>ON_HOLD</code>. In-app i email idu dodeljenom članu, ili kreatoru ako niko
+                Rezervacija je Na čekanju, jedinica Privremeno zadržana. In-app i email idu dodeljenom članu, ili kreatoru ako niko
                 nije dodeljen. Kupac ovaj mail ne dobija.
               </li>
               <li>
@@ -1722,13 +2009,11 @@
                 <code>holdDays</code> od 1 do 365.
               </li>
               <li>
-                Odobrenje stavlja rezervaciju u <code>Odobrena</code> (<code>APPROVED</code>) i
-                jedinicu u <code>REZERVISANA</code>.
+                Odobrenje stavlja rezervaciju u Odobrena i jedinicu u Rezervisana.
               </li>
               <li>
                 Cron <code>expire-reservations</code> (predlog <code>*/15 * * * *</code>) gleda samo
-                <code>APPROVED</code> rezervacije kojima je rok prošao. Status postaje
-                <code>Istekla</code>, jedinica <code>DOSTUPNA</code>.
+                odobrene rezervacije kojima je rok prošao. Status postaje Istekla, jedinica Slobodna.
               </li>
               <li>
                 U tom trenutku isti član tima dobija in-app i email. Dva dana ranije
@@ -1791,8 +2076,7 @@
             <ol class="steps">
               <li>
                 <strong>Otvorite listu zahteva</strong>
-                Sidebar → Rezervacije → Zahtevi. Filter po statusu (<code>PENDING</code> /
-                <code>CONFIRMED</code> / <code>DECLINED</code> / <code>EXPIRED</code>.
+                Sidebar → Rezervacije → Zahtevi. Filter po statusu: Na čekanju, Potvrđen, Odbijen, Istekao.
               </li>
               <li>
                 <strong>Proverite uplatu kapare</strong>
@@ -1802,8 +2086,7 @@
               <li>
                 <strong>Potvrdi</strong>
                 Kreira se rezervacija u statusu <code>Na čekanju</code>, kupac se upiše ili poveže,
-                jedinica ostaje <code>ON_HOLD</code> dok je neko ne odobri. Zahtev prelazi u
-                <code>CONFIRMED</code>. Kupac dobija drugi tekstualni email: potvrda, rok i iste
+                jedinica ostaje Privremeno zadržana dok je neko ne odobri. Zahtev prelazi u Potvrđen. Kupac dobija drugi tekstualni email: potvrda, rok i iste
                 instrukcije za uplatu.
               </li>
               <li>
@@ -1821,8 +2104,7 @@
               <strong>Šta ako istekne 48h?</strong>
               Cron <code>expire-reservation-requests</code> radi na svakih 15 minuta. Isti prolaz i
               dalje radi kad neko otvori <code>/rezervacije/zahtevi</code> (ili API listu): PENDING
-              sa prošlim rokom postaje <code>EXPIRED</code>. Jedinica se vraća na
-              <code>DOSTUPNA</code> samo ako nema drugog živog PENDING zahteva. Kupac ne dobija mail
+              sa prošlim rokom postaje Istekao. Jedinica se vraća na Slobodna samo ako nema drugog živog zahteva na čekanju. Kupac ne dobija mail
               o isteku. Rok je fiksnih 48 sati. Email uz zahtev sadrži link ka IPS QR slici.
             </div>
           </article>
@@ -1891,8 +2173,10 @@
               </li>
               <li>
                 <strong>Osnovni podaci</strong>
-                Datum ugovora, broj ugovora, ugovorena cena, popust (fiksan/%), konačna cena, način
-                plaćanja, datum ulaska u posed.
+                Cena po cenovniku (podrazumevano zaključana cena jedinice), popust fiksni ili u
+                procentima. Ugovorena cena se računa iz toga i ne kuca se posebno. Statusi na listi:
+                Nacrt, Predugovor, Ugovorena, Plaćanje u toku, Plaćena, Primopredato, Otkazana.
+                Plaćanje u toku dolazi iz uplata, nije ručni korak.
               </li>
               <li>
                 <strong>Izaberite VAT/RPI mod</strong>
@@ -1910,11 +2194,20 @@
               </li>
               <li>
                 <strong>Potvrdite</strong>
-                Jedinica → prodata, rezervacija → konvertovana, eventualna provizija agenciji,
-                notifikacije.
+                Prodaja kreće kao Nacrt. Jedinica postaje Ugovorena tek kad prodaja pređe u
+                Ugovorena, a Prodata kad je plaćena. Konverzija rezervacije je stavlja u
+                Konvertovana. Provizija se zaključava na prelasku u Ugovorena.
               </li>
             </ol>
 
+            <h3>Filteri na listi i tabli</h3>
+            <p>
+              <code>/prodaje</code> filtrira po svemu što lista pokazuje. Pretraga je šifra jedinice,
+              ime kupca ili projekat. Zatim projekat, status, valuta (EUR ili RSD), izvor (interno
+              ili agencija) i zaduženi. Datum je raspon <strong>od–do</strong> po datumu kreiranja
+              prodaje. Iznos je raspon <strong>od–do</strong> ugovorene cene. Isti filteri važe i za
+              tablu. Poništi filtere vraća sve.
+            </p>
             <div class="callout">
               <strong>Propagacija u PDF</strong>
               Placeholders <code>{{tax.mode}}</code>, <code>{{tax.amount}}</code>,
@@ -2370,7 +2663,7 @@
             </div>
             <h2>Referral kod + QR + rotacija</h2>
             <p class="path">
-              Agencija: <code>/ponuda</code> · Investitor: <code>/izvestaji/agencije</code>
+              Agencija: <code>/agencija/profil</code> · Investitor: <code>/izvestaji/agencije</code>
             </p>
             <ol class="steps">
               <li>
@@ -2379,18 +2672,17 @@
                 pri prvoj akciji Rotiraj / aktivaciji.
               </li>
               <li>
-                <strong>Podelite <code>/p/r/VAS_KOD</code></strong>
-                Kupac otvara javni katalog, bez prijave. I dalje važi
-                <code>?ref=</code> na <code>/p/[token]</code> i <code>/p/projekat/[slug]</code>.
+                <strong>Podelite link sa <code>?ref=</code></strong>
+                <code>/p/[token]?ref=VAS_KOD</code> ili <code>/p/projekat/[slug]?ref=VAS_KOD</code>.
               </li>
               <li>
-                <strong>Cookie 30 dana</strong>
-                Poseta postavlja <code>pd_ref</code> (last-touch). Forma online rezervacije
+                <strong>Cookie 90 dana</strong>
+                Poseta postavlja <code>PD_REFERRAL</code> (last-touch). Forma online rezervacije
                 prosleđuje kod u zahtev.
               </li>
               <li>
                 <strong>QR PNG</strong>
-                Skener vodi na <code>/p/r/VAS_KOD</code> za tog investitora.
+                Skener vodi na referral URL za izabranog investitora / projekat.
               </li>
               <li>
                 <strong>Rotacija</strong>
@@ -2455,8 +2747,17 @@
               <span class="chip brand">Izveštaji</span>
               <span class="chip">Investitor</span>
             </div>
-            <h2>Dashboard KPI + izveštaji (cash-flow, P&amp;L, time-to-sale)</h2>
-            <p class="path"><code>/dashboard</code> · <code>/izvestaji/…</code></p>
+            <h2>Kontrolna tabla i šest izveštaja investitora</h2>
+            <p class="path"><code>/dashboard</code> · <code>/izvestaji</code></p>
+            <h3>Šest izveštaja u meniju</h3>
+            <ul>
+              <li><code>/izvestaji/zalihe</code> — stanje jedinica i vreme do prodaje</li>
+              <li><code>/izvestaji/prodaje</code> — prodaje i marža po projektu</li>
+              <li><code>/izvestaji/kupci</code> — kupci</li>
+              <li><code>/izvestaji/rezervacije</code> — rezervacije</li>
+              <li><code>/izvestaji/uplate</code> — uplate i cash-flow</li>
+              <li><code>/izvestaji/agencije</code> — učinak agencija i referral</li>
+            </ul>
             <h3>Kontrolna tabla</h3>
             <ul>
               <li>Ukupna vrednost jedinica, ugovoreno, naplaćeno, preostalo</li>
@@ -2471,14 +2772,19 @@
                 minus već uplaćeno.
               </li>
               <li>
-                <strong>Time-to-sale</strong>
-                <code>/izvestaji/zalihe</code> — prosek dana do ugovora po projektu i tipu.
+                <strong>Vreme do prodaje</strong>
+                <code>/izvestaji/zalihe</code> — dani od nastanka jedinice do datuma ugovora (ako
+                datuma ugovora nema, do datuma prodaje). Broj, prosek, medijana i p90, ukupno i po
+                projektu. Ulaze statusi Ugovorena, Plaćanje u toku, Plaćena i Primopredato. Otkazana
+                ne ulazi.
               </li>
               <li>
-                <strong>Project P&amp;L</strong>
-                Troškovi na <code>/projekti/{id}/izmena</code> (zemljište, gradnja, marketing,
-                ostalo). Marža u <code>/izvestaji/prodaje</code>. Prazni troškovi = P&amp;L označen
-                kao nepotpun.
+                <strong>Marža po projektu</strong>
+                Troškovi na izmeni projekta: zemljište, gradnja, marketing, ostalo. Nisu vidljivi
+                kupcu ni agenciji. Prihod je zbir ugovorenih cena prodaja u statusima Ugovorena,
+                Plaćanje u toku, Plaćena i Primopredato. Trošak je taj zbir plus provizija. Marža je
+                prihod minus trošak, na <code>/izvestaji/prodaje</code>. Dok troškovi nisu uneti,
+                panel kaže da ih nema.
               </li>
               <li>
                 <strong>Agencije + referral</strong>
@@ -2907,7 +3213,8 @@
             <p>
               Platili ste fakturu a status se nije promenio? Sačekajte do 24 sata za automatsko
               uparivanje, ili pošaljite potvrdu uplate na
-              <a href="mailto:support@propertydesk.app">support@propertydesk.app</a>
+              <!--email_off--><a href="mailto:support@propertydesk.app">support@propertydesk.app</a
+              ><!--/email_off-->
               sa brojem fakture.
             </p>
             <div class="callout limit">
@@ -3602,7 +3909,7 @@
               </li>
               <li>
                 <strong>Postavite novu lozinku</strong>
-                Minimum 10 karaktera; preporučeno kombinovati slova, brojeve i simbol.
+                Minimum 8 karaktera; preporučeno kombinovati slova, brojeve i simbol.
               </li>
               <li>
                 <strong>Prijavite se</strong>
@@ -3622,7 +3929,7 @@
               </li>
               <li>
                 <strong>Sačuvajte</strong>
-                Ostale sesije se odjavljuju. Na ovom uređaju ostajete prijavljeni.
+                Ostale sesije ostaju aktivne — odjavite ih ručno ako je potrebno.
               </li>
             </ol>
 
@@ -3809,7 +4116,29 @@
                 dokazom uplate
               </li>
             </ul>
-            <p>Dodatni pasus na kraju pisma unosite u Podešavanja → Organizacija.</p>
+            <h3>Potvrda o knjiženju</h3>
+            <p>
+              Čim se uplata sačuva, kupac sa unetim emailom dobija jedno pismo „Potvrda uplate“:
+              jedinica, projekat, iznos, datum, način, poziv na broj ako postoji, rata ili rečenica
+              da rata nije vezana, ugovorena cena, već uplaćeno i ostatak. Ako prodaja već ima
+              link za kupca, pismo ima i njega. Dodatni pasus je šablon
+              <code>payment_receipt</code>, a za storno <code>payment_reversal</code>, u
+              Podešavanja → Organizacija. Storno je drugo pismo. Snimanje uplate ne čeka poštu.
+            </p>
+            <p>
+              Na kartonu kupca, uz svaku uplatu, piše da li je email poslat. Ako slanje nije
+              uspelo, neko ko sme da knjiži uplate vidi „Pošalji ponovo“. Bez emaila na kartonu
+              email ne odlazi.
+            </p>
+            <div class="callout">
+              <strong>Viber</strong>
+              Viber dugme na kartici kupca i dalje samo otvara razgovor na računaru operatera.
+              Potvrda na Viber kupca je posebna i isključena je dok je vlasnik investitora ne
+              uključi u Podešavanja → Organizacija. Tamo unosi ime, broj firme i token svog
+              Viber Business naloga (Route Mobile). Token se posle snimanja više ne vidi.
+              Email ide i kad je Viber isključen. Poruka je servisna: kupac je dobija sa
+              biznis naloga firme, ne sa ličnog Vibera zaposlenog.
+            </div>
 
             <div class="callout warn">
               <strong>Pažnja</strong>
@@ -4136,7 +4465,8 @@
             <div class="callout">
               <strong>Još uvek zapinje?</strong>
               Pišite na
-              <a href="mailto:support@propertydesk.app">support@propertydesk.app</a>
+              <!--email_off--><a href="mailto:support@propertydesk.app">support@propertydesk.app</a
+              ><!--/email_off-->
               sa URL-om stranice, ulogom i vremenom greške (requestId ako ga vidite).
             </div>
           </article>
@@ -4153,27 +4483,33 @@
     </main>
 
     <footer class="doc-footer">
-      <p class="support">
-        Podrška:
-        <a href="mailto:support@propertydesk.app">support@propertydesk.app</a>
-      </p>
-      <p>
-        <a href="documents-ops.html">SQL ops</a>
-        <a href="dev-portal.html">Developer portal</a>
-        <a href="prezentacija-funkcionalnosti.html">Prezentacija funkcionalnosti</a>
-        <a href="#top">Nazad na vrh</a>
-      </p>
-      <p class="footer-brand">
-        <img
-          src="assets/logo.png"
-          alt=""
-          class="logo sm"
-          width="22"
-          height="22"
-          aria-hidden="true"
-        />
-        <span>PropertyDesk Help Center · lokalna dokumentacija</span>
-      </p>
+      <div class="shell">
+        <div class="footer-top">
+          <div>
+            <p class="footer-brand">
+              <span class="brand-mark">
+                <img src="/images/landing/logo.png" alt="" width="28" height="28" />
+              </span>
+              PropertyDesk
+            </p>
+            <p class="footer-blurb">
+              Operativni sistem za prodaju novogradnje. Vodič prati ono što je danas u aplikaciji.
+            </p>
+          </div>
+          <nav class="footer-links" aria-label="Podnožje">
+            <a href="/">Sajt</a>
+            <a href="/pomoc">Šta radi danas</a>
+            <a href="/demo">Demo</a>
+            <a href="/privatnost">Privatnost</a>
+            <a href="/uslovi">Uslovi</a>
+            <a href="#top">Nazad na vrh</a>
+          </nav>
+        </div>
+        <p class="footer-meta">
+          <span>Podrška: <a href="mailto:hello@propertydesk.app">hello@propertydesk.app</a></span>
+          <span>PropertyDesk razvija CraftedPixel</span>
+        </p>
+      </div>
     </footer>
 
     <script>

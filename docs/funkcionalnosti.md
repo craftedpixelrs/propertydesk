@@ -16,16 +16,18 @@ Verzija: **v1** · Datum lansiranja: **15.10.2026.**
 
 - Hijerarhija: **Projekat → Objekat → Ulaz → Sprat → Jedinica**
   (sve razine osim projekta i jedinice su opcione).
-- Vrste jedinica: `APARTMAN`, `LOKAL`, `GARAŽA`, `OSTAVA`, `STUDIO`,
-  `PENTHOUSE`, `KUĆA`, `ZEMLJIŠTE`.
-- Statusi jedinice: `PLANIRANA`, `DOSTUPNA`, `REZERVISANA`, `PRODATA`,
-  `POVUČENA`, `ARHIVIRANA` — svaki prelaz ide kroz servisni sloj i
-  ostavlja `UnitStatusHistory`.
-- Cene: osnovna, konačna, cena po m², PDV stopa/uključen, valuta —
-  svaka izmena ostavlja `UnitPriceHistory` sa aktorem i razlogom.
+- Vrste jedinica: Stan, Garaža, Parking mesto, Ostava, Poslovni prostor,
+  Kuća, Ostalo.
+- Statusi jedinice: Slobodna, Privremeno zadržana, Rezervisana,
+  Kaparisana, Ugovorena, Prodata, Blokirana, Nije u prodaji. Svaki
+  prelaz ide kroz servisni sloj i ostavlja istoriju statusa.
+- Cene: cena po m² i površina. Konačna cena je zaključana i jednaka
+  površini × ceni po m² (dve decimale). Ručni unos konačne cene nije
+  moguć. Promena površine ili cene po m² traži razlog i ostavlja
+  istoriju cena sa aktorem.
 - **CSV/XLSX uvoz** — 3-korak wizard (šablon → upload → preview).
 - **Duplikat projekta** (Faza 8) — kopira strukturu (Objekat/Ulaz/
-  Sprat/Jedinica) sa `PLANIRANA` statusom; ne kopira prodaje.
+  Sprat/Jedinica) sa statusom Slobodna; ne kopira prodaje.
 - **Optimističko zaključavanje** (`version` kolona) — sprečava tiho
   gaženje istovremenih izmena.
 - **Interaktivni floor-plan** — SVG poligoni preko rastera osnove
@@ -45,10 +47,16 @@ Verzija: **v1** · Datum lansiranja: **15.10.2026.**
   generisanje ugovora dok nije kompletan.**
 - Automatska **detekcija duplikata** (po normalizovanom telefonu i
   emailu) — non-blocking upozorenje, operator potvrđuje.
+- Novi kupac ima ista polja kao izmena, uključujući identitet, odmah.
+- Na kartonu: rezervacije, kupljeni stanovi (zaključana i ugovorena
+  cena) i uplate po stanu. Sa liste jedinica ime kupca otvara bočni
+  panel.
 - Timeline aktivnosti (pozivi, mailovi, sastanci) + zadaci sa
   rokovima i prioritetima.
-- Buyer protection (agencijska): 60 dana ekskluziva, drugoj agenciji
-  daje anonimizovan `CONFLICT_REVIEW`.
+- Nema spajanja dva kartona. Duplikat je upozorenje, ne merge.
+- Zaštita kupca (agencijska): broj dana je na saradnji. Ako nije
+  unet, rok je 30 dana. Drugoj agenciji se ne otkriva ko drži kupca;
+  vidi se samo konflikt.
 - @mentions u komentarima na kupca i prodaju — in-app notifikacija.
 - Anonimizacija (GDPR) — `POST /buyers/:id/anonymize` (vlasnik/admin)
   skida ime, kontakt, JMBG, komentare i KYC fajlove. Iznosi prodaje i
@@ -62,7 +70,7 @@ Verzija: **v1** · Datum lansiranja: **15.10.2026.**
 - **Online rezervacija sa kaparom** — javna forma na `/p/[token]`, IPS QR
   na stranici (email je tekst), TTL 48h, 5 pokušaja / 10 min po IP i
   20 / sat po tokenu.
-- Statusi u aplikaciji: `Na čekanju`, `Odobrena`, `Konvertovana`, `Istekla`, `Otkazana`.
+- Statusi u aplikaciji: Na čekanju, Odobrena, Odbijena, Konvertovana, Istekla, Otkazana.
 - Cron `expire-reservations` (15 min) gleda samo odobrene. Mail o isteku ide članu
   tima. Dva dana pre isteka `due-soon-notifications` šalje pismo kupcu i pravi zadatak.
 - Javni zahtev ističe i preko cron-a `expire-reservation-requests` (15 min). Email
@@ -76,7 +84,11 @@ Verzija: **v1** · Datum lansiranja: **15.10.2026.**
 
 - Wizard: konverzija rezervacije **ili** direktna prodaja.
 - Popust (fiksan / %) i konačna cena decimal-safe računat.
-- Statusi: `DRAFT`, `UGOVORENA`, `AKTIVNA`, `ZAVRŠENA`, `OTKAZANA`.
+- Statusi: Nacrt, Predugovor, Ugovorena, Plaćanje u toku, Plaćena,
+  Primopredato, Otkazana. Plaćanje u toku dolazi iz uplata.
+- Lista i tabla na `/prodaje` imaju filtere: pretraga, projekat,
+  status, valuta, izvor, zaduženi, datum od–do (kreiranje) i iznos
+  od–do (ugovorena cena).
 - **VAT/RPI mod** (Faza 8): `NEW_BUILD_10` (10% PDV, novogradnja) /
   `SECONDARY_MARKET_2_5` (2.5% porez na prenos apsolutnih prava) /
   `NONE`. Automatski obračun `taxAmount` i propagacija u ugovor.
@@ -113,8 +125,14 @@ Verzija: **v1** · Datum lansiranja: **15.10.2026.**
   šalje jedan podsetnik prodavcu na prodaji za rate u narednih 7 dana
   i, u istom poslu, pismo kupcu (rata, istek rezervacije) plus zadatak
   visokog prioriteta. Potvrda uplate kupcu ide odmah pri evidentiranju
-  ili stornu. Svako pismo se šalje jednom (`BuyerNotice`). Dodatni pasus
-  se uređuje u Podešavanja → Organizacija.
+  ili stornu. Pismo sadrži datum, način, poziv na broj, ratu, ugovorenu
+  cenu, uplaćeno i ostatak, i link ka stranici kupca ako prodaja već ima
+  link. Svaki kanal ima svoj red u `BuyerNotice` (poslato, šalje se,
+  nije uspelo). Pad jednog ne gasi drugi. Ponovno slanje je samo za
+  kanal koji nije uspeo. Viber je isključen dok vlasnik investitora ne
+  uključi Podešavanja → Organizacija. Dugme Viber na kartici i dalje
+  samo otvara klijent operatera. Detalj je u
+  [`potvrda-knjizenja-uplate.md`](./potvrda-knjizenja-uplate.md).
 
 ## 6. Agencijski portal
 
@@ -145,7 +163,7 @@ Verzija: **v1** · Datum lansiranja: **15.10.2026.**
 - **Access control po projektu i jedinici**: agencija vidi samo
   projekte za koje ima `AgencyProjectAccess`; per-unit override može
   sakriti dodatne.
-- **Buyer protection** 60 dana (podesivo per-connection).
+- **Zaštita kupca**: broj dana po saradnji. Ako nije unet, 30 dana.
 - **Provizijska pravila** — precedencija unit+agency → project+agency
   → connection default → project default; snapshot na momentu
   ugovora (immutable).
@@ -186,16 +204,20 @@ Verzija: **v1** · Datum lansiranja: **15.10.2026.**
   - Donut po statusu (zalihe, rezervacije, prodaje).
   - Funnel: rezervacija → ugovor → naplaćeno.
   - Trend linija: mesečne prodaje i uplate.
-- Izveštaji (svi sa CSV/XLSX export-om i share link-om):
-  - Prodaje (po mesecu, projektu, prodavcu, statusu).
-  - **Zalihe** — dostupno/rezervisano/prodato + **time-to-sale**
-    (Faza 8, prosečan broj dana do prodaje po projektu i tipu).
-  - Uplate + **cash-flow projekcija 12 meseci** (Faza 8).
-  - Rezervacije (konverzija, prosečno trajanje).
-  - Kupci (izvor, kanal, ROI marketinga).
-  - Agencije — prodaje po agenciji, provizije, **referral atribucija**.
-- **Project P&L** (Faza 8): finalna cena − (landCost +
-  constructionCost + marketingCost + otherCost) = marža po projektu.
+- Šest izveštaja investitora: Zalihe, Prodaje, Kupci, Rezervacije,
+  Uplate, Učinak agencija.
+  - **Zalihe** — stanje i vreme do prodaje: dani od nastanka jedinice
+    do datuma ugovora (inače do datuma prodaje). Broj, prosek,
+    medijana i p90. Ulaze Ugovorena, Plaćanje u toku, Plaćena i
+    Primopredato.
+  - **Prodaje** i **marža po projektu**: prihod je zbir ugovorenih
+    cena tih istih statusa. Trošak su zemljište, gradnja, marketing,
+    ostalo i provizija. Kupac i agencija te troškove ne vide.
+  - **Uplate** i cash-flow projekcija 12 meseci.
+  - **Rezervacije** i **Kupci**.
+  - **Agencije** — prodaje, provizije, referral atribucija.
+- Upravnik ima posebne izveštaje: finansije, dužnici, troškovi,
+  održavanje, godišnji.
 
 ## 9. Kalendar i pretraga
 
@@ -454,7 +476,7 @@ Ako nekom treba brzi pregled šta donosi MANAGER modul:
 9. **Prenos zgrade investitor → upravnik** (`BuildingHandoverRequest`),
    kopira strukturu i vlasnike **bez JMBG, LK i PIB** (ZZPL).
 10. **Dashboard upravnika** + izveštaji
-    (`/izvestaji/upravljanje/{finansije,duznici,troskovi,godisnji}`)
+    (`/izvestaji/upravljanje/{finansije,duznici,troskovi,odrzavanje,godisnji}`)
     sa CSV/XLSX exportima i godišnjim PDF-om.
 
 Pun runbook: [`upravnici.md`](./upravnici.md).

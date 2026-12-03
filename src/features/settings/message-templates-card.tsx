@@ -7,7 +7,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useI18n } from "@/components/app/i18n-provider";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 
-const KEYS = ["installment_reminder", "payment_receipt", "reservation_expiring"] as const;
+const KEYS = [
+  "installment_reminder",
+  "payment_receipt",
+  "payment_reversal",
+  "reservation_expiring",
+] as const;
 
 type TemplateKey = (typeof KEYS)[number];
 

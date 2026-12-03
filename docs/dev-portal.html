@@ -1619,11 +1619,13 @@ deploy/                  <span class="c"># git-deploy.ps1, provision…</span></
               aplikacija · Property Desk) to su <code>sale.dossier</code>,
               <code>sale.handover</code>, <code>sale.buyer_link</code>,
               <code>sale.settlement</code>, <code>commission.statement</code>,
-              <code>organization.templates</code> i <code>buyer.anonymize</code>. Podrazumevano:
+              <code>organization.templates</code>, <code>organization.viber</code> i
+              <code>buyer.anonymize</code>. Podrazumevano:
               dosije ima svako ko čita prodaju; primopredaju i link kupca imaju vlasnik, admin i
               menadžer; obračun ima i finansije; PDF provizije imaju sve uloge sa
               <code>commission.read</code>, uključujući agenciju; pasuse u pismu imaju vlasnik i
-              admin investitora i vlasnik agencije; anonimizaciju imaju samo vlasnik i admin
+              admin investitora i vlasnik agencije; Viber potvrde uplate uključuje samo
+              vlasnik investitora; anonimizaciju imaju samo vlasnik i admin
               investitora. <code>GET</code> primopredaje ostaje <code>sale.read</code>,
               <code>GET</code> šablona pisama ostaje <code>organization.read</code>. Demo i staging
               dele demo bazu, pa override sa jednog hosta važi na drugom. Produkcija ima posebnu
@@ -3647,12 +3649,12 @@ pnpm prisma migrate deploy</code></pre>
             <h2>Buyer protection <a class="anchor" href="#buyer-protection">#</a></h2>
             <p>
               Agencija registruje kupca na projektu investitora; investitor odobrava. Zaštita traje
-              <strong>N dana po konekciji</strong> (tipično 60; schema default 30 — podešava se per
-              <code>AgencyConnection.defaultProtectionDays</code> pri approve). Servis:
+              <strong>broj dana na konekciji</strong> (<code>AgencyConnection.defaultProtectionDays</code>).
+              Ako nije unet, rok je 30 dana. Servis:
               <code>registrations.service.ts</code>.
             </p>
 
-            <h3>60 dana ekskluziva per-connection</h3>
+            <h3>Rok zaštite je na konekciji</h3>
             <p>
               Aktivni statusi: <code>PENDING</code>, <code>APPROVED</code>.
               <code>protectionEndsAt = approvedAt + protectionDays</code>. Konflikt se proverava po

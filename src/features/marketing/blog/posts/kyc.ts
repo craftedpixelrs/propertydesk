@@ -93,7 +93,7 @@ export const kycPost: BlogPost = {
         },
         {
           type: "p",
-          text: "Isto lice uneto dvaput napravi dve prodaje koje izgledaju kao dva kupca. Jedan karton ima mejl, drugi samo telefon. Ugovor ode na onaj koji je nepotpun. Zato detekcija duplikata stoji pre nove prodaje, a ne posle žalbe. Različito napisano ime nije razlog za novi karton. Razlog je da se zapisi spoje dok je još samo jedan stan u igri.",
+          text: "Isto lice uneto dvaput napravi dve prodaje koje izgledaju kao dva kupca. Jedan karton ima mejl, drugi samo telefon. Ugovor ode na onaj koji je nepotpun. Zato detekcija duplikata stoji pre snimanja novog kartona. Aplikacija ne spaja dva kartona. Upozorenje nudi postojeći karton ili nastavak. Drugi karton ne otvarajte ako je to isto lice.",
         },
         {
           type: "p",
@@ -234,7 +234,7 @@ export const kycPost: BlogPost = {
         },
         {
           type: "p",
-          text: "The same person entered twice creates two sales that look like two buyers. One card has an email, the other only a phone. The contract goes out on the incomplete one. That is why duplicate detection sits before a new sale, not after a complaint. A differently written name is not a reason for a new card. The reason to merge the records is that only one unit is still in play.",
+          text: "The same person entered twice creates two sales that look like two buyers. One card has an email, the other only a phone. The contract goes out on the incomplete one. That is why duplicate detection sits before a new card is saved. The application does not merge two cards. The warning offers the existing card or a continuation. Do not open a second card for the same person.",
         },
         {
           type: "p",

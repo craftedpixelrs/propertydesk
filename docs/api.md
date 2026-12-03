@@ -166,7 +166,10 @@ active organization. The dominant endpoints:
 - `GET /sales/:id/documents-zip` — `sale.dossier`. ZIP of sale documents.
 - `POST /sales/:id/settlement` and `DELETE /sales/:id/settlement/:lineId` — `sale.settlement`.
 - `GET /organization/message-templates` — `organization.read`. `PUT` — `organization.templates`.
+- `GET/PUT /organization/viber` — `organization.viber`, investor organization. `PUT` body `{ enabled, senderName, senderPhone, authToken? }`. The token is write-only. `POST /organization/viber/test` body `{ phone }` sends one test and stores nothing on the buyer.
 - `GET/POST /payments`, `POST /payments/:id/reverse`
+- `POST /payments/:id/notify` — `payment.manage`. Body `{ channel: "EMAIL" | "VIBER" }`. Sends again only when that channel is not already SENT.
+- `POST /api/webhooks/viber?token=` — no session. Delivery report for a Viber message id. The token is the per-organization secret shown in settings.
 - `GET/POST /commissions`, `POST /commissions/:id/{approve,mark-invoiced,mark-paid}`
 
 ### Templates catalog

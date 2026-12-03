@@ -79,6 +79,16 @@ Use your own inbox as the recipient. Do not point local at production
 Callers use `sendEmail({ to, subject, text, html? })`. They must not
 import Resend or nodemailer themselves.
 
+Buyer payment receipt and reversal are sent from
+`notifyBuyerAboutPayment` in
+[`payments.service.ts`](../src/server/services/sales/payments.service.ts).
+The letter includes the payment date, method, reference, installment,
+contracted price, amount paid, and remainder, plus the buyer-portal
+link when that sale already has one. Viber uses the same text when the
+investor owner has turned it on. Channel, outcome, and the provider
+call are in
+[`potvrda-knjizenja-uplate.md`](./potvrda-knjizenja-uplate.md).
+
 `EMAIL_PROVIDER=resend` without `RESEND_API_KEY` (or `smtp` without
 `SMTP_HOST`) **falls back to console**. That is silent in production
 logs as `[email:console]` — treat it as a misconfiguration, not a

@@ -429,6 +429,7 @@ u editoru ne uključi.
 | `sale.settlement` | Stavke konačnog obračuna (odbitak i doplata) | ✔ | ✔ | ✔ | | ✔ | | | | ✔ |
 | `commission.statement` | PDF obračun provizije, i za investitora i za agenciju | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | `organization.templates` | Dodatni pasus u pismima kupcu. Čitanje ostaje `organization.read` | ✔ | ✔ | | | | | ✔ | | ✔ |
+| `organization.viber` | Uključivanje Viber potvrda uplate, token i proba. Samo nalog investitora | ✔ | | | | | | | | ✔ |
 | `buyer.anonymize` | Brisanje ličnih podataka kupca | ✔ | ✔ | | | | | | | ✔ |
 
 Agencijske uloge vide `sale.*` kao zabranjeno. Prodaja ostaje kod
@@ -441,8 +442,9 @@ bez linka za kupca. Agent i posmatrač skidaju dosije, ne menjaju listu
 primopredaje.
 
 Na kartici prodaje dugmad prate iste dozvole. Kartica šablona pisama u
-Podešavanja → Organizacija traži `organization.templates`. Dugme
-Anonimizuj na kupcu traži `buyer.anonymize`.
+Podešavanja → Organizacija traži `organization.templates`. Kartica
+Viber obaveštenja traži `organization.viber` i tip organizacije
+investitor. Dugme Anonimizuj na kupcu traži `buyer.anonymize`.
 
 `demo.propertydesk.app` i `staging.propertydesk.app` serviraju ovu
 matricu iz iste demo baze. Izmena ćelije na jednom hostu vidi se na

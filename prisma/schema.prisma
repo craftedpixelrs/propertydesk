@@ -254,6 +254,7 @@ model Organization {
   saleHandovers                 SaleHandover[]
   buyerNotices                  BuyerNotice[]
   messageTemplates              OrgMessageTemplate[]
+  viberSettings                 OrganizationViber?
   paymentPlans                  PaymentPlan[]
   paymentPlanTemplates          PaymentPlanTemplate[]
   saleContractTemplates         SaleContractTemplate[]
@@ -1874,21 +1875,46 @@ model SaleHandover {
   @@map("sale_handover")
 }
 
-/// Idempotency log for emails sent to buyers (they are not app users).
+/// One row per buyer message attempt. `channel` keeps email and Viber
+/// from blocking each other. `status` is the send attempt, not the
+/// later delivery report (`deliveryStatus`).
 model BuyerNotice {
-  id             String   @id @default(cuid())
-  organizationId String
-  buyerId        String
-  kind           String
-  entityId       String
-  sentAt         DateTime @default(now())
+  id                String   @id @default(cuid())
+  organizationId    String
+  buyerId           String
+  kind              String
+  entityId          String
+  channel           String   @default("EMAIL")
+  status            String   @default("SENT")
+  providerMessageId String?
+  deliveryStatus    String?
+  error             String?
+  sentAt            DateTime @default(now())
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   buyer        Buyer        @relation(fields: [buyerId], references: [id], onDelete: Cascade)
 
-  @@unique([kind, entityId])
+  @@unique([kind, entityId, channel])
   @@index([organizationId, buyerId])
+  @@index([providerMessageId])
   @@map("buyer_notice")
+}
+
+/// Per-investor Viber Business sender. The auth token and webhook
+/// secret are AES-256-GCM ciphertext. Never select them into a client.
+model OrganizationViber {
+  id                     String   @id @default(cuid())
+  organizationId         String   @unique
+  enabled                Boolean  @default(false)
+  senderName             String?
+  senderPhone            String?
+  authTokenEncrypted     String?
+  webhookSecretEncrypted String?
+  updatedAt              DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("organization_viber")
 }
 
 /// Optional extra paragraph the firm appends to buyer emails.

@@ -100,6 +100,7 @@ buyer link.
 | `sale.settlement` | Final settlement lines (`POST /sales/:id/settlement`, `DELETE …/settlement/:lineId`) | Owner, admin, sales manager, finance, super-admin |
 | `commission.statement` | PDF statement for the developer (`GET /pdf/commission-statement`) and the agency (`GET /pdf/agency-commission-statement`) | Every role that has `commission.read`, including all four agency roles, plus super-admin |
 | `organization.templates` | Extra paragraphs on buyer emails (`PUT /organization/message-templates`). `GET` stays `organization.read` | Investor owner, investor admin, agency owner, super-admin |
+| `organization.viber` | Turn Viber payment notices on or off, save the business token, send a test (`GET/PUT /organization/viber`, `POST /organization/viber/test`). Investor organizations only | Investor owner, super-admin |
 | `buyer.anonymize` | GDPR wipe (`POST /buyers/:id/anonymize`) | Investor owner, investor admin, super-admin |
 
 Agency roles see `sale.*` and `buyer.anonymize` as denied. That is the
@@ -110,7 +111,9 @@ The sale page shows dossier and ZIP when `sale.dossier` is granted,
 the handover editor when `sale.handover` is granted, the buyer-link
 button when `sale.buyer_link` is granted, and an editable settlement
 when `sale.settlement` is granted. Organization settings show the
-message-template card only for `organization.templates`. The buyer
+message-template card only for `organization.templates`. The Viber
+card on the same page is `organization.viber` and only for an investor
+organization. The buyer
 card shows anonymise only for `buyer.anonymize`.
 
 `demo.propertydesk.app` and `staging.propertydesk.app` run this matrix
@@ -210,6 +213,8 @@ avoids granting-drift.
 | Buyer portal link | `POST /sales/:id/buyer-link` | `sale.buyer_link` |
 | Settlement lines | `POST/DELETE /sales/:id/settlement` | `sale.settlement` |
 | Buyer email paragraphs | `PUT /organization/message-templates` | `organization.templates` |
+| Viber payment notices | `GET/PUT /organization/viber`, `POST /organization/viber/test` | `organization.viber` (investor organization) |
+| Resend a failed payment notice | `POST /payments/:id/notify` | `payment.manage` |
 | Commission statement PDF | `GET /pdf/commission-statement` and `GET /pdf/agency-commission-statement` | `commission.statement` |
 | Buyer anonymise | `POST /buyers/:id/anonymize` | `buyer.anonymize` |
 

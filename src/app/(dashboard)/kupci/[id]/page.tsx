@@ -6,6 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ActivityTimeline } from "@/components/app/activity-timeline";
 import { loadUserContext } from "@/server/auth/context";
 import { getBuyerById, listBuyerPayments } from "@/server/services/buyers.service";
+import { listNoticesForEntities } from "@/server/services/messaging/buyer-mail.service";
+import { PaymentNoticeStatus } from "@/features/sales/payment-notice-status";
 import { listDocuments } from "@/server/services/documents.service";
 import { DomainError } from "@/lib/errors";
 import { formatDate, formatDateTime, formatMoney, sumMoney, toDecimal } from "@/lib/formatters";
@@ -53,6 +55,7 @@ export default async function KupacDetaljPage({ params }: PageProps) {
   const canManage = ctx.permissions.includes("lead.manage");
   const canAnonymize = ctx.permissions.includes("buyer.anonymize");
   const canReserve = ctx.permissions.includes("reservation.create");
+  const canResendNotice = ctx.permissions.includes("payment.manage");
 
   const [kycDocsResult, payments] = await Promise.all([
     listDocuments({
@@ -65,6 +68,10 @@ export default async function KupacDetaljPage({ params }: PageProps) {
     }),
     listBuyerPayments(ctx.activeOrganization.id, buyer.id),
   ]);
+  const notices = await listNoticesForEntities(
+    ctx.activeOrganization.id,
+    payments.map((payment) => payment.id),
+  );
   const kycDocuments: DocumentItem[] = kycDocsResult.items.map((d) => ({
     id: d.id,
     originalFileName: d.originalFileName,
@@ -431,6 +438,11 @@ export default async function KupacDetaljPage({ params }: PageProps) {
                               {" · "}
                               {formatDateTime(payment.createdAt)}
                             </p>
+                            <PaymentNoticeStatus
+                              paymentId={payment.id}
+                              canResend={canResendNotice}
+                              notices={notices.filter((notice) => notice.entityId === payment.id)}
+                            />
                             {payment.reversedAt ? (
                               <Detail
                                 label={t("deals.reversed")}

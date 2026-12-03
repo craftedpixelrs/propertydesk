@@ -872,7 +872,7 @@
         <button type="button" class="cat-card" data-jump="#dashboard">
           <div class="icon">7</div>
           <strong>Izveštaji</strong>
-          <p>Dashboard KPI, cash-flow, P&amp;L, time-to-sale.</p>
+          <p>Šest izveštaja: zalihe, prodaje, kupci, rezervacije, uplate, agencije.</p>
           <span class="count">1 članak</span>
         </button>
         <button type="button" class="cat-card" data-jump="#ogranicenja">
@@ -916,7 +916,7 @@
             <h4>Kupci</h4>
             <a href="#crm" data-nav-for="crm">CRM i kontakt</a>
             <a href="#kyc" data-nav-for="kyc">KYC checklist</a>
-            <a href="#protection" data-nav-for="protection">Buyer protection</a>
+            <a href="#protection" data-nav-for="protection">Zaštita kupca</a>
 
             <h4>Tim i kupci</h4>
             <a href="#zadaci" data-nav-for="zadaci">Zadaci</a>
@@ -1175,9 +1175,13 @@
             <div class="callout">
               <strong>Upravnici zgrada (MANAGER tenant, Faza 11).</strong>
               Modul za profesionalne upravnike dolazi uz posebne menije:
-              <code>/zgrade</code>, <code>/zgrade/zaduzenja</code>, <code>/zgrade/kvarovi</code>,
-              <code>/zgrade/skupstine</code>, <code>/zgrade/obavestenja</code> i izveštaje pod
-              <code>/izvestaji/upravljanje/*</code>. Stanari imaju sopstveni portal na
+              <code>/zgrade</code>, <code>/zgrade/zaduzenja</code>, <code>/zgrade/duznici</code>,
+              <code>/zgrade/kvarovi</code>, <code>/zgrade/izvodjaci</code>,
+              <code>/zgrade/skupstine</code>, <code>/zgrade/obavestenja</code>,
+              <code>/zgrade/stanari</code>, <code>/zgrade/predaje</code> i izveštaje
+              <code>/izvestaji/upravljanje/finansije</code>, <code>duznici</code>,
+              <code>troskovi</code>, <code>odrzavanje</code>, <code>godisnji</code>. Investitor
+              predaju zgrade vidi na <code>/projekti/predaje</code>. Stanari imaju sopstveni portal na
               <code>/stanar/*</code> (magic-link, nisu nalozi u sistemu). Više u razvojnoj
               dokumentaciji u fajlu <code>docs/upravnici.md</code>.
             </div>
@@ -1396,8 +1400,15 @@
             <div class="callout success">
               <strong>Brzi start — Duplikat projekta</strong>
               Na detalju projekta → <em>Duplikat</em>. Kopira strukturu
-              (Objekat/Ulaz/Sprat/Jedinica) sa statusom jedinica <code>PLANIRANA</code>. Ne kopira
+              (Objekat/Ulaz/Sprat/Jedinica) sa statusom jedinica <strong>Slobodna</strong>. Ne kopira
               kupce, rezervacije ni prodaje. Opciono: kopiraj cene i floor planove.
+            </div>
+            <div class="callout">
+              <strong>Predaja upravniku</strong>
+              Na projektu dugme <em>Predaj upravniku</em> šalje zahtev. Lista zahteva je
+              <code>/projekti/predaje</code>. Upravnik ih vidi na <code>/zgrade/predaje</code>.
+              Posle prihvata dobija kopiju strukture i vlasnika. JMBG, broj lične karte i PIB se ne
+              prenose. Ovo nije lista prodatih stanova.
             </div>
             <div class="callout warn">
               <strong>Šta ako ne mogu da obrišem objekat?</strong>
@@ -1489,10 +1500,14 @@
 
             <h3>Statusi jedinice</h3>
             <p>
-              Tipičan tok: <code>PLANIRANA</code> → <code>DOSTUPNA</code> →
-              <code>REZERVISANA</code> / <code>ON_HOLD</code> → <code>PRODATA</code>. Postoje i
-              <code>POVUČENA</code> / <code>ARHIVIRANA</code> / blokade. Prelazi idu kroz servis i
-              ostavljaju <em>UnitStatusHistory</em>.
+              U listi stoje tačno ovi: <strong>Slobodna</strong>, <strong>Privremeno zadržana</strong>,
+              <strong>Rezervisana</strong>, <strong>Kaparisana</strong>, <strong>Ugovorena</strong>,
+              <strong>Prodata</strong>, <strong>Blokirana</strong>, <strong>Nije u prodaji</strong>.
+            </p>
+            <p>
+              Tok prodaje: Slobodna → Privremeno zadržana (javni zahtev drži stan) → Rezervisana →
+              Kaparisana → Ugovorena → Prodata. Blokirana i Nije u prodaji nisu koraci te prodaje.
+              Svaki prelaz ide kroz servis i ostavlja istoriju statusa.
             </p>
 
             <ol class="steps">
@@ -1502,9 +1517,10 @@
               </li>
               <li>
                 <strong>Promena cene</strong>
-                <em>Izmeni jedinicu</em> → promenite osnovnu / konačnu cenu ili cenu/m². Forma traži
-                <strong>razlog promene cene</strong> — upisuje se u istoriju cena sa akterom i
-                vremenom.
+                <em>Izmeni jedinicu</em> → površina i cena po m². <strong>Konačna cena je zaključana</strong>:
+                površina × cena po m², na dve decimale. Menja se sama čim se promeni površina ili cena
+                po m² i upiše razlog. Ručni unos konačne cene nije moguć. Razlog, akter i vreme ostaju
+                u istoriji cena.
               </li>
               <li>
                 <strong>Optimističko zaključavanje</strong>
@@ -1759,8 +1775,10 @@
             <ol class="steps">
               <li>
                 <strong>Novi kupac</strong>
-                Tip: fizičko lice, pravno lice ili stranac (pasoš umesto JMBG). Unesite kontakt i
-                izvor (<code>WEB</code>, <code>AGENCIJA</code>, <code>SAJAM</code>…).
+                Dugme na <code>/kupci</code> otvara isti skup polja kao izmena. Odmah su tu kontakt,
+                budžet, izvor, napomena i identitet: fizičko lice (JMBG, broj lične karte) ili pravno
+                lice (naziv, PIB), plus adresa, grad, poštanski broj i država. Stranac ostaje fizičko
+                lice bez JMBG-a.
               </li>
               <li>
                 <strong>Reagujte na duplikat</strong>
@@ -1782,12 +1800,26 @@
                 <strong>Aktivnosti i zadaci</strong>
                 Beležite pozive, mailove, sastanke; zakazujte zadatke sa rokom i prioritetom.
               </li>
+              <li>
+                <strong>Šta se vidi na kartonu</strong>
+                <code>/kupci/{id}</code> ima rezervacije, <strong>kupljene stanove</strong> i
+                <strong>uplate</strong>. Kupljeni stan pokazuje šifru, projekat, status, datum,
+                zaključanu cenu (cena sa cenovnika u trenutku prodaje) i ugovorenu cenu. Uplate su
+                grupisane po stanu: ugovoreno, uplaćeno, preostalo, pa svaka uplata posebno — iznos,
+                datum, način, rata, poziv na broj, napomena, ko je evidentirao i da li je stornirana.
+                Otkazana prodaja nije kupljeni stan. Storno ne ulazi u uplaćeno.
+              </li>
+              <li>
+                <strong>Sa liste jedinica</strong>
+                Ime kupca otvara bočni panel sa kontaktom, KYC stanjem, rezervacijama i kupljenim
+                stanovima. Ceo profil je link na dnu panela.
+              </li>
             </ol>
 
             <div class="callout warn">
               <strong>Šta ako imam dva kartona istog kupca?</strong>
-              Koristite akciju objedinjavanja (merge) sa detalja kupca — ne brišite ručno istoriju
-              rezervacija.
+              Nema spajanja kartona. Upozorenje na duplikat nudi postojeći karton ili nastavak.
+              Drugi karton ne otvarajte ako je to isto lice.
             </div>
             <div class="callout">
               <strong>GDPR</strong>
@@ -1813,8 +1845,8 @@
             <ol class="steps">
               <li>
                 <strong>Izaberite tip entiteta</strong>
-                Fizičko lice (<code>NATURAL</code>) ili pravno (<code>LEGAL</code>). Forma sakriva
-                nebitna polja.
+                Fizičko lice ili pravno lice. Isti izbor je i na formi za novog kupca. Forma pokazuje
+                JMBG i broj lične karte, ili naziv i PIB.
               </li>
               <li>
                 <strong>Unesite identifikatore</strong>
@@ -1888,17 +1920,18 @@
             class="article"
             id="protection"
             data-audience="agencija"
-            data-tags="buyer protection zaštita kupca 60 dana conflict review agencija"
+            data-tags="buyer protection zaštita kupca dana konekcija conflict review agencija"
           >
             <div class="meta">
               <span class="chip brand">CRM</span>
               <span class="chip">Agencija</span>
             </div>
-            <h2>Buyer protection — 60 dana (za agencije)</h2>
+            <h2>Zaštita kupca — broj dana je na saradnji sa agencijom</h2>
             <p>
-              Kada agencija registruje interesenta kod investitora, sistem štiti tog kupca odmah —
-              tipično <strong>60 dana</strong> (podesivo po konekciji). U tom periodu prodaja tom
-              kupcu vezuje se za agenciju i ulazi u obračun provizije.
+              Kad agencija prijavi kupca na projekat i investitor prijavi odobri, zaštita traje
+              onoliko dana koliko piše na toj saradnji (<code>defaultProtectionDays</code>). Ako broj
+              nije unet, rok je <strong>30 dana</strong>. Nije fiksnih 60 dana. Dok zaštita traje,
+              prodaja tom kupcu na tom projektu pripada toj agenciji i ulazi u proviziju.
             </p>
             <ol class="steps">
               <li>
@@ -1950,7 +1983,7 @@
             <ol class="steps">
               <li>
                 <strong>Pokrenite rezervaciju</strong>
-                Jedinica mora biti <code>DOSTUPNA</code> ili <code>ON_HOLD</code>. Izaberite kupca.
+                Jedinica mora biti Slobodna ili Privremeno zadržana. Izaberite kupca.
                 Rok se ne upisuje pri kreiranju.
               </li>
               <li>
@@ -1959,8 +1992,7 @@
               </li>
               <li>
                 <strong>Potvrdite</strong>
-                Rezervacija je <code>Na čekanju</code> (<code>REQUESTED</code>), jedinica
-                <code>ON_HOLD</code>. In-app i email idu dodeljenom članu, ili kreatoru ako niko
+                Rezervacija je Na čekanju, jedinica Privremeno zadržana. In-app i email idu dodeljenom članu, ili kreatoru ako niko
                 nije dodeljen. Kupac ovaj mail ne dobija.
               </li>
               <li>
@@ -1977,13 +2009,11 @@
                 <code>holdDays</code> od 1 do 365.
               </li>
               <li>
-                Odobrenje stavlja rezervaciju u <code>Odobrena</code> (<code>APPROVED</code>) i
-                jedinicu u <code>REZERVISANA</code>.
+                Odobrenje stavlja rezervaciju u Odobrena i jedinicu u Rezervisana.
               </li>
               <li>
                 Cron <code>expire-reservations</code> (predlog <code>*/15 * * * *</code>) gleda samo
-                <code>APPROVED</code> rezervacije kojima je rok prošao. Status postaje
-                <code>Istekla</code>, jedinica <code>DOSTUPNA</code>.
+                odobrene rezervacije kojima je rok prošao. Status postaje Istekla, jedinica Slobodna.
               </li>
               <li>
                 U tom trenutku isti član tima dobija in-app i email. Dva dana ranije
@@ -2046,8 +2076,7 @@
             <ol class="steps">
               <li>
                 <strong>Otvorite listu zahteva</strong>
-                Sidebar → Rezervacije → Zahtevi. Filter po statusu (<code>PENDING</code> /
-                <code>CONFIRMED</code> / <code>DECLINED</code> / <code>EXPIRED</code>.
+                Sidebar → Rezervacije → Zahtevi. Filter po statusu: Na čekanju, Potvrđen, Odbijen, Istekao.
               </li>
               <li>
                 <strong>Proverite uplatu kapare</strong>
@@ -2057,8 +2086,7 @@
               <li>
                 <strong>Potvrdi</strong>
                 Kreira se rezervacija u statusu <code>Na čekanju</code>, kupac se upiše ili poveže,
-                jedinica ostaje <code>ON_HOLD</code> dok je neko ne odobri. Zahtev prelazi u
-                <code>CONFIRMED</code>. Kupac dobija drugi tekstualni email: potvrda, rok i iste
+                jedinica ostaje Privremeno zadržana dok je neko ne odobri. Zahtev prelazi u Potvrđen. Kupac dobija drugi tekstualni email: potvrda, rok i iste
                 instrukcije za uplatu.
               </li>
               <li>
@@ -2076,8 +2104,7 @@
               <strong>Šta ako istekne 48h?</strong>
               Cron <code>expire-reservation-requests</code> radi na svakih 15 minuta. Isti prolaz i
               dalje radi kad neko otvori <code>/rezervacije/zahtevi</code> (ili API listu): PENDING
-              sa prošlim rokom postaje <code>EXPIRED</code>. Jedinica se vraća na
-              <code>DOSTUPNA</code> samo ako nema drugog živog PENDING zahteva. Kupac ne dobija mail
+              sa prošlim rokom postaje Istekao. Jedinica se vraća na Slobodna samo ako nema drugog živog zahteva na čekanju. Kupac ne dobija mail
               o isteku. Rok je fiksnih 48 sati. Email uz zahtev sadrži link ka IPS QR slici.
             </div>
           </article>
@@ -2146,8 +2173,10 @@
               </li>
               <li>
                 <strong>Osnovni podaci</strong>
-                Datum ugovora, broj ugovora, ugovorena cena, popust (fiksan/%), konačna cena, način
-                plaćanja, datum ulaska u posed.
+                Cena po cenovniku (podrazumevano zaključana cena jedinice), popust fiksni ili u
+                procentima. Ugovorena cena se računa iz toga i ne kuca se posebno. Statusi na listi:
+                Nacrt, Predugovor, Ugovorena, Plaćanje u toku, Plaćena, Primopredato, Otkazana.
+                Plaćanje u toku dolazi iz uplata, nije ručni korak.
               </li>
               <li>
                 <strong>Izaberite VAT/RPI mod</strong>
@@ -2165,11 +2194,20 @@
               </li>
               <li>
                 <strong>Potvrdite</strong>
-                Jedinica → prodata, rezervacija → konvertovana, eventualna provizija agenciji,
-                notifikacije.
+                Prodaja kreće kao Nacrt. Jedinica postaje Ugovorena tek kad prodaja pređe u
+                Ugovorena, a Prodata kad je plaćena. Konverzija rezervacije je stavlja u
+                Konvertovana. Provizija se zaključava na prelasku u Ugovorena.
               </li>
             </ol>
 
+            <h3>Filteri na listi i tabli</h3>
+            <p>
+              <code>/prodaje</code> filtrira po svemu što lista pokazuje. Pretraga je šifra jedinice,
+              ime kupca ili projekat. Zatim projekat, status, valuta (EUR ili RSD), izvor (interno
+              ili agencija) i zaduženi. Datum je raspon <strong>od–do</strong> po datumu kreiranja
+              prodaje. Iznos je raspon <strong>od–do</strong> ugovorene cene. Isti filteri važe i za
+              tablu. Poništi filtere vraća sve.
+            </p>
             <div class="callout">
               <strong>Propagacija u PDF</strong>
               Placeholders <code>{{tax.mode}}</code>, <code>{{tax.amount}}</code>,
@@ -2709,8 +2747,17 @@
               <span class="chip brand">Izveštaji</span>
               <span class="chip">Investitor</span>
             </div>
-            <h2>Dashboard KPI + izveštaji (cash-flow, P&amp;L, time-to-sale)</h2>
-            <p class="path"><code>/dashboard</code> · <code>/izvestaji/…</code></p>
+            <h2>Kontrolna tabla i šest izveštaja investitora</h2>
+            <p class="path"><code>/dashboard</code> · <code>/izvestaji</code></p>
+            <h3>Šest izveštaja u meniju</h3>
+            <ul>
+              <li><code>/izvestaji/zalihe</code> — stanje jedinica i vreme do prodaje</li>
+              <li><code>/izvestaji/prodaje</code> — prodaje i marža po projektu</li>
+              <li><code>/izvestaji/kupci</code> — kupci</li>
+              <li><code>/izvestaji/rezervacije</code> — rezervacije</li>
+              <li><code>/izvestaji/uplate</code> — uplate i cash-flow</li>
+              <li><code>/izvestaji/agencije</code> — učinak agencija i referral</li>
+            </ul>
             <h3>Kontrolna tabla</h3>
             <ul>
               <li>Ukupna vrednost jedinica, ugovoreno, naplaćeno, preostalo</li>
@@ -2725,14 +2772,19 @@
                 minus već uplaćeno.
               </li>
               <li>
-                <strong>Time-to-sale</strong>
-                <code>/izvestaji/zalihe</code> — prosek dana do ugovora po projektu i tipu.
+                <strong>Vreme do prodaje</strong>
+                <code>/izvestaji/zalihe</code> — dani od nastanka jedinice do datuma ugovora (ako
+                datuma ugovora nema, do datuma prodaje). Broj, prosek, medijana i p90, ukupno i po
+                projektu. Ulaze statusi Ugovorena, Plaćanje u toku, Plaćena i Primopredato. Otkazana
+                ne ulazi.
               </li>
               <li>
-                <strong>Project P&amp;L</strong>
-                Troškovi na <code>/projekti/{id}/izmena</code> (zemljište, gradnja, marketing,
-                ostalo). Marža u <code>/izvestaji/prodaje</code>. Prazni troškovi = P&amp;L označen
-                kao nepotpun.
+                <strong>Marža po projektu</strong>
+                Troškovi na izmeni projekta: zemljište, gradnja, marketing, ostalo. Nisu vidljivi
+                kupcu ni agenciji. Prihod je zbir ugovorenih cena prodaja u statusima Ugovorena,
+                Plaćanje u toku, Plaćena i Primopredato. Trošak je taj zbir plus provizija. Marža je
+                prihod minus trošak, na <code>/izvestaji/prodaje</code>. Dok troškovi nisu uneti,
+                panel kaže da ih nema.
               </li>
               <li>
                 <strong>Agencije + referral</strong>
@@ -4064,7 +4116,29 @@
                 dokazom uplate
               </li>
             </ul>
-            <p>Dodatni pasus na kraju pisma unosite u Podešavanja → Organizacija.</p>
+            <h3>Potvrda o knjiženju</h3>
+            <p>
+              Čim se uplata sačuva, kupac sa unetim emailom dobija jedno pismo „Potvrda uplate“:
+              jedinica, projekat, iznos, datum, način, poziv na broj ako postoji, rata ili rečenica
+              da rata nije vezana, ugovorena cena, već uplaćeno i ostatak. Ako prodaja već ima
+              link za kupca, pismo ima i njega. Dodatni pasus je šablon
+              <code>payment_receipt</code>, a za storno <code>payment_reversal</code>, u
+              Podešavanja → Organizacija. Storno je drugo pismo. Snimanje uplate ne čeka poštu.
+            </p>
+            <p>
+              Na kartonu kupca, uz svaku uplatu, piše da li je email poslat. Ako slanje nije
+              uspelo, neko ko sme da knjiži uplate vidi „Pošalji ponovo“. Bez emaila na kartonu
+              email ne odlazi.
+            </p>
+            <div class="callout">
+              <strong>Viber</strong>
+              Viber dugme na kartici kupca i dalje samo otvara razgovor na računaru operatera.
+              Potvrda na Viber kupca je posebna i isključena je dok je vlasnik investitora ne
+              uključi u Podešavanja → Organizacija. Tamo unosi ime, broj firme i token svog
+              Viber Business naloga (Route Mobile). Token se posle snimanja više ne vidi.
+              Email ide i kad je Viber isključen. Poruka je servisna: kupac je dobija sa
+              biznis naloga firme, ne sa ličnog Vibera zaposlenog.
+            </div>
 
             <div class="callout warn">
               <strong>Pažnja</strong>

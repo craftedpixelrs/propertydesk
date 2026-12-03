@@ -189,6 +189,17 @@ describe("permission matrix", () => {
     expect(role.authorize({ user: ["impersonate-admins"] }).success).toBe(false);
   });
 
+  it("only the investor owner turns Viber notices on", () => {
+    const owner = organizationRoles.INVESTOR_OWNER as unknown as {
+      authorize: (req: Record<string, string[]>) => { success: boolean };
+    };
+    const admin = organizationRoles.INVESTOR_ADMIN as unknown as {
+      authorize: (req: Record<string, string[]>) => { success: boolean };
+    };
+    expect(owner.authorize({ organization: ["viber"] }).success).toBe(true);
+    expect(admin.authorize({ organization: ["viber"] }).success).toBe(false);
+  });
+
   it("no organization role can impersonate users", () => {
     for (const role of Object.values(organizationRoles) as unknown as Array<{
       authorize: (req: Record<string, string[]>) => { success: boolean };

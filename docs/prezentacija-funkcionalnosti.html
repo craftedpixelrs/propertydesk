@@ -829,7 +829,7 @@
             </p>
             <ul>
               <li>Sopstveni portal: Ponuda, Kupci, Rezervacije, Provizije</li>
-              <li>Buyer protection 60 dana (podesivo)</li>
+              <li>Zaštita kupca: broj dana po saradnji, inače 30</li>
               <li>Referral kod + QR + atribucija u izveštaju</li>
               <li>RBAC: agent nikad ne vidi kupce drugog investitora</li>
             </ul>
@@ -893,12 +893,13 @@
               <span>Sve razine osim projekta i jedinice su opcione.</span>
             </li>
             <li>
-              8 tipova, 6 statusa sa istorijom
-              <span>APARTMAN…ZEMLJIŠTE · PLANIRANA → … → ARHIVIRANA</span>
+              7 vrsta, 8 statusa sa istorijom
+              <span>Stan, garaža, parking, ostava, lokal, kuća, ostalo</span>
+              <span>Slobodna → … → Prodata, plus Blokirana i Nije u prodaji</span>
             </li>
             <li>
               Cene sa <code>UnitPriceHistory</code>
-              <span>Osnovna, konačna, €/m², PDV, valuta — ko/kada/razlog.</span>
+              <span>Konačna cena je zaključana: površina × cena po m². Razlog ostaje u istoriji.</span>
             </li>
             <li>
               CSV/XLSX uvoz (3 koraka) + duplikat projekta
@@ -952,7 +953,7 @@
               <li>Notes + reviewer + timestamp</li>
               <li><b>Blokira PDF ugovor dok nije kompletan</b></li>
               <li>KYC dokumenti nikad ne idu u agencijske DTO</li>
-              <li>Buyer protection: 60 dana ekskluzive za agenciju</li>
+              <li>Zaštita kupca: broj dana po saradnji; ako nije unet, 30</li>
               <li>Konflikt → anonimizovan <code>CONFLICT_REVIEW</code></li>
             </ul>
           </div>
@@ -1006,7 +1007,7 @@
             <ul>
               <li>Iz rezervacije ili direktno</li>
               <li>Popust fiksni / % (decimal-safe)</li>
-              <li>Statusi: DRAFT → UGOVORENA → AKTIVNA → ZAVRŠENA</li>
+              <li>Nacrt → Predugovor → Ugovorena → Plaćanje u toku → Plaćena → Primopredato</li>
               <li>Kanban + optimistic lock</li>
             </ul>
           </div>
@@ -1094,7 +1095,7 @@
           <div class="card">
             <strong>Buyer protection</strong>
             <ul>
-              <li>60 dana ekskluzive (podesivo)</li>
+              <li>Broj dana po saradnji; ako nije unet, 30</li>
               <li>Druga agencija → CONFLICT_REVIEW</li>
               <li>Anonimizovani podaci u konfliktu</li>
               <li>Cron <code>expire-buyer-protection</code></li>

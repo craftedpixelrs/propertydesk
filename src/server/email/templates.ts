@@ -552,11 +552,8 @@ export function buyerInstallmentReminderEmail(params: {
 export function buyerPaymentReceiptEmail(params: {
   buyerName: string;
   unitCode: string;
-  projectName: string;
-  amount: string;
-  currency: string;
   reversed: boolean;
-  reason?: string | null;
+  lines: string[];
   extra?: string | null;
 }): EmailMessage {
   return {
@@ -567,9 +564,7 @@ export function buyerPaymentReceiptEmail(params: {
       ``,
       params.reversed ? `Evidentirali smo storno uplate.` : `Evidentirali smo Vašu uplatu.`,
       ``,
-      `Jedinica: ${params.unitCode} (${params.projectName})`,
-      `Iznos: ${params.amount} ${params.currency}`,
-      ...(params.reversed && params.reason ? [`Razlog: ${params.reason}`] : []),
+      ...params.lines,
       ...extraLines(params.extra),
     ]),
   };

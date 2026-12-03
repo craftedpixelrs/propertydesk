@@ -245,7 +245,7 @@ poligon → otvara se `/jedinice/{id}`.
 
 **Ovaj deo je zvezda demoa** — pokazuje javnu stranu, IPS QR i email.
 
-**Klik:** Sidebar → **Jedinice** → prvi red sa statusom `DOSTUPNA`
+**Klik:** Sidebar → **Jedinice** → prvi red sa statusom Slobodna
 → klik.
 
 **Klik:** Dugme **Podeli sa kupcem** (panel na desnoj strani).
@@ -610,9 +610,9 @@ Kratki spotovi za LinkedIn / Instagram Reels / Facebook. Svaki je
 - 0:15 — `/projekti/[id]` → dropdown → **Duplikat**.
 - 0:25 — Dijalog sa opcijama, klik "Kopiraj cene".
 - 0:40 — Cut na novi projekat — cela hijerarhija je tu, statusi
-  `PLANIRANA`.
+  Slobodna.
 - 0:55 — Zumiranje na jednu jedinicu — cena je ista, status je
-  `PLANIRANA`.
+  Slobodna.
 - 1:05 — "Vaše vreme vredi više od Ctrl+C, Ctrl+V."
 
 ---

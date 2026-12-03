@@ -4,6 +4,8 @@ import { loadOrganizationProfile } from "@/server/services/organization-admin.se
 import { OrganizationProfileForm } from "@/features/settings/organization-profile-form";
 import { MessageTemplatesCard } from "@/features/settings/message-templates-card";
 import { listMessageTemplates } from "@/server/services/messaging/buyer-mail.service";
+import { getViberSettings } from "@/server/services/messaging/viber-settings.service";
+import { ViberSettingsCard } from "@/features/settings/viber-settings-card";
 import { loadUserContext } from "@/server/auth/context";
 
 export default async function OrganizationProfilePage() {
@@ -12,7 +14,11 @@ export default async function OrganizationProfilePage() {
     const { organization, quota } = await loadOrganizationProfile(org.organizationId);
     const ctx = await loadUserContext();
     const canManage = ctx?.permissions.includes("organization.templates") ?? false;
+    const canViber =
+      org.organizationType === "INVESTOR" &&
+      (ctx?.isSuperAdmin === true || (ctx?.permissions.includes("organization.viber") ?? false));
     const templates = canManage ? await listMessageTemplates(org.organizationId) : [];
+    const viber = canViber ? await getViberSettings(org.organizationId) : null;
     return (
       <div className="space-y-6">
         <OrganizationProfileForm
@@ -38,6 +44,7 @@ export default async function OrganizationProfilePage() {
           orgType={org.organizationType}
         />
         {canManage ? <MessageTemplatesCard initial={templates} /> : null}
+        {viber ? <ViberSettingsCard initial={viber} /> : null}
       </div>
     );
   } catch {
