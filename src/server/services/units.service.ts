@@ -5,6 +5,7 @@ import Decimal from "decimal.js";
 import { prisma } from "@/server/db/prisma";
 import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
+import { cleanRooms, sumRooms, unitKeepsRooms, type RoomMeasure } from "@/lib/units/rooms";
 import { totalFromPricePerSquareMeter } from "@/server/services/unit-price";
 import { assertQuota } from "@/server/services/quotas.service";
 
@@ -79,6 +80,8 @@ export interface CreateUnitInput {
   internalNotes?: string | null;
   externalReference?: string | null;
   isVisibleToAgencies?: boolean;
+  /** When set on an apartment or a house, a non-empty list replaces the total area. */
+  rooms?: RoomMeasure[];
 }
 
 export interface UpdateUnitInput {
@@ -86,7 +89,11 @@ export interface UpdateUnitInput {
   actorUserId: string;
   unitId: string;
   expectedVersion?: number;
-  patch: Partial<Omit<CreateUnitInput, "organizationId" | "actorUserId" | "projectId" | "code">>;
+  patch: Partial<
+    Omit<CreateUnitInput, "organizationId" | "actorUserId" | "projectId" | "code" | "rooms">
+  >;
+  /** Replace the room list. Omitted leaves the existing rooms alone. */
+  rooms?: RoomMeasure[];
   priceChangeReason?: string;
 }
 
@@ -246,6 +253,7 @@ export async function getUnitById(organizationId: string, unitId: string) {
           changedByUser: { select: { id: true, name: true, email: true } },
         },
       },
+      rooms: { orderBy: { sortOrder: "asc" } },
       reservations: {
         orderBy: { createdAt: "desc" },
         take: 10,
@@ -277,7 +285,8 @@ export async function createUnit(input: CreateUnitInput) {
     throw DomainErrors.conflict(`Jedinica sa šifrom "${input.code}" već postoji u ovom projektu.`);
   }
 
-  const totalArea = new Decimal(input.totalArea);
+  const roomSum = unitKeepsRooms(input.type) ? sumRooms(cleanRooms(input.rooms ?? [])) : null;
+  const totalArea = roomSum != null ? new Decimal(roomSum) : new Decimal(input.totalArea);
   const enteredPerM2 = toDecimalOrNull(input.pricePerSquareMeter);
   const basePrice =
     enteredPerM2 != null
@@ -287,42 +296,55 @@ export async function createUnit(input: CreateUnitInput) {
         : new Decimal(input.basePrice);
   const ppsm = enteredPerM2 ?? pricePerSquareMeter(basePrice, totalArea);
   const finalPrice =
-    ppsm != null && !totalArea.isZero()
-      ? totalFromPricePerSquareMeter(ppsm, totalArea)
-      : basePrice;
+    ppsm != null && !totalArea.isZero() ? totalFromPricePerSquareMeter(ppsm, totalArea) : basePrice;
 
-  const created = await prisma.unit.create({
-    data: {
-      organizationId: input.organizationId,
-      projectId: input.projectId,
-      buildingId: input.buildingId ?? null,
-      entranceId: input.entranceId ?? null,
-      floorId: input.floorId ?? null,
-      code: input.code,
-      type: input.type,
-      status: input.status ?? "AVAILABLE",
-      structure: input.structure ?? null,
-      roomCount: input.roomCount ?? null,
-      totalArea,
-      internalArea: toDecimalOrNull(input.internalArea),
-      terraceArea: toDecimalOrNull(input.terraceArea),
-      gardenArea: toDecimalOrNull(input.gardenArea),
-      orientation: input.orientation ?? null,
-      basePrice,
-      finalPrice,
-      pricePerSquareMeter: ppsm,
-      currency: input.currency ?? "EUR",
-      vatRate: toDecimalOrNull(input.vatRate),
-      vatIncluded: input.vatIncluded ?? false,
-      bedrooms: input.bedrooms ?? null,
-      bathrooms: input.bathrooms ?? null,
-      hasTerrace: input.hasTerrace ?? false,
-      hasGarden: input.hasGarden ?? false,
-      publicDescription: input.publicDescription ?? null,
-      internalNotes: input.internalNotes ?? null,
-      externalReference: input.externalReference ?? null,
-      isVisibleToAgencies: input.isVisibleToAgencies ?? false,
-    },
+  const created = await prisma.$transaction(async (tx) => {
+    const unit = await tx.unit.create({
+      data: {
+        organizationId: input.organizationId,
+        projectId: input.projectId,
+        buildingId: input.buildingId ?? null,
+        entranceId: input.entranceId ?? null,
+        floorId: input.floorId ?? null,
+        code: input.code,
+        type: input.type,
+        status: input.status ?? "AVAILABLE",
+        structure: input.structure ?? null,
+        roomCount: input.roomCount ?? null,
+        totalArea,
+        internalArea: toDecimalOrNull(input.internalArea),
+        terraceArea: toDecimalOrNull(input.terraceArea),
+        gardenArea: toDecimalOrNull(input.gardenArea),
+        orientation: input.orientation ?? null,
+        basePrice,
+        finalPrice,
+        pricePerSquareMeter: ppsm,
+        currency: input.currency ?? "EUR",
+        vatRate: toDecimalOrNull(input.vatRate),
+        vatIncluded: input.vatIncluded ?? false,
+        bedrooms: input.bedrooms ?? null,
+        bathrooms: input.bathrooms ?? null,
+        hasTerrace: input.hasTerrace ?? false,
+        hasGarden: input.hasGarden ?? false,
+        publicDescription: input.publicDescription ?? null,
+        internalNotes: input.internalNotes ?? null,
+        externalReference: input.externalReference ?? null,
+        isVisibleToAgencies: input.isVisibleToAgencies ?? false,
+      },
+    });
+    const rooms = unitKeepsRooms(input.type) ? cleanRooms(input.rooms ?? []) : [];
+    if (rooms.length > 0) {
+      await tx.unitRoom.createMany({
+        data: rooms.map((room, index) => ({
+          organizationId: input.organizationId,
+          unitId: unit.id,
+          name: room.name,
+          area: new Decimal(room.area).toDecimalPlaces(2),
+          sortOrder: index,
+        })),
+      });
+    }
+    return unit;
   });
 
   await recordAudit({
@@ -363,10 +385,15 @@ export async function updateUnit(input: UpdateUnitInput) {
       : existing.pricePerSquareMeter == null ||
         !enteredPerM2.eq(existing.pricePerSquareMeter as Decimal));
 
+  const nextType = input.patch.type ?? existing.type;
+  const cleanedRooms = input.rooms ? cleanRooms(input.rooms) : null;
+  const roomSum = cleanedRooms && unitKeepsRooms(nextType) ? sumRooms(cleanedRooms) : null;
   const newTotalArea =
-    input.patch.totalArea != null
-      ? new Decimal(input.patch.totalArea)
-      : (existing.totalArea as Decimal);
+    roomSum != null
+      ? new Decimal(roomSum)
+      : input.patch.totalArea != null
+        ? new Decimal(input.patch.totalArea)
+        : (existing.totalArea as Decimal);
   const areaChanged =
     input.patch.totalArea != null && !newTotalArea.eq(existing.totalArea as Decimal);
   let newBase: Decimal | null =
@@ -435,7 +462,7 @@ export async function updateUnit(input: UpdateUnitInput) {
         type: input.patch.type ?? undefined,
         structure: input.patch.structure !== undefined ? input.patch.structure : undefined,
         roomCount: input.patch.roomCount !== undefined ? input.patch.roomCount : undefined,
-        totalArea: input.patch.totalArea != null ? new Decimal(input.patch.totalArea) : undefined,
+        totalArea: roomSum != null || input.patch.totalArea != null ? newTotalArea : undefined,
         internalArea:
           input.patch.internalArea !== undefined
             ? input.patch.internalArea != null
@@ -476,6 +503,24 @@ export async function updateUnit(input: UpdateUnitInput) {
         version: { increment: 1 },
       },
     });
+
+    if (input.rooms) {
+      await tx.unitRoom.deleteMany({
+        where: { unitId: input.unitId, organizationId: input.organizationId },
+      });
+      const kept = unitKeepsRooms(nextType) ? cleanRooms(input.rooms) : [];
+      if (kept.length > 0) {
+        await tx.unitRoom.createMany({
+          data: kept.map((room, index) => ({
+            organizationId: input.organizationId,
+            unitId: input.unitId,
+            name: room.name,
+            area: new Decimal(room.area).toDecimalPlaces(2),
+            sortOrder: index,
+          })),
+        });
+      }
+    }
 
     if (priceChanged) {
       await tx.unitPriceHistory.create({

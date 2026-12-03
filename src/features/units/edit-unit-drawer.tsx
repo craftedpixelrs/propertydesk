@@ -15,6 +15,7 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import { NewUnitForm, type BuildingOpt } from "@/features/units/new-unit-form";
+import type { RoomDraft } from "@/features/units/unit-rooms-editor";
 
 /** Edit a unit in a right-side panel over the unit detail. */
 export function EditUnitDrawer({
@@ -24,6 +25,7 @@ export function EditUnitDrawer({
   unitCode,
   structure,
   initialValues,
+  initialRooms,
   expectedVersion,
 }: {
   children: ReactNode;
@@ -32,6 +34,7 @@ export function EditUnitDrawer({
   unitCode: string;
   structure: BuildingOpt[];
   initialValues: Record<string, string>;
+  initialRooms?: RoomDraft[];
   expectedVersion: number;
 }) {
   const t = useT();
@@ -61,6 +64,7 @@ export function EditUnitDrawer({
               mode="edit"
               unitId={unitId}
               initialValues={initialValues}
+              initialRooms={initialRooms}
               expectedVersion={expectedVersion}
               variant="embedded"
               onCancel={() => setOpen(false)}

@@ -54,5 +54,8 @@ export async function GET(_request: Request, context: { params: Promise<{ token:
     });
   }
 
-  return NextResponse.redirect(opened.url, { status: 302, headers: { "cache-control": "no-store" } });
+  return NextResponse.redirect(opened.url, {
+    status: 302,
+    headers: { "cache-control": "no-store" },
+  });
 }

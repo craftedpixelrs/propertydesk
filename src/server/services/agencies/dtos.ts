@@ -61,6 +61,7 @@ export interface AgencyUnitDto {
     currency: string;
   } | null;
   project: { id: string; name: string; code: string };
+  rooms: Array<{ id: string; name: string; area: string }>;
 }
 
 export function toAgencyProjectDto(project: Project): AgencyProjectDto {
@@ -91,6 +92,7 @@ type AgencyUnitSource = Unit & {
   building?: { name: string; code: string } | null;
   entrance?: { name: string; code: string } | null;
   floor?: { label: string; number: number | null } | null;
+  rooms?: Array<{ id: string; name: string; area: { toString(): string } }>;
 };
 
 export function toAgencyUnitDto(
@@ -127,5 +129,10 @@ export function toAgencyUnitDto(
         }
       : null,
     project: unit.project,
+    rooms: (unit.rooms ?? []).map((room) => ({
+      id: room.id,
+      name: room.name,
+      area: room.area.toString(),
+    })),
   };
 }

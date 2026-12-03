@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { apiHandler } from "@/lib/api/handler";
 import { requirePermission } from "@/server/permissions/require";
+import { roomListSchema } from "@/lib/units/rooms";
 import { getUnitById, updateUnit } from "@/server/services/units.service";
 
 const paramsSchema = z.object({ id: z.string().min(1) });
@@ -35,6 +36,7 @@ const patchSchema = z.object({
   isVisibleToAgencies: z.boolean().optional(),
   expectedVersion: z.number().int().nonnegative().optional(),
   priceChangeReason: z.string().max(500).optional(),
+  rooms: roomListSchema.optional(),
 });
 
 export const GET = apiHandler({ paramsSchema }, async ({ params }) => {
@@ -47,13 +49,14 @@ export const PATCH = apiHandler(
   { bodySchema: patchSchema, paramsSchema },
   async ({ params, body }) => {
     const ctx = await requirePermission("inventory.manage");
-    const { expectedVersion, priceChangeReason, ...patch } = body;
+    const { expectedVersion, priceChangeReason, rooms, ...patch } = body;
     const updated = await updateUnit({
       organizationId: ctx.organization.organizationId,
       actorUserId: ctx.session.user.id,
       unitId: params.id,
       expectedVersion,
       priceChangeReason,
+      rooms,
       patch: patch as Parameters<typeof updateUnit>[0]["patch"],
     });
     return { data: updated };

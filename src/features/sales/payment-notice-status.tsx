@@ -39,7 +39,7 @@ export function PaymentNoticeStatus(props: {
   }
 
   return (
-    <div className="sm:col-span-2 space-y-1">
+    <div className="space-y-1 sm:col-span-2">
       <ChannelLine
         label={t("deals.notices.email")}
         notice={pick(props.notices, "EMAIL")}

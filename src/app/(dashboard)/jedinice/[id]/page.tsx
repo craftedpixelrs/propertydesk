@@ -16,6 +16,8 @@ import { UnitStatusChanger } from "@/features/units/unit-status-changer";
 import { PhotoGallery, type PhotoItem } from "@/features/documents/photo-gallery";
 import { UnitSharePanel } from "@/features/sharing/unit-share-panel";
 import { EditUnitDrawer } from "@/features/units/edit-unit-drawer";
+import { UnitRoomsList } from "@/features/units/unit-rooms-list";
+import { unitKeepsRooms } from "@/lib/units/rooms";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -163,6 +165,10 @@ export default async function UnitDetail({ params }: Props) {
                 publicDescription: unit.publicDescription ?? "",
                 internalNotes: unit.internalNotes ?? "",
               }}
+              initialRooms={unit.rooms.map((room) => ({
+                name: room.name,
+                area: Number(room.area.toString()).toFixed(2),
+              }))}
             >
               <Button variant="outline" size="sm">
                 {t("inventory.units.edit")}
@@ -171,6 +177,23 @@ export default async function UnitDetail({ params }: Props) {
           ) : null}
         </div>
       </div>
+
+      {unitKeepsRooms(unit.type) ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("inventory.units.roomsTitle")}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {unit.rooms.length === 0 ? (
+              <p className="text-sm text-[var(--color-foreground-muted)]">
+                {t("inventory.units.roomsEmpty")}
+              </p>
+            ) : (
+              <UnitRoomsList rooms={unit.rooms} totalArea={unit.totalArea.toString()} t={t} />
+            )}
+          </CardContent>
+        </Card>
+      ) : null}
 
       <Card>
         <CardHeader>

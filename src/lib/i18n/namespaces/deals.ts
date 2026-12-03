@@ -486,7 +486,8 @@ export const dealsSr = {
     token: "Token Viber Business naloga",
     tokenKeep: "Prazno polje zadržava sačuvani token",
     tokenSet: "Token je sačuvan.",
-    provider: "Token izdaje Route Mobile (RML Connect) za vaš Viber Business nalog. Poziv ide na apis.rmlconnect.net.",
+    provider:
+      "Token izdaje Route Mobile (RML Connect) za vaš Viber Business nalog. Poziv ide na apis.rmlconnect.net.",
     save: "Sačuvaj Viber",
     saved: "Viber podešavanja su sačuvana.",
     testPhone: "Broj za probu",
@@ -1009,7 +1010,8 @@ export const dealsEn: Leaves<typeof dealsSr> = {
     token: "Viber Business token",
     tokenKeep: "Leave blank to keep the saved token",
     tokenSet: "A token is saved.",
-    provider: "The token is issued by Route Mobile (RML Connect) for your Viber Business account. Calls go to apis.rmlconnect.net.",
+    provider:
+      "The token is issued by Route Mobile (RML Connect) for your Viber Business account. Calls go to apis.rmlconnect.net.",
     save: "Save Viber",
     saved: "Viber settings are saved.",
     testPhone: "Test number",

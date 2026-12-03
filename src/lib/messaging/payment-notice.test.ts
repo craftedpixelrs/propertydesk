@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  normalizeViberPhone,
-  paymentNoticeLines,
-  viberNoticeText,
-} from "./payment-notice";
+import { normalizeViberPhone, paymentNoticeLines, viberNoticeText } from "./payment-notice";
 
 describe("payment notice text", () => {
   it("normalizes a Serbian mobile number", () => {

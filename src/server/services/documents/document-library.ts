@@ -124,7 +124,10 @@ export async function documentLibraryScope(input: {
     ]);
     place = anyOf([
       { entityType: "Project", entityId: project.id },
-      entityIn("Unit", units.map((row) => row.id)),
+      entityIn(
+        "Unit",
+        units.map((row) => row.id),
+      ),
       entityIn("Sale", related.saleIds),
       entityIn("Reservation", related.reservationIds),
     ]);
@@ -195,7 +198,9 @@ export async function documentSubjects(
           select: {
             id: true,
             unit: { select: { code: true } },
-            buyer: { select: { firstName: true, lastName: true, legalName: true, entityType: true } },
+            buyer: {
+              select: { firstName: true, lastName: true, legalName: true, entityType: true },
+            },
           },
         })
       : [],
@@ -205,7 +210,9 @@ export async function documentSubjects(
           select: {
             id: true,
             unit: { select: { code: true } },
-            buyer: { select: { firstName: true, lastName: true, legalName: true, entityType: true } },
+            buyer: {
+              select: { firstName: true, lastName: true, legalName: true, entityType: true },
+            },
           },
         })
       : [],

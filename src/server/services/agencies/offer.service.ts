@@ -249,6 +249,7 @@ export async function getOfferUnit(input: {
       building: { select: { name: true, code: true } },
       entrance: { select: { name: true, code: true } },
       floor: { select: { label: true, number: true } },
+      rooms: { orderBy: { sortOrder: "asc" }, select: { id: true, name: true, area: true } },
     },
   });
   if (!unit) return null;

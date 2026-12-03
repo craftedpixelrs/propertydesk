@@ -300,15 +300,15 @@ export async function listSalesBoard(
         allowed && !allowed.has(status)
           ? Promise.resolve([])
           : prisma.sale.findMany({
-          where: { ...baseWhere, status },
-          orderBy: { createdAt: "desc" },
-          take: per,
-          include: {
-            unit: { select: { code: true } },
-            project: { select: { name: true } },
-            buyer: { select: { firstName: true, lastName: true } },
-          },
-        }),
+              where: { ...baseWhere, status },
+              orderBy: { createdAt: "desc" },
+              take: per,
+              include: {
+                unit: { select: { code: true } },
+                project: { select: { name: true } },
+                buyer: { select: { firstName: true, lastName: true } },
+              },
+            }),
       ),
     ),
   ]);

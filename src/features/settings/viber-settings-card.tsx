@@ -112,7 +112,7 @@ export function ViberSettingsCard(props: { initial: ViberSettingsView }) {
           {hasToken ? t("deals.viber.tokenSet") : t("deals.viber.provider")}
         </p>
         {webhookUrl ? (
-          <p className="break-all text-xs text-[var(--color-foreground-muted)]">
+          <p className="text-xs break-all text-[var(--color-foreground-muted)]">
             {t("deals.viber.webhook")}: {webhookUrl}
           </p>
         ) : null}

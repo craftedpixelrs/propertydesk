@@ -36,7 +36,10 @@ import { z } from "zod";
 
 import { apiHandler } from "@/lib/api/handler";
 import { requirePermission } from "@/server/permissions/require";
-import { getViberSettings, saveViberSettings } from "@/server/services/messaging/viber-settings.service";
+import {
+  getViberSettings,
+  saveViberSettings,
+} from "@/server/services/messaging/viber-settings.service";
 
 const bodySchema = z.object({
   enabled: z.boolean(),

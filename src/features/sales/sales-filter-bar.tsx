@@ -63,7 +63,8 @@ export function SalesFilterBar({
     if (next.projectId.trim()) params.set("projectId", next.projectId.trim());
     if (next.currency.trim()) params.set("currency", next.currency.trim());
     if (next.source.trim()) params.set("source", next.source.trim());
-    if (next.responsibleUserId.trim()) params.set("responsibleUserId", next.responsibleUserId.trim());
+    if (next.responsibleUserId.trim())
+      params.set("responsibleUserId", next.responsibleUserId.trim());
     if (next.dateFrom.trim()) params.set("dateFrom", next.dateFrom.trim());
     if (next.dateTo.trim()) params.set("dateTo", next.dateTo.trim());
     if (next.amountFrom.trim()) params.set("amountFrom", next.amountFrom.trim());
@@ -97,15 +98,15 @@ export function SalesFilterBar({
 
   const hasFilters = Boolean(
     values.q ||
-      values.status ||
-      values.projectId ||
-      values.currency ||
-      values.source ||
-      values.responsibleUserId ||
-      values.dateFrom ||
-      values.dateTo ||
-      values.amountFrom ||
-      values.amountTo,
+    values.status ||
+    values.projectId ||
+    values.currency ||
+    values.source ||
+    values.responsibleUserId ||
+    values.dateFrom ||
+    values.dateTo ||
+    values.amountFrom ||
+    values.amountTo,
   );
 
   return (

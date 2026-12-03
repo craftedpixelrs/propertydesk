@@ -86,7 +86,11 @@ class LocalStorageProvider implements StorageProvider {
     };
   }
 
-  async getSignedUrl(storageKey: string, _expiresInSec?: number, _disposition?: string): Promise<string> {
+  async getSignedUrl(
+    storageKey: string,
+    _expiresInSec?: number,
+    _disposition?: string,
+  ): Promise<string> {
     // Local backend has no notion of signed URLs. Callers must stream the
     // file themselves through an authenticated route (e.g. /api/v1/documents/:id/download).
     return `local:${storageKey}`;

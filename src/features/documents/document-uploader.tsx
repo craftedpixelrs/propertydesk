@@ -40,6 +40,7 @@ export function DocumentUploader({
   const entityType = defaultEntityType;
   const entityId = defaultEntityId;
   const [busy, setBusy] = useState(false);
+  const [fileName, setFileName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
@@ -67,6 +68,7 @@ export function DocumentUploader({
         );
       }
       setSuccess(t("ops.documents.uploadedSuccess", { name: file.name }));
+      setFileName(null);
       if (inputRef.current) inputRef.current.value = "";
       router.refresh();
     } catch (err) {
@@ -88,16 +90,18 @@ export function DocumentUploader({
           {success}
         </div>
       ) : null}
-      <p className="text-sm text-[var(--color-foreground-muted)]">{t("ops.documents.uploadHint")}</p>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div>
-          <label className="block text-xs text-[var(--color-foreground-muted)]">
+      <p className="text-sm text-[var(--color-foreground-muted)]">
+        {t("ops.documents.uploadHint")}
+      </p>
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)_auto] lg:items-end">
+        <label className="block space-y-1">
+          <span className="text-xs text-[var(--color-foreground-muted)]">
             {t("ops.documents.category")}
-          </label>
+          </span>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="h-10 w-full rounded-md border border-[var(--color-border)] px-3 text-sm"
+            className="h-10 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-sm"
           >
             {CATEGORY_VALUES.map((value) => (
               <option key={value} value={value}>
@@ -105,15 +109,15 @@ export function DocumentUploader({
               </option>
             ))}
           </select>
-        </div>
-        <div>
-          <label className="block text-xs text-[var(--color-foreground-muted)]">
+        </label>
+        <label className="block space-y-1">
+          <span className="text-xs text-[var(--color-foreground-muted)]">
             {t("ops.documents.visibility")}
-          </label>
+          </span>
           <select
             value={visibility}
             onChange={(e) => setVisibility(e.target.value)}
-            className="h-10 w-full rounded-md border border-[var(--color-border)] px-3 text-sm"
+            className="h-10 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-sm"
           >
             {VISIBILITY_VALUES.map((value) => (
               <option key={value} value={value}>
@@ -121,15 +125,32 @@ export function DocumentUploader({
               </option>
             ))}
           </select>
+        </label>
+        <div className="space-y-1">
+          <span className="block text-xs text-[var(--color-foreground-muted)]">
+            {t("ops.documents.name")}
+          </span>
+          <div className="flex h-10 min-w-0 items-center gap-2">
+            <input
+              type="file"
+              ref={inputRef}
+              className="sr-only"
+              onChange={(event) => setFileName(event.target.files?.[0]?.name ?? null)}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => inputRef.current?.click()}
+            >
+              {t("ops.documents.pickFile")}
+            </Button>
+            <span className="truncate text-sm text-[var(--color-foreground-muted)]">
+              {fileName ?? t("ops.documents.noFile")}
+            </span>
+          </div>
         </div>
-      </div>
-      <input
-        type="file"
-        ref={inputRef}
-        className="block w-full text-sm text-[var(--color-foreground)] file:mr-3 file:rounded-md file:border-0 file:bg-[var(--color-brand-600)] file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-white"
-      />
-      <div className="flex justify-end">
-        <Button loading={busy} onClick={submit}>
+        <Button type="button" size="sm" className="h-10" loading={busy} onClick={submit}>
           {t("common.upload")}
         </Button>
       </div>

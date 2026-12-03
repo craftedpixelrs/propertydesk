@@ -21,7 +21,10 @@ describe("document share lifetime", () => {
     expect(documentShareExpiry(true, now)).toBeNull();
     expect(documentShareStatus({ expiresAt: null, revokedAt: null }, now)).toBe("active");
     expect(
-      documentShareStatus({ expiresAt: null, revokedAt: new Date("2026-12-04T00:00:00.000Z") }, now),
+      documentShareStatus(
+        { expiresAt: null, revokedAt: new Date("2026-12-04T00:00:00.000Z") },
+        now,
+      ),
     ).toBe("revoked");
   });
 });

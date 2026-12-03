@@ -1620,12 +1620,11 @@ deploy/                  <span class="c"># git-deploy.ps1, provision…</span></
               <code>sale.handover</code>, <code>sale.buyer_link</code>,
               <code>sale.settlement</code>, <code>commission.statement</code>,
               <code>organization.templates</code>, <code>organization.viber</code> i
-              <code>buyer.anonymize</code>. Podrazumevano:
-              dosije ima svako ko čita prodaju; primopredaju i link kupca imaju vlasnik, admin i
-              menadžer; obračun ima i finansije; PDF provizije imaju sve uloge sa
-              <code>commission.read</code>, uključujući agenciju; pasuse u pismu imaju vlasnik i
-              admin investitora i vlasnik agencije; Viber potvrde uplate uključuje samo
-              vlasnik investitora; anonimizaciju imaju samo vlasnik i admin
+              <code>buyer.anonymize</code>. Podrazumevano: dosije ima svako ko čita prodaju;
+              primopredaju i link kupca imaju vlasnik, admin i menadžer; obračun ima i finansije;
+              PDF provizije imaju sve uloge sa <code>commission.read</code>, uključujući agenciju;
+              pasuse u pismu imaju vlasnik i admin investitora i vlasnik agencije; Viber potvrde
+              uplate uključuje samo vlasnik investitora; anonimizaciju imaju samo vlasnik i admin
               investitora. <code>GET</code> primopredaje ostaje <code>sale.read</code>,
               <code>GET</code> šablona pisama ostaje <code>organization.read</code>. Demo i staging
               dele demo bazu, pa override sa jednog hosta važi na drugom. Produkcija ima posebnu
@@ -2234,9 +2233,9 @@ deploy/                  <span class="c"># git-deploy.ps1, provision…</span></
             <p>
               Stranica nije REST. Čita <code>q</code>, <code>projekat</code>, <code>jedinica</code>,
               <code>kupac</code>, <code>kategorija</code>, <code>dokument</code>. Bez filtera uzima
-              poslednjih 50 redova firme sa <code>deletedAt = null</code>. Naziv ili filter ide
-              kroz celu firmu, do 100. <code>dokument</code> je jedan red. Nepoznat id ostavlja
-              prazno, ne pada na poslednjih 50.
+              poslednjih 50 redova firme sa <code>deletedAt = null</code>. Naziv ili filter ide kroz
+              celu firmu, do 100. <code>dokument</code> je jedan red. Nepoznat id ostavlja prazno,
+              ne pada na poslednjih 50.
             </p>
             <p>
               Projekat i jedinica nisu samo <code>entityType</code> tog zapisa. U rezultat ulaze i
@@ -2246,16 +2245,17 @@ deploy/                  <span class="c"># git-deploy.ps1, provision…</span></
             </p>
             <p>
               Otpremanje sa ove stranice šalje <code>entityType=General</code> i
-              <code>entityId=general</code>. Polja za ručni id nisu u formi. Ugovor, stan i kupac
-              i dalje otpremaju na svojoj stranici.
+              <code>entityId=general</code>. Polja za ručni id nisu u formi. Ugovor, stan i kupac i
+              dalje otpremaju na svojoj stranici.
             </p>
 
             <h3>Link članu tima</h3>
             <p>
-              <code>document.manage</code>. Model <code>DocumentShare</code> (<code>document_share</code>,
-              migracija <code>20261203200000_document_share</code>). Token je 24 bajta
-              <code>base64url</code>. <code>expiresAt = null</code> znači trajni link.
-              Podrazumevano je <code>now + 24h</code>, ne kraj kalendarskog dana.
+              <code>document.manage</code>. Model
+              <code>DocumentShare</code> (<code>document_share</code>, migracija
+              <code>20261203200000_document_share</code>). Token je 24 bajta <code>base64url</code>.
+              <code>expiresAt = null</code> znači trajni link. Podrazumevano je
+              <code>now + 24h</code>, ne kraj kalendarskog dana.
             </p>
             <ul>
               <li>
@@ -2264,8 +2264,8 @@ deploy/                  <span class="c"># git-deploy.ps1, provision…</span></
                 firme, <code>deactivatedAt</code> prazan, <code>banned</code> nije true.
               </li>
               <li>
-                Mejl je <code>documentShareEmail</code>. Link je
-                <code>{APP_URL}/d/{token}</code>. Ako <code>sendEmail</code> baci, red se briše.
+                Mejl je <code>documentShareEmail</code>. Link je <code>{APP_URL}/d/{token}</code>.
+                Ako <code>sendEmail</code> baci, red se briše.
               </li>
               <li>
                 <code>GET /api/v1/documents/:id/share</code> ne vraća token. Vraća primaoca, rok,
@@ -3710,9 +3710,9 @@ pnpm prisma migrate deploy</code></pre>
             <h2>Buyer protection <a class="anchor" href="#buyer-protection">#</a></h2>
             <p>
               Agencija registruje kupca na projektu investitora; investitor odobrava. Zaštita traje
-              <strong>broj dana na konekciji</strong> (<code>AgencyConnection.defaultProtectionDays</code>).
-              Ako nije unet, rok je 30 dana. Servis:
-              <code>registrations.service.ts</code>.
+              <strong>broj dana na konekciji</strong>
+              (<code>AgencyConnection.defaultProtectionDays</code>). Ako nije unet, rok je 30 dana.
+              Servis: <code>registrations.service.ts</code>.
             </p>
 
             <h3>Rok zaštite je na konekciji</h3>

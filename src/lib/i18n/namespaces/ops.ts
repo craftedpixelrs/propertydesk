@@ -6,7 +6,8 @@ export const opsSr = {
 
   documents: {
     title: "Dokumenti",
-    subtitle: "Svi fajlovi organizacije. Tražite po nazivu, ili suzite na projekat, jedinicu i kupca.",
+    subtitle:
+      "Svi fajlovi organizacije. Tražite po nazivu, ili suzite na projekat, jedinicu i kupca.",
     uploadTitle: "Otpremi dokument",
     empty: "Nema otpremljenih dokumenata.",
     name: "Naziv",
@@ -24,6 +25,9 @@ export const opsSr = {
     downloadNamed: "Preuzmi {{name}}",
     deleteNamed: "Obriši {{name}}",
     chooseFile: "Izaberite datoteku.",
+    pickFile: "Izaberi fajl",
+    noFile: "Nije izabran fajl",
+    shareHistory: "Poslati linkovi",
     uploadedSuccess: 'Dokument "{{name}}" je otpremljen.',
     entityType: "Tip entiteta",
     entityId: "ID entiteta",
@@ -47,7 +51,8 @@ export const opsSr = {
     allBuyers: "Svi kupci",
     allCategories: "Sve kategorije",
     linked: "Vezano za",
-    uploadHint: "Ugovor, stan ili kupac dobijaju fajl na svojoj stranici. Ovde ostaju opšti dokumenti organizacije.",
+    uploadHint:
+      "Ugovor, stan ili kupac dobijaju fajl na svojoj stranici. Ovde ostaju opšti dokumenti organizacije.",
     share: "Podeli",
     shareTitle: "Podeli dokument",
     shareRecipient: "Član tima",
@@ -60,7 +65,8 @@ export const opsSr = {
     shareRevoke: "Povuci",
     shareRevokeConfirm: "Povući ovaj link? Mejl koji je već stigao više neće otvarati fajl.",
     shareFailed: "Slanje nije uspelo.",
-    shareHint: "Osoba dobija mejl sa linkom. Posle 24 sata taj link ne otvara fajl. Trajni link važi dok ga ne povučete.",
+    shareHint:
+      "Osoba dobija mejl sa linkom. Posle 24 sata taj link ne otvara fajl. Trajni link važi dok ga ne povučete.",
     shareUntil: "Važi do {{when}}",
     shareForever: "Trajni link",
     shareExpired: "Istekao",
@@ -548,7 +554,8 @@ export const opsEn: Leaves<typeof opsSr> = {
 
   documents: {
     title: "Documents",
-    subtitle: "Every file in the organization. Search by name, or narrow it to a project, unit, and buyer.",
+    subtitle:
+      "Every file in the organization. Search by name, or narrow it to a project, unit, and buyer.",
     uploadTitle: "Upload document",
     empty: "No documents uploaded yet.",
     name: "Name",
@@ -566,6 +573,9 @@ export const opsEn: Leaves<typeof opsSr> = {
     downloadNamed: "Download {{name}}",
     deleteNamed: "Delete {{name}}",
     chooseFile: "Choose a file.",
+    pickFile: "Choose file",
+    noFile: "No file selected",
+    shareHistory: "Sent links",
     uploadedSuccess: 'Document "{{name}}" was uploaded.',
     entityType: "Entity type",
     entityId: "Entity ID",
@@ -589,7 +599,8 @@ export const opsEn: Leaves<typeof opsSr> = {
     allBuyers: "All buyers",
     allCategories: "All categories",
     linked: "Linked to",
-    uploadHint: "A contract, unit, or buyer gets its file on that page. General organization files stay here.",
+    uploadHint:
+      "A contract, unit, or buyer gets its file on that page. General organization files stay here.",
     share: "Share",
     shareTitle: "Share document",
     shareRecipient: "Team member",
@@ -600,9 +611,11 @@ export const opsEn: Leaves<typeof opsSr> = {
     shareEmptyTeam: "There is no active team member to send this link to.",
     shareNone: "Nobody has received a link for this document yet.",
     shareRevoke: "Withdraw",
-    shareRevokeConfirm: "Withdraw this link? The email that already arrived will stop opening the file.",
+    shareRevokeConfirm:
+      "Withdraw this link? The email that already arrived will stop opening the file.",
     shareFailed: "Sending failed.",
-    shareHint: "The person gets an email with a link. After 24 hours that link stops opening the file. A permanent link works until you withdraw it.",
+    shareHint:
+      "The person gets an email with a link. After 24 hours that link stops opening the file. A permanent link works until you withdraw it.",
     shareUntil: "Works until {{when}}",
     shareForever: "Permanent link",
     shareExpired: "Expired",

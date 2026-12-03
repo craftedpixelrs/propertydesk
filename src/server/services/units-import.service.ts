@@ -451,7 +451,9 @@ export async function commitRows(input: {
     const totalArea = new Decimal(data.totalArea);
     const priced = importedFinal ?? basePrice;
     const finalPrice =
-      priced && !totalArea.isZero() ? priced.div(totalArea).mul(totalArea).toDecimalPlaces(2) : priced;
+      priced && !totalArea.isZero()
+        ? priced.div(totalArea).mul(totalArea).toDecimalPlaces(2)
+        : priced;
     pending.push({
       organizationId: input.organizationId,
       projectId: input.projectId,

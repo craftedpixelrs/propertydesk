@@ -93,12 +93,7 @@ export function BuyerPreviewButton({
       >
         {name}
       </button>
-      <BuyerPreviewDrawer
-        buyerId={buyer.id}
-        name={name}
-        open={open}
-        onOpenChange={setOpen}
-      />
+      <BuyerPreviewDrawer buyerId={buyer.id} name={name} open={open} onOpenChange={setOpen} />
     </>
   );
 }
@@ -192,7 +187,10 @@ function BuyerPreviewDrawer({
                   label={t("crm.buyers.city")}
                   value={[buyer.city, buyer.addressLine1].filter(Boolean).join(", ") || "-"}
                 />
-                <Row label={t("crm.buyers.created")} value={formatDate(buyer.createdAt, APP_TIMEZONE, locale)} />
+                <Row
+                  label={t("crm.buyers.created")}
+                  value={formatDate(buyer.createdAt, APP_TIMEZONE, locale)}
+                />
                 <Row
                   label={t("crm.buyers.kyc")}
                   value={kycComplete ? t("crm.buyers.kycComplete") : t("crm.buyers.kycIncomplete")}
@@ -228,9 +226,11 @@ function BuyerPreviewDrawer({
                           {sale.project?.name ? ` · ${sale.project.name}` : ""}
                         </Link>
                         <p className="text-xs text-[var(--color-foreground-muted)]">
-                          {t("crm.buyers.lockedPrice")}: {previewMoney(sale.listPrice, sale.currency)}
+                          {t("crm.buyers.lockedPrice")}:{" "}
+                          {previewMoney(sale.listPrice, sale.currency)}
                           {" · "}
-                          {t("crm.buyers.agreedPrice")}: {previewMoney(sale.finalPrice, sale.currency)}
+                          {t("crm.buyers.agreedPrice")}:{" "}
+                          {previewMoney(sale.finalPrice, sale.currency)}
                         </p>
                       </li>
                     ))}
@@ -249,7 +249,10 @@ function BuyerPreviewDrawer({
                 ) : (
                   <ul className="divide-y divide-[var(--color-border)] text-sm">
                     {buyer.reservations.map((reservation) => (
-                      <li key={reservation.id} className="flex items-center justify-between gap-3 py-2">
+                      <li
+                        key={reservation.id}
+                        className="flex items-center justify-between gap-3 py-2"
+                      >
                         <Link
                           href={`/rezervacije/${reservation.id}`}
                           className="text-[var(--color-brand-700)] hover:underline"
@@ -283,7 +286,9 @@ function BuyerPreviewDrawer({
                           {activity.actor ? ` · ${activity.actor.name}` : ""}
                         </div>
                         {activity.description ? (
-                          <p className="text-[var(--color-foreground-muted)]">{activity.description}</p>
+                          <p className="text-[var(--color-foreground-muted)]">
+                            {activity.description}
+                          </p>
                         ) : null}
                         <p className="text-xs text-[var(--color-foreground-muted)]">
                           {formatDate(activity.occurredAt, APP_TIMEZONE, locale)}

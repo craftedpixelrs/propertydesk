@@ -335,9 +335,7 @@ export async function notifyBuyerAboutPayment(input: {
     const sale = payment.sale;
     const reversed = payment.reversedAt != null;
     const paid = sumMoney(
-      sale.payments
-        .filter((row) => row.currency === sale.currency)
-        .map((row) => row.amount),
+      sale.payments.filter((row) => row.currency === sale.currency).map((row) => row.amount),
     );
     const remaining = toDecimal(sale.finalPrice).minus(paid);
     const link = await prisma.shareLink.findFirst({

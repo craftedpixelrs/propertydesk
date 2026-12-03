@@ -8,7 +8,9 @@ import { AgencyReserveButton } from "@/features/agency-portal/agency-reserve-but
 import { OpenInDocuments } from "@/features/documents/open-in-documents";
 import { formatMoney } from "@/lib/formatters/money";
 import type { SupportedCurrency } from "@/lib/constants/app";
+import { UnitRoomsList } from "@/features/units/unit-rooms-list";
 import { createT, unitStatusLabel, unitTypeLabel } from "@/lib/i18n";
+import { unitKeepsRooms } from "@/lib/units/rooms";
 
 export const dynamic = "force-dynamic";
 
@@ -110,6 +112,17 @@ export default async function OfferUnitDetailPage({ params }: PageProps) {
                 </figcaption>
               </figure>
             ))}
+          </CardContent>
+        </Card>
+      ) : null}
+
+      {unitKeepsRooms(unit.type) && unit.rooms.length > 0 ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("inventory.units.roomsTitle")}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <UnitRoomsList rooms={unit.rooms} totalArea={unit.totalArea} t={t} />
           </CardContent>
         </Card>
       ) : null}

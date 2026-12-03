@@ -39,9 +39,7 @@ export async function getViberSettings(organizationId: string): Promise<ViberSet
 }
 
 /** Token for a live send. Null when the owner has Viber turned off. */
-export async function loadViberSender(
-  organizationId: string,
-): Promise<{ token: string } | null> {
+export async function loadViberSender(organizationId: string): Promise<{ token: string } | null> {
   const row = await prisma.organizationViber.findUnique({
     where: { organizationId },
     select: { enabled: true, authTokenEncrypted: true },
@@ -169,9 +167,7 @@ export async function applyViberDelivery(input: {
     where: { id: notice.id },
     data: {
       deliveryStatus: delivery,
-      ...(failed
-        ? { status: "FAILED", error: `Isporuka: ${delivery}`.slice(0, 300) }
-        : {}),
+      ...(failed ? { status: "FAILED", error: `Isporuka: ${delivery}`.slice(0, 300) } : {}),
     },
   });
   return "updated";

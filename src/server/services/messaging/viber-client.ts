@@ -62,7 +62,9 @@ export async function sendViberBusinessText(input: {
     return { providerMessageId: requestId };
   }
   const detail = stringField(body, "message") ?? stringField(body, "status");
-  throw new Error(detail ? `Viber nije prihvatio poruku (${clip(detail)}).` : "Viber nije prihvatio poruku.");
+  throw new Error(
+    detail ? `Viber nije prihvatio poruku (${clip(detail)}).` : "Viber nije prihvatio poruku.",
+  );
 }
 
 async function readJson(response: Response): Promise<unknown> {

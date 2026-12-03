@@ -3,6 +3,7 @@ import { z } from "zod";
 import { apiHandler } from "@/lib/api/handler";
 import { paginate } from "@/lib/api/query";
 import { requirePermission } from "@/server/permissions/require";
+import { roomListSchema } from "@/lib/units/rooms";
 import { createUnit, listUnits } from "@/server/services/units.service";
 
 const UNIT_TYPES = [
@@ -54,6 +55,7 @@ const createSchema = z.object({
   publicDescription: z.string().max(2000).optional(),
   internalNotes: z.string().max(2000).optional(),
   isVisibleToAgencies: z.boolean().optional(),
+  rooms: roomListSchema.optional(),
 });
 
 function parseCsvList<T extends string>(

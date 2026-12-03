@@ -270,94 +270,94 @@ export function NewBuyerForm({
         </div>
 
         <div className="space-y-3 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-muted)]/30 p-4 sm:col-span-2">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-semibold">{t("crm.form.identityTitle")}</h3>
-                <p className="text-xs text-[var(--color-foreground-muted)]">
-                  {t("crm.form.identityHint")}
-                </p>
-              </div>
-              <div className="space-y-1">
-                <label className="text-xs font-medium" htmlFor="entityType">
-                  {t("crm.form.entityType")}
-                </label>
-                <select
-                  id="entityType"
-                  value={values.entityType ?? "NATURAL"}
-                  onChange={(e) => setValue("entityType", e.target.value)}
-                  className="h-9 rounded-md border border-[var(--color-border)] bg-white px-2 text-sm"
-                >
-                  <option value="NATURAL">{t("crm.form.naturalPerson")}</option>
-                  <option value="LEGAL">{t("crm.form.legalPerson")}</option>
-                </select>
-              </div>
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-sm font-semibold">{t("crm.form.identityTitle")}</h3>
+              <p className="text-xs text-[var(--color-foreground-muted)]">
+                {t("crm.form.identityHint")}
+              </p>
             </div>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {values.entityType === "LEGAL" ? (
-                <>
-                  <Field
-                    label={t("crm.form.legalName")}
-                    name="legalName"
-                    value={values.legalName}
-                    onChange={setValue}
-                    errors={fieldErrors.legalName}
-                  />
-                  <Field
-                    label={t("crm.form.taxId")}
-                    name="taxId"
-                    value={values.taxId}
-                    onChange={setValue}
-                    errors={fieldErrors.taxId}
-                  />
-                </>
-              ) : (
-                <>
-                  <Field
-                    label={t("crm.form.jmbg")}
-                    name="jmbg"
-                    value={values.jmbg}
-                    onChange={setValue}
-                    errors={fieldErrors.jmbg}
-                  />
-                  <Field
-                    label={t("crm.form.identityNumber")}
-                    name="identityNumber"
-                    value={values.identityNumber}
-                    onChange={setValue}
-                    errors={fieldErrors.identityNumber}
-                  />
-                </>
-              )}
-              <Field
-                label={t("crm.form.address")}
-                name="addressLine1"
-                value={values.addressLine1}
-                onChange={setValue}
-                errors={fieldErrors.addressLine1}
-              />
-              <Field
-                label={t("crm.form.city")}
-                name="city"
-                value={values.city}
-                onChange={setValue}
-                errors={fieldErrors.city}
-              />
-              <Field
-                label={t("crm.form.postalCode")}
-                name="postalCode"
-                value={values.postalCode}
-                onChange={setValue}
-                errors={fieldErrors.postalCode}
-              />
-              <Field
-                label={t("crm.form.country")}
-                name="country"
-                value={values.country}
-                onChange={setValue}
-                errors={fieldErrors.country}
-              />
+            <div className="space-y-1">
+              <label className="text-xs font-medium" htmlFor="entityType">
+                {t("crm.form.entityType")}
+              </label>
+              <select
+                id="entityType"
+                value={values.entityType ?? "NATURAL"}
+                onChange={(e) => setValue("entityType", e.target.value)}
+                className="h-9 rounded-md border border-[var(--color-border)] bg-white px-2 text-sm"
+              >
+                <option value="NATURAL">{t("crm.form.naturalPerson")}</option>
+                <option value="LEGAL">{t("crm.form.legalPerson")}</option>
+              </select>
             </div>
           </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {values.entityType === "LEGAL" ? (
+              <>
+                <Field
+                  label={t("crm.form.legalName")}
+                  name="legalName"
+                  value={values.legalName}
+                  onChange={setValue}
+                  errors={fieldErrors.legalName}
+                />
+                <Field
+                  label={t("crm.form.taxId")}
+                  name="taxId"
+                  value={values.taxId}
+                  onChange={setValue}
+                  errors={fieldErrors.taxId}
+                />
+              </>
+            ) : (
+              <>
+                <Field
+                  label={t("crm.form.jmbg")}
+                  name="jmbg"
+                  value={values.jmbg}
+                  onChange={setValue}
+                  errors={fieldErrors.jmbg}
+                />
+                <Field
+                  label={t("crm.form.identityNumber")}
+                  name="identityNumber"
+                  value={values.identityNumber}
+                  onChange={setValue}
+                  errors={fieldErrors.identityNumber}
+                />
+              </>
+            )}
+            <Field
+              label={t("crm.form.address")}
+              name="addressLine1"
+              value={values.addressLine1}
+              onChange={setValue}
+              errors={fieldErrors.addressLine1}
+            />
+            <Field
+              label={t("crm.form.city")}
+              name="city"
+              value={values.city}
+              onChange={setValue}
+              errors={fieldErrors.city}
+            />
+            <Field
+              label={t("crm.form.postalCode")}
+              name="postalCode"
+              value={values.postalCode}
+              onChange={setValue}
+              errors={fieldErrors.postalCode}
+            />
+            <Field
+              label={t("crm.form.country")}
+              name="country"
+              value={values.country}
+              onChange={setValue}
+              errors={fieldErrors.country}
+            />
+          </div>
+        </div>
 
         {error ? (
           <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700 sm:col-span-2">

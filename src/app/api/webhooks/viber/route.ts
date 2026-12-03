@@ -33,8 +33,7 @@ export async function POST(req: NextRequest) {
   }
   const record = body && typeof body === "object" ? (body as Record<string, unknown>) : {};
   const requestId = typeof record.request_id === "string" ? record.request_id : null;
-  const messageStatus =
-    typeof record.message_status === "string" ? record.message_status : null;
+  const messageStatus = typeof record.message_status === "string" ? record.message_status : null;
   const token =
     req.nextUrl.searchParams.get("token") ?? req.headers.get("x-propertydesk-viber-token");
   try {

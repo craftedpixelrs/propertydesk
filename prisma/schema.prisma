@@ -236,6 +236,7 @@ model Organization {
 
   projects                      Project[]
   units                         Unit[]
+  unitRooms                     UnitRoom[]
   unitPriceHistory              UnitPriceHistory[]
   unitStatusHistory             UnitStatusHistory[]
   buyers                        Buyer[]
@@ -1302,6 +1303,7 @@ model Unit {
 
   priceHistory        UnitPriceHistory[]
   statusHistory       UnitStatusHistory[]
+  rooms               UnitRoom[]
   reservations        Reservation[]
   reservationRequests ReservationRequest[]
   sales               Sale[]
@@ -1318,6 +1320,25 @@ model Unit {
   @@index([projectId, type])
   @@index([organizationId, isVisibleToAgencies])
   @@map("unit")
+}
+
+/// One named room and its area. For apartments and houses the unit's
+/// total area is the sum of these rows.
+model UnitRoom {
+  id             String   @id @default(cuid())
+  organizationId String
+  unitId         String
+  name           String
+  area           Decimal  @db.Decimal(10, 2)
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  unit         Unit         @relation(fields: [unitId], references: [id], onDelete: Cascade)
+
+  @@index([unitId, sortOrder])
+  @@map("unit_room")
 }
 
 model UnitPriceHistory {

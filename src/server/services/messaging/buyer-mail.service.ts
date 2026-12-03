@@ -145,10 +145,7 @@ export async function sendBuyerNoticeOnce(input: {
   };
   const existing = await prisma.buyerNotice.findUnique({ where: unique });
   if (existing?.status === "SENT") return false;
-  if (
-    existing?.status === "SENDING" &&
-    Date.now() - existing.sentAt.getTime() < STALE_SEND_MS
-  ) {
+  if (existing?.status === "SENDING" && Date.now() - existing.sentAt.getTime() < STALE_SEND_MS) {
     return false;
   }
 

@@ -243,6 +243,7 @@ export async function cloneProjectStructure(
               organizationId: input.organizationId,
               buildingId: b.id,
             },
+            include: { rooms: { orderBy: { sortOrder: "asc" } } },
           });
           for (const u of sourceUnits) {
             const targetEntranceId =
@@ -251,7 +252,7 @@ export async function cloneProjectStructure(
                 : null;
             const targetFloorId =
               u.floorId && floorIdMap.has(u.floorId) ? floorIdMap.get(u.floorId)! : null;
-            await tx.unit.create({
+            const createdUnit = await tx.unit.create({
               data: {
                 organizationId: input.organizationId,
                 projectId: newProject.id,
@@ -280,6 +281,17 @@ export async function cloneProjectStructure(
                 internalNotes: null,
               },
             });
+            if (u.rooms.length > 0) {
+              await tx.unitRoom.createMany({
+                data: u.rooms.map((room) => ({
+                  organizationId: input.organizationId,
+                  unitId: createdUnit.id,
+                  name: room.name,
+                  area: room.area,
+                  sortOrder: room.sortOrder,
+                })),
+              });
+            }
             unitsCreated += 1;
           }
         }
@@ -296,9 +308,10 @@ export async function cloneProjectStructure(
           organizationId: input.organizationId,
           buildingId: null,
         },
+        include: { rooms: { orderBy: { sortOrder: "asc" } } },
       });
       for (const u of orphanUnits) {
-        await tx.unit.create({
+        const createdUnit = await tx.unit.create({
           data: {
             organizationId: input.organizationId,
             projectId: newProject.id,
@@ -327,6 +340,17 @@ export async function cloneProjectStructure(
             internalNotes: null,
           },
         });
+        if (u.rooms.length > 0) {
+          await tx.unitRoom.createMany({
+            data: u.rooms.map((room) => ({
+              organizationId: input.organizationId,
+              unitId: createdUnit.id,
+              name: room.name,
+              area: room.area,
+              sortOrder: room.sortOrder,
+            })),
+          });
+        }
         unitsCreated += 1;
       }
     }

@@ -9,6 +9,8 @@ import { FormActions } from "@/components/forms/form-actions";
 import { useT } from "@/components/app/i18n-provider";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 import { unitTypeLabel } from "@/lib/i18n";
+import { cleanRooms, sumRooms, unitKeepsRooms } from "@/lib/units/rooms";
+import { UnitRoomsEditor, type RoomDraft } from "@/features/units/unit-rooms-editor";
 
 interface FloorOpt {
   id: string;
@@ -43,6 +45,7 @@ interface UnitFormProps {
   mode?: "create" | "edit";
   unitId?: string;
   initialValues?: Record<string, string>;
+  initialRooms?: RoomDraft[];
   expectedVersion?: number;
   variant?: "page" | "embedded";
   onCancel?: () => void;
@@ -54,6 +57,7 @@ export function NewUnitForm({
   mode = "create",
   unitId,
   initialValues,
+  initialRooms,
   expectedVersion,
   variant = "page",
   onCancel,
@@ -68,6 +72,16 @@ export function NewUnitForm({
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [priceChangeReason, setPriceChangeReason] = useState<string>("");
+  const [rooms, setRooms] = useState<RoomDraft[]>(initialRooms ?? []);
+  const roomsApply = unitKeepsRooms(values.type ?? "");
+  const roomTotal = roomsApply
+    ? sumRooms(
+        rooms.map((room) => ({
+          name: room.name,
+          area: Number(room.area.replace(",", ".")),
+        })),
+      )
+    : null;
 
   const selectedBuilding = structure.find((b) => b.id === values.buildingId);
   const selectedEntrance = selectedBuilding?.entrances.find((e) => e.id === values.entranceId);
@@ -102,6 +116,15 @@ export function NewUnitForm({
       }
       return next;
     });
+  }
+
+  function changeRooms(next: RoomDraft[]) {
+    setRooms(next);
+    if (!unitKeepsRooms(values.type ?? "")) return;
+    const sum = sumRooms(
+      next.map((room) => ({ name: room.name, area: Number(room.area.replace(",", ".")) })),
+    );
+    if (sum != null) setValue("totalArea", sum);
   }
 
   useEffect(() => {
@@ -176,6 +199,26 @@ export function NewUnitForm({
         "bathrooms",
       ];
 
+      const roomRows = rooms.map((room) => ({
+        name: room.name,
+        area: Number(room.area.replace(",", ".")),
+      }));
+      const incompleteRoom =
+        roomsApply &&
+        rooms.some((room) => {
+          const name = room.name.trim();
+          const raw = room.area.trim();
+          if (!name && !raw) return false;
+          const area = Number(raw.replace(",", "."));
+          return !name || !Number.isFinite(area) || area <= 0;
+        });
+      if (incompleteRoom) {
+        setError(t("inventory.units.roomInvalid"));
+        setLoading(false);
+        return;
+      }
+      const roomPayload = roomsApply ? cleanRooms(roomRows) : [];
+
       if (isEdit && unitId) {
         // PATCH: send only fields we actually manage in the form.
         const payload: Record<string, unknown> = {};
@@ -189,6 +232,7 @@ export function NewUnitForm({
           if (raw === undefined) continue;
           payload[key] = raw === "" ? null : Number(raw.replace(",", "."));
         }
+        payload.rooms = roomPayload;
         payload.structure = values.structure || null;
         payload.orientation = values.orientation || null;
         payload.publicDescription = values.publicDescription || null;
@@ -224,6 +268,7 @@ export function NewUnitForm({
         if (values.orientation) payload.orientation = values.orientation;
         if (values.publicDescription) payload.publicDescription = values.publicDescription;
         if (values.internalNotes) payload.internalNotes = values.internalNotes;
+        if (roomPayload.length > 0) payload.rooms = roomPayload;
 
         const unit = await apiClient.post<{ id: string }>("/units", payload);
         router.push(`/jedinice/${unit.id}`);
@@ -321,14 +366,18 @@ export function NewUnitForm({
         onChange={(v) => setValue("structure", v)}
       />
 
+      {roomsApply ? <UnitRoomsEditor rooms={rooms} onChange={changeRooms} /> : null}
+
       <Field
         name="totalArea"
         label={t("units.fields.totalArea")}
         type="number"
         required
-        value={values.totalArea ?? ""}
+        value={roomTotal ?? values.totalArea ?? ""}
         onChange={(v) => setValue("totalArea", v)}
         errors={fieldErrors.totalArea}
+        disabled={roomTotal != null}
+        hint={roomTotal != null ? t("inventory.units.areaFromRooms") : undefined}
       />
       <Field
         name="internalArea"
