@@ -9,7 +9,7 @@ const bodySchema = z.object({ templateId: z.string().min(1) });
 
 /**
  * Resolve a template against this specific sale and return the draft
- * rows a PaymentPlanForm can load. Does NOT persist a plan — the
+ * rows a PaymentPlanForm can load. Does NOT persist a plan - the
  * client still submits `POST /sales/[id]/payment-plan` with the
  * MANUAL body once the operator is happy with the amounts and dates.
  */

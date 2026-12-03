@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * Faza 8.1 (A1). Admin CRUD for reusable sale-contract templates
- * (predugovor + ugovor). Gated by `sale.manage` — the same right
+ * (predugovor + ugovor). Gated by `sale.manage` - the same right
  * that governs contract generation on `/prodaje/[id]`.
  */
 export default async function SaleContractTemplatesPage() {

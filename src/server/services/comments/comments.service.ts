@@ -10,11 +10,11 @@ import { notifyMany } from "@/server/services/notifications.service";
  * Comments service.
  *
  * Comments are attached to a domain entity via `(entityType, entityId)`
- * — currently `"Buyer"` and `"Sale"`. The service is intentionally
+ * - currently `"Buyer"` and `"Sale"`. The service is intentionally
  * polymorphic so it can accept other entities later without a migration.
  *
  * Mention wire format: authors compose free-form text that embeds
- * mentions as `@[Display Name](userId)` — the same shape used by many
+ * mentions as `@[Display Name](userId)` - the same shape used by many
  * markdown-based commenting UIs. The server:
  *   1. Regex-extracts every user id from the body.
  *   2. Verifies each id is an actual member of the caller's org.
@@ -22,7 +22,7 @@ import { notifyMany } from "@/server/services/notifications.service";
  *   3. Stores the resulting set on `mentionedUserIds` and fans a
  *      `BUYER` / `SALE` notification out to those users.
  *
- * Server-side verification is the security boundary — never trust a
+ * Server-side verification is the security boundary - never trust a
  * client-supplied `mentionedUserIds` array.
  */
 

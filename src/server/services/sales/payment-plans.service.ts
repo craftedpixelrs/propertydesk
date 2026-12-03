@@ -8,7 +8,7 @@ import { recordAudit } from "@/server/audit/audit";
 import { toDecimal, sumMoney } from "@/lib/formatters/money";
 
 /**
- * PaymentPlanService — build and manage installment plans attached to a sale.
+ * PaymentPlanService - build and manage installment plans attached to a sale.
  *
  * Supported plan templates:
  *   - MANUAL: caller supplies every installment with explicit amounts.
@@ -21,7 +21,7 @@ import { toDecimal, sumMoney } from "@/lib/formatters/money";
  * All templates enforce: `sum(installments.amount) == sale.finalPrice`
  * (using Decimal tolerance = 0.01 currency units).
  *
- * A sale can only have ONE PaymentPlan (`saleId` is unique) — recreating
+ * A sale can only have ONE PaymentPlan (`saleId` is unique) - recreating
  * requires the previous plan to be canceled first via `cancelPlan`.
  */
 

@@ -18,7 +18,7 @@ import {
 } from "@/server/services/reports/exporters";
 
 /**
- * Faza 11 — manager report exports.
+ * Faza 11 - manager report exports.
  *
  * Query parameters:
  *   - report: manager-financial | manager-debtors | manager-expenses

@@ -513,14 +513,23 @@
             </div>
             <p>
               Audit akcije: <code>document.uploaded</code>, <code>document.deleted</code>,
-              <code>document.storage_purged</code>.
+              <code>document.storage_purged</code>, <code>document.shared</code>,
+              <code>document.share_revoked</code>.
             </p>
           </section>
 
           <section id="gde-gledati">
             <h2>Gde gledati bez SQL-a <a class="anchor" href="#gde-gledati">#</a></h2>
             <ul>
-              <li><strong>Živi fajlovi + ko je postavio:</strong> <code>/dokumenti</code></li>
+              <li>
+                <strong>Živi fajlovi + ko je postavio:</strong> <code>/dokumenti</code>. Naziv,
+                projekat, jedinica, kupac i kategorija su filteri te stranice. Prečica sa druge
+                strane je <code>/dokumenti?dokument={id}</code>.
+              </li>
+              <li>
+                <strong>Link poslat kolegi:</strong> dugme Podeli na <code>/dokumenti</code>, ili
+                tabela <code>document_share</code> (token se ne ispisuje u UI).
+              </li>
               <li>
                 <strong>Ko je uploadovao / obrisao:</strong>
                 <code>/administracija/revizija</code> (super-admin). Filter
@@ -1131,6 +1140,24 @@ WHERE d."entityType" = 'Unit'          <span class="c">-- ili Project, Sale, Buy
   AND d."entityId" = 'ENTITY_ID_OVDE'
 ORDER BY d."sortOrder", d."createdAt" DESC;</code></pre>
             </div>
+            <h3>Linkovi poslati kolegi</h3>
+            <p>
+              Biblioteka za projekat ili jedinicu vuče i prodaje i rezervacije, ne samo
+              <code>entityType = 'Unit'</code>. Mejl je red u <code>document_share</code>. Token se
+              ne ispisuje.
+            </p>
+            <div class="query">
+              <pre><code>SELECT s."recipientEmail", s."expiresAt", s."revokedAt", s."lastOpenedAt",
+       d."originalFileName"
+FROM document_share s
+JOIN document d ON d.id = s."documentId"
+WHERE s."organizationId" = 'ORG_ID_OVDE'
+ORDER BY s."createdAt" DESC;</code></pre>
+            </div>
+            <p>
+              <code>expiresAt</code> i <code>revokedAt</code> prazni znače trajni link koji još
+              otvara fajl. Istek ili <code>revokedAt</code> više ne otvara ništa.
+            </p>
           </section>
 
           <section id="q-ime">

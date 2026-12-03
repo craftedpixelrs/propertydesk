@@ -21,13 +21,13 @@ export interface TrendSeries {
 }
 
 export interface TrendLineProps {
-  /** X axis labels (e.g. "avg", "sep", …) — one entry per bucket. */
+  /** X axis labels (e.g. "avg", "sep", …) - one entry per bucket. */
   buckets: Array<{ key: string; label: string } & Record<string, number | string>>;
   /** Series definitions; each key must exist on every bucket. */
   series: TrendSeries[];
   /**
    * Client-side callback for Y-axis tick formatting. Only usable from
-   * other Client Components — Server Components cannot serialize
+   * other Client Components - Server Components cannot serialize
    * functions across the RSC boundary. Prefer `yTickFormat` in that case.
    */
   yTickFormatter?: (value: number) => string;

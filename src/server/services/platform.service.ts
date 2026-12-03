@@ -90,7 +90,7 @@ async function ensurePartnerPlan() {
 }
 
 /**
- * Faza 11 — validacija da plan odgovara tipu organizacije. `audience = null`
+ * Faza 11 - validacija da plan odgovara tipu organizacije. `audience = null`
  * znači legacy plan (važi za sve), ostali planovi važe samo za svoju publiku.
  * Pozivaju: `createOrganizationByPlatformAdmin`, `updateOrganizationByPlatformAdmin`,
  * `changeSubscriptionPlan`, `provisionMarketingLead`.
@@ -266,12 +266,12 @@ export async function deleteSaaSPlan(id: string, actorUserId: string) {
 
   if (plan._count.subscriptions > 0) {
     throw DomainErrors.invalidState(
-      `Ne mogu obrisati plan „${plan.name}" — postoji ${plan._count.subscriptions} pretplata koje ga koriste. Umesto brisanja, arhivirajte plan.`,
+      `Ne mogu obrisati plan „${plan.name}" - postoji ${plan._count.subscriptions} pretplata koje ga koriste. Umesto brisanja, arhivirajte plan.`,
     );
   }
   if (plan._count.invoices > 0) {
     throw DomainErrors.invalidState(
-      `Ne mogu obrisati plan „${plan.name}" — postoji ${plan._count.invoices} istorijskih faktura koje ga referenciraju. Umesto brisanja, arhivirajte plan.`,
+      `Ne mogu obrisati plan „${plan.name}" - postoji ${plan._count.invoices} istorijskih faktura koje ga referenciraju. Umesto brisanja, arhivirajte plan.`,
     );
   }
 
@@ -432,7 +432,7 @@ export async function createOrganizationByPlatformAdmin(
   if (!plan || !plan.active) {
     throw DomainErrors.notFound("Plan");
   }
-  // Faza 11 — plan.audience mora da se poklopi sa tipom organizacije.
+  // Faza 11 - plan.audience mora da se poklopi sa tipom organizacije.
   // AGENCY se dodatno zaključava na "partner" planu kroz
   // `applyAgencyOrgDefaults`, pa se audience validacija ovde dovoljno
   // pokriva.
@@ -616,7 +616,7 @@ export async function updateOrganizationByPlatformAdmin(
   if (!plan.active && plan.id !== currentPlanId) {
     throw DomainErrors.notFound("Plan");
   }
-  // Faza 11 — plan.audience se mora slagati sa tipom organizacije (u update
+  // Faza 11 - plan.audience se mora slagati sa tipom organizacije (u update
   // flow-u koristimo `effectiveType`, koji je fiksiran na AGENCY ako je org
   // već agencija).
   assertPlanAudienceMatches(plan, effectiveType);
@@ -872,7 +872,7 @@ export async function assignOrganizationOwner(
 }
 
 // -----------------------------------------------------------------------------
-// Users (platform view) — used by the SUPER_ADMIN impersonation launcher
+// Users (platform view) - used by the SUPER_ADMIN impersonation launcher
 // -----------------------------------------------------------------------------
 
 export interface PlatformUserPropertyDeskTeam {
@@ -1077,7 +1077,7 @@ export interface UpdatePlatformUserInput {
 
 /**
  * SUPER_ADMIN mutation for a platform user account. Tenant application roles
- * (Sloj B) stay in the organization — this only touches the account itself
+ * (Sloj B) stay in the organization - this only touches the account itself
  * (Sloj A) and optional Property Desk team membership (Sloj C).
  */
 export async function updatePlatformUser(
@@ -1529,7 +1529,7 @@ export async function createPlatformUser(
 /**
  * Called by the impersonation launcher endpoint before Better Auth mints a
  * scoped session. Writes a first-class audit trail so we can always answer
- * "who was acting as whom, and when?" — Better Auth's `session.impersonatedBy`
+ * "who was acting as whom, and when?" - Better Auth's `session.impersonatedBy`
  * only tells us about *live* sessions.
  */
 export async function recordImpersonationStart(input: {

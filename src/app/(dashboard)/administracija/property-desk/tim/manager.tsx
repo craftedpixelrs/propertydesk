@@ -107,7 +107,7 @@ export function PropertyDeskTeamManager({
         teamRole: newRole,
         leadScope: newScope,
       });
-      // Backend returns the raw member row without the user relation — pull
+      // Backend returns the raw member row without the user relation - pull
       // the user data from the picker list we already have.
       const pickedUser = addable.find((u) => u.id === newUserId);
       setMembers((prev) => [

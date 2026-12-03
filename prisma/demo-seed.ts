@@ -1,5 +1,5 @@
 /**
- * PropertyDesk — expanded DEMO seed.
+ * PropertyDesk - expanded DEMO seed.
  *
  * This complements the baseline `prisma/seed.ts` (plans + super admin +
  * two demo tenants + billing scaffolding). Where the baseline creates
@@ -22,7 +22,7 @@
  * has projects, it exits without touching anything. Delete the demo
  * projects (or run against a fresh database) to re-seed.
  *
- * We call `prisma.*.create` directly — the domain services are marked
+ * We call `prisma.*.create` directly - the domain services are marked
  * `import "server-only"` (they need Next.js request headers for audit
  * logging) so we can't safely import them from a plain Node script.
  * Where domain invariants matter (unit status ↔ reservation/sale
@@ -432,7 +432,7 @@ const BUYERS: BuyerSeed[] = [
     budgetMax: 180000,
     status: "RESERVATION",
     source: "Preporuka klijenta",
-    notes: "Prva kupovina — treba objasniti tok plaćanja.",
+    notes: "Prva kupovina - treba objasniti tok plaćanja.",
     assignee: "manager",
     desiredTypes: ["APARTMENT"],
     desiredRoomCounts: ["2.0"],
@@ -665,7 +665,7 @@ async function seedProjectsAndUnits(
   const projects = buildProjects();
 
   for (const spec of projects) {
-    console.log(`  · Project: ${spec.code} — ${spec.name}`);
+    console.log(`  · Project: ${spec.code} - ${spec.name}`);
     const project = await prisma.project.create({
       data: {
         id: createId(),
@@ -817,7 +817,7 @@ async function seedAgencyAccess(orgIds: OrgIds): Promise<void> {
       rate: new Prisma.Decimal("3.000"),
       currency: "EUR",
       validFrom: daysAgo(180),
-      internalNote: "Standardni ugovor sa Top Nekretninama — 3% od finalne prodajne cene.",
+      internalNote: "Standardni ugovor sa Top Nekretninama - 3% od finalne prodajne cene.",
       agencyVisibleNote:
         "Provizija se obračunava po zatvaranju predugovora, isplata u roku od 15 dana.",
     },
@@ -884,7 +884,7 @@ async function seedActivitiesAndTasks(
     {
       buyer: "Nikola Jovanović",
       type: "CALL",
-      description: "Prvi razgovor — zainteresovan za NBG projekat, budžet do 130k.",
+      description: "Prvi razgovor - zainteresovan za NBG projekat, budžet do 130k.",
       actorId: managerId,
       ago: 45,
     },
@@ -919,7 +919,7 @@ async function seedActivitiesAndTasks(
     {
       buyer: "Aleksandar Nikolić",
       type: "CALL",
-      description: "Follow-up poziv — potvrdio da razmišlja o A1-02A.",
+      description: "Follow-up poziv - potvrdio da razmišlja o A1-02A.",
       actorId: agentId,
       ago: 8,
     },
@@ -975,7 +975,7 @@ async function seedActivitiesAndTasks(
     });
   }
 
-  // Open tasks — spread across sales team
+  // Open tasks - spread across sales team
   const tasks: Array<{
     title: string;
     assignee: string;
@@ -1021,7 +1021,7 @@ async function seedActivitiesAndTasks(
       buyer: "Ana Đorđević",
     },
     {
-      title: "Proveriti status kredita — Vukašin Pavlović",
+      title: "Proveriti status kredita - Vukašin Pavlović",
       assignee: managerId,
       creator: managerId,
       dueInDays: 7,
@@ -1188,7 +1188,7 @@ const RESERVATIONS: ReservationPlan[] = [
     approvedDaysAgo: 5,
     expiresDaysAhead: 14,
     amount: 5000,
-    notes: "Penthaus Vračar Terraces — potpisan predugovor u pripremi.",
+    notes: "Penthaus Vračar Terraces - potpisan predugovor u pripremi.",
   },
   {
     buyer: "Milica Petrović",
@@ -1219,7 +1219,7 @@ const RESERVATIONS: ReservationPlan[] = [
     approvedDaysAgo: 14,
     expiresDaysAhead: -1,
     amount: 3000,
-    cancellationReason: "Klijent odustao — kupio drugi projekat.",
+    cancellationReason: "Klijent odustao - kupio drugi projekat.",
   },
 ];
 
@@ -1254,7 +1254,7 @@ const SALES: SalePlan[] = [
           },
         },
         {
-          name: "Prva rata — 30%",
+          name: "Prva rata - 30%",
           percentage: 30,
           dueInDays: -30,
           paid: {
@@ -1265,7 +1265,7 @@ const SALES: SalePlan[] = [
           },
         },
         {
-          name: "Druga rata — 40%",
+          name: "Druga rata - 40%",
           percentage: 40,
           dueInDays: -10,
           paid: {
@@ -1276,7 +1276,7 @@ const SALES: SalePlan[] = [
           },
         },
         {
-          name: "Ostatak — pri primopredaji",
+          name: "Ostatak - pri primopredaji",
           percentage: 27,
           dueInDays: -2,
           paid: {
@@ -1329,7 +1329,7 @@ const SALES: SalePlan[] = [
           },
         },
         {
-          name: "Rata 1 od 4 — pri gradnji",
+          name: "Rata 1 od 4 - pri gradnji",
           percentage: 17,
           dueInDays: -50,
           paid: {
@@ -1356,7 +1356,7 @@ const SALES: SalePlan[] = [
           dueInDays: 15,
         },
         {
-          name: "Rata 4 — pri primopredaji",
+          name: "Rata 4 - pri primopredaji",
           percentage: 19,
           dueInDays: 300,
         },
@@ -1537,7 +1537,7 @@ async function seedReservations(
         },
       });
 
-      // Status history — mirror lifecycle in append-only history.
+      // Status history - mirror lifecycle in append-only history.
       if (targetStatus !== initialStatus) {
         await tx.reservationStatusHistory.create({
           data: {
@@ -1556,7 +1556,7 @@ async function seedReservations(
         });
       }
 
-      // Unit status update — only active APPROVED reservations claim the
+      // Unit status update - only active APPROVED reservations claim the
       // unit. REJECTED/EXPIRED/CANCELED leave it AVAILABLE.
       if (r.status === "APPROVED") {
         await setUnitStatus(tx, {
@@ -1684,7 +1684,7 @@ async function seedSales(
         },
       });
 
-      // Sale status history — walk from DRAFT to target.
+      // Sale status history - walk from DRAFT to target.
       const path: Array<{ prev: string; next: string; ago: number }> = [];
       if (s.preContractDaysAgo !== undefined) {
         path.push({
@@ -1872,7 +1872,7 @@ async function seedNotifications(orgIds: OrgIds, users: Users): Promise<void> {
       userId: users.owner,
       category: "SALE",
       title: "Nova prodaja zaključena",
-      message: "Nikola Jovanović — jedinica A1-04A. Ukupan iznos: 114.171,00 EUR.",
+      message: "Nikola Jovanović - jedinica A1-04A. Ukupan iznos: 114.171,00 EUR.",
       ago: 30,
       read: true,
     },
@@ -1880,14 +1880,14 @@ async function seedNotifications(orgIds: OrgIds, users: Users): Promise<void> {
       userId: users.owner,
       category: "RESERVATION",
       title: "Rezervacija ističe za 4 dana",
-      message: "Jelena Marković — jedinica A1-02A. Preporučuje se follow-up.",
+      message: "Jelena Marković - jedinica A1-02A. Preporučuje se follow-up.",
       ago: 0,
     },
     {
       userId: users.owner,
       category: "PAYMENT",
       title: "Uplata primljena",
-      message: "Milica Petrović — 51.840,00 EUR za jedinicu B1-03B (predugovor).",
+      message: "Milica Petrović - 51.840,00 EUR za jedinicu B1-03B (predugovor).",
       ago: 9,
       read: true,
     },
@@ -1902,7 +1902,7 @@ async function seedNotifications(orgIds: OrgIds, users: Users): Promise<void> {
       userId: users.owner,
       category: "COMMISSION",
       title: "Provizija odobrena",
-      message: "Provizija 3% za prodaju Vukašin Pavlović — 3.428,10 EUR.",
+      message: "Provizija 3% za prodaju Vukašin Pavlović - 3.428,10 EUR.",
       ago: 43,
       read: true,
     },
@@ -1917,7 +1917,7 @@ async function seedNotifications(orgIds: OrgIds, users: Users): Promise<void> {
       userId: users.manager,
       category: "BUYER",
       title: "Novi kupac na sajtu",
-      message: "Ana Đorđević — traži 1.5 stan, budžet do 90.000 EUR.",
+      message: "Ana Đorđević - traži 1.5 stan, budžet do 90.000 EUR.",
       ago: 6,
     },
   ];
@@ -2001,7 +2001,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  // Silence the makeRng warning — we keep it available for future
+  // Silence the makeRng warning - we keep it available for future
   // randomised extensions but demo currently uses fixed content.
   void makeRng(42);
 

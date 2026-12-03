@@ -609,41 +609,82 @@ Notifikacije se šalju istovremeno kao **email + in-app** (kanal se određuje po
 
 **Sidebar → Dokumenti** (`/dokumenti`) — centralizovani repozitorijum.
 
-### 10.1. Vezivanje dokumenata
+### 10.1. Gde fajl živi
 
-Svaki dokument može biti vezan za:
-- Projekat
-- Jedinicu
-- Kupca
-- Rezervaciju
-- Prodaju
-- Agenciju
+Fajl je uvek vezan za jedan zapis preko `entityType` + `entityId`:
 
-Filter dokumenata je po vezi (npr. "svi dokumenti za projekat X").
+- `Project`, `Unit`, `Buyer`
+- `Sale`, `Reservation`
+- kod upravnika: `ManagedBuilding`, `ManagedUnit`, `MaintenanceTicket`, `Assembly`
+- opšti fajl sa stranice `/dokumenti`: `General` / `general`
 
-### 10.2. Tipovi
+Kategorija je posebno polje (`PROJECT`, `UNIT`, `BUYER`, `RESERVATION`,
+`SALE`, `PAYMENT`, `AGENCY`, `COMMISSION`, `INVOICE`, `KYC`, `BUILDING`,
+`TICKET`, `ASSEMBLY`, `DUES`, `OTHER`). Nema tipova UGOVOR / PLAN / SLIKA.
 
-- **UGOVOR** — kupoprodajni, aneksi
-- **LIČNA_DOKUMENTA** — kopija LK, pasoša (GDPR — brišu se pri anonimizaciji kupca)
-- **PLAN** — nacrti, tlocrti
-- **SLIKA** — foto-galerije jedinica
-- **RAČUN** — fakture, uplatnice
-- **DRUGO**
+Ugovor se otprema na prodaji, fotografija na jedinici ili projektu, KYC
+na kupcu. Stranica `/dokumenti` ne traži ručni unos tog broja.
+
+### 10.2. Biblioteka `/dokumenti`
+
+`document.read` vidi listu. Bez filtera su poslednjih **50**. Naziv ili
+bilo koji filter traži kroz celu firmu, do **100** stavki.
+
+Parametri u adresi:
+
+| Parametar | Značenje |
+| --- | --- |
+| `q` | deo `originalFileName`, bez obzira na velika i mala slova |
+| `projekat` | id projekta |
+| `jedinica` | id jedinice |
+| `kupac` | id kupca |
+| `kategorija` | jedna vrednost iz liste iznad |
+| `dokument` | tačno jedan fajl, prečica sa druge stranice |
+
+Svi popunjeni uslovi važe zajedno, i fajl mora pripadati aktivnoj firmi
+(`deletedAt` prazan). Nepoznat `dokument` ostavlja praznu listu.
+
+Šta filter zaista vuče:
+
+- **Projekat** — fajlovi projekta, jedinica tog projekta, i prodaja ili
+  rezervacija tih jedinica. Lista jedinica se sužava.
+- **Jedinica** — fajlovi jedinice i njene prodaje ili rezervacije.
+  Izbor jedinice upisuje i njen projekat.
+- **Kupac** — fajlovi kupca i prodaje ili rezervacije na njegovo ime.
+  Pravno lice se bira po `legalName`.
+- **Jedinica + kupac** — samo fajl koji zadovoljava oba, najčešće
+  dokument te prodaje. Fotografija stana i KYC tada ispadaju.
+
+Kolona **Vezano za** otvara `/projekti`, `/jedinice`, `/kupci`,
+`/prodaje` ili `/rezervacije`.
+
+Link **U dokumentima** stoji na listi fajlova (kupac, obe liste na
+prodaji), na fotografijama jedinice i projekta, na dokumentima zgrade,
+skupštini, stanu, kvaru (fotografije i fajlovi) i na fotografiji u
+ponudi agencije. Nema ga na `/p/kupac`, u portalu stanara, niti na
+izvodu banke.
 
 ### 10.3. Upload
 
-- Drag & drop u zonu → sistem detektuje tip po ekstenziji
-- Podržani formati: PDF, DOCX, PNG, JPG, XLSX
-- Maksimum 20 MB po fajlu (podesivo)
+- Na `/dokumenti`, uz `document.manage`: kategorija, vidljivost, fajl.
+  Veza ostaje `General` / `general`.
+- Na kartonu, prodaji, jedinici i zgradi: isti `POST /documents`, ali
+  sa `entityType` i `entityId` te stranice.
+- Formati prolaze kroz MIME allowlist (PDF, slike, Word, Excel, CSV,
+  običan tekst). Maksimum 20 MB.
+- KYC sa kartona kupca ide kao kategorija `KYC` i vidljivost `INTERNAL`.
 
 ### 10.4. Sigurnost
 
-- Fajlovi se skladište u S3/local (podešeno preko `STORAGE_PROVIDER`)
-- Pristup preko **signed URL-a** (download ruta streamuje lokalno ili
-  302 na S3 URL koji ističe za ~5 minuta)
+- Fajlovi su u S3 ili lokalno (`STORAGE_PROVIDER`).
+- `GET /api/v1/documents/:id/download` traži `document.read`. Lokalno
+  strimuje fajl. Na S3 radi 302 na signed URL od oko **5 minuta**.
+- Investitor i upravnik preuzimaju fajl svoje firme. Agencija preuzima
+  samo `AGENCY_SHARED` ili `BUYER_SHARED`, i samo dok je konekcija
+  aktivna.
 - Brisanje u app-u je soft-delete: fajl ostaje u bucketu **45 dana**,
-  zatim ga cron `purge-deleted-documents` (04:00) obriše
-- RBAC gate: samo osobe sa `document.read` dozvolom nad tim entitetom vide fajl
+  zatim ga cron `purge-deleted-documents` (04:00) obriše.
+- Izuzetak je mejl kolegi iz 10.6: taj link ne traži prijavu.
 
 ### 10.5. Foto-galerije
 
@@ -654,6 +695,30 @@ Filter dokumenata je po vezi (npr. "svi dokumenti za projekat X").
   koristi se u javnoj ponudi i Open Graph pregledu link-a.
 - Manipulacije (upload, promena naslovne, brisanje) zahtevaju
   `document.manage`.
+
+### 10.6. Link članu tima
+
+Na `/dokumenti`, uz `document.manage`, **Podeli** šalje mejl aktivnom
+članu iste firme. Adresa se ne kuca. Deaktiviran ili banovan član nije
+u listi.
+
+- Podrazumevano link važi **tačno 24 sata** od slanja. Mejl pokazuje
+  rok u vremenskoj zoni `Europe/Belgrade`. Posle toga stranica kaže da
+  link više ne otvara fajl. Poruka u sandučetu ostaje.
+- **Trajni link** nema `expiresAt`. Važi dok ga neko sa
+  `document.manage` ne povuče u istom dijalogu. Povlačenje gasi i
+  link od 24 sata.
+- Mejl nosi `APP_URL/d/{token}`. Token ima 192 bita (`base64url`) i
+  ne vraća se u listi poslatih linkova.
+- `GET /d/{token}` nema sesiju. Dok je red aktivan, a fajl nije obrisan
+  ni očišćen sa skladišta, pregledač dobija signed URL od 5 minuta
+  (originalno ime fajla) ili, lokalno, sam fajl.
+- Ako mejl ne ode, red se briše. Ne ostaje link koji niko nije dobio.
+- Ovo nije `/p/[token]` ni `/p/kupac/[token]`.
+
+Tabela `document_share`. Migracija
+`20261203200000_document_share`. Audit: `document.shared`,
+`document.share_revoked`. Šablon: `documentShareEmail`.
 
 ---
 

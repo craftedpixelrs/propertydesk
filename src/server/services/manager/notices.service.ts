@@ -15,7 +15,7 @@ import { sendEmail } from "@/server/auth/email";
 import { appOrigin } from "@/server/http/app-origin";
 
 /**
- * Faza 11 — building notices for residents (PORTAL + EMAIL).
+ * Faza 11 - building notices for residents (PORTAL + EMAIL).
  *
  * Notices are durable records persisted on `BuildingNotice`. The resident
  * portal (Phase 7) reads them live from the DB; emails are delivered in a
@@ -23,10 +23,10 @@ import { appOrigin } from "@/server/http/app-origin";
  * stored on the notice row so operators get instant feedback in the UI.
  *
  * Audience targeting:
- *   - ALL          — every active unit in the building
- *   - BY_ENTRANCE  — audienceParams.entranceIds[]
- *   - BY_UNIT_TYPE — audienceParams.unitTypes[]
- *   - SPECIFIC_UNITS — audienceParams.unitIds[]
+ *   - ALL          - every active unit in the building
+ *   - BY_ENTRANCE  - audienceParams.entranceIds[]
+ *   - BY_UNIT_TYPE - audienceParams.unitTypes[]
+ *   - SPECIFIC_UNITS - audienceParams.unitIds[]
  *
  * Email goes to every current person on the targeted units (owner, tenant
  * or occupant) and to active resident-portal logins for those units.
@@ -117,7 +117,7 @@ export async function createBuildingNotice(input: CreateBuildingNoticeInput) {
 
   if (input.publishNow) {
     // Deliver emails asynchronously via a direct call. We don't block the
-    // request on SMTP latency for large audiences — fire-and-forget keeps
+    // request on SMTP latency for large audiences - fire-and-forget keeps
     // the UI responsive. Errors are logged inside `deliverNoticeEmails`.
     void deliverNoticeEmails(notice.id).catch(() => undefined);
   }
@@ -292,7 +292,7 @@ export async function deliverNoticeEmails(noticeId: string): Promise<number> {
         subject: `[${notice.building.name}] ${notice.title}`,
         text:
           `${notice.body}\n\n` +
-          `— ${notice.building.name}, ${notice.building.address}, ${notice.building.city}\n` +
+          `- ${notice.building.name}, ${notice.building.address}, ${notice.building.city}\n` +
           `Portal stanara: ${portalLine}`,
       });
       delivered += 1;

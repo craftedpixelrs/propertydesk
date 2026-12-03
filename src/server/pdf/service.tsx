@@ -31,7 +31,7 @@ import {
 } from "@/server/services/billing/invoices/service";
 
 /**
- * PDF service — the API routes call these functions with a raw entity id and
+ * PDF service - the API routes call these functions with a raw entity id and
  * receive a rendered `Buffer`. Data assembly + rendering are colocated here so
  * a caller cannot accidentally leak an out-of-scope Prisma include into the
  * template. Each function scopes strictly by `organizationId`.
@@ -379,7 +379,7 @@ export async function renderCommissionStatementPdf(input: {
       salePrice: toDecimal(c.sale.finalPrice).toString(),
       ruleDescription:
         c.calculationType === "PERCENTAGE"
-          ? `${c.rate ? new Decimal(c.rate.toString()).mul(100).toString() : "—"}%`
+          ? `${c.rate ? new Decimal(c.rate.toString()).mul(100).toString() : "-"}%`
           : `Fiksno ${toDecimal(c.fixedAmount ?? 0).toString()}`,
       calculatedAmount: toDecimal(c.calculatedAmount).toString(),
       adjustedAmount: c.adjustedAmount ? toDecimal(c.adjustedAmount).toString() : null,
@@ -469,7 +469,7 @@ export async function renderInvoicePdf(input: { invoiceId: string }): Promise<Bu
   });
   if (!invoice) throw DomainErrors.notFound("Faktura");
 
-  // Prefer the snapshot columns — that guarantees regenerated PDFs match the
+  // Prefer the snapshot columns - that guarantees regenerated PDFs match the
   // original issued document even if the CompanyBillingProfile has since
   // changed. Fall back to a fresh build for DRAFT invoices.
   let issuer: IssuerSnapshot = invoice.issuerSnapshot as unknown as IssuerSnapshot;
@@ -515,7 +515,7 @@ export async function renderInvoicePdf(input: { invoiceId: string }): Promise<Bu
       });
       ipsQrPngBase64 = qr.pngBuffer.toString("base64");
     } catch {
-      // Bad account format etc. — skip QR gracefully rather than fail the PDF.
+      // Bad account format etc. - skip QR gracefully rather than fail the PDF.
       ipsQrPngBase64 = null;
     }
   }

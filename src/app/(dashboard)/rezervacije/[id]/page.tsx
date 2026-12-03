@@ -43,7 +43,7 @@ export default async function RezervacijaDetaljPage({ params }: PageProps) {
           ← {t("nav.reservations")}
         </Link>
         <h1 className="mt-1 text-2xl font-semibold">
-          {t("deals.reservations.heading", { code: reservation.unit?.code ?? "—" })}
+          {t("deals.reservations.heading", { code: reservation.unit?.code ?? "-" })}
         </h1>
         <p className="text-sm text-[var(--color-foreground-muted)]">
           {enumLabel("reservation", reservation.status, t)} · {reservation.project?.name ?? ""}
@@ -68,12 +68,12 @@ export default async function RezervacijaDetaljPage({ params }: PageProps) {
                       {reservation.buyer.firstName} {reservation.buyer.lastName}
                     </Link>
                   ) : (
-                    "—"
+                    "-"
                   )
                 }
               />
-              <Row label={t("deals.createdBy")} value={reservation.createdByUser?.name ?? "—"} />
-              <Row label={t("deals.assignedTo")} value={reservation.assignedUser?.name ?? "—"} />
+              <Row label={t("deals.createdBy")} value={reservation.createdByUser?.name ?? "-"} />
+              <Row label={t("deals.assignedTo")} value={reservation.assignedUser?.name ?? "-"} />
               <Row
                 label={t("deals.source")}
                 value={

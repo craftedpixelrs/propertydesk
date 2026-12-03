@@ -24,7 +24,7 @@ import type { IpsQrProvider, IpsQrRequest, IpsQrResult } from "./provider";
  *   - `S:`    payment description (up to 35 chars)
  *   - `RO:`   reference number (with model prefix, e.g. `97 1234567890`)
  *
- * We intentionally keep the payload deterministic and short — the QR code
+ * We intentionally keep the payload deterministic and short - the QR code
  * scales to Model 6 (ecc M) with typical inputs and remains scannable when
  * printed at 3 cm.
  */

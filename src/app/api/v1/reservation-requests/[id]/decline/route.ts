@@ -10,7 +10,7 @@ const bodySchema = z.object({
 });
 
 /**
- * POST /api/v1/reservation-requests/[id]/decline — Faza 8.1 (A2).
+ * POST /api/v1/reservation-requests/[id]/decline - Faza 8.1 (A2).
  * Investor rejects the reservation request. Frees the unit's soft
  * hold if no other pending requests remain.
  */

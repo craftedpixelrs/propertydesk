@@ -11,7 +11,7 @@ import { resolveBillingSettings } from "../settings/resolved.service";
  *
  * PAYMENT_DUE → PAST_DUE → RESTRICTED → SUSPENDED
  *
- * Transitions are strictly monotonic — a subscription never regresses
+ * Transitions are strictly monotonic - a subscription never regresses
  * automatically. Manual reactivation is the only way to move backwards
  * (see `subscriptions.service.reactivateSubscription`).
  *
@@ -95,7 +95,7 @@ export async function processOverdueSubscriptions(
         orderBy: { dueDate: "asc" },
       });
       if (!oldest || !oldest.dueDate) {
-        // Nothing to transition — the tenant has no overdue invoice at all.
+        // Nothing to transition - the tenant has no overdue invoice at all.
         summary.skipped++;
         continue;
       }

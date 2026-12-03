@@ -15,7 +15,7 @@ export interface ResponsiveDataViewProps<T> {
 
 /**
  * Picks between a desktop data table and a mobile card list based on the
- * `md` Tailwind breakpoint. This is a pure CSS switch — both views are
+ * `md` Tailwind breakpoint. This is a pure CSS switch - both views are
  * rendered in the DOM and shown/hidden with `hidden md:block`, which
  * keeps hydration simple and avoids screen-size guessing on SSR.
  */

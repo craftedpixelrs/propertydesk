@@ -146,7 +146,7 @@ export async function getActiveOrganization(
 
   const sub = membership.organization.subscription;
   const orgType = membership.organization.profile?.type;
-  // Agencije koriste connection-based pristup — nema klasičnog trial/expiry.
+  // Agencije koriste connection-based pristup - nema klasičnog trial/expiry.
   // Investitori i upravnici imaju pretplate; status se sinhronizuje iz
   // `syncExpiredAccess` kad trial / plaćeni period istekne.
   if (orgType === "AGENCY") {
@@ -165,7 +165,7 @@ export async function getActiveOrganization(
       "Organizacija je trenutno suspendovana ili zatvorena.",
     );
   }
-  // `RESTRICTED` is NOT thrown here — the caller still needs access to the
+  // `RESTRICTED` is NOT thrown here - the caller still needs access to the
   // billing UI (to pay the outstanding invoice). Enforcement lives in
   // `requirePermission` against `GlobalBillingSettings.restrictedModeAllowedPermissions`.
 
@@ -204,7 +204,7 @@ export async function requireSessionAndOrg(): Promise<{
 }
 
 // -----------------------------------------------------------------------------
-// AuthError — typed error thrown by auth/authorization helpers.
+// AuthError - typed error thrown by auth/authorization helpers.
 // -----------------------------------------------------------------------------
 
 export type AuthErrorCode =

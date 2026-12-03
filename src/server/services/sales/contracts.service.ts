@@ -9,10 +9,10 @@ import { safeSubstitute } from "@/server/services/billing/emails/templates";
 import { toDecimal } from "@/lib/formatters/money";
 
 /**
- * SaleContractsService — Faza 8.1 (A1).
+ * SaleContractsService - Faza 8.1 (A1).
  *
  * Two moving parts:
- *   1. `SaleContractTemplate` — investor-owned HTML blueprint with
+ *   1. `SaleContractTemplate` - investor-owned HTML blueprint with
  *      `{{var}}` placeholders. Two kinds: `PRE_CONTRACT` (predugovor)
  *      and `CONTRACT` (ugovor). Multiple templates per kind are
  *      allowed so the operator can swap wording per project /
@@ -410,7 +410,7 @@ function escapeHtml(v: string): string {
 
 /**
  * Substitute the template's `{{var}}` placeholders against a live
- * Sale. Pure — never mutates the sale.
+ * Sale. Pure - never mutates the sale.
  */
 export async function renderSaleContractHtml(
   input: RenderSaleContractInput,

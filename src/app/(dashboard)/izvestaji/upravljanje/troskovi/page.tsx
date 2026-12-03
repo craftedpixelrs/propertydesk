@@ -123,7 +123,7 @@ export default async function ManagerExpensesReport({ searchParams }: PageProps)
       {report.rows.length === 0 ? (
         <Card>
           <CardContent className="py-10 text-center text-sm text-[var(--color-foreground-muted)]">
-            —
+            -
           </CardContent>
         </Card>
       ) : (

@@ -26,8 +26,8 @@ import { organizationRoles, platformRoles } from "@/server/permissions/roles";
  *     default). We rely on that behavior and never expose account-existence
  *     signals in our own routes either.
  *   - Rate limiting is enabled and can be toggled via env for local dev.
- *   - `organization` plugin — one org == one tenant.
- *   - `admin` plugin — SUPER_ADMIN role + impersonation.
+ *   - `organization` plugin - one org == one tenant.
+ *   - `admin` plugin - SUPER_ADMIN role + impersonation.
  *   - Both plugins share the same `ac` (access control) instance so
  *     permission checks work identically in either context.
  */
@@ -197,7 +197,7 @@ export const auth = betterAuth({
     admin({
       ac,
       roles: platformRoles,
-      defaultRole: "user", // ignored — we only mark specific users as SUPER_ADMIN
+      defaultRole: "user", // ignored - we only mark specific users as SUPER_ADMIN
       adminRoles: ["SUPER_ADMIN"],
       impersonationSessionDuration: 60 * 60, // 1h
     }),

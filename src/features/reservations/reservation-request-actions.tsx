@@ -8,7 +8,7 @@ import { useT } from "@/components/app/i18n-provider";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 
 /**
- * Faza 8.1 (A2) — accept / decline buttons on the pending list.
+ * Faza 8.1 (A2) - accept / decline buttons on the pending list.
  *
  * Confirming triggers `Reservation` materialisation via the
  * server-side service; declining simply closes the request and

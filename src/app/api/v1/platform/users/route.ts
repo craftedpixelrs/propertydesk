@@ -42,7 +42,7 @@ export const POST = apiHandler({ bodySchema: createBody }, async ({ body }) => {
  *       - platform
  *     summary: Kreiraj nalog i dodeli ga organizaciji i/ili Property Desk timu
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *
  *       Ako nalog sa tim e-mailom već postoji, dodaje se u izabranu
  *       organizaciju / Property Desk tim umesto da se pravi duplikat.

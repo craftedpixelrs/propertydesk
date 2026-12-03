@@ -1,13 +1,13 @@
 type Leaves<T> = T extends string ? string : { [K in keyof T]: Leaves<T[K]> };
 
 /**
- * Faza 11 — i18n keys for the Upravnici zgrada (building managers) module.
+ * Faza 11 - i18n keys for the Upravnici zgrada (building managers) module.
  * Each page's copy groups under this namespace to keep the dictionary tidy.
  */
 export const managerSr = {
   buildings: {
     title: "Zgrade",
-    subtitle: "Katalog zgrada koje održavate — adresa, ulazi, vlasnici i dug.",
+    subtitle: "Katalog zgrada koje održavate - adresa, ulazi, vlasnici i dug.",
     empty: "Još uvek nema evidentiranih zgrada.",
     newButton: "Nova zgrada",
     importButton: "Uvoz posebnih delova",
@@ -149,7 +149,7 @@ export const managerSr = {
     openBuilding: "Zgrada",
     openDebtors: "Dužnici ove zgrade",
     subtitle:
-      "Mesečna zajednička taksa po posebnim delovima — automatski se generiše po tarifama 1. u mesecu.",
+      "Mesečna zajednička taksa po posebnim delovima - automatski se generiše po tarifama 1. u mesecu.",
     empty: "Nema zaduženja za izabrani filter.",
     generateButton: "Generiši zaduženja",
     columns: {
@@ -205,8 +205,8 @@ export const managerSr = {
   },
   debtors: {
     title: "Dužnici",
-    subtitle: "Posebni delovi sa otvorenim dugom po zaduženjima — sortirano od najvećeg duga.",
-    empty: "Nema dužnika — svi su izmirili obaveze.",
+    subtitle: "Posebni delovi sa otvorenim dugom po zaduženjima - sortirano od najvećeg duga.",
+    empty: "Nema dužnika - svi su izmirili obaveze.",
     columns: {
       building: "Zgrada",
       unit: "Deo",
@@ -252,7 +252,7 @@ export const managerSr = {
   },
   suppliers: {
     title: "Izvođači",
-    subtitle: "Baza izvođača — zajednička za sve zgrade (platformski) ili vezana za jednu zgradu.",
+    subtitle: "Baza izvođača - zajednička za sve zgrade (platformski) ili vezana za jednu zgradu.",
     empty: "Nema registrovanih izvođača.",
     newButton: "Novi izvođač",
     columns: {
@@ -326,10 +326,10 @@ export const managerSr = {
     expensesDesc: "Rashodi grupisani po fondu održavanja i zgradi.",
     annualTitle: "Godišnji izveštaj o radu",
     annualDesc:
-      "Rezime za celu godinu — struktura, finansije, kvarovi, skupštine. PDF za predsednika.",
+      "Rezime za celu godinu - struktura, finansije, kvarovi, skupštine. PDF za predsednika.",
     maintenanceTitle: "Program održavanja",
     maintenanceDesc:
-      "Broj kvarova i stvarni/procenjeni trošak po zgradi i kategoriji — osnova za plan sledeće godine.",
+      "Broj kvarova i stvarni/procenjeni trošak po zgradi i kategoriji - osnova za plan sledeće godine.",
     maintenanceTotal: "Ukupno prijava",
     maintenanceOpen: "Otvoreno/u radu",
     maintenanceCompleted: "Završeno",
@@ -392,7 +392,7 @@ export const managerSr = {
     sentBody:
       "Upravnik je dobio email sa linkom. Čekamo prihvatanje. Zahtev možete poništiti dok nije prihvaćen.",
     noEligibleUnits:
-      "Nema jedinica u statusu PAID/HANDED_OVER — nema šta da se preda. Zatvorite bar jednu prodaju i pokušajte opet.",
+      "Nema jedinica u statusu PAID/HANDED_OVER - nema šta da se preda. Zatvorite bar jednu prodaju i pokušajte opet.",
     status: {
       PENDING: "Čeka prihvatanje",
       ACCEPTED: "Prihvaćen",
@@ -609,7 +609,7 @@ export const managerSr = {
   bankStatement: {
     title: "Uvoz izvoda banke",
     description:
-      "Otpremite CSV ili XLSX fajl iz banke — automatski se uparuje po modelu 97 pozivu na broj.",
+      "Otpremite CSV ili XLSX fajl iz banke - automatski se uparuje po modelu 97 pozivu na broj.",
     fileField: "Fajl izvoda",
     buildingField: "Zgrada (opciono)",
     runImport: "Pokreni uvoz",
@@ -749,7 +749,7 @@ export const managerSr = {
       "Ovo je evidencija glasanja. Nije zamena za zapisnik u formi iz zakona i ne potvrđuje pravnu valjanost elektronskog glasanja.",
     quorumTitle: "Kvorum",
     quorumMet: "Kvorum je ispunjen",
-    quorumMissed: "Nema kvoruma — odluke ne prolaze",
+    quorumMissed: "Nema kvoruma - odluke ne prolaze",
     presentShare: "Prisutno učešće",
     attendanceTitle: "Prisustvo",
     attendanceEmpty: "Zgrada nema posebnih delova.",
@@ -763,13 +763,13 @@ export const managerSr = {
     presenceMode: "Način prisustva",
     votingOpen: "Glasanje od",
     votingUntil: "Glasanje do",
-    informational: "Informacija — ova tačka se ne glasa.",
+    informational: "Informacija - ova tačka se ne glasa.",
     invitedTitle: "Poslate pozivnice",
     invitedEmpty: "Pozivnice još nisu poslate.",
     inviteHint:
       "Email ide svim trenutnim vlasnicima koji imaju adresu, sa dnevnim redom i linkom na portal. Jedan posebni deo ima jedan glas.",
     openVotingHint:
-      "Posle otvaranja dnevni red se više ne menja. Rok je opcioni — bez njega glasanje traje dok ga ne zatvorite.",
+      "Posle otvaranja dnevni red se više ne menja. Rok je opcioni - bez njega glasanje traje dok ga ne zatvorite.",
     closeVotingHint:
       "Zatvaranje zamrzava glasove, računa kvorum i većinu i pravi osnovu za zapisnik.",
     cancelHint: "Otkazana skupština ostaje u evidenciji, ali se na njoj više ne glasa.",
@@ -828,7 +828,7 @@ export const managerSr = {
 export const managerEn: Leaves<typeof managerSr> = {
   buildings: {
     title: "Buildings",
-    subtitle: "Catalog of buildings you manage — address, entrances, owners, debt.",
+    subtitle: "Catalog of buildings you manage - address, entrances, owners, debt.",
     empty: "No buildings yet.",
     newButton: "New building",
     importButton: "Import units",
@@ -970,7 +970,7 @@ export const managerEn: Leaves<typeof managerSr> = {
     openBuilding: "Building",
     openDebtors: "Debtors of this building",
     subtitle:
-      "Monthly maintenance charges per unit — generated automatically from tariffs on the 1st.",
+      "Monthly maintenance charges per unit - generated automatically from tariffs on the 1st.",
     empty: "No dues for the selected filter.",
     generateButton: "Generate dues",
     columns: {
@@ -1026,8 +1026,8 @@ export const managerEn: Leaves<typeof managerSr> = {
   },
   debtors: {
     title: "Debtors",
-    subtitle: "Units with open debt — sorted from the largest first.",
-    empty: "No debtors — everything is paid.",
+    subtitle: "Units with open debt - sorted from the largest first.",
+    empty: "No debtors - everything is paid.",
     columns: {
       building: "Building",
       unit: "Unit",
@@ -1073,7 +1073,7 @@ export const managerEn: Leaves<typeof managerSr> = {
   },
   suppliers: {
     title: "Contractors",
-    subtitle: "Contractor directory — shared across all buildings (platform) or scoped to one.",
+    subtitle: "Contractor directory - shared across all buildings (platform) or scoped to one.",
     empty: "No contractors yet.",
     newButton: "New contractor",
     columns: {
@@ -1147,10 +1147,10 @@ export const managerEn: Leaves<typeof managerSr> = {
     expensesTitle: "Expenses by fund",
     expensesDesc: "Expenses grouped by maintenance fund and building.",
     annualTitle: "Annual activity report",
-    annualDesc: "Yearly summary — structure, finances, tickets, assemblies. PDF for the chairman.",
+    annualDesc: "Yearly summary - structure, finances, tickets, assemblies. PDF for the chairman.",
     maintenanceTitle: "Maintenance program",
     maintenanceDesc:
-      "Ticket counts and estimated/actual cost per building and category — the base for next year's plan.",
+      "Ticket counts and estimated/actual cost per building and category - the base for next year's plan.",
     maintenanceTotal: "Total tickets",
     maintenanceOpen: "Open / in progress",
     maintenanceCompleted: "Completed",
@@ -1212,7 +1212,7 @@ export const managerEn: Leaves<typeof managerSr> = {
     sentBody:
       "The manager received an email with a link. Waiting for acceptance. You can cancel while it's still pending.",
     noEligibleUnits:
-      "No units in PAID/HANDED_OVER status — nothing to transfer. Close at least one sale and try again.",
+      "No units in PAID/HANDED_OVER status - nothing to transfer. Close at least one sale and try again.",
     status: {
       PENDING: "Pending",
       ACCEPTED: "Accepted",
@@ -1430,7 +1430,7 @@ export const managerEn: Leaves<typeof managerSr> = {
   bankStatement: {
     title: "Import bank statement",
     description:
-      "Upload a CSV or XLSX export from the bank — rows are auto-matched by the model 97 reference.",
+      "Upload a CSV or XLSX export from the bank - rows are auto-matched by the model 97 reference.",
     fileField: "Statement file",
     buildingField: "Building (optional)",
     runImport: "Run import",
@@ -1570,7 +1570,7 @@ export const managerEn: Leaves<typeof managerSr> = {
       "This is a voting record. It does not replace the statutory minutes and does not confirm that electronic voting is legally binding.",
     quorumTitle: "Quorum",
     quorumMet: "Quorum is met",
-    quorumMissed: "No quorum — decisions do not pass",
+    quorumMissed: "No quorum - decisions do not pass",
     presentShare: "Share present",
     attendanceTitle: "Attendance",
     attendanceEmpty: "This building has no units.",
@@ -1584,13 +1584,13 @@ export const managerEn: Leaves<typeof managerSr> = {
     presenceMode: "How they attend",
     votingOpen: "Voting from",
     votingUntil: "Voting until",
-    informational: "Information — this item is not voted.",
+    informational: "Information - this item is not voted.",
     invitedTitle: "Invitations sent",
     invitedEmpty: "No invitations sent yet.",
     inviteHint:
       "Email goes to every current owner who has an address, with the agenda and a portal link. Each unit has one vote.",
     openVotingHint:
-      "After opening, the agenda is frozen. The deadline is optional — without it, voting stays open until you close it.",
+      "After opening, the agenda is frozen. The deadline is optional - without it, voting stays open until you close it.",
     closeVotingHint:
       "Closing freezes votes, computes quorum and majority, and is the basis for the minutes.",
     cancelHint: "A canceled assembly stays on record, but voting stops.",

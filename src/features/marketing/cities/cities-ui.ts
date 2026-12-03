@@ -97,7 +97,7 @@ const HUB_EN: HubCopy = {
   eyebrow: "New-build sales software",
   heroTitle: "New-build sales software across Serbia",
   heroSubtitle:
-    "One system for investors and agencies: price list, stock, apartment reservation with an IPS QR deposit, a contract from a template, a payment plan, payments and commissions — from Belgrade and Novi Sad to Zlatibor and Kopaonik.",
+    "One system for investors and agencies: price list, stock, apartment reservation with an IPS QR deposit, a contract from a template, a payment plan, payments and commissions - from Belgrade and Novi Sad to Zlatibor and Kopaonik.",
   problemsTitle: "The same problems, whichever city you build in",
   problemsSubtitle:
     "Selling new-build in Serbia looks the same in Vračar and in Niš. The software has to understand the local flow: IPS QR, EUR prices, SEF, and agencies that are used to Viber.",
@@ -124,7 +124,7 @@ const HUB_EN: HubCopy = {
       problem:
         "Different cities, different agencies, different commission rules. Working out commissions takes days.",
       solution:
-        "Commission rules per project and unit, a snapshot at the moment of the contract, and an agency portal with payout status — automatically.",
+        "Commission rules per project and unit, a snapshot at the moment of the contract, and an agency portal with payout status - automatically.",
     },
   ],
   localEyebrow: "Local",
@@ -191,7 +191,7 @@ const CITY_EN: CityChrome = {
   title: (lokativ) => `New-build sales software ${lokativ}`,
   problemsTitle: (lokativ) => `How PropertyDesk helps investors ${lokativ}`,
   problemsSubtitle:
-    "The same problems, the same system — whatever your municipalities and neighbourhoods are called.",
+    "The same problems, the same system - whatever your municipalities and neighbourhoods are called.",
   problems: [
     {
       problem:
@@ -218,7 +218,7 @@ const CITY_EN: CityChrome = {
   ],
   districtsBody: (genitiv) =>
     `PropertyDesk does not treat locations differently. The system works the same across ${genitiv}. Below are the parts of the city where we see the most active new-build today.`,
-  faqTitle: (name) => `Common questions — ${name}`,
+  faqTitle: (name) => `Common questions - ${name}`,
   neighborsTitle: (genitiv) => `Other places near ${genitiv}`,
   neighborLabel: (lokativ) => `New-build sales software ${lokativ}`,
   serviceType: "New-build sales software",

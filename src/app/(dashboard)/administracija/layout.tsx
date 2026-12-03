@@ -11,11 +11,11 @@ import { resolveRequestLocale } from "@/lib/i18n/resolve-locale";
 /**
  * Platform administration layout. Two audiences share this shell:
  *
- * 1. SUPER_ADMIN — sees every platform section (organizations, plans, roles,
+ * 1. SUPER_ADMIN - sees every platform section (organizations, plans, roles,
  *    billing, monitoring) plus a Property Desk tab. The sidebar does not
  *    duplicate that tab: platform admins enter through „Administracija“.
  * 2. Property Desk internal team member (`property_desk_team_member.enabled`)
- *    — sidebar „Property Desk“ is their entry; this layout shows only
+ *    - sidebar „Property Desk“ is their entry; this layout shows only
  *    Leadovi / Tim sub-links. Individual SUPER_ADMIN sections remain gated
  *    by their own `requireSuperAdmin()` calls inside the page.
  *

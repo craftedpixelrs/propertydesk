@@ -26,7 +26,7 @@ describe("SerbianIpsQrProvider.buildPayload", () => {
   });
 
   it("rejects non-RSD currency", () => {
-    // @ts-expect-error – intentionally invalid
+    // @ts-expect-error - intentionally invalid
     expect(() => provider.buildPayload({ ...baseInput, currency: "EUR" })).toThrow(/RSD/);
   });
 

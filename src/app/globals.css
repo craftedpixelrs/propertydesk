@@ -11,7 +11,7 @@
   --font-mono:
     ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  /* Neutral surfaces — cool paper, not a blue flood */
+  /* Neutral surfaces - cool paper, not a blue flood */
   --color-surface: #ffffff;
   --color-surface-muted: #f3f6fa;
   --color-surface-inset: #e8eef5;
@@ -178,7 +178,7 @@
     color: var(--color-brand-700);
   }
 
-  /* Accessible "skip to main content" link — visible only on keyboard focus. */
+  /* Accessible "skip to main content" link - visible only on keyboard focus. */
   .skip-link {
     position: absolute;
     top: -100px;

@@ -89,7 +89,7 @@ describe("computeLeadScore", () => {
     expect(maxed).toBe(100);
   });
 
-  it("is deterministic — same input always returns same score", () => {
+  it("is deterministic - same input always returns same score", () => {
     const input = {
       companyName: "Acme",
       companyWebsite: "https://acme.rs",

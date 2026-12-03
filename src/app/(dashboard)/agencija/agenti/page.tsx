@@ -18,7 +18,7 @@ export default async function AgentiPage() {
   if (!ctx) redirect("/sign-in");
   if (!ctx.activeOrganization) redirect("/podesavanja");
   if (ctx.activeOrganization.type !== "AGENCY") redirect("/dashboard");
-  // Members management surface — enforce the same permission the sidebar
+  // Members management surface - enforce the same permission the sidebar
   // uses so that hand-typed URLs can't bypass the guard.
   if (!ctx.permissions.includes("organization.members:manage")) {
     redirect("/dashboard");

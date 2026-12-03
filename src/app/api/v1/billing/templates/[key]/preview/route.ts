@@ -21,7 +21,7 @@ const bodySchema = z.object({
  * POST /api/v1/billing/templates/{key}/preview
  *
  * Render the template with sample data plus any operator-supplied
- * overrides. Never sends email — this is a read-only render pipeline,
+ * overrides. Never sends email - this is a read-only render pipeline,
  * safe to hit as often as the admin editor wants for live preview.
  *
  * The optional `draft` field lets the editor show unsaved changes:
@@ -52,7 +52,7 @@ export const POST = apiHandler({ paramsSchema, bodySchema }, async ({ params, bo
  *       - billing
  *     summary: Create billing
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     parameters:
  *       - in: path
  *         name: key

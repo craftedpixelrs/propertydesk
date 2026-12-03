@@ -109,7 +109,7 @@ export function SaleSummaryPdf(data: SaleSummaryPdfData) {
           <View style={[pdfStyles.col, pdfStyles.card]}>
             <Text style={pdfStyles.cardTitle}>Datum ugovora</Text>
             <Text style={pdfStyles.cardValue}>
-              {data.sale.contractDate ? formatDate(data.sale.contractDate) : "—"}
+              {data.sale.contractDate ? formatDate(data.sale.contractDate) : "-"}
             </Text>
           </View>
           <View style={[pdfStyles.col, pdfStyles.card]}>

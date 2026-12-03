@@ -15,7 +15,7 @@ const MANAGER_DOCUMENT_ENTITIES = [
 ] as const;
 
 /**
- * DocumentService — thin wrapper around the storage abstraction that adds
+ * DocumentService - thin wrapper around the storage abstraction that adds
  * organization scoping, category/visibility rules and audit logging.
  *
  * Access matrix (category × visibility):
@@ -33,7 +33,7 @@ export interface UploadDocumentInput {
   organizationId: string;
   /**
    * Signed-in operator who performed the upload. `null` is accepted for
-   * resident-portal flows — residents are not `User` rows so there is no
+   * resident-portal flows - residents are not `User` rows so there is no
    * valid id to persist on `uploadedByUserId`. In that case callers pass
    * `actorPersonId` so we can still trace the resident identity on the
    * document itself (and the audit log entry is written with a null
@@ -64,7 +64,7 @@ export interface ListDocumentsInput {
   imagesOnly?: boolean;
   /**
    * When true, filters OUT documents whose `mimeType` starts with
-   * `image/`. Complement of `imagesOnly` — used by the sale detail's
+   * `image/`. Complement of `imagesOnly` - used by the sale detail's
    * "Dokumentacija jedinice" pane, which does not want to duplicate
    * the photo gallery.
    */
@@ -221,7 +221,7 @@ export async function setCoverImage(input: {
 /**
  * Persist a full ordering of documents for a single entity. `ids` must
  * all belong to the same (entityType, entityId) tuple owned by the
- * caller organization — a mismatch aborts the whole transaction so
+ * caller organization - a mismatch aborts the whole transaction so
  * partial reorders never occur.
  */
 export async function reorderDocuments(input: {
@@ -311,7 +311,7 @@ export interface DocumentAccessContext {
 /**
  * Resolve download authorisation and return a storage-signed URL.
  *
- * The Local provider returns a `local:<key>` sentinel — the API route is
+ * The Local provider returns a `local:<key>` sentinel - the API route is
  * expected to stream the file via `storage().read()` when it sees that
  * scheme. This keeps callsites uniform.
  */
@@ -364,12 +364,12 @@ export async function getSignedDownloadUrl(input: {
 }
 
 /**
- * Faza 11 — list every document a resident can see based on their
+ * Faza 11 - list every document a resident can see based on their
  * `ResidentAccess` rows. Includes:
  *   - documents on a building the resident has access to, visibility=RESIDENT_SHARED
  *   - documents on one of the resident's units, visibility=RESIDENT_SHARED
  *   - documents on a MaintenanceTicket the resident filed, or on a ticket
- *     for one of their units — readable even when visibility is INTERNAL.
+ *     for one of their units - readable even when visibility is INTERNAL.
  */
 export async function listResidentDocuments(input: {
   personId: string;

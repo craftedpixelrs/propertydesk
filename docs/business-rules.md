@@ -206,19 +206,33 @@
 ## Documents
 
 - Uploaded files are streamed to the configured storage provider.
-  Downloads return signed URLs whose lifetime is capped at 5 minutes
-  (`/api/v1/documents/:id/download` streams locally or 302-redirects
-  to S3).
+  Logged-in downloads return signed URLs whose lifetime is capped at
+  5 minutes (`/api/v1/documents/:id/download` streams locally or
+  302-redirects to S3).
+- The library at `/dokumenti` lists the latest 50 files for the
+  organization. A name or a project, unit, buyer, or category filter
+  searches the whole organization, up to 100 rows. A project or unit
+  filter also includes files stored on that unit's sales and
+  reservations. A buyer filter includes the buyer file and that
+  buyer's sales and reservations. Several filters apply together.
+  `/dokumenti?dokument={id}` shows that one row.
+- `document.manage` can email one active teammate `/d/{token}`.
+  The default link stops opening the file after 24 hours. A permanent
+  link stays until it is withdrawn. Opening it does not require a
+  session. Each open still mints a 5-minute storage URL, with the
+  original file name. This is not the public unit offer (`/p/[token]`)
+  and not the buyer portal (`/p/kupac/[token]`).
 - App delete is a soft-delete (`deletedAt`). The object remains in
   the bucket for 45 days; `POST /api/v1/jobs/purge-deleted-documents`
-  then removes it and sets `storagePurgedAt`.
-- MIME allowlist covers PDF, JPEG, PNG, DOCX, XLSX.
-- Category × visibility matrix: an agency-visible document must have
-  `visibility=AGENCY` **and** the agency must have project access.
-- New categories in Faza 7 / 8: `KYC` (Buyer identity + tax proofs;
-  never visible to agencies) and per-sale uploads under `SALE`
-  category are grouped in the UI as "Ugovorna" vs "Dokumentacija
-  stana" via `entityType` metadata.
+  then removes it and sets `storagePurgedAt`. A deleted or purged file
+  no longer opens from an emailed link.
+- MIME allowlist covers PDF, JPEG, PNG, DOCX, XLSX, and the rest of
+  `ALLOWED_DOCUMENT_MIME_TYPES`. Max 20 MB.
+- An agency download requires `visibility` `AGENCY_SHARED` or
+  `BUYER_SHARED` and an active connection to the owning investor.
+  KYC files uploaded on the buyer card are `INTERNAL`.
+- Sale uploads are two lists on the sale: files of the sale, and
+  files of the unit.
 
 ## Public microsite (Faza 8.3 C1)
 

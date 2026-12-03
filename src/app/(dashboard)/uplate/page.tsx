@@ -95,11 +95,11 @@ export default async function UplatePage({ searchParams }: PageProps) {
                           href={`/prodaje/${p.saleId}`}
                           className="text-[var(--color-brand-700)] hover:underline"
                         >
-                          {p.sale?.unit?.code ?? "—"}
+                          {p.sale?.unit?.code ?? "-"}
                         </Link>
                       </td>
                       <td className="py-2 pr-3">
-                        {p.sale?.buyer ? `${p.sale.buyer.firstName} ${p.sale.buyer.lastName}` : "—"}
+                        {p.sale?.buyer ? `${p.sale.buyer.firstName} ${p.sale.buyer.lastName}` : "-"}
                       </td>
                       <td className="py-2 pr-3">{paymentMethodLabel(p.paymentMethod, t)}</td>
                       <td className="py-2 pr-3 text-right font-medium">

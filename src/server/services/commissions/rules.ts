@@ -13,7 +13,7 @@ import type { AgencyCommissionRule } from "@prisma/client";
  *   3. connection default     (only agencyConnectionId set)
  *   4. project default        (only projectId set)
  *
- * Within a tier ties are broken by newest `createdAt` — the most recent rule
+ * Within a tier ties are broken by newest `createdAt` - the most recent rule
  * wins. Rules outside their [validFrom, validTo] window are skipped.
  *
  * The resolver is pure so it can be unit-tested without a database.

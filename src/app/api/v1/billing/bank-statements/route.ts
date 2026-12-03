@@ -14,7 +14,7 @@ import { logger } from "@/server/logger";
  * Upload a bank statement (CSV or XLSX). Multipart body:
  *   - file: File (required)
  *   - format: "CSV" | "XLSX" (required)
- *   - organizationId?: string (optional — omit for platform-scope import)
+ *   - organizationId?: string (optional - omit for platform-scope import)
  */
 export const POST = apiHandler({}, async ({ req }) => {
   const ctx = await requireSuperAdmin();
@@ -69,7 +69,7 @@ export const POST = apiHandler({}, async ({ req }) => {
  *       - billing
  *     summary: Create billing
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     requestBody:
  *       required: true
  *       content:

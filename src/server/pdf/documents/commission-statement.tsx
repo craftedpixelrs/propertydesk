@@ -66,8 +66,8 @@ export function CommissionStatementPdf(data: CommissionStatementPdfData) {
         <View style={pdfStyles.section}>
           <Text style={pdfStyles.sectionTitle}>Period</Text>
           <Text>
-            {data.periodStart ? formatDate(data.periodStart) : "—"} —{" "}
-            {data.periodEnd ? formatDate(data.periodEnd) : "—"}
+            {data.periodStart ? formatDate(data.periodStart) : "-"} -{" "}
+            {data.periodEnd ? formatDate(data.periodEnd) : "-"}
           </Text>
         </View>
       ) : null}
@@ -90,7 +90,7 @@ export function CommissionStatementPdf(data: CommissionStatementPdfData) {
           data.rows.map((r) => (
             <View key={r.id} style={pdfStyles.row} wrap={false}>
               <Text style={[pdfStyles.td, { flex: 1.2 } as never]}>
-                {r.contractDate ? formatDate(r.contractDate) : "—"}
+                {r.contractDate ? formatDate(r.contractDate) : "-"}
               </Text>
               <Text style={[pdfStyles.td, { flex: 2 } as never]}>
                 {r.projectName} · {r.saleUnitCode}

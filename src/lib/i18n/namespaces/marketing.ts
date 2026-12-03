@@ -58,7 +58,7 @@ export const marketingSr = {
   },
 
   header: {
-    homeAria: "{{name}} — početna",
+    homeAria: "{{name}} - početna",
     signInSoonTitle: "Prijava na my.propertydesk.app",
     bookDemo: "Zakažite demo",
     openDemo: "Otvori demo",
@@ -113,7 +113,7 @@ export const marketingSr = {
     metaDescription:
       "PropertyDesk razvija CraftedPixel. Softver za investitore i agencije koje prodaju novogradnju u Srbiji. Kontakt: hello@propertydesk.app.",
     title: "Gradimo alat koji zamenjuje Excel i Viber u prodaji novogradnje.",
-    lead: "PropertyDesk je proizvod firme CraftedPixel. Nismo strani CRM prilagođen Srbiji — sistem je od početka pravljen za lokalni tok: rezervacija, kapara, ugovor, rate, provizija.",
+    lead: "PropertyDesk je proizvod firme CraftedPixel. Nismo strani CRM prilagođen Srbiji - sistem je od početka pravljen za lokalni tok: rezervacija, kapara, ugovor, rate, provizija.",
     whoTitle: "Ko smo",
     whoBody:
       "Iza proizvoda stoji Marko Banović i CraftedPixel, softverska firma iz Srbije. Radimo sa investitorima i agencijama koje i dalje vode zalihe u Excelu i rezervacije u Viber grupama. PropertyDesk je odgovor na te iste probleme.",
@@ -143,13 +143,13 @@ export const marketingSr = {
     laterTitle: "Još nije automatski",
     laterIntro: "Ovo je na roadmapu ili se radi ručno. Ne tvrdimo da je već gotovo.",
     later1:
-      "Automatsko slanje faktura u SEF — arhitektura postoji, pravi transport još nije uključen. Do tada status pratite preko SEF portala.",
-    later2: "Editor poligona na spratu — pregled slike sprata postoji, crtanje jedinica još ne.",
+      "Automatsko slanje faktura u SEF - arhitektura postoji, pravi transport još nije uključen. Do tada status pratite preko SEF portala.",
+    later2: "Editor poligona na spratu - pregled slike sprata postoji, crtanje jedinica još ne.",
     later3: "Elektronski potpis ugovora sa pravnom snagom u Srbiji.",
-    later4: "WordPress plugin, AI asistent na sajtu i marketplace investitor–agencija.",
+    later4: "WordPress plugin, AI asistent na sajtu i marketplace investitor-agencija.",
     guideTitle: "Detaljan vodič",
     guideBody:
-      "Help Center pokriva prijavu, projekte, rezervacije, KYC, agencije i česta pitanja — uključujući trenutna ograničenja.",
+      "Help Center pokriva prijavu, projekte, rezervacije, KYC, agencije i česta pitanja - uključujući trenutna ograničenja.",
     guideCta: "Otvori Help Center",
   },
 
@@ -308,7 +308,7 @@ export const marketingSr = {
       "PropertyDesk gradimo direktno sa ljudima koji svakodnevno prodaju novogradnju - investitorima koji vode više projekata paralelno i agencijama koje treba da vide azurno stanje inventara u svakom trenutku.",
     pilots: "Pilot partneri",
     pilotsHint:
-      "Logo ide ovde kada krenemo da radimo zajedno — ne prikazujemo izmišljene reference.",
+      "Logo ide ovde kada krenemo da radimo zajedno - ne prikazujemo izmišljene reference.",
     yourLogo: "Pilot mesto",
     pilotsCta: "Prijavite se za pilot",
     investor: "Investitor",
@@ -385,7 +385,7 @@ export const marketingSr = {
       "Ispravan IPS QR usklađen sa NBS specifikacijom - i na SaaS fakturama i na online rezervacijama sa kaparom. Kupac plaća skeniranjem, bez prekucavanja poziva na broj.",
     sefTitle: "Priprema za SEF",
     sefBody:
-      "Arhitektura za Sistem elektronskih faktura je spremna. Automatsko slanje još nije uključeno — do tada status e-fakture pratite ručno preko SEF portala.",
+      "Arhitektura za Sistem elektronskih faktura je spremna. Automatsko slanje još nije uključeno - do tada status e-fakture pratite ručno preko SEF portala.",
     kycTitle: "KYC za kupce (fizička i pravna lica)",
     kycBody:
       "JMBG, broj lične karte, PIB, adresa - sa checklist-om (LK, potvrda adrese, poreska potvrda za pravna lica). Blok na prelazak u ugovor dok KYC nije potpun.",
@@ -578,9 +578,9 @@ export const marketingSr = {
     projectCount: "Broj projekata koji trenutno vodite / prodajete",
     select: "Izaberite…",
     projects0: "0 - u pripremi",
-    projects12: "1–2 projekta",
-    projects35: "3–5 projekata",
-    projects610: "6–10 projekata",
+    projects12: "1-2 projekta",
+    projects35: "3-5 projekata",
+    projects610: "6-10 projekata",
     projects10: "10+ projekata",
     note: "Napomena",
     notePh: "Recite nam ukratko šta prodajete i koje su Vaše najveće prepreke trenutno.",
@@ -836,7 +836,7 @@ export const marketingSr = {
       p4: "Jedna uplata se deli na više prodaja (ili jedan kupac ima više stanova) - kako to rasporediti?",
       s4: "Deljenje uplate na više prodaja, ručna realokacija, potpuna transparentnost istorije uplate.",
       p5: "Za srpske kupce potreban je IPS QR - a strane platforme to ne podržavaju.",
-      s5: "Ugrađen IPS QR na profakturama i kaparama. Automatsko slanje u SEF je u pripremi — do tada status pratite preko SEF portala.",
+      s5: "Ugrađen IPS QR na profakturama i kaparama. Automatsko slanje u SEF je u pripremi - do tada status pratite preko SEF portala.",
     },
     commissions: {
       metaTitle: "Provizija agencije za nekretnine",
@@ -886,7 +886,7 @@ export const marketingSr = {
     contact: "Kontakt",
     areaM2: "{{value}} m²",
     footerPrivate: "Ova ponuda je privatna. Iznos i dostupnost mogu se promeniti bez najave.",
-    emDash: "—",
+    emDash: "-",
     referralCatalogTitle: "Ponuda projekata",
     referralCatalogVia: "Preporuka agencije {{agency}}",
     referralCatalogEmpty: "Trenutno nema javnih projekata za ovaj link.",
@@ -909,7 +909,7 @@ export const marketingSr = {
   site: {
     title: "{{name}} - Operativni sistem za prodaju novogradnje",
     description:
-      "PropertyDesk je multi-tenant SaaS platforma za investitore u nekretnine i partnerske agencije. Projekti, jedinice, kupci, rezervacije, prodaje, plan otplate, uplate, provizije, dokumenti i izveštaji — sa IPS QR za kaparu i fakture.",
+      "PropertyDesk je multi-tenant SaaS platforma za investitore u nekretnine i partnerske agencije. Projekti, jedinice, kupci, rezervacije, prodaje, plan otplate, uplate, provizije, dokumenti i izveštaji - sa IPS QR za kaparu i fakture.",
     ogDescription:
       "Multi-tenant platforma za investitore i partnerske agencije. Od projekta i zaliha, preko rezervacija i ugovora, do uplata i provizija.",
     twitterDescription:
@@ -1030,7 +1030,7 @@ export const marketingEn: Leaves<typeof marketingSr> = {
   },
 
   header: {
-    homeAria: "{{name}} — home",
+    homeAria: "{{name}} - home",
     signInSoonTitle: "Sign in at my.propertydesk.app",
     bookDemo: "Book a demo",
     openDemo: "Open demo",
@@ -1084,7 +1084,7 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     metaDescription:
       "PropertyDesk is built by CraftedPixel. Software for investors and agencies selling new builds in Serbia. Contact: hello@propertydesk.app.",
     title: "We are building the tool that replaces Excel and Viber in new-build sales.",
-    lead: "PropertyDesk is a CraftedPixel product. We are not a foreign CRM adapted for Serbia — the system was built from the start for the local flow: reservation, deposit, contract, installments, commission.",
+    lead: "PropertyDesk is a CraftedPixel product. We are not a foreign CRM adapted for Serbia - the system was built from the start for the local flow: reservation, deposit, contract, installments, commission.",
     whoTitle: "Who we are",
     whoBody:
       "Behind the product are Marko Banović and CraftedPixel, a software company in Serbia. We work with investors and agencies that still run inventory in Excel and reservations in Viber groups. PropertyDesk is the answer to those same problems.",
@@ -1114,13 +1114,13 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     laterTitle: "Not automatic yet",
     laterIntro: "These are on the roadmap or done manually. We do not claim they are finished.",
     later1:
-      "Automatic invoice submission to SEF — the architecture exists, the real transport is not enabled. Until then you track status via the SEF portal.",
-    later2: "Floor-plan polygon editor — the floor image viewer exists, drawing units does not.",
+      "Automatic invoice submission to SEF - the architecture exists, the real transport is not enabled. Until then you track status via the SEF portal.",
+    later2: "Floor-plan polygon editor - the floor image viewer exists, drawing units does not.",
     later3: "Electronic contract signing with legal effect in Serbia.",
-    later4: "WordPress plugin, on-site AI assistant and an investor–agency marketplace.",
+    later4: "WordPress plugin, on-site AI assistant and an investor-agency marketplace.",
     guideTitle: "Detailed guide",
     guideBody:
-      "The Help Center covers sign-in, projects, reservations, KYC, agencies and FAQ — including current limitations.",
+      "The Help Center covers sign-in, projects, reservations, KYC, agencies and FAQ - including current limitations.",
     guideCta: "Open Help Center",
   },
 
@@ -1170,7 +1170,7 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     eyebrow: "Product video - 3 minutes",
     title: "See what running a project looks like in real time",
     subtitle:
-      "From the project and unit statuses, through reservation and sale, to payment, the partner agency portal and the director's reports — all in one short walkthrough.",
+      "From the project and unit statuses, through reservation and sale, to payment, the partner agency portal and the director's reports - all in one short walkthrough.",
     regionAria: "PropertyDesk product video",
     iframeTitle: "PropertyDesk product video",
     playAria: "Play the PropertyDesk product video",
@@ -1191,14 +1191,14 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       "Starter, Growth, or Scale. The offer is only this discount, with no extra free period.",
     lockTitle: "Price locked for 12 months",
     lockBody:
-      "Your plan price does not change for a year — no surprises or increases in the first year.",
+      "Your plan price does not change for a year - no surprises or increases in the first year.",
   },
 
   features: {
     eyebrow: "Features",
-    title: "Everything you need to sell new builds — in one platform",
+    title: "Everything you need to sell new builds - in one platform",
     subtitle:
-      "No Excel, no Viber groups, no ad-hoc deals. Every step of the sales flow — from adding a unit to paying a commission — is recorded, controlled and tracked.",
+      "No Excel, no Viber groups, no ad-hoc deals. Every step of the sales flow - from adding a unit to paying a commission - is recorded, controlled and tracked.",
     items: {
       projects: {
         title: "Projects and inventory",
@@ -1218,7 +1218,7 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       qr: {
         title: "Online reservation with IPS QR deposit",
         description:
-          "A public link for a unit or the whole project (microsite). The buyer fills in the form, gets a valid IPS QR for the deposit — you only confirm receipt.",
+          "A public link for a unit or the whole project (microsite). The buyer fills in the form, gets a valid IPS QR for the deposit - you only confirm receipt.",
       },
       sales: {
         title: "Sales and payment plans",
@@ -1228,7 +1228,7 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       contracts: {
         title: "Contract and pre-contract generator",
         description:
-          "Templates with placeholders for every sale field — the contract is generated as a PDF in seconds, with status (sent / signed) and a full audit trail.",
+          "Templates with placeholders for every sale field - the contract is generated as a PDF in seconds, with status (sent / signed) and a full audit trail.",
       },
       payments: {
         title: "Payments with FIFO allocation",
@@ -1243,22 +1243,22 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       documents: {
         title: "Documents, galleries and floor plans",
         description:
-          "Unit and project photo galleries, a floor plan with clickable units, buyer KYC documents, sale documentation — shared via share links.",
+          "Unit and project photo galleries, a floor plan with clickable units, buyer KYC documents, sale documentation - shared via share links.",
       },
       microsite: {
         title: "Public project site (microsite)",
         description:
-          "Flip a switch and the project gets a public site on your slug with available units, a map and a gallery — no extra website needed.",
+          "Flip a switch and the project gets a public site on your slug with available units, a map and a gallery - no extra website needed.",
       },
       reports: {
         title: "Reports with charts",
         description:
-          "Sales, inventory, payments, buyers, agencies, margin per project, 12-month cash-flow projection, time to sale — with filters and CSV/XLSX export.",
+          "Sales, inventory, payments, buyers, agencies, margin per project, 12-month cash-flow projection, time to sale - with filters and CSV/XLSX export.",
       },
       cashflow: {
         title: "Cash-flow and P&L per project",
         description:
-          "12-month inflow projection, land / construction / marketing cost per project and net margin — the dashboard an investor checks before coffee.",
+          "12-month inflow projection, land / construction / marketing cost per project and net margin - the dashboard an investor checks before coffee.",
       },
       automation: {
         title: "Automation, reminders and @mentions",
@@ -1272,10 +1272,10 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     eyebrow: "Who is behind the product",
     title: "Built with investors and agents",
     subtitle:
-      "We build PropertyDesk with people who sell new builds every day — investors running several projects at once and agencies that need live inventory at all times.",
+      "We build PropertyDesk with people who sell new builds every day - investors running several projects at once and agencies that need live inventory at all times.",
     pilots: "Pilot partners",
     pilotsHint:
-      "A logo goes here when we start working together — we do not show invented references.",
+      "A logo goes here when we start working together - we do not show invented references.",
     yourLogo: "Pilot slot",
     pilotsCta: "Apply for a pilot",
     investor: "Investor",
@@ -1283,10 +1283,10 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     slotAria: "Pilot partner logo slot",
     founder: "Founder",
     founderBio:
-      "I lead PropertyDesk development. In recent years I have worked closely with investors and agencies selling new builds — this product answers the same problems I kept seeing (Excel without versions, Viber groups for reservations, commissions calculated by hand).",
+      "I lead PropertyDesk development. In recent years I have worked closely with investors and agencies selling new builds - this product answers the same problems I kept seeing (Excel without versions, Viber groups for reservations, commissions calculated by hand).",
     behind: "Behind the product",
     companyBio:
-      "PropertyDesk is built by CraftedPixel — a software company from Serbia focused on products that solve concrete operational problems in B2B.",
+      "PropertyDesk is built by CraftedPixel - a software company from Serbia focused on products that solve concrete operational problems in B2B.",
     dataEu: "Data in the EU region",
     encryption: "Encryption in transit and at rest",
     audit: "Permanent audit log",
@@ -1296,7 +1296,7 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     eyebrow: "Who it's for",
     title: "Three sides, one platform",
     subtitle:
-      "PropertyDesk is designed for the whole new-build chain — from investors and agencies to the building manager who takes over the finished object. Each side gets its own portal and exactly the data it needs — nothing more, nothing less.",
+      "PropertyDesk is designed for the whole new-build chain - from investors and agencies to the building manager who takes over the finished object. Each side gets its own portal and exactly the data it needs - nothing more, nothing less.",
     investorEyebrow: "For investors",
     investorTitle: "New-build sales under full control",
     investorDescription:
@@ -1305,7 +1305,7 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       "Inventory of apartments, garages and commercial units across projects (Excel import, project clone)",
     investor2:
       "CRM with KYC (national ID, company number), duplicate detection and @mention comments",
-    investor3: "Online reservation with an IPS QR deposit — the buyer pays by scanning",
+    investor3: "Online reservation with an IPS QR deposit - the buyer pays by scanning",
     investor4: "Contract and pre-contract PDF generator with every placeholder",
     investor5: "12-month cash-flow projection, margin per project and time to sale",
     investor6: "Public project site (microsite) with a map and available units",
@@ -1324,8 +1324,8 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     managerEyebrow: "For building managers",
     managerTitle: "Run housing associations without spreadsheets or paper",
     managerDescription:
-      "Take over buildings from the developer when the project is done. Dues, IPS QR payment slips, maintenance tickets, assemblies, notices and a resident portal — all in one place.",
-    manager1: "Building registry, entrances, units and owners — with XLSX import",
+      "Take over buildings from the developer when the project is done. Dues, IPS QR payment slips, maintenance tickets, assemblies, notices and a resident portal - all in one place.",
+    manager1: "Building registry, entrances, units and owners - with XLSX import",
     manager2:
       "Monthly dues generated idempotently (day-1 cron) + PDF slip with IPS QR and model-97 reference",
     manager3: "Bank statement import, automatic payment matching and a debtor league table",
@@ -1333,40 +1333,40 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     manager5: "Assemblies with weighted voting, PDF minutes, notices on the portal + email",
     manager6: "Resident portal: magic link, dues balance, payment slip, repair request, voting",
     manager7:
-      "One-click building handover from the developer, with no JMBG — data minimisation built in",
+      "One-click building handover from the developer, with no JMBG - data minimisation built in",
     mobileAlt: "PropertyDesk mobile app for field work",
-    mobileLabel: "PWA for the field — coming soon",
+    mobileLabel: "PWA for the field - coming soon",
   },
 
   serbia: {
     eyebrow: "Built for Serbia",
     title: "Legal fit and local standards from day one",
     subtitle:
-      "We are not adapting foreign software to the Serbian market — PropertyDesk was built here, for this business context.",
+      "We are not adapting foreign software to the Serbian market - PropertyDesk was built here, for this business context.",
     languageTitle: "Serbian language and format",
     languageBody:
-      "The full interface, emails, PDF output and validation — in Serbian (sr-Latn). Date, address and phone formats follow the local standard.",
+      "The full interface, emails, PDF output and validation - in Serbian (sr-Latn). Date, address and phone formats follow the local standard.",
     currencyTitle: "EUR and RSD",
     currencyBody:
       "Built-in support for both currencies. The rate for the dinar equivalent is entered manually in the rate list. Automatic pull of the NBS mid rate is not switched on yet.",
     qrTitle: "IPS QR for deposits and invoices",
     qrBody:
-      "A valid IPS QR aligned with the NBS specification — on SaaS invoices and on online reservations with a deposit. The buyer pays by scanning, with no manual payment reference.",
+      "A valid IPS QR aligned with the NBS specification - on SaaS invoices and on online reservations with a deposit. The buyer pays by scanning, with no manual payment reference.",
     sefTitle: "SEF in preparation",
     sefBody:
-      "The architecture for Serbia’s electronic invoicing system is ready. Automatic submission is not enabled yet — until then you track e-invoice status manually via the SEF portal.",
+      "The architecture for Serbia’s electronic invoicing system is ready. Automatic submission is not enabled yet - until then you track e-invoice status manually via the SEF portal.",
     kycTitle: "KYC for buyers (individuals and companies)",
     kycBody:
-      "National ID, ID card number, company number, address — with a checklist (ID, proof of address, tax certificate for companies). Contract is blocked until KYC is complete.",
+      "National ID, ID card number, company number, address - with a checklist (ID, proof of address, tax certificate for companies). Contract is blocked until KYC is complete.",
     vatTitle: "VAT mode: new build and secondary market",
     vatBody:
-      "Automatic 10% VAT for new builds or 2.5% transfer tax for the secondary market — stored on every sale and carried into the PDF contract.",
+      "Automatic 10% VAT for new builds or 2.5% transfer tax for the secondary market - stored on every sale and carried into the PDF contract.",
     contractsTitle: "Contracts and pre-contracts as PDF",
     // Replaced literal `{{var}}` placeholders with a plain-language
-    // description — the previous copy leaked template syntax into both
+    // description - the previous copy leaked template syntax into both
     // the DOM and the FAQPage JSON-LD.
     contractsBody:
-      "Templates with placeholders for buyer data (name, ID number), price and instalment plan — generated in a few clicks, with an audit trail for status (sent, signed).",
+      "Templates with placeholders for buyer data (name, ID number), price and instalment plan - generated in a few clicks, with an audit trail for status (sent, signed).",
     importTitle: "Bank statement and price-list import",
     importBody:
       "A CSV/XLSX bank statement is matched by payment reference and amount. Unit import from Excel: a 3-step wizard with column mapping and a preview before save.",
@@ -1374,12 +1374,12 @@ export const marketingEn: Leaves<typeof marketingSr> = {
 
   demo: {
     eyebrow: "Demo and onboarding",
-    title: "A short demo, then a real trial — onboarding only after you decide to try it",
+    title: "A short demo, then a real trial - onboarding only after you decide to try it",
     subtitle:
-      "Your time is the most expensive resource. First we show the system in 25 minutes on your examples — no marketing slides. If it makes sense, we activate a trial account and schedule practical onboarding with the team after that.",
+      "Your time is the most expensive resource. First we show the system in 25 minutes on your examples - no marketing slides. If it makes sense, we activate a trial account and schedule practical onboarding with the team after that.",
     step1Title: "Book a demo from the calendar",
     step1Body:
-      "Pick a free slot from our calendar directly — no waiting and no email ping-pong. You get a confirmation and an email reminder.",
+      "Pick a free slot from our calendar directly - no waiting and no email ping-pong. You get a confirmation and an email reminder.",
     step2Title: "25-minute personalised demo",
     step2Body:
       "A short video call where we walk through the key flows on your examples: projects, unit statuses, reservations, sales and payments.",
@@ -1388,7 +1388,7 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       "If you like it, we activate the account. For the first six months you pay half the price of the selected plan.",
     step4Title: "60-minute team onboarding",
     step4Body:
-      "After the trial is activated we schedule a practical onboarding with your sales team — through concrete best practices and real scenarios.",
+      "After the trial is activated we schedule a practical onboarding with your sales team - through concrete best practices and real scenarios.",
   },
 
   booking: {
@@ -1417,7 +1417,7 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     title: "What you get at the start",
     leadStrong: "50% off for the first 6 months.",
     leadRest:
-      "On top of that you get a bonus pack that removes the whole first-setup and team-rollout burden — at no extra charge.",
+      "On top of that you get a bonus pack that removes the whole first-setup and team-rollout burden - at no extra charge.",
     trialTitle: "50% off for the first 6 months",
     trialBody: "Half the monthly price of the selected plan for the first six months.",
     discountTitle: "Only this discount",
@@ -1430,9 +1430,9 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     onboardingBody: "A 60-minute session where your sales team walks through the system with us.",
     supportTitle: "Priority support",
     supportBody:
-      "A reply to your tickets the same business day — direct communication with the team.",
+      "A reply to your tickets the same business day - direct communication with the team.",
     lockTitle: "Plan price locked for 12 months",
-    lockBody: "The price does not change for a year — no increase during the first year.",
+    lockBody: "The price does not change for a year - no increase during the first year.",
     footnote: "The offer is 50% off for the first 6 months. After that, the listed price applies.",
   },
 
@@ -1440,7 +1440,7 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     eyebrow: "Pricing",
     title: "Simple, transparent, no hidden costs",
     subtitle:
-      "All prices are monthly. Quarterly, semi-annual and annual billing is also available in the app. No binding contracts — cancel in one click.",
+      "All prices are monthly. Quarterly, semi-annual and annual billing is also available in the app. No binding contracts - cancel in one click.",
     earlyBird: "50% off for the first 6 months",
     popular: "Most popular",
     monthly: "/ month",
@@ -1472,17 +1472,17 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       "This is not part of the contract, not included in the price, and it has no deadline. We do not promise WordPress, an AI chat, or a marketplace for 2026. They land only if the first clients ask and they fit the plan.",
     notADeadline: "not a deadline",
     wpTitle: "WordPress plugin",
-    wpBody: "Auto-sync of projects, units and prices with the website — no manual upkeep.",
+    wpBody: "Auto-sync of projects, units and prices with the website - no manual upkeep.",
     aiTitle: "AI assistant for websites",
-    aiBody: "A chat widget as a single <script> tag — answers questions about your units 24/7.",
+    aiBody: "A chat widget as a single <script> tag - answers questions about your units 24/7.",
     qualifyTitle: "Automatic lead qualification",
     qualifyBody: "AI reads the buyer request and suggests the 3 best units from your inventory.",
     leadsTitle: "Lead integrations",
     leadsBody:
-      "Meta and Google forms, WhatsApp / Viber inbox, email drip — all in the same pipeline.",
+      "Meta and Google forms, WhatsApp / Viber inbox, email drip - all in the same pipeline.",
     signTitle: "Electronic signature",
     signBody: "Pre-contracts and contracts online, with a timestamp and legal force in Serbia.",
-    marketTitle: "Investor–agency marketplace",
+    marketTitle: "Investor-agency marketplace",
     marketBody:
       "The first slice is live: free agency signup, an opt-in teaser catalogue, and a connection request. Full inventory still opens only after a connection.",
   },
@@ -1495,15 +1495,15 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     q2: "How does the 50% offer work?",
     a2: "For the first 6 months you pay half the price of the selected plan. There is no extra free period. After six months the listed price applies.",
     q3: "What does the demo look like and how long is it?",
-    a3: "A personalised demo lasts 20–30 minutes (video call, booked directly from the site calendar, no waiting). You can also open the public demo from the navigation. If you then decide to try PropertyDesk, the first 6 months are 50% of the plan price.",
+    a3: "A personalised demo lasts 20-30 minutes (video call, booked directly from the site calendar, no waiting). You can also open the public demo from the navigation. If you then decide to try PropertyDesk, the first 6 months are 50% of the plan price.",
     q4: "Is the platform in Serbian?",
     a4: "Yes. The full interface, messages, PDF output and email notifications are in Serbian (Latin script). EUR and RSD, Serbian date format and IPS QR on invoices and deposits are built in. Automatic SEF submission is in preparation.",
     q5: "Who is PropertyDesk for?",
     a5: "For investors selling new builds (apartments, garages, commercial space) directly or through partner agencies, and for the agencies that work with those investors. Each side gets its own portal with clearly defined rights.",
     q6: "How does online reservation with a deposit work?",
-    a6: "Each unit gets a public share link (no login). The buyer opens the link, fills in name / email / phone and the deposit amount and gets a valid IPS QR code. As the investor you see new requests in '/rezervacije/zahtevi', confirm the deposit when it lands — and the request converts into a real reservation with a 48h hold.",
+    a6: "Each unit gets a public share link (no login). The buyer opens the link, fills in name / email / phone and the deposit amount and gets a valid IPS QR code. As the investor you see new requests in '/rezervacije/zahtevi', confirm the deposit when it lands - and the request converts into a real reservation with a 48h hold.",
     q7: "Can I generate a contract and pre-contract from the system?",
-    // Same cleanup as the Serbian a7 — literal {{var}} placeholders removed
+    // Same cleanup as the Serbian a7 - literal {{var}} placeholders removed
     // because they rendered as unresolved i18n variables and could trip
     // Google's FAQPage structured-data validator.
     a7: "Yes. In Administration - Contract templates you store an HTML template with placeholders for buyer data, price, instalment plan, VAT mode and investor registration numbers. On each sale you pick a template and generate a PDF in seconds, with a full audit trail (sent, signed).",
@@ -1512,7 +1512,7 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     q9: "Can I cancel the subscription at any time?",
     a9: "Yes. The subscription is cancelled in one click from the app, with no contractual lock-in. Your data stays available for export for another 30 days after cancellation.",
     q10: "How is data stored?",
-    a10: "All data is stored in the EU region, encrypted in transit and at rest. Every change is recorded in a permanent audit log. Access is strictly limited by organisation (multi-tenant isolation) and by user role. Database backups are verified automatically every week — operators get an email warning on the second consecutive fail.",
+    a10: "All data is stored in the EU region, encrypted in transit and at rest. Every change is recorded in a permanent audit log. Access is strictly limited by organisation (multi-tenant isolation) and by user role. Database backups are verified automatically every week - operators get an email warning on the second consecutive fail.",
     q11: "Does PropertyDesk work for building managers (housing associations)?",
     a11: "Yes. The 'Building manager' module covers a building registry, monthly dues with IPS QR payment slips (model-97 reference), bank statement import and payment matching, maintenance tickets with per-fund expenses, resident notices, assemblies with weighted voting, and a resident portal (magic-link, no sign-up). A developer running PropertyDesk hands a building over to the manager in one click, with no re-typing of owners or units. More on the 'For building managers' page.",
   },
@@ -1521,13 +1521,13 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     eyebrow: "New customers",
     title: "Book a conversation and training",
     subtitleBefore:
-      "Leave your contact — we reply within 2 business days to arrange a demo and a one-hour training. Applicants automatically get",
+      "Leave your contact - we reply within 2 business days to arrange a demo and a one-hour training. Applicants automatically get",
     subtitleStrong: "50% off for the first 6 months",
     subtitleAfter: "on the selected plan.",
-    perk1: "No obligation — until you decide otherwise.",
+    perk1: "No obligation - until you decide otherwise.",
     perk2: "Data stays in the EU and is deleted on your request.",
     perk3:
-      "The training is independent of the app — it still helps if you choose another platform.",
+      "The training is independent of the app - it still helps if you choose another platform.",
     successTitle: "Thank you for applying!",
     successBody:
       "We will get back within 2 business days to arrange a demo and training. Until then, feel free to browse the rest of the page.",
@@ -1547,10 +1547,10 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     manager: "Building manager",
     projectCount: "Number of projects you currently run / sell",
     select: "Select…",
-    projects0: "0 — in preparation",
-    projects12: "1–2 projects",
-    projects35: "3–5 projects",
-    projects610: "6–10 projects",
+    projects0: "0 - in preparation",
+    projects12: "1-2 projects",
+    projects35: "3-5 projects",
+    projects610: "6-10 projects",
     projects10: "10+ projects",
     note: "Note",
     notePh: "Tell us briefly what you sell and what your biggest blockers are right now.",
@@ -1579,11 +1579,11 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     metaHomeDescription:
       "Software for selling apartments and new builds in Serbia: projects, price list, IPS QR reservations, contracts, payments and agency commissions.",
     softwareDescription:
-      "A multi-tenant SaaS platform for real-estate investors and partner agencies. Projects, units, buyers, reservations, sales, payment plans, payments, commissions, documents and reports — with IPS QR for deposits and invoices.",
+      "A multi-tenant SaaS platform for real-estate investors and partner agencies. Projects, units, buyers, reservations, sales, payment plans, payments, commissions, documents and reports - with IPS QR for deposits and invoices.",
     ogAlt: "PropertyDesk - the operating system for new-build sales",
     ogHeadline: "The operating system for new-build sales",
     ogSub:
-      "Projects, buyers, reservations, payments and agency commissions — built for Serbia, with IPS QR for deposits and invoices.",
+      "Projects, buyers, reservations, payments and agency commissions - built for Serbia, with IPS QR for deposits and invoices.",
     ogBadge: "50% off for the first 6 months",
   },
 
@@ -1592,7 +1592,7 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       metaTitle: "Book a 25-minute demo",
       // Shortened to ~155.
       metaDescription:
-        "A personalised PropertyDesk demo — 25 minutes on your examples, straight from the calendar. You can also open the public demo yourself.",
+        "A personalised PropertyDesk demo - 25 minutes on your examples, straight from the calendar. You can also open the public demo yourself.",
       eyebrow: "Book a demo",
       title: "25 minutes live. Your examples. No slides.",
       subtitle:
@@ -1615,26 +1615,26 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       gridTitle: "10 things investors want software to solve",
       gridSubtitle:
         "These are the most common problems we hear from investors with 50 to 1,000 units for sale. PropertyDesk solves each of them out of the box.",
-      p1: "Excel price lists branch into many versions — nobody on the team knows which one is current.",
+      p1: "Excel price lists branch into many versions - nobody on the team knows which one is current.",
       s1: "One price list per project, one source of truth for the whole team, with a history of every price change. A new project is created in one click (clone building / floor / unit structure) or by importing an Excel file in 3 steps.",
-      p2: "Agencies reserve units over Viber — the same apartment gets double-booked.",
+      p2: "Agencies reserve units over Viber - the same apartment gets double-booked.",
       s2: "One active reservation per unit, automatic expiry, real-time status visible to every agency and a Kanban pipeline from 'new' to 'contracted'.",
       p3: "The buyer wastes time typing a payment reference for the deposit, so the payment never arrives.",
       s3: "Online reservation: the buyer scans an IPS QR from the public unit link, pays the deposit, and you only confirm receipt in '/rezervacije/zahtevi' when it lands.",
       p4: "You type contracts and pre-contracts in Word, with half an hour of copy-paste per sale.",
-      s4: "A contract template with placeholders for buyer data, price, instalment plan and VAT mode — the PDF is generated in seconds, with an audit trail (sent, signed).",
+      s4: "A contract template with placeholders for buyer data, price, instalment plan and VAT mode - the PDF is generated in seconds, with an audit trail (sent, signed).",
       p5: "Agency commissions are calculated by hand in every spreadsheet, with different rules per project.",
-      s5: "Rules per project, unit and agency, with an amount snapshot at contract time — no later disputes. A referral code per agency ties online requests to the commission.",
+      s5: "Rules per project, unit and agency, with an amount snapshot at contract time - no later disputes. A referral code per agency ties online requests to the commission.",
       p6: "Payments do not match installments; you cannot see who owes, who paid and who is late.",
       s6: "Automatic FIFO allocation of payments to open installments, a clear balance per buyer and reminders for due installments. A 12-month cash-flow projection next to 'contracted / collected / outstanding'.",
-      p7: "You cannot see whether a given project pays off — land and construction costs live in the accountant's head.",
+      p7: "You cannot see whether a given project pays off - land and construction costs live in the accountant's head.",
       s7: "Cost tracking per project (land, construction, marketing, other) + calculated margin and P&L. Time-to-sale (P50, P90) per project from a single card.",
       p8: "You have no public site per project, and agencies send buyers from all kinds of platforms.",
-      s8: "A public project site (microsite) with one switch: hero image, description, map, a grid of free units with share links — no extra website needed.",
+      s8: "A public project site (microsite) with one switch: hero image, description, map, a grid of free units with share links - no extra website needed.",
       p9: "Director reports are built by hand every month; the data is always stale.",
-      s9: "Sales, inventory, payment and agency reports with charts and filters by project and period — export to CSV/XLSX in one click.",
+      s9: "Sales, inventory, payment and agency reports with charts and filters by project and period - export to CSV/XLSX in one click.",
       p10: "Buyers lose documents (offer, pre-contract, contract); emailing them is chaotic.",
-      s10: "A central document store tied to the project, unit, buyer or sale — with your brand. A KYC checklist on the buyer blocks the contract until ID, address and (for companies) the tax certificate are confirmed.",
+      s10: "A central document store tied to the project, unit, buyer or sale - with your brand. A KYC checklist on the buyer blocks the contract until ID, address and (for companies) the tax certificate are confirmed.",
     },
     agencies: {
       metaTitle: "Software and CRM for estate agencies",
@@ -1648,21 +1648,21 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       gridTitle: "Why agencies struggle with new builds",
       gridSubtitle:
         "If you work with several investors, you probably lose an hour every day checking availability and price lists. PropertyDesk removes that time.",
-      ctaTitle: "Next time a buyer asks about free apartments — answer immediately.",
+      ctaTitle: "Next time a buyer asks about free apartments - answer immediately.",
       ctaSubtitle:
-        "The app is available to agencies. The first 6 months are 50% of the plan price, with your investors' live inventory — no integrations on your side.",
-      p1: "You cannot see the investor's current price list — you sell the client an apartment that is already reserved.",
+        "The app is available to agencies. The first 6 months are 50% of the plan price, with your investors' live inventory - no integrations on your side.",
+      p1: "You cannot see the investor's current price list - you sell the client an apartment that is already reserved.",
       s1: "A real-time unit catalogue with the current status (available, reserved, sold) straight from the investor's PropertyDesk.",
       p2: "A reservation means emailing the investor and waiting hours or days for confirmation.",
-      s2: "You reserve a unit in one click — the status locks immediately and the investor is notified. The buyer can also reserve via the public link and pay the deposit by scanning an IPS QR.",
-      p3: "The buyer gets lost between the investor and three agencies — nobody knows who 'brought' them.",
+      s2: "You reserve a unit in one click - the status locks immediately and the investor is notified. The buyer can also reserve via the public link and pay the deposit by scanning an IPS QR.",
+      p3: "The buyer gets lost between the investor and three agencies - nobody knows who 'brought' them.",
       s3: "Each agency gets its own referral code (link + QR for marketing). Every online request with your code is attributed to you, with visible referral revenue in the report.",
       p4: "Commission is agreed over email, calculated in Excel and paid late.",
       s4: "Commission rules are defined up front per project and unit; the amount is locked at contract time.",
-      p5: "You cannot see when the client paid an installment — you do not know when to expect the commission.",
-      s5: "A transparent flow from sale to commission payout — you see the status of every item live.",
-      p6: "Buyers call you about availability — and you have to call the investor to check.",
-      s6: "Direct catalogue access — you answer the client in real time and book a viewing. You can share the public project site with the buyer as a single link.",
+      p5: "You cannot see when the client paid an installment - you do not know when to expect the commission.",
+      s5: "A transparent flow from sale to commission payout - you see the status of every item live.",
+      p6: "Buyers call you about availability - and you have to call the investor to check.",
+      s6: "Direct catalogue access - you answer the client in real time and book a viewing. You can share the public project site with the buyer as a single link.",
     },
     managers: {
       metaTitle: "Software for building managers in Serbia",
@@ -1672,45 +1672,45 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       icon: "Building manager",
       title: "Run housing associations without spreadsheets or Viber",
       subtitle:
-        "Software for building managers in Serbia — dues, payment slips with IPS QR and the model-97 reference, maintenance tickets, assemblies, notices and a resident portal. Developers hand buildings over to you in one click, with no re-typing of owners and units.",
+        "Software for building managers in Serbia - dues, payment slips with IPS QR and the model-97 reference, maintenance tickets, assemblies, notices and a resident portal. Developers hand buildings over to you in one click, with no re-typing of owners and units.",
       gridTitle: "Ten things managers want to fix with software",
       gridSubtitle:
-        "These are the problems we hear most from managers of 5 to 50 buildings. PropertyDesk solves each of them out of the box — in Serbian, and aligned with the Serbian Housing and Maintenance Act.",
-      p1: "You compute monthly dues by hand in Excel — an hour per building, every month.",
-      s1: "Tariffs per building, entrance or unit type. A cron on day 1 of the month generates dues for every unit — idempotent, no duplicates, safe to rerun.",
+        "These are the problems we hear most from managers of 5 to 50 buildings. PropertyDesk solves each of them out of the box - in Serbian, and aligned with the Serbian Housing and Maintenance Act.",
+      p1: "You compute monthly dues by hand in Excel - an hour per building, every month.",
+      s1: "Tariffs per building, entrance or unit type. A cron on day 1 of the month generates dues for every unit - idempotent, no duplicates, safe to rerun.",
       p2: "You print payment slips in Word and residents never know what to type in the reference field.",
-      s2: "A PDF slip with an IPS QR (NBS spec) and a 14-digit model-97 reference. Reprinting the same slip returns the same reference — the bank never creates a duplicate row.",
+      s2: "A PDF slip with an IPS QR (NBS spec) and a 14-digit model-97 reference. Reprinting the same slip returns the same reference - the bank never creates a duplicate row.",
       p3: "You match bank statement payments to dues by hand, and debtors 'disappear' in Excel.",
-      s3: "Import a CSV/XLSX statement — payments auto-match to open dues by their reference. Debtors get a league table and reminders go out in one click.",
+      s3: "Import a CSV/XLSX statement - payments auto-match to open dues by their reference. Debtors get a league table and reminders go out in one click.",
       p4: "Repair requests come through Viber, drown in the chat, and nobody knows who reported what.",
       s4: "Tickets with statuses (open → triaged → in progress → done), photos, suppliers. Closing a ticket with a cost automatically writes an expense to the chosen fund (routine maintenance / capital / other).",
-      p5: "Assemblies — paper invitations, hand-written minutes, votes counted on scraps of paper.",
+      p5: "Assemblies - paper invitations, hand-written minutes, votes counted on scraps of paper.",
       s5: "Schedule the assembly, email invitations, build the agenda, run weighted voting by ownership share (simple / absolute / two-thirds majority). Minutes are generated as a PDF ready for signatures.",
       p6: "Residents call you all day to ask what they owe and when the last repair happened.",
-      s6: "A resident portal — residents get a magic-link email, no registration, no password. They see their units, their balance, download the PDF slip, report a repair and vote on an open assembly.",
-      p7: "Notices on the building board — half the residents never see them.",
+      s6: "A resident portal - residents get a magic-link email, no registration, no password. They see their units, their balance, download the PDF slip, report a repair and vote on an open assembly.",
+      p7: "Notices on the building board - half the residents never see them.",
       s7: "Publish notices to the portal + email broadcast in one step. Building documents (minutes, contracts, plans) live in one place, with a soft-delete policy.",
       p8: "Owners from the developer arrive in Excel, and you re-type 100 apartments into your own database.",
-      s8: "The developer hands the building over in one click (request → accept). A single transaction copies the building structure and owners into your system — no re-typing, no mistakes.",
-      p9: "Resident personal data goes where it shouldn't — you worry about data protection.",
-      s9: "When a building is handed over from the developer, Serbian ID numbers (JMBG), identity card numbers and tax IDs are NEVER copied into your system (data minimisation). The resident portal doesn't ask for a JMBG either — a resident is not a system account.",
-      p10: "At year-end you compile the 'Annual activity report' by hand — and nobody reads it.",
+      s8: "The developer hands the building over in one click (request → accept). A single transaction copies the building structure and owners into your system - no re-typing, no mistakes.",
+      p9: "Resident personal data goes where it shouldn't - you worry about data protection.",
+      s9: "When a building is handed over from the developer, Serbian ID numbers (JMBG), identity card numbers and tax IDs are NEVER copied into your system (data minimisation). The resident portal doesn't ask for a JMBG either - a resident is not a system account.",
+      p10: "At year-end you compile the 'Annual activity report' by hand - and nobody reads it.",
       s10: "A manager dashboard with KPIs + 4 reports (finance, debtors, expenses, annual). CSV/XLSX export and a 'Annual activity' PDF ready for the chairman of the assembly.",
       ctaTitle: "Replace spreadsheets, Viber and paper slips with one system.",
       ctaSubtitle:
         "The 'Manager Pro' plan covers up to 10 buildings at a flat monthly fee, with no hidden per-resident charges. The first 6 months are 50% of that price. Book a 25-minute demo to see whether it fits.",
       flowTitle: "What a typical month looks like in PropertyDesk",
       flowSubtitle:
-        "From day 1 to day 31 — the system automates what you've been doing by hand. This is the real flow, not marketing.",
-      flow1Title: "Day 1 — dues",
+        "From day 1 to day 31 - the system automates what you've been doing by hand. This is the real flow, not marketing.",
+      flow1Title: "Day 1 - dues",
       flow1Body:
         "A cron at 02:00 UTC generates dues for every building. By morning the resident has the PDF slip with its IPS QR on the portal and in email.",
-      flow2Title: "During the month — payments and tickets",
+      flow2Title: "During the month - payments and tickets",
       flow2Body:
-        "You import a bank statement and payments match themselves to open dues. Residents report repairs with photos — the technician sees the ticket in real time.",
-      flow3Title: "End of month — debt and reports",
+        "You import a bank statement and payments match themselves to open dues. Residents report repairs with photos - the technician sees the ticket in real time.",
+      flow3Title: "End of month - debt and reports",
       flow3Body:
-        "A debtor league table + reminders in one click. Finance and expense-by-fund reports are ready for CSV/XLSX export — without building tables from scratch.",
+        "A debtor league table + reminders in one click. Finance and expense-by-fund reports are ready for CSV/XLSX export - without building tables from scratch.",
     },
     newBuild: {
       metaTitle: "New-build sales",
@@ -1723,13 +1723,13 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       gridTitle: "Why Excel and Google Sheets fail for new builds",
       gridSubtitle:
         "Sales during construction have complex, long-running flows that generic tools do not understand. PropertyDesk is built for exactly that scenario.",
-      p1: "A sale during construction lasts months or years — data is scattered across many tools.",
-      s1: "One system that follows the buyer from the first reservation to the last installment — with a timeline of every event.",
-      p2: "Pre-contract, contract, annexes and cancellation — each document in a separate folder on disk.",
+      p1: "A sale during construction lasts months or years - data is scattered across many tools.",
+      s1: "One system that follows the buyer from the first reservation to the last installment - with a timeline of every event.",
+      p2: "Pre-contract, contract, annexes and cancellation - each document in a separate folder on disk.",
       s2: "A central document store tied to the specific sale, with an audit trail of every change.",
-      p3: "Different payment plans for different buyers — easy to get installments and currency wrong.",
+      p3: "Different payment plans for different buyers - easy to get installments and currency wrong.",
       s3: "Custom installment plans with validation, EUR/RSD conversion and IPS QR for payment.",
-      p4: "Bank payments arrive in different ways — matching them to installments is hard.",
+      p4: "Bank payments arrive in different ways - matching them to installments is hard.",
       s4: "Automatic FIFO allocation to the oldest open installments, with manual reallocation when needed.",
     },
     crm: {
@@ -1739,18 +1739,18 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       eyebrow: "CRM for new builds",
       title: "A CRM that understands you sell apartments, not 'deals'",
       subtitle:
-        "A real-estate CRM built for new-build investors — it models the project, unit, buyer, reservation and sale as first-class entities. No custom fields, no invented flows, no integrator.",
+        "A real-estate CRM built for new-build investors - it models the project, unit, buyer, reservation and sale as first-class entities. No custom fields, no invented flows, no integrator.",
       gridTitle: "Why a generic CRM fails for new-build investors",
       gridSubtitle:
-        "If you have tried HubSpot, Pipedrive or Salesforce, you will recognise these problems. PropertyDesk starts from the new-build domain — CRM is one layer in the system, not the whole story.",
+        "If you have tried HubSpot, Pipedrive or Salesforce, you will recognise these problems. PropertyDesk starts from the new-build domain - CRM is one layer in the system, not the whole story.",
       p1: "A generic CRM (HubSpot, Pipedrive) treats an apartment as an abstract 'deal' with no link to a unit in the project.",
-      s1: "The buyer is tied to a specific unit, payment plan, contract and agency — one click to the full history.",
-      p2: "There is no concept of a reservation, cancellation or annex — you have to model that yourself with custom fields.",
-      s2: "Reservations, cancellations, annexes and installment plans are built-in flows — you do not adapt the CRM to them.",
+      s1: "The buyer is tied to a specific unit, payment plan, contract and agency - one click to the full history.",
+      p2: "There is no concept of a reservation, cancellation or annex - you have to model that yourself with custom fields.",
+      s2: "Reservations, cancellations, annexes and installment plans are built-in flows - you do not adapt the CRM to them.",
       p3: "Automations run on abstract 'stages', not real events (reservation expiry, due installments).",
       s3: "The salesperson is notified when an installment is due and when a reservation expires. A reminder to the buyer is not switched on yet.",
-      p4: "Partner agencies have no portal of their own — you have to send them Excel every day.",
-      s4: "Each agency has its own login with rights to see only what you allow — apartments, prices, commissions.",
+      p4: "Partner agencies have no portal of their own - you have to send them Excel every day.",
+      s4: "Each agency has its own login with rights to see only what you allow - apartments, prices, commissions.",
     },
     excel: {
       metaTitle: "An Excel sheet for selling apartments",
@@ -1759,23 +1759,23 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       eyebrow: "Excel alternative",
       title: "An Excel sheet for selling apartments, while the team is small",
       subtitle:
-        "PropertyDesk imports your existing price lists and unit lists, adds access rights, history and notifications — and gives you a system where every team member sees exactly what they need, in real time.",
+        "PropertyDesk imports your existing price lists and unit lists, adds access rights, history and notifications - and gives you a system where every team member sees exactly what they need, in real time.",
       gridTitle: "5 reasons Excel starts slowing you down",
       gridSubtitle:
-        "Excel is great for one person. For a team of 5 running 300 units at once — it becomes a source of errors. These are the most common pain points.",
-      ctaTitle: "Send us your Excel file — we will set the system up for free",
+        "Excel is great for one person. For a team of 5 running 300 units at once - it becomes a source of errors. These are the most common pain points.",
+      ctaTitle: "Send us your Excel file - we will set the system up for free",
       ctaSubtitle:
         "New customers get a free import of the first Excel file and free setup of one project. The first 6 months are 50% of the plan price.",
-      p1: "Excel opens in several versions — a colleague overwrites a cell without knowing you already entered a new status.",
+      p1: "Excel opens in several versions - a colleague overwrites a cell without knowing you already entered a new status.",
       s1: "One database, everyone works at the same time, with an audit trail of who changed what and when.",
-      p2: "Formulas break — one bad copy-paste wipes half the price calculations.",
-      s2: "Business rules live in the system, not in formulas — they cannot be deleted by accident.",
-      p3: "There is no access-rights concept — the whole team sees everything, or nobody sees anything.",
+      p2: "Formulas break - one bad copy-paste wipes half the price calculations.",
+      s2: "Business rules live in the system, not in formulas - they cannot be deleted by accident.",
+      p3: "There is no access-rights concept - the whole team sees everything, or nobody sees anything.",
       s3: "Roles (director, salesperson, agent, controller) with precise rights per project and action.",
-      p4: "Excel does not send reminders — due installments stay unreported for months.",
+      p4: "Excel does not send reminders - due installments stay unreported for months.",
       s4: "The sales team is notified about due installments. An email to the buyer about an installment is not switched on yet.",
       p5: "Moving to a new tool usually means typing 1,000+ units by hand.",
-      s5: "Free import of your first Excel file — we do the mapping, you just send the file.",
+      s5: "Free import of your first Excel file - we do the mapping, you just send the file.",
     },
     reservations: {
       metaTitle: "Apartment reservation",
@@ -1787,17 +1787,17 @@ export const marketingEn: Leaves<typeof marketingSr> = {
         "One reservation per apartment. Payments are recorded against installments, you enter the EUR/RSD rate, and the IPS QR sits on the deposit. Sending to SEF is not automatic.",
       gridTitle: "Where money is most often lost in new-build sales",
       gridSubtitle:
-        "Forgotten reservations, unmatched payments, late buyers with no reminder — each of these scenarios is a month of revenue.",
-      p1: "Reservations are agreed over Viber — you do not know who reserved the same unit first.",
-      s1: "The system enforces one active reservation per unit — a double reservation is physically impossible.",
-      p2: "You forget the reservation expires — the apartment is 'blocked' for a month with no action.",
+        "Forgotten reservations, unmatched payments, late buyers with no reminder - each of these scenarios is a month of revenue.",
+      p1: "Reservations are agreed over Viber - you do not know who reserved the same unit first.",
+      s1: "The system enforces one active reservation per unit - a double reservation is physically impossible.",
+      p2: "You forget the reservation expires - the apartment is 'blocked' for a month with no action.",
       s2: "A reservation expires on its own and the unit is released. The team is notified when it expires. A pre-expiry reminder to the buyer is not switched on yet.",
-      p3: "Payments arrive in different currencies and via different accounts — manual matching takes days.",
+      p3: "Payments arrive in different currencies and via different accounts - manual matching takes days.",
       s3: "FIFO allocation to open installments, EUR/RSD conversion at the rate you enter, and bank-statement import.",
-      p4: "One payment is split across several sales (or one buyer has several apartments) — how do you allocate it?",
+      p4: "One payment is split across several sales (or one buyer has several apartments) - how do you allocate it?",
       s4: "Split a payment across sales, manual reallocation, full payment-history transparency.",
-      p5: "Serbian buyers need IPS QR — and foreign platforms do not support that.",
-      s5: "Built-in IPS QR on proformas and deposits. Automatic SEF submission is in preparation — until then you track status via the SEF portal.",
+      p5: "Serbian buyers need IPS QR - and foreign platforms do not support that.",
+      s5: "Built-in IPS QR on proformas and deposits. Automatic SEF submission is in preparation - until then you track status via the SEF portal.",
     },
     commissions: {
       metaTitle: "Estate-agency commission",
@@ -1806,18 +1806,18 @@ export const marketingEn: Leaves<typeof marketingSr> = {
       eyebrow: "Agency commissions",
       title: "An estate-agency commission, locked on the contract",
       subtitle:
-        "You define the rules once — PropertyDesk applies them to every new sale, stores a snapshot at contract time and walks the agency through a clear flow from calculation to payout. No spreadsheets and no friction.",
+        "You define the rules once - PropertyDesk applies them to every new sale, stores a snapshot at contract time and walks the agency through a clear flow from calculation to payout. No spreadsheets and no friction.",
       gridTitle: "4 classic problems that lose agency partnerships",
       gridSubtitle:
         "If you have ever had a wrong commission payout or a dispute with an agency, the cause was probably one of these. PropertyDesk removes all four.",
-      p1: "Different commission percentages per project, agency or unit type — manual calculation does not scale.",
+      p1: "Different commission percentages per project, agency or unit type - manual calculation does not scale.",
       s1: "Rules are defined in the system: per project, unit and specific agency. The system calculates the amount automatically.",
-      p2: "The investor later changes the commission — the agency objects. Court, lawsuit, end of the partnership.",
+      p2: "The investor later changes the commission - the agency objects. Court, lawsuit, end of the partnership.",
       s2: "The commission-amount snapshot is locked at contract time. Later rule changes do not affect already contracted sales.",
       p3: "Payout is late because you wait for Excel from finance, director verification, then agency re-verification.",
-      s3: "The agency portal shows the real status of every item — contracted, active, due for payout, paid.",
-      p4: "The agency cannot see when the buyer paid — they do not know when to expect the commission.",
-      s4: "The agency sees the payment status of its sales in real time — without calling the investor.",
+      s3: "The agency portal shows the real status of every item - contracted, active, due for payout, paid.",
+      p4: "The agency cannot see when the buyer paid - they do not know when to expect the commission.",
+      s4: "The agency sees the payment status of its sales in real time - without calling the investor.",
     },
   },
 
@@ -1847,7 +1847,7 @@ export const marketingEn: Leaves<typeof marketingSr> = {
     contact: "Contact",
     areaM2: "{{value}} m²",
     footerPrivate: "This offer is private. Price and availability may change without notice.",
-    emDash: "—",
+    emDash: "-",
     referralCatalogTitle: "Project offer",
     referralCatalogVia: "Recommended by {{agency}}",
     referralCatalogEmpty: "There are no public projects for this link right now.",
@@ -1870,7 +1870,7 @@ export const marketingEn: Leaves<typeof marketingSr> = {
   site: {
     title: "{{name}} - Operating system for new-build sales",
     description:
-      "PropertyDesk is a multi-tenant SaaS platform for real-estate developers and partner agencies. Projects, units, buyers, reservations, sales, payment plans, payments, commissions, documents and reports — with IPS QR for deposits and invoices.",
+      "PropertyDesk is a multi-tenant SaaS platform for real-estate developers and partner agencies. Projects, units, buyers, reservations, sales, payment plans, payments, commissions, documents and reports - with IPS QR for deposits and invoices.",
     ogDescription:
       "Multi-tenant platform for developers and partner agencies. From project and inventory, through reservations and contracts, to payments and commissions.",
     twitterDescription:

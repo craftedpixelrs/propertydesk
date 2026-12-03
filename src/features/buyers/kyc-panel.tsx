@@ -10,14 +10,14 @@ import { useI18n } from "@/components/app/i18n-provider";
 import { intlLocale } from "@/lib/i18n";
 
 /**
- * Faza 8.2 (B1) — KYC checklist panel on `/kupci/[id]`.
+ * Faza 8.2 (B1) - KYC checklist panel on `/kupci/[id]`.
  *
  * Two blocks:
- *   1. Toggle-based checklist — the operator confirms they've seen
+ *   1. Toggle-based checklist - the operator confirms they've seen
  *      each required document. Every save re-stamps `reviewedAt` on
  *      the server, so the badge on the buyer list ("KYC nepotpuno"
  *      vs. "KYC potpuno") stays fresh without background refreshes.
- *   2. `DocumentList` for `category=KYC` — attach the actual scans
+ *   2. `DocumentList` for `category=KYC` - attach the actual scans
  *      (ID front/back, poreska potvrda, ...) via the existing
  *      polymorphic document pipeline.
  */

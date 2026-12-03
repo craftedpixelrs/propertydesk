@@ -6,7 +6,7 @@ import { ALL_ORG_ROLE_NAMES, type OrganizationRole } from "@/server/permissions/
 import { checkPermissionForRole } from "@/server/services/permissions/role-overrides.service";
 
 /**
- * Faza 11 — resolve the current set of org members who hold a given
+ * Faza 11 - resolve the current set of org members who hold a given
  * permission. Used by manager flows that want to notify "everyone who can
  * do X" (e.g. the technicians + owners when a resident files a ticket).
  *

@@ -25,7 +25,7 @@ export const POST = apiHandler({ paramsSchema, bodySchema }, async ({ params, bo
  * /api/v1/manager/handovers/{id}/reject:
  *   post:
  *     tags: [manager]
- *     summary: Manager-side — reject a handover request
+ *     summary: Manager-side - reject a handover request
  *     description: |
  *       **Auth:** `requirePermission("building.handover")` (MANAGER org)
  */

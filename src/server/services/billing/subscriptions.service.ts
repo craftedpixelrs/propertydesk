@@ -177,7 +177,7 @@ export async function changeSubscriptionPlan(
 
   const nextPlan = await prisma.saaSPlan.findUnique({ where: { id: newPlanId } });
   if (!nextPlan) throw DomainErrors.notFound("Plan");
-  // Faza 11 — plan.audience mora da se poklopi sa tipom organizacije.
+  // Faza 11 - plan.audience mora da se poklopi sa tipom organizacije.
   // Legacy planovi (audience == null) i dalje važe svima.
   if (nextPlan.audience && orgType?.type && nextPlan.audience !== orgType.type) {
     throw DomainErrors.badRequest(

@@ -488,7 +488,7 @@ function CapabilityMark({ level }: { level: CapabilityLevel }) {
   }
   return (
     <span className="text-[var(--color-foreground-subtle)]" title={t("ops.members.noAccess")}>
-      —
+      -
     </span>
   );
 }

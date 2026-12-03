@@ -29,7 +29,7 @@ const TABS = [
 ];
 
 /**
- * Shared chrome for `/zgrade/[id]/*` — header with building meta + tab bar.
+ * Shared chrome for `/zgrade/[id]/*` - header with building meta + tab bar.
  * Individual tab routes render into `{children}`.
  */
 export default async function BuildingDetailLayout({ params, children }: Props) {

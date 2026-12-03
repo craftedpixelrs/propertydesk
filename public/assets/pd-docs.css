@@ -1,4 +1,4 @@
-/* PropertyDesk docs — shared tokens matching src/app/globals.css */
+/* PropertyDesk docs - shared tokens matching src/app/globals.css */
 :root {
   --font-sans:
     "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
@@ -114,7 +114,7 @@ li {
   color: var(--fg-muted);
 }
 
-/* Brand links — kill browser default blue / purple visited */
+/* Brand links - kill browser default blue / purple visited */
 a,
 a:link {
   color: var(--brand-600);
@@ -138,7 +138,7 @@ a:focus-visible {
   border-radius: 4px;
 }
 
-/* Nav / chrome links stay muted until hover — never purple */
+/* Nav / chrome links stay muted until hover - never purple */
 a.nav-link,
 a.doc-link,
 .top-links a,

@@ -113,7 +113,7 @@ export async function PageHero({
           <div className="pd-rise relative lg:-mr-40" style={{ animationDelay: "140ms" }}>
             <BrowserFrame
               screen={LANDING_IMAGES.screens[screen]}
-              alt={`${APP_NAME} — ${eyebrow}`}
+              alt={`${APP_NAME} - ${eyebrow}`}
               sizes="(min-width: 1024px) 800px, 170vw"
               crop="aspect-[16/10]"
               detail="phone"

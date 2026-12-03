@@ -62,7 +62,7 @@ export async function generateDueSubscriptionInvoices(
     errorDetails: [],
   };
 
-  // Find subscriptions whose nextBillingDate is on/before `now` — these need
+  // Find subscriptions whose nextBillingDate is on/before `now` - these need
   // an invoice. Trials without a billing date yet are skipped.
   const candidates = await prisma.organizationSubscription.findMany({
     where: {
@@ -149,7 +149,7 @@ export async function generateDueSubscriptionInvoices(
       ).catch((err) => {
         // Idempotency: if a concurrent run already inserted an AUTOMATIC row
         // for the same (subscriptionId, servicePeriodStart), Postgres rejects
-        // with P2002 — we treat that as "already exists" and skip cleanly.
+        // with P2002 - we treat that as "already exists" and skip cleanly.
         if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
           return null;
         }
@@ -358,9 +358,9 @@ function buildSubscriptionLineDescription(
   start: Date,
   end: Date,
 ): string {
-  const period = `${formatDay(start)}–${formatDay(new Date(end.getTime() - 24 * 60 * 60 * 1000))}`;
+  const period = `${formatDay(start)}-${formatDay(new Date(end.getTime() - 24 * 60 * 60 * 1000))}`;
   const cycleLabel = cycleLabelSr(cycle);
-  return `Pretplata: ${planName} (${cycleLabel}) — period ${period}`;
+  return `Pretplata: ${planName} (${cycleLabel}) - period ${period}`;
 }
 
 function formatDay(d: Date): string {

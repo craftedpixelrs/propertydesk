@@ -12,7 +12,7 @@
 export interface IpsQrRequest {
   /**
    * Receiver (payee) identity. Serbian legal name, up to 70 characters. The
-   * NBS spec caps K/N/I/PU/RO fields at defined widths — the provider will
+   * NBS spec caps K/N/I/PU/RO fields at defined widths - the provider will
    * truncate rather than fail.
    */
   receiverName: string;

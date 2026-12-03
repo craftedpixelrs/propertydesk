@@ -8,13 +8,13 @@ import { recordAudit } from "@/server/audit/audit";
 import { toDecimal } from "@/lib/formatters/money";
 
 /**
- * PaymentPlanTemplatesService — investor blueprints for installment
+ * PaymentPlanTemplatesService - investor blueprints for installment
  * plans.
  *
  * Scope precedence:
- *   * `projectId = null` — organization-wide default template. Applies
+ *   * `projectId = null` - organization-wide default template. Applies
  *     to every sale unless a project-level template overrides it.
- *   * `projectId = <project>` — project-specific override. Wins over
+ *   * `projectId = <project>` - project-specific override. Wins over
  *     the org-level default when both exist for the caller's project.
  *
  * Behaviour notes:
@@ -26,7 +26,7 @@ import { toDecimal } from "@/lib/formatters/money";
  *   * `resolveDueDates` returns `null` for anchors that cannot be
  *     resolved (e.g. HANDOVER when `plannedHandoverDate` is missing).
  *     Callers surface these as "postavi ručno".
- *   * `applyTemplateToDraft` is pure — it does NOT create a plan. It
+ *   * `applyTemplateToDraft` is pure - it does NOT create a plan. It
  *     only returns the rows a client-side PaymentPlanForm can then
  *     fine-tune before submitting the MANUAL create endpoint.
  */
@@ -334,7 +334,7 @@ export function resolveDueDates(input: {
     } else if (it.dueDateAnchor === "HANDOVER") {
       base = input.plannedHandoverDate ?? null;
     } else if (it.dueDateAnchor === "CUSTOM_OFFSET") {
-      // Offset from *today* — a "just in N days" schedule that doesn't
+      // Offset from *today* - a "just in N days" schedule that doesn't
       // depend on any sale-level date. Useful for reservations that
       // become sales before the contract is signed.
       base = today;
@@ -350,7 +350,7 @@ export function resolveDueDates(input: {
 /**
  * Resolve a template against a specific Sale and return draft rows
  * ready to be plugged into `PaymentPlanForm` (MANUAL mode). Does NOT
- * persist a plan — the client can still edit each row before hitting
+ * persist a plan - the client can still edit each row before hitting
  * "Sačuvaj plan".
  */
 export async function applyTemplateToDraft(input: {

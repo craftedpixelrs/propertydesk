@@ -1,7 +1,7 @@
 import { apiHandler } from "@/lib/api/handler";
 
 /**
- * Liveness / readiness probe. Public — no auth required.
+ * Liveness / readiness probe. Public - no auth required.
  * Also used by the E2E smoke test to verify that the app boots.
  */
 export const GET = apiHandler({}, async () => {
@@ -23,7 +23,7 @@ export const GET = apiHandler({}, async () => {
  *     summary: Liveness probe
  *     description: |
  *       **Auth:** `javno (bez sesije)`
- *       Javni endpoint — nema autentikacije. Vraća status + verziju.
+ *       Javni endpoint - nema autentikacije. Vraća status + verziju.
  *     security: []
  *     responses:
  *       "200":

@@ -110,7 +110,7 @@ export default async function ProvizijePage() {
                           href={`/prodaje/${c.saleId}`}
                           className="text-[var(--color-brand-700)] hover:underline"
                         >
-                          {c.sale?.unit?.code ?? "—"}
+                          {c.sale?.unit?.code ?? "-"}
                         </Link>
                       </td>
                       <td className="px-4 py-3">
@@ -175,12 +175,12 @@ export default async function ProvizijePage() {
                     <tr key={r.id}>
                       <td className="px-4 py-3">
                         {r.agencyConnectionId
-                          ? (connectionNames.get(r.agencyConnectionId) ?? "—")
+                          ? (connectionNames.get(r.agencyConnectionId) ?? "-")
                           : t("common.all")}
                       </td>
                       <td className="px-4 py-3">
                         {r.projectId
-                          ? (projectNames.get(r.projectId) ?? "—")
+                          ? (projectNames.get(r.projectId) ?? "-")
                           : t("partners.allProjectsShort")}
                       </td>
                       <td className="px-4 py-3">
@@ -204,7 +204,7 @@ export default async function ProvizijePage() {
                       </td>
                       <td className="px-4 py-3 text-right text-xs text-[var(--color-foreground-muted)]">
                         {r.validFrom || r.validTo
-                          ? `${r.validFrom ? formatDate(r.validFrom) : "—"} → ${r.validTo ? formatDate(r.validTo) : "—"}`
+                          ? `${r.validFrom ? formatDate(r.validFrom) : "-"} → ${r.validTo ? formatDate(r.validTo) : "-"}`
                           : t("partners.unlimited")}
                       </td>
                     </tr>

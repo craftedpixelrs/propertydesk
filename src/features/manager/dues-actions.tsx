@@ -189,7 +189,7 @@ export function ImportBankStatementDialog({
             id="bs-building"
             value={buildingId}
             options={[
-              { value: "", label: "— sve zgrade —" },
+              { value: "", label: "- sve zgrade -" },
               ...buildings.map((b) => ({ value: b.id, label: b.name })),
             ]}
             onChange={setBuildingId}
@@ -264,7 +264,7 @@ export function SendRemindersDialog({
             id="rm-building"
             value={buildingId}
             options={[
-              { value: "", label: "— sve zgrade —" },
+              { value: "", label: "- sve zgrade -" },
               ...buildings.map((b) => ({ value: b.id, label: b.name })),
             ]}
             onChange={setBuildingId}
@@ -436,7 +436,7 @@ export function NewExpenseDialog({
               id="ex-supplier"
               value={supplierId}
               options={[
-                { value: "", label: "—" },
+                { value: "", label: "-" },
                 ...suppliers.map((s) => ({ value: s.id, label: s.name })),
               ]}
               onChange={setSupplierId}

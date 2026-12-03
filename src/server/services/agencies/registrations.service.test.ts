@@ -4,11 +4,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
  * Registration service tests.
  *
  * The two properties we most care about:
- *   1. Confidential duplicate messaging — when another agency already holds
+ *   1. Confidential duplicate messaging - when another agency already holds
  *      an active protection for the same buyer on the same project, the
  *      response NEVER names the other agency. It surfaces exactly the fixed
  *      Serbian message.
- *   2. `expireDueProtections` is idempotent — re-running the batch never
+ *   2. `expireDueProtections` is idempotent - re-running the batch never
  *      double-processes rows.
  */
 
@@ -47,7 +47,7 @@ beforeEach(() => {
   }));
 });
 
-describe("registerAgencyBuyer — confidential duplicate messaging", () => {
+describe("registerAgencyBuyer - confidential duplicate messaging", () => {
   it("returns the fixed confidential message when another agency has an active protection", async () => {
     prismaMock.project.findFirst.mockResolvedValueOnce({
       id: "proj-1",
@@ -112,7 +112,7 @@ describe("registerAgencyBuyer — confidential duplicate messaging", () => {
   });
 });
 
-describe("expireDueProtections — idempotency", () => {
+describe("expireDueProtections - idempotency", () => {
   it("only processes rows still in APPROVED status", async () => {
     prismaMock.agencyBuyerRegistration.findMany.mockResolvedValueOnce([
       { id: "r-1" },

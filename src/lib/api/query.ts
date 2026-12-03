@@ -6,11 +6,11 @@ import { DEFAULT_LOCALE, t, type Locale } from "@/lib/i18n";
 /**
  * Standard collection-query parameters supported by every list endpoint.
  *
- *   page       — 1-based page number (default 1)
- *   pageSize   — items per page (default 20, max 100)
- *   q          — free-text search string
- *   sort       — column name; prefix with `-` to reverse (e.g. `-createdAt`)
- *   filter[k]  — arbitrary equality filters, e.g. filter[status]=ACTIVE
+ *   page       - 1-based page number (default 1)
+ *   pageSize   - items per page (default 20, max 100)
+ *   q          - free-text search string
+ *   sort       - column name; prefix with `-` to reverse (e.g. `-createdAt`)
+ *   filter[k]  - arbitrary equality filters, e.g. filter[status]=ACTIVE
  */
 
 export interface ListQuery {

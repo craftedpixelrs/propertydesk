@@ -68,7 +68,7 @@ export async function getOrCreateGlobalBillingSettings(): Promise<GlobalBillingS
       },
     });
   } catch (err) {
-    // Someone else raced us — fall back to whatever is now on disk.
+    // Someone else raced us - fall back to whatever is now on disk.
     const race = await getGlobalBillingSettings();
     if (race) return race;
     throw err;

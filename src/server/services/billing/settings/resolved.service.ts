@@ -12,7 +12,7 @@ import { prisma } from "@/server/db/prisma";
  *
  * Combines the singleton `GlobalBillingSettings` row with the per-org
  * `OrganizationBillingSettings` overrides. This is the ONLY place that
- * knows how to merge those two sources — every job, service, and UI page
+ * knows how to merge those two sources - every job, service, and UI page
  * that needs to know "is X enabled for this tenant" MUST call
  * `resolveBillingSettings(organizationId)`.
  */

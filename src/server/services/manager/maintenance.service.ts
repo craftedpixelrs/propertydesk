@@ -25,7 +25,7 @@ import {
 } from "@/server/services/manager/ticket-notice";
 
 /**
- * Faza 11 — maintenance tickets ("kvarovi") + suppliers + per-fund expenses.
+ * Faza 11 - maintenance tickets ("kvarovi") + suppliers + per-fund expenses.
  *
  * Lifecycle:
  *   OPEN → TRIAGED → IN_PROGRESS → AWAITING_PARTS? → COMPLETED
@@ -157,7 +157,7 @@ export async function getTicketDrawer(organizationId: string, ticketId: string) 
   const actorName = new Map(actors.map((user) => [user.id, user.name ?? user.email]));
   const residentName = reporter
     ? (reporter.legalName ??
-      ([reporter.firstName, reporter.lastName].filter(Boolean).join(" ") || reporter.email || "—"))
+      ([reporter.firstName, reporter.lastName].filter(Boolean).join(" ") || reporter.email || "-"))
     : null;
 
   return {
@@ -212,7 +212,7 @@ export interface CreateTicketInput {
   organizationId: string;
   /**
    * Signed-in operator who recorded the ticket. Pass `null` when the
-   * ticket comes from the resident portal — residents are not `User` rows
+   * ticket comes from the resident portal - residents are not `User` rows
    * so we can't stamp them as the audit actor (and `reportedByPersonId`
    * carries the resident identity instead).
    */
@@ -536,7 +536,7 @@ export async function changeMaintenanceStatus(input: {
   }
 
   // Email the resident reporter so they can follow progress without the
-  // portal. Best-effort — a missing email or SMTP failure must not block
+  // portal. Best-effort - a missing email or SMTP failure must not block
   // the status change. The portal page `/stanar/kvarovi` always has the
   // authoritative view.
   if (existing.reportedByPersonId) {
@@ -686,7 +686,7 @@ export async function addMaintenanceWorkEntry(input: {
 
 async function nextTicketCode(organizationId: string): Promise<string> {
   // Count-based auto-increment. Not strictly atomic across concurrent
-  // creates, but the ticket code is informational — a retry with a fresh
+  // creates, but the ticket code is informational - a retry with a fresh
   // count will produce a unique next value because of the unique index.
   const count = await prisma.maintenanceTicket.count({
     where: { organizationId },

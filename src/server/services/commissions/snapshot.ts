@@ -12,7 +12,7 @@ import { toDecimal } from "@/lib/formatters/money";
  * Snapshot the applicable commission rule onto a `Commission` row when a
  * sale reaches CONTRACTED.
  *
- * This is deliberately idempotent — if a `Commission` already exists for the
+ * This is deliberately idempotent - if a `Commission` already exists for the
  * sale the existing row is returned unchanged. The snapshot copies rate /
  * fixedAmount / baseAmount at contract-time so subsequent rule edits never
  * mutate historical commissions.

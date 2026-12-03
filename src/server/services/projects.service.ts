@@ -7,7 +7,7 @@ import { recordAudit } from "@/server/audit/audit";
 import { assertQuota } from "@/server/services/quotas.service";
 
 /**
- * Projects service — tenant-scoped CRUD, list with filters and pagination,
+ * Projects service - tenant-scoped CRUD, list with filters and pagination,
  * lifecycle actions (archive, restore, change status).
  *
  * All mutations run inside a transaction that also emits an `AuditLog`
@@ -62,11 +62,11 @@ export interface CreateProjectInput {
   /**
    * WGS84 decimal degrees, kept as `number` at the API edge and stored
    * as `Decimal(10,7)` (~1 cm precision). Both must be present or both
-   * absent — enforced by the API zod schema, not the service.
+   * absent - enforced by the API zod schema, not the service.
    */
   latitude?: number | null;
   longitude?: number | null;
-  /** Public cover image URL — used by the shareable offer page. */
+  /** Public cover image URL - used by the shareable offer page. */
   coverImageUrl?: string | null;
   projectStatus?: ProjectStatus;
   salesStartDate?: Date | null;
@@ -80,7 +80,7 @@ export interface CreateProjectInput {
   marketingCost?: number | null;
   otherCost?: number | null;
   budgetNote?: string | null;
-  /** C1 — Public project microsite toggle & slug (defaults to project.slug). */
+  /** C1 - Public project microsite toggle & slug (defaults to project.slug). */
   publicMicrositeEnabled?: boolean;
   publicMicrositeSlug?: string | null;
   /** Network catalog teaser for verified agencies. */
@@ -95,7 +95,7 @@ export interface UpdateProjectInput {
 }
 
 // -----------------------------------------------------------------------------
-// Sorting allowlist — prevents user-supplied sort strings from touching
+// Sorting allowlist - prevents user-supplied sort strings from touching
 // arbitrary columns.
 // -----------------------------------------------------------------------------
 

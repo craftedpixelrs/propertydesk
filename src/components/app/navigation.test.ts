@@ -12,7 +12,7 @@ import {
  * These tests are the single source of truth for what each role sees in the
  * sidebar / bottom nav. If you change a role in `roles.ts` or a permission on
  * a nav item in `navigation.ts`, update the expected sets below intentionally
- * — do not just relax the assertion.
+ * - do not just relax the assertion.
  */
 
 const ALL_PERMISSIONS: PermissionString[] = (() => {
@@ -409,7 +409,7 @@ describe("sidebar navigation matrix", () => {
       expect(keys).toContain("agency-tasks");
       expect(keys).toContain("my-reservations");
       expect(keys).toContain("my-commissions");
-      // Connections is informational read — AGENT sees the list; accept/reject
+      // Connections is informational read - AGENT sees the list; accept/reject
       // buttons are gated in the client component itself.
       expect(keys).toContain("connections");
       // "Agenti" (members management) requires organization.members:manage.
@@ -422,7 +422,7 @@ describe("sidebar navigation matrix", () => {
       expect(keys).not.toContain("calendar");
     });
 
-    it("AGENCY_VIEWER is read-only — no customer registration, no members management", () => {
+    it("AGENCY_VIEWER is read-only - no customer registration, no members management", () => {
       const keys = keysFor({
         organizationType: "AGENCY",
         permissions: computeOrgPermissions("AGENCY_VIEWER"),

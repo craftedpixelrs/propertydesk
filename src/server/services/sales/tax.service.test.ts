@@ -59,6 +59,6 @@ describe("saleTaxPayerLabel", () => {
   it("returns label for each payer", () => {
     expect(saleTaxPayerLabel("BUYER")).toBe("Kupac");
     expect(saleTaxPayerLabel("SELLER")).toBe("Prodavac");
-    expect(saleTaxPayerLabel(null)).toBe("—");
+    expect(saleTaxPayerLabel(null)).toBe("-");
   });
 });

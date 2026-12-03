@@ -8,14 +8,14 @@ import { sendEmail } from "@/server/auth/email";
 import { appOrigin } from "@/server/http/app-origin";
 
 /**
- * Faza 11 — Resident access ("stanari / vlasnici") invitation flow.
+ * Faza 11 - Resident access ("stanari / vlasnici") invitation flow.
  *
  * A resident proves they own/occupy a unit through a one-shot invite link
  * emailed by the manager. The link carries a 32-byte opaque token that
  * maps to a `ResidentAccess` row with `status = PENDING_INVITE`. On click
  * the resident lands on `/stanar/pristup/[token]`, which calls
  * `acceptResidentInvite` and sets a persistent signed cookie with the
- * ResidentAccess id. That cookie is the resident's "session" — we do NOT
+ * ResidentAccess id. That cookie is the resident's "session" - we do NOT
  * create a `User` row because residents don't belong to the manager org
  * and must not consume a seat on the manager's billing plan.
  *
@@ -92,7 +92,7 @@ export async function inviteResident(input: InviteResidentInput) {
         `Ako niste tražili ovaj pristup, slobodno zanemarite poruku.`,
     });
   } catch {
-    // best-effort — the operator can resend the invite later from the UI.
+    // best-effort - the operator can resend the invite later from the UI.
   }
 
   await recordAudit({

@@ -9,7 +9,7 @@ import { DEFAULT_LOCALE, localeFromCookieString, type Locale } from "@/lib/i18n"
  *   - Same client works in the browser AND in a future React Native app
  *     (no browser-only globals in the transport itself).
  *   - Always returns unwrapped `data` on success.
- *   - Always throws `ApiClientError` on failure — no double return-value juggling.
+ *   - Always throws `ApiClientError` on failure - no double return-value juggling.
  *   - Envelope-agnostic at the call site: consumers see plain typed data.
  */
 

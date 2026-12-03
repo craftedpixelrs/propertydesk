@@ -64,7 +64,7 @@ describe("deterministicModel97", () => {
   });
 
   it("takes the trailing 12 digits of long keys", () => {
-    // 15 digits — keep the last 12
+    // 15 digits - keep the last 12
     const ref = deterministicModel97("123456789012345");
     expect(ref.compact).toBe("456789012345");
   });

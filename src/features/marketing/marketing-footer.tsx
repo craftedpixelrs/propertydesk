@@ -13,7 +13,7 @@ import { resolveRequestLocale } from "@/lib/i18n/resolve-locale";
 
 // Everything except the demo CTA (lives in the header) and the "new
 // build sales" alias (its topic is already covered by the per-persona
-// pages). `za-upravnike` was added for Faza 11 — all remaining routes
+// pages). `za-upravnike` was added for Faza 11 - all remaining routes
 // fit the footer column, so we no longer trim the list.
 const SOLUTION_LINKS = LANDING_ROUTES.filter(
   (r) => r.slug !== "demo" && r.slug !== "prodaja-novogradnje",

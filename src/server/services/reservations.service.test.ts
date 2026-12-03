@@ -4,9 +4,9 @@ import { Prisma } from "@prisma/client";
 /**
  * ReservationService tests focus on the two correctness guarantees that are
  * easy to get wrong:
- *   1. Only ONE active reservation can exist per unit — both via the
+ *   1. Only ONE active reservation can exist per unit - both via the
  *      application guard and via the Postgres partial unique index (P2002).
- *   2. Expiry is idempotent — re-running the batch never double-processes.
+ *   2. Expiry is idempotent - re-running the batch never double-processes.
  */
 
 const tx = vi.hoisted(() => ({
@@ -65,7 +65,7 @@ const baseInput = {
   buyerId: "buyer-1",
 };
 
-describe("createReservation — single active reservation invariant", () => {
+describe("createReservation - single active reservation invariant", () => {
   it("rejects when an active reservation already exists (app guard)", async () => {
     tx.reservation.findFirst.mockResolvedValue({ id: "existing" });
     await expect(createReservation(baseInput)).rejects.toMatchObject({
@@ -109,7 +109,7 @@ describe("createReservation — single active reservation invariant", () => {
   });
 });
 
-describe("expireDueReservations — idempotency", () => {
+describe("expireDueReservations - idempotency", () => {
   it("is a no-op when nothing is due", async () => {
     prismaMock.reservation.findMany.mockResolvedValue([]);
     const result = await expireDueReservations(new Date());

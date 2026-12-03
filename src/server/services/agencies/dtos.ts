@@ -6,7 +6,7 @@ import type { Project, Unit, UnitStatus, UnitType } from "@prisma/client";
  *
  * CRITICAL: agencies must never see investor-internal data. To make it
  * impossible to accidentally leak a field, these builders use **explicit
- * allowlist mapping** — they never spread a Prisma row. Adding a field
+ * allowlist mapping** - they never spread a Prisma row. Adding a field
  * requires a code change here (and a code review).
  *
  * Investor-only fields that are NEVER emitted:

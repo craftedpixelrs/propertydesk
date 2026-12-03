@@ -37,7 +37,7 @@ export async function getRestrictedModeAllowlist(): Promise<Set<string>> {
       if (stringPerms.length > 0) list = stringPerms;
     }
   } catch {
-    // Settings table missing during migrations — keep defaults.
+    // Settings table missing during migrations - keep defaults.
   }
   const set = new Set<string>(list);
   // Always, even when billing settings replace the default list.

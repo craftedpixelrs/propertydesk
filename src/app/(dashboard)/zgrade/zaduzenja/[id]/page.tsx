@@ -102,7 +102,7 @@ export default async function DuesDetailPage({ params }: Props) {
           value={formatMoney(charge.paidAmount, "RSD")}
         />
         <StatCard label={t("manager.dues.columns.outstanding")} value={formatMoney(owe, "RSD")} />
-        <StatCard label="Poziv na broj" value={reference ?? "—"} mono />
+        <StatCard label="Poziv na broj" value={reference ?? "-"} mono />
       </div>
 
       <Card>
@@ -141,7 +141,7 @@ export default async function DuesDetailPage({ params }: Props) {
                         `manager.payments.method.${p.method as "BANK_TRANSFER" | "CARD" | "OTHER"}` as const,
                       )}
                     </td>
-                    <td className="py-2 font-mono text-xs">{p.reference ?? "—"}</td>
+                    <td className="py-2 font-mono text-xs">{p.reference ?? "-"}</td>
                     <td className="py-2 text-xs">
                       {p.reversed ? (
                         <span className="rounded-full bg-neutral-200 px-2 py-0.5 text-xs">
@@ -149,7 +149,7 @@ export default async function DuesDetailPage({ params }: Props) {
                           {p.reversalReason ? ` · ${p.reversalReason}` : ""}
                         </span>
                       ) : (
-                        (p.notes ?? "—")
+                        (p.notes ?? "-")
                       )}
                     </td>
                     <td className="py-2 text-right">

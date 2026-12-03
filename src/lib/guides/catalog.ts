@@ -30,7 +30,7 @@ export const PAGE_GUIDE_KEYS = [
   "connections",
   "platformAdmin",
   "propertyDesk",
-  // Faza 11 — upravnici zgrada
+  // Faza 11 - upravnici zgrada
   "buildings",
   "dues",
   "debtors",
@@ -91,7 +91,7 @@ export const PAGE_GUIDES: PageGuideDef[] = [
   { key: "propertyDesk", prefixes: ["/administracija/property-desk"], steps: 3 },
   { key: "platformAdmin", prefixes: ["/administracija"], steps: 3 },
   { key: "dashboard", prefixes: ["/dashboard", "/prvi-koraci"], steps: 4 },
-  // Faza 11 — manager pages (longest-prefix-first order matters).
+  // Faza 11 - manager pages (longest-prefix-first order matters).
   { key: "dues", prefixes: ["/zgrade/zaduzenja"], steps: 3 },
   { key: "debtors", prefixes: ["/zgrade/duznici"], steps: 3 },
   { key: "tickets", prefixes: ["/zgrade/kvarovi"], steps: 4 },

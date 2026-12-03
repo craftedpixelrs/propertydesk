@@ -67,7 +67,7 @@ const serverSchema = z.object({
   // Loops (loops.so) transactional API key. When present, the marketing
   // lead-capture endpoint (`/api/v1/marketing/leads`) upserts each
   // submission as a Loops contact via the server-to-server API. The key
-  // is server-only — it must never ship to the browser.
+  // is server-only - it must never ship to the browser.
   LOOPS_API_KEY: optionalString,
   // Optional Loops "mailing list" id to auto-subscribe leads to. When
   // empty the contact is created but not added to any specific list.
@@ -98,7 +98,7 @@ const serverSchema = z.object({
   SENTRY_TRACES_SAMPLE_RATE: optionalString,
   SENTRY_PROFILES_SAMPLE_RATE: optionalString,
 
-  // Faza 8.3 (C4) — automatic backup verifier.
+  // Faza 8.3 (C4) - automatic backup verifier.
   //
   // Where the backup-verify job looks for the most recent `pg_dump` file.
   // Two supported modes:

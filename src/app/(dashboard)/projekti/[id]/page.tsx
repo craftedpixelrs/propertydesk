@@ -65,7 +65,7 @@ export default async function ProjectDetail({ params }: Props) {
           </div>
           <h1 className="text-2xl font-semibold">{project.name}</h1>
           <div className="text-sm text-[var(--color-foreground-muted)]">
-            {project.city ?? "—"}
+            {project.city ?? "-"}
             {project.address ? ` · ${project.address}` : ""}
           </div>
         </div>
@@ -151,20 +151,20 @@ export default async function ProjectDetail({ params }: Props) {
         <CardContent className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
           <InfoRow label={t("projects.fields.name")} value={project.name} />
           <InfoRow label={t("inventory.columns.code")} value={project.code} />
-          <InfoRow label={t("projects.fields.city")} value={project.city ?? "—"} />
-          <InfoRow label={t("projects.fields.municipality")} value={project.municipality ?? "—"} />
-          <InfoRow label={t("projects.fields.address")} value={project.address ?? "—"} />
-          <InfoRow label={t("projects.fields.postalCode")} value={project.postalCode ?? "—"} />
+          <InfoRow label={t("projects.fields.city")} value={project.city ?? "-"} />
+          <InfoRow label={t("projects.fields.municipality")} value={project.municipality ?? "-"} />
+          <InfoRow label={t("projects.fields.address")} value={project.address ?? "-"} />
+          <InfoRow label={t("projects.fields.postalCode")} value={project.postalCode ?? "-"} />
           <InfoRow label={t("projects.fields.defaultCurrency")} value={project.defaultCurrency} />
           <InfoRow
             label={t("inventory.projects.vatRate")}
-            value={project.defaultVatRate ? `${project.defaultVatRate.toString()}%` : "—"}
+            value={project.defaultVatRate ? `${project.defaultVatRate.toString()}%` : "-"}
           />
           <InfoRow label={t("inventory.columns.created")} value={formatDate(project.createdAt)} />
           <InfoRow
             label={t("inventory.projects.expectedCompletion")}
             value={
-              project.expectedCompletionDate ? formatDate(project.expectedCompletionDate) : "—"
+              project.expectedCompletionDate ? formatDate(project.expectedCompletionDate) : "-"
             }
           />
           {project.description ? (

@@ -63,26 +63,26 @@ export async function POST(request: Request) {
  * /api/auth/{path}:
  *   get:
  *     tags: [auth]
- *     summary: Better Auth — catch-all
+ *     summary: Better Auth - catch-all
  *     description: |
  *       **Auth:** `Better Auth (javne auth rute / session cookie)`
  *       Sve autentifikacione rute idu kroz Better Auth (`better-auth/next-js`).
  *       Ovaj catch-all obrađuje **sve** auth endpointe.
  *
  *       Značajne podrute (sve počinju sa `/api/auth/`):
- *       - `POST /api/auth/sign-in/email` — email + lozinka. Telo: `{ email, password }`.
- *       - `POST /api/auth/sign-up/email` — registracija. Telo: `{ email, password, name }`.
- *       - `POST /api/auth/sign-out` — odjava.
- *       - `POST /api/auth/forget-password` — zahtev za reset link.
- *       - `POST /api/auth/reset-password` — postavljanje nove lozinke sa tokenom.
- *       - `POST /api/auth/verify-email` — potvrda email adrese tokenom.
- *       - `GET  /api/auth/session` — vraća trenutnu sesiju + korisnika.
- *       - `POST /api/auth/organization/create` — kreira novu organizaciju (tenant).
- *       - `POST /api/auth/organization/set-active` — menja aktivnu organizaciju.
- *       - `POST /api/auth/organization/invite-member` — pozivnica članu.
- *       - `POST /api/auth/organization/accept-invitation` — prihvatanje poziva.
- *       - `POST /api/auth/admin/impersonate-user` — super-admin impersonacija.
- *       - `POST /api/auth/admin/stop-impersonating` — prekid impersonacije.
+ *       - `POST /api/auth/sign-in/email` - email + lozinka. Telo: `{ email, password }`.
+ *       - `POST /api/auth/sign-up/email` - registracija. Telo: `{ email, password, name }`.
+ *       - `POST /api/auth/sign-out` - odjava.
+ *       - `POST /api/auth/forget-password` - zahtev za reset link.
+ *       - `POST /api/auth/reset-password` - postavljanje nove lozinke sa tokenom.
+ *       - `POST /api/auth/verify-email` - potvrda email adrese tokenom.
+ *       - `GET  /api/auth/session` - vraća trenutnu sesiju + korisnika.
+ *       - `POST /api/auth/organization/create` - kreira novu organizaciju (tenant).
+ *       - `POST /api/auth/organization/set-active` - menja aktivnu organizaciju.
+ *       - `POST /api/auth/organization/invite-member` - pozivnica članu.
+ *       - `POST /api/auth/organization/accept-invitation` - prihvatanje poziva.
+ *       - `POST /api/auth/admin/impersonate-user` - super-admin impersonacija.
+ *       - `POST /api/auth/admin/stop-impersonating` - prekid impersonacije.
  *     security: []
  *     parameters:
  *       - in: path
@@ -92,17 +92,17 @@ export async function POST(request: Request) {
  *         description: Bilo koja podruta, npr. `sign-in/email`, `session`, `organization/create`.
  *     responses:
  *       "200":
- *         description: Zavisi od konkretne rute — vidi Better Auth docs za tačan shape.
+ *         description: Zavisi od konkretne rute - vidi Better Auth docs za tačan shape.
  *       "302":
  *         description: Neki endpointi (verify-email, reset-password potvrda) rade redirect.
  *       "401":
  *         $ref: "#/components/responses/Unauthenticated"
  *   post:
  *     tags: [auth]
- *     summary: Better Auth — catch-all (POST)
+ *     summary: Better Auth - catch-all (POST)
  *     description: |
  *       **Auth:** `Better Auth (javne auth rute / session cookie)`
- *       Isto kao GET — Better Auth koristi POST za mutacije.
+ *       Isto kao GET - Better Auth koristi POST za mutacije.
  *     security: []
  *     parameters:
  *       - in: path
@@ -132,7 +132,7 @@ export async function POST(request: Request) {
  *     description: |
  *       **Auth:** `Better Auth (javne auth rute / session cookie)`
  *       Vraća session cookie (`__Secure-propertydesk.session_token` u
- *       produkciji; `propertydesk.session_token` lokalno — HttpOnly,
+ *       produkciji; `propertydesk.session_token` lokalno - HttpOnly,
  *       SameSite=Lax) i user objekat. `requireEmailVerification: true`
  *       znači da se ne može ući dok email nije potvrđen.
  *
@@ -141,7 +141,7 @@ export async function POST(request: Request) {
  *       (`/administracija/korisnici` ili SQL na `user.loginLockLevel`).
  *
  *       **Swagger Try it out:** Authorize ne može da setuje HttpOnly cookie.
- *       Pozovi ovaj endpoint iz Swaggera na istom originu — browser će sam
+ *       Pozovi ovaj endpoint iz Swaggera na istom originu - browser će sam
  *       sačuvati Set-Cookie i koristiti ga za sledeće pozive.
  *     security: []
  *     requestBody:

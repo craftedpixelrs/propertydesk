@@ -25,7 +25,7 @@ import {
  * The response is built via the agency-safe DTOs, so investor-internal
  * fields are physically absent from the payload. Reservations from the
  * agency portal delegate to the shared `createReservation` with the AGENCY
- * source type set — everything downstream (single-active invariant, unit
+ * source type set - everything downstream (single-active invariant, unit
  * status transitions, notifications) is identical to internal reservations.
  */
 
@@ -363,7 +363,7 @@ export async function createAgencyReservation(input: CreateAgencyReservationInpu
   // the unit lives). The buyer is owned by the agency; the reservation
   // service will still create a scoped copy under the investor org as part
   // of Phase 5's convert flow. For Phase 4 we mirror the buyer identity via
-  // `agencyOrganizationId` — no buyer copy is created here.
+  // `agencyOrganizationId` - no buyer copy is created here.
   const investorBuyer = await ensureInvestorBuyerMirror({
     investorOrganizationId: access.investorOrganizationId,
     agencyOrganizationId: input.agencyOrganizationId,

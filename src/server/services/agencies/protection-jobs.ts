@@ -9,7 +9,7 @@ import { buyerProtectionExpiredEmail } from "@/server/email/templates";
  *
  * Companion to `expireDueProtections` (which is the state-catch-up job).
  * This one emits one notification per registration whose protection ends
- * within `windowDays` — idempotent across runs via notification lookup.
+ * within `windowDays` - idempotent across runs via notification lookup.
  */
 export async function notifyBuyerProtectionsExpiringSoon(
   input: {

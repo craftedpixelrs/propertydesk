@@ -6,7 +6,7 @@ import type {
 } from "@prisma/client";
 
 /**
- * Property Desk lead-score — deterministic 0..100 helper.
+ * Property Desk lead-score - deterministic 0..100 helper.
  *
  * Dva sloja: (1) koliko je lead odmakao u pipeline-u, (2) koliko je
  * kvalifikovan (firma, budžet, timeline, donosilac odluke, temperatura).

@@ -13,10 +13,10 @@ import { DomainError } from "@/lib/errors";
  *      project count, city, UTM parameters, ...) alongside the standard
  *      email / firstName / lastName fields, without pre-configuring form
  *      fields in the Loops dashboard.
- *   2. The API key never touches the browser — the marketing lead route
+ *   2. The API key never touches the browser - the marketing lead route
  *      is the only caller and it lives on the server.
  *
- * Loops `PUT /contacts/update` is an upsert keyed by email — it creates
+ * Loops `PUT /contacts/update` is an upsert keyed by email - it creates
  * the contact if missing and merges properties otherwise. This is what
  * we want: if a visitor submits the form twice we don't fail, we just
  * refresh their record with the latest data.
@@ -92,7 +92,7 @@ export async function upsertLoopsContact(
         authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify(body),
-      // Loops occasionally takes a few seconds under load — cap our
+      // Loops occasionally takes a few seconds under load - cap our
       // patience at 10s so the user isn't left hanging.
       signal: AbortSignal.timeout(10_000),
     });
@@ -111,7 +111,7 @@ export async function upsertLoopsContact(
     try {
       parsed = JSON.parse(rawText);
     } catch {
-      // Non-JSON body — leave `parsed` null and fall through to the
+      // Non-JSON body - leave `parsed` null and fall through to the
       // status-based branches below.
     }
   }
@@ -119,7 +119,7 @@ export async function upsertLoopsContact(
   if (!res.ok) {
     // Log the raw upstream response to the server console; the user-
     // facing message stays generic to avoid leaking internals.
-    console.error(`[loops] contact upsert failed (${res.status}) — body:`, rawText);
+    console.error(`[loops] contact upsert failed (${res.status}) - body:`, rawText);
     throw new DomainError(
       "INTERNAL",
       "Trenutno ne možemo da primimo prijavu. Pokušajte ponovo za koji trenutak.",

@@ -148,7 +148,7 @@ export default async function KupciPage({ searchParams }: PageProps) {
                         </span>
                       </td>
                       <td className="px-4 py-3 text-[var(--color-foreground-muted)]">
-                        {b.assignedUser?.name ?? "—"}
+                        {b.assignedUser?.name ?? "-"}
                       </td>
                       <td className="px-4 py-3">
                         <span
@@ -193,7 +193,7 @@ export default async function KupciPage({ searchParams }: PageProps) {
                   </div>
                   <div className="flex items-center justify-between text-xs text-[var(--color-foreground-muted)]">
                     <span className="font-mono">{b.phone}</span>
-                    <span>{b.assignedUser?.name ?? "—"}</span>
+                    <span>{b.assignedUser?.name ?? "-"}</span>
                   </div>
                 </CardContent>
               </Card>

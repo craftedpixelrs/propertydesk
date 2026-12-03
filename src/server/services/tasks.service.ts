@@ -11,13 +11,13 @@ import { taskAssignedEmail } from "@/server/email/templates";
  * Tasks service.
  *
  * Views:
- *   - `mine`      — assigned to the current user (open/in-progress)
- *   - `today`     — assigned to the user and due today
- *   - `overdue`   — assigned to the user, due in the past, not done
- *   - `upcoming`  — assigned to the user, due within the next 7 days
- *   - `completed` — assigned to the user, status COMPLETED
- *   - `team`      — every open task in the org (owner/admin only)
- *   - `all`       — org-wide, optional status filter
+ *   - `mine`      - assigned to the current user (open/in-progress)
+ *   - `today`     - assigned to the user and due today
+ *   - `overdue`   - assigned to the user, due in the past, not done
+ *   - `upcoming`  - assigned to the user, due within the next 7 days
+ *   - `completed` - assigned to the user, status COMPLETED
+ *   - `team`      - every open task in the org (owner/admin only)
+ *   - `all`       - org-wide, optional status filter
  *
  * `team` / `all` require `includeTeam`. Without it they fall back to the
  * caller's own open tasks so a crafted `?view=team` cannot leak the roster.

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
- * Faza 11 unit tests for dues service — write-off, bank-statement import
+ * Faza 11 unit tests for dues service - write-off, bank-statement import
  * (model-97 matching) and reminders. Prisma + email + audit are mocked so
  * these tests run without a database.
  */
@@ -104,7 +104,7 @@ describe("writeOffDuesCharge", () => {
       organizationId: "org-1",
       actorUserId: "user-1",
       chargeId: "ch-1",
-      reason: "Nenaplativo – vlasnik nedostupan",
+      reason: "Nenaplativo - vlasnik nedostupan",
     });
 
     expect(out.status).toBe("WRITTEN_OFF");
@@ -119,7 +119,7 @@ describe("writeOffDuesCharge", () => {
         action: "manager.dues_charge_written_off",
         entityType: "DuesCharge",
         entityId: "ch-1",
-        metadata: { reason: "Nenaplativo – vlasnik nedostupan" },
+        metadata: { reason: "Nenaplativo - vlasnik nedostupan" },
       }),
     );
   });

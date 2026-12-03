@@ -24,13 +24,13 @@ import { useT } from "@/components/app/i18n-provider";
  * the caller to answer three questions per drop:
  *
  *  1. is `from → to` an allowed FSM transition for this card?
- *  2. what should we do when the user drops there — call an endpoint,
+ *  2. what should we do when the user drops there - call an endpoint,
  *     open a dialog, redirect somewhere?
  *  3. how should each card be rendered?
  *
  * The reservation and sale boards both wire the same generic UI onto
  * different state machines and endpoints, so keeping the transition
- * logic outside the DnD widget is important — the FSMs live in the
+ * logic outside the DnD widget is important - the FSMs live in the
  * server services and re-encoding them here would just create a second
  * source of truth.
  */

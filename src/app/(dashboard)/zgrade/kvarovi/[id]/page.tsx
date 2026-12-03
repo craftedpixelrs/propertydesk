@@ -18,6 +18,7 @@ import {
   UploadTicketPhotoButton,
 } from "@/features/manager/ticket-forms";
 import { DocumentVisibilityButton, UploadDocumentDialog } from "@/features/manager/document-forms";
+import { OpenInDocuments } from "@/features/documents/open-in-documents";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -92,10 +93,10 @@ export default async function TicketDetailPage({ params }: Props) {
   const actorName = new Map(actors.map((user) => [user.id, user.name ?? user.email]));
   const reporterName = reporter
     ? (reporter.legalName ??
-      ([reporter.firstName, reporter.lastName].filter(Boolean).join(" ") || reporter.email || "—"))
+      ([reporter.firstName, reporter.lastName].filter(Boolean).join(" ") || reporter.email || "-"))
     : ticket.reportedByUserId
       ? (actorName.get(ticket.reportedByUserId) ?? t("manager.ticket.reporterStaff"))
-      : "—";
+      : "-";
   const assignees = assigneeMembers.map((m) => ({
     id: m.userId,
     name: m.name ?? m.email,
@@ -193,11 +194,11 @@ export default async function TicketDetailPage({ params }: Props) {
             ) : null}
             <Row
               label={t("manager.ticket.entranceField")}
-              value={ticket.unit?.entrance?.code ?? "—"}
+              value={ticket.unit?.entrance?.code ?? "-"}
             />
             <Row
               label={t("manager.ticket.floorField")}
-              value={ticket.unit?.floor != null ? String(ticket.unit.floor) : "—"}
+              value={ticket.unit?.floor != null ? String(ticket.unit.floor) : "-"}
             />
             <Row
               label={t("manager.ticket.priorityField")}
@@ -209,20 +210,20 @@ export default async function TicketDetailPage({ params }: Props) {
             />
             <Row
               label={t("manager.ticket.assigneeField")}
-              value={assigneeName ?? `— ${t("manager.ticket.noAssignee")} —`}
+              value={assigneeName ?? `- ${t("manager.ticket.noAssignee")} -`}
             />
-            <Row label={t("manager.ticket.supplierField")} value={ticket.supplier?.name ?? "—"} />
+            <Row label={t("manager.ticket.supplierField")} value={ticket.supplier?.name ?? "-"} />
             <Row
               label={t("manager.ticket.estimatedCostField")}
-              value={ticket.estimatedCost ? formatMoney(ticket.estimatedCost, "RSD") : "—"}
+              value={ticket.estimatedCost ? formatMoney(ticket.estimatedCost, "RSD") : "-"}
             />
             <Row
               label={t("manager.ticket.actualCostField")}
-              value={ticket.actualCost ? formatMoney(ticket.actualCost, "RSD") : "—"}
+              value={ticket.actualCost ? formatMoney(ticket.actualCost, "RSD") : "-"}
             />
             <Row
               label={t("manager.ticket.fundField")}
-              value={ticket.fund ? t(`manager.ledger.funds.${ticket.fund}`) : "—"}
+              value={ticket.fund ? t(`manager.ledger.funds.${ticket.fund}`) : "-"}
             />
             <Row label={t("manager.ticket.openedAt")} value={formatDateTime(ticket.createdAt)} />
             {ticket.completedAt ? (
@@ -239,7 +240,7 @@ export default async function TicketDetailPage({ params }: Props) {
             <CardTitle className="text-sm">{t("manager.ticket.descriptionField")}</CardTitle>
           </CardHeader>
           <CardContent className="text-sm whitespace-pre-wrap">
-            {ticket.description ?? "—"}
+            {ticket.description ?? "-"}
           </CardContent>
         </Card>
       </div>
@@ -250,7 +251,7 @@ export default async function TicketDetailPage({ params }: Props) {
         </CardHeader>
         <CardContent>
           {ticket.history.length === 0 ? (
-            <p className="text-sm text-[var(--color-foreground-muted)]">—</p>
+            <p className="text-sm text-[var(--color-foreground-muted)]">-</p>
           ) : (
             <ul className="space-y-2 text-sm">
               {ticket.history.map((h) => (
@@ -362,25 +363,32 @@ export default async function TicketDetailPage({ params }: Props) {
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
               {photos.items.map((p) => (
-                <a
+                <div
                   key={p.id}
-                  href={`/api/v1/documents/${p.id}/download`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group block overflow-hidden rounded-md border border-[var(--color-border)]"
+                  className="overflow-hidden rounded-md border border-[var(--color-border)]"
                 >
-                  <div className="aspect-square bg-[var(--color-surface-inset)]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={`/api/v1/documents/${p.id}/download`}
-                      alt={p.fileName}
-                      className="h-full w-full object-cover transition-transform group-hover:scale-105"
-                    />
+                  <a
+                    href={`/api/v1/documents/${p.id}/download`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group block"
+                  >
+                    <div className="aspect-square bg-[var(--color-surface-inset)]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`/api/v1/documents/${p.id}/download`}
+                        alt={p.fileName}
+                        className="h-full w-full object-cover transition-transform group-hover:scale-105"
+                      />
+                    </div>
+                  </a>
+                  <div className="flex items-center justify-between gap-2 px-2 py-1">
+                    <span className="truncate text-xs text-[var(--color-foreground-muted)]">
+                      {p.fileName}
+                    </span>
+                    <OpenInDocuments id={p.id} />
                   </div>
-                  <div className="truncate px-2 py-1 text-xs text-[var(--color-foreground-muted)]">
-                    {p.fileName}
-                  </div>
-                </a>
+                </div>
               ))}
             </div>
           )}
@@ -400,12 +408,15 @@ export default async function TicketDetailPage({ params }: Props) {
             <ul className="space-y-2 text-sm">
               {files.items.map((file) => (
                 <li key={file.id} className="flex flex-wrap items-center justify-between gap-2">
-                  <a
-                    href={`/api/v1/documents/${file.id}/download`}
-                    className="text-[var(--color-brand-700)] hover:underline"
-                  >
-                    {file.fileName}
-                  </a>
+                  <span className="flex min-w-0 items-center gap-3">
+                    <a
+                      href={`/api/v1/documents/${file.id}/download`}
+                      className="truncate text-[var(--color-brand-700)] hover:underline"
+                    >
+                      {file.fileName}
+                    </a>
+                    <OpenInDocuments id={file.id} />
+                  </span>
                   <PermissionGuard permission="document.manage">
                     <DocumentVisibilityButton documentId={file.id} visibility={file.visibility} />
                   </PermissionGuard>

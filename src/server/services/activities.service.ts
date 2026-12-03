@@ -6,13 +6,13 @@ import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 
 /**
- * Activities service — the CRM timeline.
+ * Activities service - the CRM timeline.
  *
  * Activities are append-only journal entries (notes, calls, meetings, status
  * changes, …) attached to a buyer and/or project/unit. They are always scoped
  * to an organization and attributed to an actor. Domain services may also
  * record `SYSTEM` activities (e.g. "reservation created") via `recordActivity`
- * from inside their own flow — those pass `tx` so they join the caller's
+ * from inside their own flow - those pass `tx` so they join the caller's
  * transaction.
  */
 

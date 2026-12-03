@@ -7,7 +7,7 @@ import { formatMoney } from "@/lib/formatters/money";
 import type { UplatnicaPdfData } from "./uplatnica";
 
 /**
- * Faza 11 — bulk payment-slip PDF. One `Page` per `UplatnicaPdfData`
+ * Faza 11 - bulk payment-slip PDF. One `Page` per `UplatnicaPdfData`
  * so operators can print or email the entire building's monthly slips
  * in a single file. Keeps the same visual layout as the single
  * uplatnica for recognizability.
@@ -68,7 +68,7 @@ export function UplatnicaBulkPdf({
               </View>
               <View style={[pdfStyles.col, pdfStyles.card]}>
                 <Text style={pdfStyles.cardTitle}>Poziv na broj</Text>
-                <Text style={pdfStyles.cardValue}>{data.reference ?? "—"}</Text>
+                <Text style={pdfStyles.cardValue}>{data.reference ?? "-"}</Text>
               </View>
             </View>
           </View>
@@ -127,7 +127,7 @@ export function UplatnicaBulkPdf({
           ) : null}
 
           <View style={pdfStyles.footer} fixed>
-            <Text>{APP_NAME} — dokument generisan automatski.</Text>
+            <Text>{APP_NAME} - dokument generisan automatski.</Text>
             <Text render={({ pageNumber, totalPages }) => `Strana ${pageNumber} / ${totalPages}`} />
           </View>
         </Page>

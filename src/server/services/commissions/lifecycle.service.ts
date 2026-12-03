@@ -7,7 +7,7 @@ import { recordAudit } from "@/server/audit/audit";
 import { toDecimal } from "@/lib/formatters/money";
 
 /**
- * Commission lifecycle service — CALCULATED → APPROVED → INVOICED → PAID.
+ * Commission lifecycle service - CALCULATED → APPROVED → INVOICED → PAID.
  *
  * Rules:
  *   - Every transition is investor-side (owned by `investorOrganizationId`).

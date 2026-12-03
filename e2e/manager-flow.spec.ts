@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Faza 11 — Manager (upravnici zgrada) flow smoke.
+ * Faza 11 - Manager (upravnici zgrada) flow smoke.
  *
  * Same shape as `investor-flow.spec.ts`: every manager/stanar route must
  * either redirect anonymous visitors to sign-in or render a public
@@ -10,7 +10,7 @@ import { expect, test } from "@playwright/test";
  * on an open assembly) depends on seeded demo data and is only run in CI
  * with `TEST_SEED=1`.
  */
-test.describe("manager flow — route guards", () => {
+test.describe("manager flow - route guards", () => {
   const managerRoutes = [
     "/zgrade",
     "/zgrade/zaduzenja",
@@ -39,10 +39,10 @@ test.describe("manager flow — route guards", () => {
   }
 });
 
-test.describe("stanar portal — access guards", () => {
+test.describe("stanar portal - access guards", () => {
   test("accessing /stanar without a cookie lands on the access-required page", async ({ page }) => {
     await page.goto("/stanar");
-    // Either the explicit "need access" page or the generic sign-in — both
+    // Either the explicit "need access" page or the generic sign-in - both
     // mean no tenant data leaked.
     await expect(page).toHaveURL(/\/stanar\/potreban-pristup|\/sign-in/);
   });
@@ -95,12 +95,12 @@ test.describe("investor → manager handover guard", () => {
         targetContactEmail: "nowhere@example.test",
       },
     });
-    // 401/403 — never 200, never 500.
+    // 401/403 - never 200, never 500.
     expect([401, 403].includes(res.status())).toBe(true);
   });
 });
 
-test.describe("manager finance API — new endpoints", () => {
+test.describe("manager finance API - new endpoints", () => {
   test("GET /api/v1/manager/dues/bulk-pdf requires auth", async ({ request }) => {
     const res = await request.get(
       "/api/v1/manager/dues/bulk-pdf?buildingId=none&year=2026&month=10",

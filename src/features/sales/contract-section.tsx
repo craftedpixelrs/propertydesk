@@ -40,7 +40,7 @@ function contractStatusLabel(status: string, t: TranslateFn): string {
 }
 
 /**
- * Faza 8.1 (A1) — "Ugovor" panel on `/prodaje/[id]`.
+ * Faza 8.1 (A1) - "Ugovor" panel on `/prodaje/[id]`.
  *
  * Renders a status badge + template picker + Generate PDF button, plus
  * lifecycle actions (Označi poslatim / Označi potpisanim). The

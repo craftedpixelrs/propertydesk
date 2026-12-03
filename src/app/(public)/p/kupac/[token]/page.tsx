@@ -86,7 +86,7 @@ export default async function SalePortalPage({ params }: PageProps) {
       <section className="space-y-2 rounded-lg border border-[var(--color-border)] p-4">
         <h2 className="text-sm font-semibold">{t("deals.portal.installments")}</h2>
         {portal.installments.length === 0 ? (
-          <p className="text-sm text-[var(--color-foreground-muted)]">—</p>
+          <p className="text-sm text-[var(--color-foreground-muted)]">-</p>
         ) : (
           <ul className="space-y-2 text-sm">
             {portal.installments.map((row) => (

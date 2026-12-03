@@ -1,7 +1,7 @@
 import type { MarketingLeadLevel, MarketingLeadStage, PropertyDeskTeamRole } from "@prisma/client";
 
 /**
- * Property Desk pipeline lifecycle — single source of truth.
+ * Property Desk pipeline lifecycle - single source of truth.
  *
  * Umesto da razne komponente ponovo izmišljaju „koji stage pripada kom
  * levelu", „koji su sledeći dozvoljeni stage-ovi za ovu rolu" i sl., sve
@@ -17,7 +17,7 @@ import type { MarketingLeadLevel, MarketingLeadStage, PropertyDeskTeamRole } fro
  *    promeni stage koji spada u drugi level, servis auto-unassign-uje
  *    lead i emituje SYSTEM activity red.
  *  - Terminalno stanje LOST vodi u level ARCHIVED. NURTURING je „park"
- *    unutar L1 (SOURCING) — iz njega se vraća na CONTACTED.
+ *    unutar L1 (SOURCING) - iz njega se vraća na CONTACTED.
  */
 
 export const STAGE_TO_LEVEL: Record<MarketingLeadStage, MarketingLeadLevel> = {
@@ -33,7 +33,7 @@ export const STAGE_TO_LEVEL: Record<MarketingLeadStage, MarketingLeadLevel> = {
 
 /**
  * Level(i) u kojima svaka PD rola „radi". SETTER vidi SOURCING, CLOSER
- * CLOSING itd. MANAGER vidi sve. Ovo je defaultni filter — nadskup
+ * CLOSING itd. MANAGER vidi sve. Ovo je defaultni filter - nadskup
  * korisnika koji imaju `pd_lead.view_team` uvek vidi sve.
  */
 export const ROLE_LEVELS: Record<PropertyDeskTeamRole, MarketingLeadLevel[]> = {
@@ -45,7 +45,7 @@ export const ROLE_LEVELS: Record<PropertyDeskTeamRole, MarketingLeadLevel[]> = {
 
 /**
  * Dozvoljene forward tranzicije. Prazan niz = terminalno stanje (LOST).
- * NURTURING se namerno vraća na CONTACTED — to je „park" a ne unazad.
+ * NURTURING se namerno vraća na CONTACTED - to je „park" a ne unazad.
  *
  * Kad promena nije u ovoj mapi, servis zahteva `pd_lead.reopen` + razlog.
  */
@@ -80,7 +80,7 @@ export function isForwardTransition(from: MarketingLeadStage, to: MarketingLeadS
  * Koje stage-ove korisnik sme da postavi kao sledeće, uzimajući u obzir
  * i rolu. MANAGER i SUPER_ADMIN (`role === null`) dobijaju pun skup
  * (svi stage-ovi osim onih koji su strogo terminalni ili u drugom
- * levelu — filter se svodi na forward tranzicije + LOST).
+ * levelu - filter se svodi na forward tranzicije + LOST).
  */
 export function nextAllowedStages(
   current: MarketingLeadStage,
@@ -96,7 +96,7 @@ export function nextAllowedStages(
     const nextLevel = STAGE_TO_LEVEL[next];
     if (nextLevel === "ARCHIVED") return true;
     if (levelsForRole.has(nextLevel)) return true;
-    // Prelaz u naredni level je uvek ok (predaja) — sistem će auto-
+    // Prelaz u naredni level je uvek ok (predaja) - sistem će auto-
     // -unassign kad promena levela padne u servis.
     return true;
   });

@@ -37,7 +37,7 @@ export default function Error({
           {t("pages.errorTitle")}
         </h1>
         <p className="mt-3 text-sm text-[var(--color-foreground-muted)]">
-          {t("pages.errorBody", { digest: error.digest ?? "—" })}
+          {t("pages.errorBody", { digest: error.digest ?? "-" })}
         </p>
         <div className="mt-6 flex items-center justify-center gap-2 text-sm">
           <button

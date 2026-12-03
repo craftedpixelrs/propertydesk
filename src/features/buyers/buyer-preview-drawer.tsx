@@ -80,7 +80,7 @@ export function BuyerPreviewButton({
   } | null;
 }) {
   const [open, setOpen] = useState(false);
-  if (!buyer) return <span className="text-[var(--color-foreground-muted)]">—</span>;
+  if (!buyer) return <span className="text-[var(--color-foreground-muted)]">-</span>;
   const name = buyer.legalName?.trim() || `${buyer.firstName} ${buyer.lastName}`.trim();
 
   return (
@@ -153,7 +153,7 @@ function BuyerPreviewDrawer({
               {buyer
                 ? t("crm.buyers.statusAssigned", {
                     status: enumLabel("buyer", buyer.status, t),
-                    name: buyer.assignedUser?.name ?? "—",
+                    name: buyer.assignedUser?.name ?? "-",
                   })
                 : t("crm.buyers.contact")}
             </DrawerDescription>
@@ -182,15 +182,15 @@ function BuyerPreviewDrawer({
                 <h3 className="text-xs font-medium tracking-wide text-[var(--color-foreground-muted)] uppercase">
                   {t("crm.buyers.contact")}
                 </h3>
-                <Row label={t("common.phone")} value={buyer.phone || "—"} />
+                <Row label={t("common.phone")} value={buyer.phone || "-"} />
                 {buyer.secondaryPhone ? (
                   <Row label={t("crm.buyers.secondaryPhone")} value={buyer.secondaryPhone} />
                 ) : null}
-                <Row label={t("common.email")} value={buyer.email || "—"} />
-                <Row label={t("crm.buyers.source")} value={buyer.source || "—"} />
+                <Row label={t("common.email")} value={buyer.email || "-"} />
+                <Row label={t("crm.buyers.source")} value={buyer.source || "-"} />
                 <Row
                   label={t("crm.buyers.city")}
-                  value={[buyer.city, buyer.addressLine1].filter(Boolean).join(", ") || "—"}
+                  value={[buyer.city, buyer.addressLine1].filter(Boolean).join(", ") || "-"}
                 />
                 <Row label={t("crm.buyers.created")} value={formatDate(buyer.createdAt, APP_TIMEZONE, locale)} />
                 <Row
@@ -224,7 +224,7 @@ function BuyerPreviewDrawer({
                           href={`/prodaje/${sale.id}`}
                           className="text-[var(--color-brand-700)] hover:underline"
                         >
-                          {sale.unit?.code ?? "—"}
+                          {sale.unit?.code ?? "-"}
                           {sale.project?.name ? ` · ${sale.project.name}` : ""}
                         </Link>
                         <p className="text-xs text-[var(--color-foreground-muted)]">
@@ -254,7 +254,7 @@ function BuyerPreviewDrawer({
                           href={`/rezervacije/${reservation.id}`}
                           className="text-[var(--color-brand-700)] hover:underline"
                         >
-                          {reservation.unit?.code ?? "—"}
+                          {reservation.unit?.code ?? "-"}
                           {reservation.project?.name ? ` · ${reservation.project.name}` : ""}
                         </Link>
                         <span className="shrink-0 text-xs text-[var(--color-foreground-muted)]">

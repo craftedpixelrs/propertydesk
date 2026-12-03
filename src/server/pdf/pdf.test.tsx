@@ -11,7 +11,7 @@ import { CommissionStatementPdf } from "./documents/commission-statement";
  *
  * We render each of the four Section 26 PDF templates to a Buffer and
  * assert the result is a valid PDF (starts with the `%PDF-` magic bytes).
- * This is a snapshot in intent — a regression that produces an empty or
+ * This is a snapshot in intent - a regression that produces an empty or
  * malformed document fails here without needing a byte-for-byte pixel
  * diff, which would be too brittle across `@react-pdf/renderer` upgrades.
  */

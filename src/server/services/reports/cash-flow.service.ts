@@ -5,14 +5,14 @@ import { prisma } from "@/server/db/prisma";
 import { toDecimal } from "@/lib/formatters/money";
 
 /**
- * Cash-flow projection service — Faza 8.1 (A3).
+ * Cash-flow projection service - Faza 8.1 (A3).
  *
  * Groups every open `PaymentInstallment` (across every active
  * PaymentPlan in the org) into monthly buckets ("expected inflow")
  * and pairs them with historical `Payment` totals ("actual inflow")
  * over the same window so the investor sees the runway at a glance.
  *
- * We deliberately exclude `PAID` installments — the historical
+ * We deliberately exclude `PAID` installments - the historical
  * `payment` table is the source of truth for what actually landed;
  * the `installment.status='PAID'` row is only a reconciliation
  * artefact.
@@ -134,7 +134,7 @@ function enumerateBucketStarts(from: Date, to: Date, grain: CashFlowGrain): Date
 /**
  * Roll up open installments (expected) and payments (received).
  * Without dates the window is the rolling 12-month projection.
- * With Od/Do the chart follows that period — daily buckets up to
+ * With Od/Do the chart follows that period - daily buckets up to
  * ~2 months, otherwise monthly.
  */
 export async function buildCashFlowProjection(

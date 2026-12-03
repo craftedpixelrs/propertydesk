@@ -54,7 +54,7 @@ describe("snapshotCommissionForSale", () => {
     expect(prismaMock.commission.create).not.toHaveBeenCalled();
   });
 
-  it("is idempotent — never overwrites an existing commission row", async () => {
+  it("is idempotent - never overwrites an existing commission row", async () => {
     stubSale();
     prismaMock.commission.findUnique.mockResolvedValue({
       id: "existing",

@@ -180,10 +180,27 @@ Verzija: **v1** · Datum lansiranja: **15.10.2026.**
 ## 7. Dokumenti
 
 - Kategorije: `PROJECT`, `UNIT`, `BUYER`, `RESERVATION`, `SALE`,
-  `PAYMENT`, `AGENCY`, `COMMISSION`, `INVOICE`, **`KYC`** (Faza 8).
-- Vidljivost: `INTERNAL` / `AGENCY` — agencijski dokument mora imati
-  i `AGENCY` visibility **i** projekat na koji agencija ima pristup.
-- MIME allowlist dokumenata: PDF, JPEG, PNG, DOCX, XLSX. Max 20 MB.
+  `PAYMENT`, `AGENCY`, `COMMISSION`, `INVOICE`, `KYC`, i za upravnika
+  `BUILDING`, `TICKET`, `ASSEMBLY`, `DUES`, plus `OTHER`.
+- Vidljivost: `INTERNAL`, `INVESTOR_TEAM`, `AGENCY_SHARED`,
+  `BUYER_SHARED`, `RESIDENT_SHARED`. Agencija preuzima fajl samo ako
+  je `AGENCY_SHARED` ili `BUYER_SHARED` i konekcija je aktivna. KYC sa
+  kartona kupca ide kao `INTERNAL`.
+- **Biblioteka** (`/dokumenti`) — poslednjih 50, ili do 100 čim ima
+  naziv ili filter. Filteri: naziv, projekat, jedinica, kupac,
+  kategorija. Projekat i jedinica uključuju i fajlove njihovih prodaja
+  i rezervacija. Kupac uključuje svoje fajlove i svoje prodaje.
+  Jedinica i kupac zajedno seku presekom. Kolona „Vezano za“ otvara
+  taj zapis. Prečica „U dokumentima“ je
+  `/dokumenti?dokument={id}`.
+- Otpremanje na biblioteci je opšti fajl (kategorija, vidljivost,
+  datoteka). Ugovor, stan i kupac dobijaju fajl na svojoj stranici.
+- **Podeli** (`document.manage`) šalje članu iste firme mejl sa
+  `/d/{token}`. Podrazumevano važi 24 sata. Trajni važi dok se ne
+  povuče. Otvaranje ne traži prijavu. Svako otvaranje i dalje dobija
+  signed URL od oko 5 minuta, sa originalnim imenom fajla.
+- MIME allowlist dokumenata: PDF, JPEG, PNG, DOCX, XLSX i ostalo iz
+  `ALLOWED_DOCUMENT_MIME_TYPES`. Max 20 MB.
 - Logo organizacije: PNG/JPEG/WebP **i sanitizovani SVG**
   (`src/lib/images/svg.ts`). Javni stream ima CSP. SVG nije dozvoljen
   kao običan dokument u galeriji.
@@ -191,8 +208,7 @@ Verzija: **v1** · Datum lansiranja: **15.10.2026.**
   302 na signed URL (galerija / `<a href>`).
 - Brisanje u UI-ju je soft-delete: red nestaje iz app-a, fajl ostaje
   u bucketu 45 dana, pa ga `purge-deleted-documents` obriše.
-- **Sale document upload** — investorska i kupčeva strana
-  dokumentacije za ugovor (Faza 7).
+- **Sale document upload** — dve liste na prodaji (prodaja i jedinica).
 - **Floor plan upload** — direktno iz forme za sprat, PNG/JPG.
 
 ## 8. Dashboard i izveštaji

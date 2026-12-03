@@ -2,7 +2,7 @@ import type { TranslationKey } from "@/lib/i18n";
 
 /**
  * Seeded walkthrough accounts shown on `demo.propertydesk.app` only.
- * Super-admin is intentionally omitted — that login is not for clients.
+ * Super-admin is intentionally omitted - that login is not for clients.
  * Password matches `DEFAULT_PASSWORD` in `prisma/seed.ts`.
  */
 export const DEMO_LOGIN_PASSWORD = "PropertyDesk!2026";

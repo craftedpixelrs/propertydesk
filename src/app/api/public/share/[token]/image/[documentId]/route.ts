@@ -15,7 +15,7 @@ const paramsSchema = z.object({
  * Token-scoped public image endpoint for the /p/[token] offer page.
  *
  * Access is anchored to the share-link's `(entityType, entityId)`
- * tuple — the token buys you exactly the images attached to that
+ * tuple - the token buys you exactly the images attached to that
  * entity, nothing else. Rate limited per IP to prevent scraping of
  * many document IDs for a single leaked token.
  */

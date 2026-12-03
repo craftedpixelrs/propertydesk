@@ -28,7 +28,7 @@ export const POST = apiHandler({ paramsSchema, bodySchema }, async ({ params }) 
  *       - billing
  *     summary: Issue the current subscription invoice now
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     parameters:
  *       - in: path
  *         name: id

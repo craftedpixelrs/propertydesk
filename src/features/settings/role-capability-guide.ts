@@ -12,7 +12,7 @@ export const ORG_ROLE_LABEL: Record<string, string> = {
   AGENCY_ADMIN: "Administrator",
   AGENCY_AGENT: "Agent",
   AGENCY_VIEWER: "Pregled",
-  // Faza 11 — upravnici zgrada
+  // Faza 11 - upravnici zgrada
   MANAGER_OWNER: "Vlasnik upravnika",
   MANAGER_ADMIN: "Administrator",
   MANAGER_ACCOUNTANT: "Računovođa",
@@ -75,7 +75,7 @@ const INVESTOR_CAPABILITIES: CapabilityRowDef[] = [
   {
     id: "inventory-price",
     section: "Projekti i jedinice",
-    label: "Jedinice — cene i statusi",
+    label: "Jedinice - cene i statusi",
     yes: ["inventory.price", "inventory.status", "inventory.manage"],
     read: ["inventory.read"],
   },
@@ -235,7 +235,7 @@ const AGENCY_CAPABILITIES: CapabilityRowDef[] = [
   },
 ];
 
-// Faza 11 — Upravnici zgrada
+// Faza 11 - Upravnici zgrada
 const MANAGER_CAPABILITIES: CapabilityRowDef[] = [
   {
     id: "members",

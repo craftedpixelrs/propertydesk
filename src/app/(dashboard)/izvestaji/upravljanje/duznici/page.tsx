@@ -110,12 +110,12 @@ export default async function ManagerDebtorsReport({ searchParams }: PageProps) 
                 <tr key={r.unitId} className="hover:bg-[var(--color-surface-inset)]">
                   <td className="px-4 py-3">{r.buildingName}</td>
                   <td className="px-4 py-3 font-mono text-xs">{r.unitCode}</td>
-                  <td className="px-4 py-3">{r.primaryOwner ?? "—"}</td>
+                  <td className="px-4 py-3">{r.primaryOwner ?? "-"}</td>
                   <td className="px-4 py-3 text-xs text-[var(--color-foreground-muted)]">
-                    {r.contactEmail ?? r.contactPhone ?? "—"}
+                    {r.contactEmail ?? r.contactPhone ?? "-"}
                   </td>
                   <td className="px-4 py-3 text-xs text-[var(--color-foreground-muted)]">
-                    {r.oldestDueDate ? formatDate(r.oldestDueDate) : "—"}
+                    {r.oldestDueDate ? formatDate(r.oldestDueDate) : "-"}
                   </td>
                   <td className="px-4 py-3 text-right font-mono font-medium">
                     {formatMoney(r.outstanding, "RSD")}

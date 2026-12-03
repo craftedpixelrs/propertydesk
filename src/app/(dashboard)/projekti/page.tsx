@@ -123,7 +123,7 @@ export default async function ProjektiPage({ searchParams }: PageProps) {
                         {p.name}
                       </Link>
                     </td>
-                    <td className="px-4 py-3">{p.city ?? "—"}</td>
+                    <td className="px-4 py-3">{p.city ?? "-"}</td>
                     <td className="px-4 py-3">
                       <span
                         className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${PROJECT_STATUS_TONE[p.projectStatus]}`}
@@ -168,7 +168,7 @@ export default async function ProjektiPage({ searchParams }: PageProps) {
                   </div>
                   <div className="flex items-center justify-between text-xs text-[var(--color-foreground-muted)]">
                     <span className="font-mono">{p.code}</span>
-                    <span>{p.city ?? "—"}</span>
+                    <span>{p.city ?? "-"}</span>
                   </div>
                   <div className="text-xs text-[var(--color-foreground-muted)]">
                     {t("inventory.projects.unitSummary", {

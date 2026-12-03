@@ -106,7 +106,7 @@ export default async function KupacDetaljPage({ params }: PageProps) {
           <p className="text-sm text-[var(--color-foreground-muted)]">
             {t("crm.buyers.statusAssigned", {
               status: buyerStatusLabel(buyer.status, t),
-              name: buyer.assignedUser?.name ?? "—",
+              name: buyer.assignedUser?.name ?? "-",
             })}
           </p>
         </div>
@@ -227,7 +227,7 @@ export default async function KupacDetaljPage({ params }: PageProps) {
                         href={`/rezervacije/${r.id}`}
                         className="text-[var(--color-brand-700)] hover:underline"
                       >
-                        {r.unit?.code ?? "—"} · {r.project?.name ?? ""}
+                        {r.unit?.code ?? "-"} · {r.project?.name ?? ""}
                       </Link>
                       <span className="text-xs text-[var(--color-foreground-muted)]">
                         {enumLabel("reservation", r.status, t)} · {formatDate(r.createdAt)}
@@ -257,7 +257,7 @@ export default async function KupacDetaljPage({ params }: PageProps) {
                           href={`/prodaje/${sale.id}`}
                           className="text-[var(--color-brand-700)] hover:underline"
                         >
-                          {sale.unit?.code ?? "—"} · {sale.project?.name ?? ""}
+                          {sale.unit?.code ?? "-"} · {sale.project?.name ?? ""}
                         </Link>
                         <span className="shrink-0 text-xs text-[var(--color-foreground-muted)]">
                           {enumLabel(
@@ -291,8 +291,8 @@ export default async function KupacDetaljPage({ params }: PageProps) {
               {buyer.secondaryPhone ? (
                 <Row label={t("crm.buyers.secondaryPhone")} value={buyer.secondaryPhone} />
               ) : null}
-              <Row label={t("common.email")} value={buyer.email ?? "—"} />
-              <Row label={t("crm.buyers.source")} value={buyer.source ?? "—"} />
+              <Row label={t("common.email")} value={buyer.email ?? "-"} />
+              <Row label={t("crm.buyers.source")} value={buyer.source ?? "-"} />
               <Row label={t("crm.buyers.created")} value={formatDate(buyer.createdAt)} />
             </CardContent>
           </Card>
@@ -310,21 +310,21 @@ export default async function KupacDetaljPage({ params }: PageProps) {
             <CardContent className="space-y-2 text-sm">
               {buyer.entityType === "LEGAL" ? (
                 <>
-                  <Row label={t("crm.buyers.legalName")} value={buyer.legalName ?? "—"} />
-                  <Row label={t("crm.buyers.taxId")} value={buyer.taxId ?? "—"} />
+                  <Row label={t("crm.buyers.legalName")} value={buyer.legalName ?? "-"} />
+                  <Row label={t("crm.buyers.taxId")} value={buyer.taxId ?? "-"} />
                 </>
               ) : (
                 <>
-                  <Row label={t("crm.buyers.jmbg")} value={buyer.jmbg ?? "—"} />
-                  <Row label={t("crm.buyers.identityNumber")} value={buyer.identityNumber ?? "—"} />
+                  <Row label={t("crm.buyers.jmbg")} value={buyer.jmbg ?? "-"} />
+                  <Row label={t("crm.buyers.identityNumber")} value={buyer.identityNumber ?? "-"} />
                 </>
               )}
-              <Row label={t("crm.buyers.address")} value={buyer.addressLine1 ?? "—"} />
+              <Row label={t("crm.buyers.address")} value={buyer.addressLine1 ?? "-"} />
               <Row
                 label={t("crm.buyers.city")}
-                value={[buyer.postalCode, buyer.city].filter(Boolean).join(" ") || "—"}
+                value={[buyer.postalCode, buyer.city].filter(Boolean).join(" ") || "-"}
               />
-              <Row label={t("crm.buyers.country")} value={buyer.country ?? "—"} />
+              <Row label={t("crm.buyers.country")} value={buyer.country ?? "-"} />
             </CardContent>
           </Card>
 

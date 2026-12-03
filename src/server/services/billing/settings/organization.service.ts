@@ -15,9 +15,9 @@ import { DomainErrors } from "@/lib/errors";
  * Per-organization billing overrides.
  *
  * The `mode` field decides how the row is interpreted:
- *   - `USE_GLOBAL_SETTINGS` — all overrides are ignored (default).
- *   - `CUSTOM_SETTINGS`     — any non-null field overrides the global value.
- *   - `BILLING_DISABLED`    — invoicing / automation completely off for this org.
+ *   - `USE_GLOBAL_SETTINGS` - all overrides are ignored (default).
+ *   - `CUSTOM_SETTINGS`     - any non-null field overrides the global value.
+ *   - `BILLING_DISABLED`    - invoicing / automation completely off for this org.
  */
 
 export interface OrganizationBillingSettingsInput {

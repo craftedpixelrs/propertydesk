@@ -10,7 +10,7 @@ import { COOKIE_CONSENT_EVENT } from "@/lib/constants/app";
  * Microsoft Clarity for the marketing site only.
  *
  * Clarity sets cookies and records sessions (heatmaps, clicks), so it
- * loads only after the visitor accepts analytics cookies — same gate
+ * loads only after the visitor accepts analytics cookies - same gate
  * as Google Analytics. Rejected / no choice → the tag is not injected.
  *
  * The project id is a public identifier. It stays hardcoded so the CSP

@@ -10,9 +10,9 @@ import { DomainError } from "@/lib/errors";
  * Object-storage abstraction.
  *
  * Two backends:
- *   - `local` — writes files under `STORAGE_LOCAL_DIR`. Used in dev/self-host
+ *   - `local` - writes files under `STORAGE_LOCAL_DIR`. Used in dev/self-host
  *               where no S3-compatible bucket is configured.
- *   - `s3`    — writes to any S3-compatible service (AWS S3, Cloudflare R2,
+ *   - `s3`    - writes to any S3-compatible service (AWS S3, Cloudflare R2,
  *               Backblaze B2, MinIO, ...). Uses V4 signed URLs.
  *
  * Callers should treat `storageKey` as an opaque identifier and never
@@ -35,7 +35,11 @@ export interface PutObjectResult {
 
 export interface StorageProvider {
   put(input: PutObjectInput): Promise<PutObjectResult>;
-  getSignedUrl(storageKey: string, expiresInSec?: number): Promise<string>;
+  getSignedUrl(
+    storageKey: string,
+    expiresInSec?: number,
+    responseContentDisposition?: string,
+  ): Promise<string>;
   delete(storageKey: string): Promise<void>;
   read(storageKey: string): Promise<Buffer>;
 }
@@ -82,7 +86,7 @@ class LocalStorageProvider implements StorageProvider {
     };
   }
 
-  async getSignedUrl(storageKey: string): Promise<string> {
+  async getSignedUrl(storageKey: string, _expiresInSec?: number, _disposition?: string): Promise<string> {
     // Local backend has no notion of signed URLs. Callers must stream the
     // file themselves through an authenticated route (e.g. /api/v1/documents/:id/download).
     return `local:${storageKey}`;
@@ -196,12 +200,22 @@ class S3StorageProvider implements StorageProvider {
     return { storageKey, size: input.body.byteLength, checksum };
   }
 
-  async getSignedUrl(storageKey: string, expiresInSec = 300): Promise<string> {
+  async getSignedUrl(
+    storageKey: string,
+    expiresInSec = 300,
+    responseContentDisposition?: string,
+  ): Promise<string> {
     const sdk = await this.loadClient();
     if (!sdk) throw new DomainError("INTERNAL", "S3 SDK nije dostupan.");
     const bucket = this.ensureBucket();
     const GetObjectCommand = sdk.lib.GetObjectCommand as new (o: unknown) => unknown;
-    const cmd = new GetObjectCommand({ Bucket: bucket, Key: storageKey });
+    const cmd = new GetObjectCommand({
+      Bucket: bucket,
+      Key: storageKey,
+      ...(responseContentDisposition
+        ? { ResponseContentDisposition: responseContentDisposition }
+        : {}),
+    });
     return sdk.presigner(sdk.client, cmd as unknown, { expiresIn: expiresInSec });
   }
 
@@ -250,7 +264,7 @@ export function storage(): StorageProvider {
   return cached;
 }
 
-/** Test helper — clear the memoised provider between tests. */
+/** Test helper - clear the memoised provider between tests. */
 export function _resetStorageForTests(): void {
   cached = null;
 }

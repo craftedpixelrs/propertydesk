@@ -20,7 +20,7 @@ export const POST = apiHandler({ paramsSchema }, async ({ params }) => {
  *       - notifications
  *     summary: Create notifications
  *     description: |
- *       **Auth:** `sesija (ulogovan + aktivna org) — bez posebne permission`
+ *       **Auth:** `sesija (ulogovan + aktivna org) - bez posebne permission`
  *     parameters:
  *       - in: path
  *         name: id

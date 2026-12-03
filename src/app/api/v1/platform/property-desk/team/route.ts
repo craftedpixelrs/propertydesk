@@ -21,8 +21,8 @@ const createBody = z.object({
 });
 
 /**
- * GET  — list all Property Desk team members. Requires MANAGER or SUPER_ADMIN.
- * POST — add a user to the team. Requires SUPER_ADMIN.
+ * GET  - list all Property Desk team members. Requires MANAGER or SUPER_ADMIN.
+ * POST - add a user to the team. Requires SUPER_ADMIN.
  *
  * Also supports `?addable=1` for the picker on the Add-member form; that
  * variant returns users who could be added (i.e. no team row yet).
@@ -63,7 +63,7 @@ export const POST = apiHandler({ bodySchema: createBody }, async ({ body }) => {
  *     description: |
  *       **Auth:** `requirePropertyDeskAccess() + pd_team.view`
  *
- *       Sa `?addable=1` vraća korisnike koji još nisu u timu — dostupno
+ *       Sa `?addable=1` vraća korisnike koji još nisu u timu - dostupno
  *       samo pozivaocu sa `pd_team.add_member` (default: SUPER_ADMIN).
  *     responses:
  *       "200":

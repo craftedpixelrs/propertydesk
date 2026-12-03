@@ -15,7 +15,7 @@ const BUDGET_ENUM = ["STARTER", "GROWTH", "ENTERPRISE", "UNKNOWN"] as const;
 const CHANNEL_ENUM = ["PHONE", "EMAIL", "WHATSAPP", "VIBER", "OTHER"] as const;
 
 // GET dozvoljava listu vrednosti kao ponovljene query param-e ili
-// zarezom razdvojenu vrednost — obe forme se normalizuju u niz.
+// zarezom razdvojenu vrednost - obe forme se normalizuju u niz.
 const csv = (s: string | undefined) =>
   s && s.length > 0 ? s.split(",").filter(Boolean) : undefined;
 
@@ -50,7 +50,7 @@ const createBody = z.object({
   note: z.string().trim().max(4000).nullable().optional(),
   source: z.string().trim().max(80).nullable().optional(),
   assignedToUserId: z.string().min(1).nullable().optional(),
-  // Bogatija polja — sva opciona.
+  // Bogatija polja - sva opciona.
   companyName: z.string().trim().max(200).nullable().optional(),
   companyWebsite: z.string().trim().max(300).nullable().optional(),
   companySize: z.coerce.number().int().min(0).max(1000000).nullable().optional(),
@@ -127,7 +127,7 @@ export const POST = apiHandler({ bodySchema: createBody }, async ({ body }) => {
  *       - platform-property-desk
  *     summary: Lista marketing lead-ova (scope-filtered)
  *     description: |
- *       **Auth:** `requirePropertyDeskAccess() — SUPER_ADMIN ili aktivan property_desk_team_member`
+ *       **Auth:** `requirePropertyDeskAccess() - SUPER_ADMIN ili aktivan property_desk_team_member`
  *
  *       Rezultat je filtriran prema `leadScope` člana tima ili `pd_lead.view_team`.
  *       Parametar `assignedTo=me` filtrira po korisniku, `assignedTo=unassigned`
@@ -186,7 +186,7 @@ export const POST = apiHandler({ bodySchema: createBody }, async ({ body }) => {
  *
  *       Duplikat email-a vraća `409 CONFLICT` sa `context.existingLeadId`.
  *       Ako `assignedToUserId` nije prosleđen, dodela ide na pozivaoca (osim
- *       za SUPER_ADMIN — njima ostaje neraspoređeno).
+ *       za SUPER_ADMIN - njima ostaje neraspoređeno).
  *     requestBody:
  *       required: true
  *       content:

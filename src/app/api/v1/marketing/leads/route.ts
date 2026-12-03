@@ -26,7 +26,7 @@ export const dynamic = "force-dynamic";
 const AUDIENCES = ["INVESTOR", "AGENCY"] as const;
 const PROJECT_COUNTS = ["ZERO", "ONE_TWO", "THREE_FIVE", "SIX_TEN", "TEN_PLUS"] as const;
 
-// Reasonably strict phone regex — allows +country prefix, digits,
+// Reasonably strict phone regex - allows +country prefix, digits,
 // spaces, dashes, and parentheses. Minimum 6 chars so `123` doesn't
 // pass. Not a full ITU E.164 check; that would frustrate typical
 // domestic input like `060 123 4567`.
@@ -85,7 +85,7 @@ const bodySchema = z.object({
     .or(z.literal("").transform(() => undefined)),
   budgetTier: z.enum(["STARTER", "GROWTH", "ENTERPRISE", "UNKNOWN"]).optional(),
   timelineHorizon: z.enum(["WITHIN_30D", "WITHIN_90D", "LATER", "UNDECIDED"]).optional(),
-  // Honeypot — bots fill this, humans never see it. Must be empty.
+  // Honeypot - bots fill this, humans never see it. Must be empty.
   website: z
     .string()
     .max(0, "invalid")
@@ -97,14 +97,14 @@ type LeadBody = z.infer<typeof bodySchema>;
 
 const PROJECT_COUNT_LABELS: Record<(typeof PROJECT_COUNTS)[number], string> = {
   ZERO: "0 (u pripremi)",
-  ONE_TWO: "1–2",
-  THREE_FIVE: "3–5",
-  SIX_TEN: "6–10",
+  ONE_TWO: "1-2",
+  THREE_FIVE: "3-5",
+  SIX_TEN: "6-10",
   TEN_PLUS: "10+",
 };
 
 // Rough integer bucket used in the `marketing_lead.projectCount` column so
-// managers can sort/aggregate leads by size band. Kept intentionally lossy —
+// managers can sort/aggregate leads by size band. Kept intentionally lossy -
 // the exact bucket string is retained only in the Loops payload.
 const PROJECT_COUNT_TO_INT: Record<(typeof PROJECT_COUNTS)[number], number> = {
   ZERO: 0,
@@ -126,7 +126,7 @@ export const POST = apiHandler<LeadBody>({ bodySchema }, async ({ req, body }) =
     options: { windowMs: 60_000, max: 5 },
   });
 
-  // Silently succeed on honeypot hits — we don't want the bot to know
+  // Silently succeed on honeypot hits - we don't want the bot to know
   // it was caught. Do NOT contact Loops or persist anything.
   if (body.website && body.website.length > 0) {
     return { data: { ok: true }, status: 202 };
@@ -136,7 +136,7 @@ export const POST = apiHandler<LeadBody>({ bodySchema }, async ({ req, body }) =
   // source of truth for the Property Desk operational team; the Loops
   // sync (below) is a secondary, marketing-automation destination.
   //
-  // Upsert by email — a returning visitor should update UTM/note without
+  // Upsert by email - a returning visitor should update UTM/note without
   // losing the existing pipeline stage or assignee.
   const emailNormalized = body.email.trim().toLowerCase();
   const projectCountBucket = body.projectCount
@@ -234,7 +234,7 @@ export const POST = apiHandler<LeadBody>({ bodySchema }, async ({ req, body }) =
       },
     });
   } catch (err) {
-    // Lead capture is critical — do not silently swallow. Log and 500.
+    // Lead capture is critical - do not silently swallow. Log and 500.
     console.error("[marketing.leads] DB upsert failed:", err);
     throw new ApiError("INTERNAL_ERROR", "Prijava trenutno nije uspela.", {
       statusCode: 500,
@@ -243,7 +243,7 @@ export const POST = apiHandler<LeadBody>({ bodySchema }, async ({ req, body }) =
   }
 
   // 2) Sync to Loops for marketing automation. Loops failures should NOT
-  // lose the lead — but we still surface a friendly error so the operator
+  // lose the lead - but we still surface a friendly error so the operator
   // knows something's off and the visitor can retry.
   try {
     await upsertLoopsContact({
@@ -290,7 +290,7 @@ export const POST = apiHandler<LeadBody>({ bodySchema }, async ({ req, body }) =
  *     summary: Prijava lead-a sa marketing landing stranice
  *     description: |
  *       **Auth:** `javno + rate-limit (bez sesije)`
- *       Javni endpoint — bez autentikacije. Rate-limitovan.
+ *       Javni endpoint - bez autentikacije. Rate-limitovan.
  *     security: []
  *     requestBody:
  *       required: true

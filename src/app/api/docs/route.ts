@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 /**
  * OpenAPI 3.1 spec of the PropertyDesk REST API.
  *
- * Served publicly — the spec itself is not secret (only the data it
+ * Served publicly - the spec itself is not secret (only the data it
  * describes is). Rate-limited at the reverse proxy level on production.
  *
  * - Development: generates the spec live from JSDoc in `src/app/api/**`
@@ -19,7 +19,7 @@ export const runtime = "nodejs";
  *   JSDoc comments from the bundled output.
  *
  * IMPORTANT: do not write the literal "@" + "swagger" token in prose above
- * the real annotation — swagger-jsdoc treats any of those as a path
+ * the real annotation - swagger-jsdoc treats any of those as a path
  * definition and used to inject hundreds of junk numeric paths into the
  * published spec.
  *

@@ -11,7 +11,7 @@ import { sendEmail, type EmailMessage } from "@/server/auth/email";
  *
  * Domain services (reservations, tasks, buyers, …) call `notify()` to create
  * an in-app notification for a user and, optionally, fan out an email. This is
- * the ONLY place notifications are created — never emit them from React.
+ * the ONLY place notifications are created - never emit them from React.
  *
  * Email delivery is best-effort: a failed send is logged but never breaks the
  * originating business transaction. Notifications are created outside of the

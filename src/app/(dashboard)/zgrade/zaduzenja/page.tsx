@@ -104,7 +104,7 @@ export default async function DuesListPage({ searchParams }: PageProps) {
               defaultValue={buildingId ?? ""}
               className="h-9 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-2 text-sm"
             >
-              <option value="">{t("manager.dues.columns.building")}: —</option>
+              <option value="">{t("manager.dues.columns.building")}: -</option>
               {buildings.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.name}
@@ -116,7 +116,7 @@ export default async function DuesListPage({ searchParams }: PageProps) {
               defaultValue={status ?? ""}
               className="h-9 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-2 text-sm"
             >
-              <option value="">{t("manager.dues.columns.status")}: —</option>
+              <option value="">{t("manager.dues.columns.status")}: -</option>
               {(["OPEN", "PARTIALLY_PAID", "PAID", "WRITTEN_OFF"] as const).map((s) => (
                 <option key={s} value={s}>
                   {t(`manager.dues.status.${s}` as const)}

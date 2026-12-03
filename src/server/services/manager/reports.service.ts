@@ -10,7 +10,7 @@ import Decimal from "decimal.js";
 import { prisma } from "@/server/db/prisma";
 
 /**
- * Faza 11 — manager reports (financial / debtors / expenses / annual).
+ * Faza 11 - manager reports (financial / debtors / expenses / annual).
  *
  * All aggregates run as single queries; no N+1. Numbers are returned as
  * strings with 2 decimals so the client never has to deal with Decimal.
@@ -77,7 +77,7 @@ export async function buildManagerFinancialReport(input: {
     totalCount += g._count._all;
     return {
       buildingId: g.buildingId,
-      buildingName: nameById.get(g.buildingId) ?? "—",
+      buildingName: nameById.get(g.buildingId) ?? "-",
       chargedTotal: charged.toFixed(2),
       paidTotal: paid.toFixed(2),
       outstanding: outstanding.toFixed(2),
@@ -100,7 +100,7 @@ export async function buildManagerFinancialReport(input: {
 }
 
 // ---------------------------------------------------------------------------
-// Expenses report — totals by fund kind + per-building breakdown
+// Expenses report - totals by fund kind + per-building breakdown
 // ---------------------------------------------------------------------------
 
 export interface ExpenseReportRow {
@@ -152,7 +152,7 @@ export async function buildManagerExpensesReport(input: {
 
   const rows: ExpenseReportRow[] = perBuilding.map((p) => ({
     buildingId: p.buildingId,
-    buildingName: nameById.get(p.buildingId) ?? "—",
+    buildingName: nameById.get(p.buildingId) ?? "-",
     fund: p.fund,
     total: p._sum.amount ? p._sum.amount.toFixed(2) : "0.00",
     count: p._count._all,
@@ -169,7 +169,7 @@ export async function buildManagerExpensesReport(input: {
 }
 
 // ---------------------------------------------------------------------------
-// Annual activity report — godišnji izveštaj o radu upravnika
+// Annual activity report - godišnji izveštaj o radu upravnika
 // ---------------------------------------------------------------------------
 
 export interface AnnualActivityReport {
@@ -288,7 +288,7 @@ export async function buildAnnualActivityReport(input: {
 }
 
 // ---------------------------------------------------------------------------
-// Maintenance program report — program održavanja
+// Maintenance program report - program održavanja
 // ---------------------------------------------------------------------------
 
 export interface MaintenanceProgramRow {
@@ -314,7 +314,7 @@ export interface MaintenanceProgramTotals {
 }
 
 /**
- * Faza 11 — "program održavanja" report. Groups every maintenance ticket
+ * Faza 11 - "program održavanja" report. Groups every maintenance ticket
  * in the chosen period by building and category, counting statuses and
  * summing estimated/actual costs. Used by managers to review workload,
  * plan next-year budgets and justify fund usage to the assembly.
@@ -361,7 +361,7 @@ export async function buildMaintenanceProgramReport(input: {
     if (!row) {
       row = {
         buildingId: t.buildingId,
-        buildingName: t.building?.name ?? "—",
+        buildingName: t.building?.name ?? "-",
         category: t.category,
         totalCount: 0,
         openCount: 0,

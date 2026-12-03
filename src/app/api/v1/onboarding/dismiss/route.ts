@@ -5,7 +5,7 @@ import { dismissOnboarding } from "@/server/services/onboarding.service";
 
 /**
  * Hide the "Prvi koraci" onboarding checklist for the caller's active
- * organization. Any authenticated member can dismiss it — nothing
+ * organization. Any authenticated member can dismiss it - nothing
  * about it is destructive.
  */
 export const POST = apiHandler({}, async () => {
@@ -25,7 +25,7 @@ export const POST = apiHandler({}, async () => {
  *       - onboarding
  *     summary: Create onboarding
  *     description: |
- *       **Auth:** `sesija (ulogovan + aktivna org) — bez posebne permission`
+ *       **Auth:** `sesija (ulogovan + aktivna org) - bez posebne permission`
  *     requestBody:
  *       required: true
  *       content:

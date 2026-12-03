@@ -23,7 +23,7 @@ export const GET = apiHandler({}, async ({ query, searchParams }) => {
  *       - notifications
  *     summary: List / read notifications
  *     description: |
- *       **Auth:** `sesija (ulogovan + aktivna org) — bez posebne permission`
+ *       **Auth:** `sesija (ulogovan + aktivna org) - bez posebne permission`
  *     responses:
  *       "200":
  *         description: |

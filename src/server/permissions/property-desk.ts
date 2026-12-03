@@ -25,7 +25,7 @@ import { ROLE_LEVELS } from "@/server/services/property-desk/lead-lifecycle";
  *  - be a member of a tenant organization (`Member.role`)
  *  - be an active Property Desk team member (`property_desk_team_member`)
  *
- * These layers do not interact — SUPER_ADMIN always bypasses Property Desk
+ * These layers do not interact - SUPER_ADMIN always bypasses Property Desk
  * checks without needing a team row.
  *
  * Permissions inside Property Desk (Sloj C) go through the same
@@ -47,7 +47,7 @@ export type PropertyDeskAccessContext =
     };
 
 // -----------------------------------------------------------------------------
-// Cache — small in-process cache to avoid a DB roundtrip on every page/API
+// Cache - small in-process cache to avoid a DB roundtrip on every page/API
 // call in the admin section. Invalidated on any mutation via
 // `invalidatePropertyDeskTeamCache`.
 // -----------------------------------------------------------------------------
@@ -100,7 +100,7 @@ export async function requirePropertyDeskAccess(): Promise<PropertyDeskAccessCon
 
 /**
  * Check if a Property Desk access context allows the given `pd_*` permission
- * (or any other resource for that matter — Super Admin has all of them).
+ * (or any other resource for that matter - Super Admin has all of them).
  * Returns a boolean; does not throw.
  */
 export async function hasPdPermission(
@@ -114,7 +114,7 @@ export async function hasPdPermission(
 
 /**
  * Throw `FORBIDDEN` when the caller cannot perform the given `pd_*` action.
- * Prefer this over `requirePropertyDeskTeamRole([...])` in new code — it
+ * Prefer this over `requirePropertyDeskTeamRole([...])` in new code - it
  * routes through the override layer so SUPER_ADMIN can retune roles from
  * the admin console without a redeploy.
  */
@@ -130,7 +130,7 @@ export async function requirePdPermission(
 }
 
 /**
- * Legacy helper — kept for callers that still enforce by role name. Prefer
+ * Legacy helper - kept for callers that still enforce by role name. Prefer
  * `requirePdPermission()` in new code. This variant still short-circuits
  * for SUPER_ADMIN and otherwise checks that the team member's `teamRole`
  * is in the given list.
@@ -156,7 +156,7 @@ export async function requirePropertyDeskTeamRole(
  * Fast path: SUPER_ADMIN always sees everything.
  *
  * Slow path (per request, but cheap because overrides are cached): first
- * consult `pd_lead.view_team` — if granted, the caller sees every lead in
+ * consult `pd_lead.view_team` - if granted, the caller sees every lead in
  * the pipeline regardless of `leadScope` ili level. Inače lead mora da
  * bude u level-u koji je za rolu (`ROLE_LEVELS[teamRole]`) i unutar
  * konfigurisanog `leadScope`-a.
@@ -181,7 +181,7 @@ export async function canViewMarketingLead(
  * MANAGER + SUPER_ADMIN (and anyone with `pd_lead.view_team`) uvek
  * može. Ostali PD članovi pišu isključivo u level-e koji su za njihovu
  * rolu (`ROLE_LEVELS[teamRole]`). Ovo je *dodatak* na dozvole per akciji
- * — `hasPdPermission` i dalje odlučuje koje su radnje uopšte dozvoljene.
+ * - `hasPdPermission` i dalje odlučuje koje su radnje uopšte dozvoljene.
  */
 export async function canWriteLead(
   ctx: PropertyDeskAccessContext,
@@ -256,7 +256,7 @@ function leadScopeFilter(member: PropertyDeskTeamMember): Record<string, unknown
     case "ALL":
       return {};
     default:
-      // Fail closed — an unknown scope filters everything out.
+      // Fail closed - an unknown scope filters everything out.
       return { id: "___never___" };
   }
 }

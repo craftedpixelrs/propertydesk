@@ -110,7 +110,7 @@ function ChannelLine(props: {
   return (
     <div className="text-xs text-[var(--color-foreground-muted)]">
       {props.label}: {state}
-      {notice?.status === "FAILED" && notice.error ? ` — ${notice.error}` : ""}
+      {notice?.status === "FAILED" && notice.error ? ` - ${notice.error}` : ""}
       {props.canResend && notice?.status === "FAILED" ? (
         <>
           {" "}

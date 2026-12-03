@@ -9,7 +9,7 @@ import { buildSitemapEntries } from "@/lib/seo/policy";
  * Sitemap is advertised only on the marketing apex. App hosts return an
  * empty list so `my.` / `demo.` / `staging.` never advertise URLs.
  *
- * Hash anchors (`/#faq`) are omitted — they are not valid sitemap
+ * Hash anchors (`/#faq`) are omitted - they are not valid sitemap
  * entries and Google ignores or warns on them.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

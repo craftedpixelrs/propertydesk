@@ -6,9 +6,9 @@ import { prisma } from "@/server/db/prisma";
 import { serverEnv } from "@/lib/env";
 
 /**
- * Faza 11 — Resident portal "session" is a signed cookie carrying the
+ * Faza 11 - Resident portal "session" is a signed cookie carrying the
  * `ResidentAccess.id`. We deliberately do NOT create a Better-Auth `User`
- * for residents — they live in `BuildingPerson`, don't consume org seats,
+ * for residents - they live in `BuildingPerson`, don't consume org seats,
  * and must never be able to log into the manager app.
  *
  * The cookie is HMAC-signed with `serverEnv.AUTH_SECRET` so a tampered id

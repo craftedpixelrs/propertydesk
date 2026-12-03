@@ -115,7 +115,7 @@ export default async function OrgBillingTabPage({ params }: { params: Promise<{ 
           <Badge tone={org.profile?.status === "ACTIVE" ? "success" : "warning"}>
             {org.profile?.status
               ? labeled("billing.subscriptionStatus", org.profile.status, t)
-              : "—"}
+              : "-"}
           </Badge>{" "}
           · {t("admin.orgBilling.masterBilling")}{" "}
           {settings.billingEnabled ? (
@@ -156,13 +156,13 @@ export default async function OrgBillingTabPage({ params }: { params: Promise<{ 
                     label={t("admin.orgBilling.currentPeriod")}
                     value={
                       sub.currentPeriodStart && sub.currentPeriodEnd
-                        ? `${formatDate(sub.currentPeriodStart)} — ${formatDate(sub.currentPeriodEnd)}`
-                        : "—"
+                        ? `${formatDate(sub.currentPeriodStart)} - ${formatDate(sub.currentPeriodEnd)}`
+                        : "-"
                     }
                   />
                   <Row
                     label={t("admin.orgBilling.nextBilling")}
-                    value={sub.nextBillingDate ? formatDate(sub.nextBillingDate) : "—"}
+                    value={sub.nextBillingDate ? formatDate(sub.nextBillingDate) : "-"}
                   />
                   <Row
                     label={t("admin.orgBilling.trial")}
@@ -174,7 +174,7 @@ export default async function OrgBillingTabPage({ params }: { params: Promise<{ 
                   />
                   <Row
                     label={t("admin.orgBilling.gracePeriod")}
-                    value={sub.gracePeriodEndsAt ? formatDate(sub.gracePeriodEndsAt) : "—"}
+                    value={sub.gracePeriodEndsAt ? formatDate(sub.gracePeriodEndsAt) : "-"}
                   />
                   <Row
                     label={t("admin.orgBilling.autoRenew")}
@@ -306,7 +306,7 @@ export default async function OrgBillingTabPage({ params }: { params: Promise<{ 
                           </Badge>
                         </td>
                         <td className="px-3 py-2 text-xs">
-                          {inv.dueDate ? formatDate(inv.dueDate) : "—"}
+                          {inv.dueDate ? formatDate(inv.dueDate) : "-"}
                         </td>
                         <td className="px-3 py-2 text-right tabular-nums">
                           {formatMoney(

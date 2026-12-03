@@ -207,8 +207,8 @@ export default async function ProdajaDetaljPage({ params }: PageProps) {
               />
               <Row label={t("deals.unit")} value={sale.unit.code} />
               <Row label={t("units.columns.project")} value={sale.project.name} />
-              <Row label={t("deals.assignedTo")} value={sale.responsibleUser?.name ?? "—"} />
-              <Row label={t("deals.createdBy")} value={sale.createdByUser?.name ?? "—"} />
+              <Row label={t("deals.assignedTo")} value={sale.responsibleUser?.name ?? "-"} />
+              <Row label={t("deals.createdBy")} value={sale.createdByUser?.name ?? "-"} />
               <Row
                 label={t("deals.source")}
                 value={
@@ -421,7 +421,7 @@ export default async function ProdajaDetaljPage({ params }: PageProps) {
                           </td>
                           <td className="py-2 pr-3">{paymentMethodLabel(p.paymentMethod, t)}</td>
                           <td className="py-2 pr-3 text-xs text-[var(--color-foreground-muted)]">
-                            {p.referenceNumber ?? "—"}
+                            {p.referenceNumber ?? "-"}
                           </td>
                           <td className="py-2 pr-3 text-right">
                             {canManagePayments ? (

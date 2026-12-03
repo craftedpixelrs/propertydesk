@@ -90,7 +90,7 @@ export default async function MojeRezervacijePage() {
                         </span>
                       </td>
                       <td className="px-4 py-3 text-[var(--color-foreground-muted)]">
-                        {r.expiresAt ? formatDate(r.expiresAt) : "—"}
+                        {r.expiresAt ? formatDate(r.expiresAt) : "-"}
                       </td>
                       <td className="px-4 py-3 text-[var(--color-foreground-muted)]">
                         {formatDate(r.createdAt)}

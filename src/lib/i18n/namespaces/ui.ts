@@ -45,7 +45,7 @@ export const uiSr = {
     outstanding: "Preostalo",
     cashFlowTitle: "Cash-flow projekcija (12 meseci)",
     cashFlowDescription:
-      "Očekivano vs stvarno mesečno — brz uvid u dolazeće rate i naplaćenu istoriju.",
+      "Očekivano vs stvarno mesečno - brz uvid u dolazeće rate i naplaćenu istoriju.",
     inventoryByStatus: "Zalihe po statusu",
     unitsTotal: "Ukupno {{total}} jedinica.",
     total: "Ukupno",
@@ -73,7 +73,7 @@ export const uiSr = {
     noRegistrations: "Nema prijava",
     noRegistrationsHint: "Prijavite kupca iz ponude.",
     myReservations: "Moje rezervacije",
-    // Faza 11 — placeholder za dashboard upravnika zgrada (puna verzija dolazi u Fazi 9).
+    // Faza 11 - placeholder za dashboard upravnika zgrada (puna verzija dolazi u Fazi 9).
     manager: {
       subtitle: "Pregled stambenih zajednica koje vodite.",
       placeholder:
@@ -133,7 +133,7 @@ export const uiEn: Leaves<typeof uiSr> = {
     outstanding: "Outstanding",
     cashFlowTitle: "Cash-flow projection (12 months)",
     cashFlowDescription:
-      "Expected vs actual per month — a quick view of upcoming installments and collected history.",
+      "Expected vs actual per month - a quick view of upcoming installments and collected history.",
     inventoryByStatus: "Inventory by status",
     unitsTotal: "{{total}} units in total.",
     total: "Total",

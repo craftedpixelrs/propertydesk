@@ -7,7 +7,7 @@ import { deleteComment } from "@/server/services/comments/comments.service";
 const paramsSchema = z.object({ id: z.string().min(1).max(64) });
 
 /**
- * Deleting a comment requires either `lead.read` or `sale.read` — the
+ * Deleting a comment requires either `lead.read` or `sale.read` - the
  * service itself enforces authorship, so requiring the more restrictive
  * `.write` variants here would just prevent authors from cleaning up
  * their own typos.

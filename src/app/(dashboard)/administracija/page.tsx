@@ -18,11 +18,11 @@ import {
 export const dynamic = "force-dynamic";
 
 /**
- * Platform-admin landing page — real system-wide aggregates + trial expiry
+ * Platform-admin landing page - real system-wide aggregates + trial expiry
  * watchlist + latest 15 audit rows.
  *
  * Team-only Property Desk members (not SUPER_ADMIN) share this outer layout
- * but must NOT see the platform-wide dashboard — they are redirected to
+ * but must NOT see the platform-wide dashboard - they are redirected to
  * their own Property Desk overview.
  */
 export default async function PlatformAdminOverviewPage() {

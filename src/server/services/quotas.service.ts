@@ -22,7 +22,7 @@ export type QuotaResource =
   | "units"
   | "members"
   | "agencies"
-  // Faza 11 — upravnici zgrada
+  // Faza 11 - upravnici zgrada
   | "managedBuildings"
   | "managedUnits";
 

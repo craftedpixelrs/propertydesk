@@ -85,7 +85,7 @@ export default async function BuildingNoticesTab({ params }: Props) {
                     <div className="text-xs text-[var(--color-foreground-muted)]">
                       {t(`manager.notices.channels.${n.channel}` as const)} ·{" "}
                       {t(`manager.notices.audiences.${n.audience}` as const)} ·{" "}
-                      {n.publishedAt ? formatDate(n.publishedAt) : "—"} · {n.emailDeliveredCount}{" "}
+                      {n.publishedAt ? formatDate(n.publishedAt) : "-"} · {n.emailDeliveredCount}{" "}
                       emailova
                     </div>
                   </div>

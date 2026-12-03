@@ -24,7 +24,7 @@ export const PATCH = apiHandler({ bodySchema, paramsSchema }, async ({ body, par
  *       - platform
  *     summary: Update platform
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     parameters:
  *       - in: path
  *         name: id

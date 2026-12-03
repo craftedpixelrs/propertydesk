@@ -31,10 +31,10 @@ export const POST = apiHandler({ paramsSchema, bodySchema }, async ({ params, bo
  * /api/v1/manager/handovers/{id}/accept:
  *   post:
  *     tags: [manager]
- *     summary: Manager-side — accept a handover request
+ *     summary: Manager-side - accept a handover request
  *     description: |
  *       **Auth:** `requirePermission("building.handover")` (MANAGER org)
  *       Copies structure + owners from the source project to the target
  *       managed building in a single transaction. JMBG/identityNumber/taxId
- *       are NEVER copied (ZZPL — data minimization).
+ *       are NEVER copied (ZZPL - data minimization).
  */

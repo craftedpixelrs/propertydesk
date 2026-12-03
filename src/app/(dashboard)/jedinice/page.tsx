@@ -209,18 +209,18 @@ export default async function UnitsPage({ searchParams }: PageProps) {
                         {u.project.name}
                       </Link>
                     </td>
-                    <td className="px-4 py-3">{u.building?.name || u.building?.code || "—"}</td>
+                    <td className="px-4 py-3">{u.building?.name || u.building?.code || "-"}</td>
                     <td className="px-4 py-3">{unitTypeLabel(u.type, t)}</td>
                     <td className="px-4 py-3 tabular-nums">{u.totalArea.toString()} m²</td>
                     <td className="px-4 py-3 tabular-nums">
                       {shownPricePerM2(u)
                         ? formatMoney(shownPricePerM2(u)!, u.currency as "EUR" | "RSD")
-                        : "—"}
+                        : "-"}
                     </td>
                     <td className="px-4 py-3 tabular-nums">
                       {shownTotalPrice(u)
                         ? formatMoney(shownTotalPrice(u)!, u.currency as "EUR" | "RSD")
-                        : "—"}
+                        : "-"}
                     </td>
                     <td className="px-4 py-3">
                       <BuyerPreviewButton buyer={u.buyer} />
@@ -266,12 +266,12 @@ export default async function UnitsPage({ searchParams }: PageProps) {
                     <span className="text-[var(--color-foreground-muted)]">
                       {shownPricePerM2(u)
                         ? `${formatMoney(shownPricePerM2(u)!, u.currency as "EUR" | "RSD")}/m²`
-                        : "—"}
+                        : "-"}
                     </span>
                     <span className="font-medium">
                       {shownTotalPrice(u)
                         ? formatMoney(shownTotalPrice(u)!, u.currency as "EUR" | "RSD")
-                        : "—"}
+                        : "-"}
                     </span>
                   </div>
                 </CardContent>

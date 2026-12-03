@@ -9,7 +9,7 @@ import { listResidentUnitsForSession } from "@/server/auth/resident-session";
  * Resident-facing privacy / "moji podaci" page. Shows exactly what the
  * manager stores about this resident and references `/obrada-podataka`
  * for the processing-notice text. Keeps us honest about ZZPL data
- * minimization — JMBG/identity numbers never reach the manager tenant
+ * minimization - JMBG/identity numbers never reach the manager tenant
  * and so cannot appear here either.
  */
 export default async function ResidentPrivacyPage() {
@@ -47,16 +47,16 @@ export default async function ResidentPrivacyPage() {
           {person ? (
             <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <Row label="Ime i prezime" value={displayName(person)} />
-              <Row label="Email" value={person.email ?? "—"} />
-              <Row label="Telefon" value={person.phone ?? "—"} />
-              <Row label="Adresa" value={person.address ?? "—"} />
+              <Row label="Email" value={person.email ?? "-"} />
+              <Row label="Telefon" value={person.phone ?? "-"} />
+              <Row label="Adresa" value={person.address ?? "-"} />
               <Row label="Rola" value={person.primaryRole} />
             </dl>
           ) : (
             <p>Podaci nisu dostupni.</p>
           )}
           <p className="pt-2 text-xs text-[var(--color-foreground-muted)]">
-            PropertyDesk NE čuva JMBG, broj lične karte ni PIB u zgradskom modulu — upravnik
+            PropertyDesk NE čuva JMBG, broj lične karte ni PIB u zgradskom modulu - upravnik
             pristupa samo osnovnim kontaktima potrebnim za rad (član 5. GDPR i ZZPL, princip
             minimizacije).
           </p>
@@ -89,7 +89,7 @@ export default async function ResidentPrivacyPage() {
         <CardContent className="space-y-2 text-sm">
           <p>
             Prema ZZPL i GDPR imate pravo na pristup, ispravku, ograničenje obrade i prigovor. Za
-            ispravke podataka ili pritužbe obratite se upravniku zgrade — PropertyDesk kao obrađivač
+            ispravke podataka ili pritužbe obratite se upravniku zgrade - PropertyDesk kao obrađivač
             ne menja podatke bez naloga rukovaoca.
           </p>
           <p>
@@ -112,7 +112,7 @@ function displayName(p: {
 }): string {
   if (p.legalName) return p.legalName;
   const parts = [p.firstName, p.lastName].filter(Boolean);
-  return parts.length ? parts.join(" ") : "—";
+  return parts.length ? parts.join(" ") : "-";
 }
 
 function Row({ label, value }: { label: string; value: string }) {

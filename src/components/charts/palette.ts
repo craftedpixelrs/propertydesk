@@ -20,7 +20,7 @@ export const chartBrandScale = [
 
 /**
  * Semantic tones used for status/state buckets. Kept intentionally
- * small — Recharts wraps around the array when the data has more
+ * small - Recharts wraps around the array when the data has more
  * segments.
  */
 export const chartStatusTones = {

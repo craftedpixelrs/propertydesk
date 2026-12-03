@@ -9,7 +9,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
  * (`DATABASE_URL`) is used here at runtime; Prisma migrations use the direct
  * connection through `prisma.config.ts`.
  *
- * No Neon-specific feature is used — swapping the connection string is
+ * No Neon-specific feature is used - swapping the connection string is
  * enough to move to a different Postgres host.
  */
 

@@ -32,7 +32,7 @@ export const GET = apiHandler({}, async ({ query, searchParams }) => {
  *       - platform
  *     summary: List / read platform
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     responses:
  *       "200":
  *         description: |

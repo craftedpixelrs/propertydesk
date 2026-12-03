@@ -229,6 +229,31 @@ ORDER BY o.name;
 
 ---
 
+## Biblioteka i link kolegi
+
+`/dokumenti` čita žive redove (`deletedAt` prazan). Filter projekta ili
+jedinice uključuje i prodaje i rezervacije te veze, ne samo
+`entityType = 'Unit'`. Link iz mejla je red u `document_share`, ne novi
+fajl.
+
+```sql
+SELECT
+  s.id,
+  s."recipientEmail",
+  s."expiresAt",
+  s."revokedAt",
+  s."lastOpenedAt",
+  s."createdAt",
+  d."originalFileName"
+FROM document_share s
+JOIN document d ON d.id = s."documentId"
+WHERE s."organizationId" = 'ORG_ID_OVDE'
+ORDER BY s."createdAt" DESC;
+```
+
+`expiresAt` prazan i `revokedAt` prazan znači trajni link koji još
+otvara fajl. Token kolonu ne lepi u poruku i ne commituje.
+
 ## Dokumenti / S3 — korpa (još u bucketu)
 
 ```sql

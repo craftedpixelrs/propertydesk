@@ -6,7 +6,7 @@ import "swagger-ui-dist/swagger-ui.css";
 /**
  * Imperative Swagger UI mount via `swagger-ui-dist`.
  *
- * We intentionally avoid `swagger-ui-react` — its peer deps pin React 18
+ * We intentionally avoid `swagger-ui-react` - its peer deps pin React 18
  * (`react-debounce-input`, `react-inspector`) and with React 19 the
  * operation body / Try-it-out panel fails to render after Execute
  * (fetch succeeds, UI stays empty + console.error `{}`).
@@ -25,7 +25,7 @@ export function ReactSwagger({ url }: { url: string }) {
     let cancelled = false;
 
     void (async () => {
-      // Import the browser bundle directly — the package `index.js`
+      // Import the browser bundle directly - the package `index.js`
       // swallows load errors in Node and can leave SwaggerUIBundle undefined.
       const mod = await import("swagger-ui-dist/swagger-ui-bundle.js");
       const SwaggerUIBundle =

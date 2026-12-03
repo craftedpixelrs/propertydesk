@@ -117,7 +117,7 @@ export const PATCH = apiHandler({ bodySchema: patchBodySchema }, async ({ body }
  *       - me
  *     summary: List / read me
  *     description: |
- *       **Auth:** `sesija (ulogovan + aktivna org) — bez posebne permission`
+ *       **Auth:** `sesija (ulogovan + aktivna org) - bez posebne permission`
  *     responses:
  *       "200":
  *         description: |

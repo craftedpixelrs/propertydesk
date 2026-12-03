@@ -101,9 +101,9 @@ export default async function AgencijePage() {
                             : ""}
                         </div>
                       </td>
-                      <td className="px-4 py-3">{req.project?.name ?? "—"}</td>
+                      <td className="px-4 py-3">{req.project?.name ?? "-"}</td>
                       <td className="px-4 py-3 text-[var(--color-foreground-muted)]">
-                        {req.message ?? "—"}
+                        {req.message ?? "-"}
                       </td>
                       <td className="px-4 py-3 text-right">
                         <PermissionGuard permission="agency.manage">

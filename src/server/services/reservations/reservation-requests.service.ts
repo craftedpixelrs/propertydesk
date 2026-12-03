@@ -30,7 +30,7 @@ import {
 import type { DepositPaymentInstructions } from "@/lib/reservations/deposit-payee";
 
 /**
- * ReservationRequestsService — Faza 8.1 (A2).
+ * ReservationRequestsService - Faza 8.1 (A2).
  *
  * A `ReservationRequest` is the public-facing shell that captures a
  * buyer's intent to reserve a unit off a shareable link (`/p/[token]`).
@@ -41,8 +41,8 @@ import type { DepositPaymentInstructions } from "@/lib/reservations/deposit-paye
  *      otherwise investor) has an IPS-ready account, a pre-rendered QR.
  *   2. Unit is soft-held (`ON_HOLD`) for `expiresAt` (default 48h).
  *   3. Investor sees the request in `/rezervacije/zahtevi` and either
- *      confirms (deposit received) — which materialises a real
- *      `Reservation` (+ `Buyer`) — or declines / lets it expire.
+ *      confirms (deposit received) - which materialises a real
+ *      `Reservation` (+ `Buyer`) - or declines / lets it expire.
  *
  * Every write is audit-logged. Public callers can never enumerate
  * requests, so this service is careful to keep listing queries
@@ -287,7 +287,7 @@ export async function createReservationRequest(
     });
 
     if (unit.status === "AVAILABLE") {
-      // Public flow — no logged-in actor, so we bypass
+      // Public flow - no logged-in actor, so we bypass
       // `changeUnitStatus` (which requires `changedByUserId`) and
       // do a targeted transition. The next status change
       // (accept/decline/expire) goes through the proper service.

@@ -7,7 +7,7 @@ import { recordAudit } from "@/server/audit/audit";
 import { assertQuota } from "@/server/services/quotas.service";
 
 /**
- * Faza 8.2 — B4. Project cloning.
+ * Faza 8.2 - B4. Project cloning.
  *
  * A common pattern in Serbian real-estate development is "we're launching
  * an identical building on the plot next to the last one". Instead of
@@ -15,8 +15,8 @@ import { assertQuota } from "@/server/services/quotas.service";
  * clones the source project's *structure* into a fresh, empty project.
  *
  * What we clone:
- *   - Project header (name/code/slug — user provides new ones).
- *   - Cost fields (land/construction/marketing/other) — usually similar
+ *   - Project header (name/code/slug - user provides new ones).
+ *   - Cost fields (land/construction/marketing/other) - usually similar
  *     for a follow-up building.
  *   - Optionally: `Building` → `Entrance` → `Floor` → `Unit` tree.
  *     Units are always cloned as `AVAILABLE` regardless of source status.
@@ -36,11 +36,11 @@ export interface CloneProjectStructureInput {
   organizationId: string;
   actorUserId: string;
   sourceProjectId: string;
-  /** Required — operator picks a distinct code for the new project. */
+  /** Required - operator picks a distinct code for the new project. */
   newProjectCode: string;
-  /** Required — operator picks a distinct name. */
+  /** Required - operator picks a distinct name. */
   newProjectName: string;
-  /** Optional — slug is derived from the name if omitted. */
+  /** Optional - slug is derived from the name if omitted. */
   newProjectSlug?: string;
   copyBuildings?: boolean;
   copyEntrances?: boolean;
@@ -222,7 +222,7 @@ export async function cloneProjectStructure(
                     number: f.number ?? null,
                     label: f.label,
                     sortOrder: f.sortOrder,
-                    // Deliberately drop `floorPlanUrl` — operators must
+                    // Deliberately drop `floorPlanUrl` - operators must
                     // re-upload plans in the new project because storage
                     // paths are namespaced by projectId.
                     floorPlanUrl: null,
@@ -286,7 +286,7 @@ export async function cloneProjectStructure(
       }
     }
 
-    // Units without a building (rare — free-floating on the project) are
+    // Units without a building (rare - free-floating on the project) are
     // cloned only when `copyUnitsAsAvailable` is on and buildings were also
     // copied (otherwise there's no structural context to attach to).
     if (copyUnits && !copyBuildings) {

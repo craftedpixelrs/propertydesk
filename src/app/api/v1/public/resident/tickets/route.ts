@@ -9,7 +9,7 @@ import { isImageUpload, resolveUploadMime } from "@/lib/uploads/mime";
 
 /**
  * Resident-facing endpoint: lets a signed-in resident file a ticket with
- * one or more photos. Scoped by `pd_resident` cookie — only units the
+ * one or more photos. Scoped by `pd_resident` cookie - only units the
  * resident has active access to can be targeted.
  */
 export async function POST(req: Request): Promise<Response> {

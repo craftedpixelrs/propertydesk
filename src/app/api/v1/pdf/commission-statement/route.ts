@@ -23,7 +23,7 @@ export const GET = apiHandler({}, async ({ searchParams }): Promise<Response> =>
   // `agencyOrganizationId` je caller-controlled. Bez ove provere, bilo
   // koji investor sa `commission.statement` pravom mogao je da generiše
   // PDF sa legalnim podacima (ime, adresa, PIB) proizvoljne agencije
-  // na platformi — čak i bez ijedne provizije i bez `AgencyConnection`.
+  // na platformi - čak i bez ijedne provizije i bez `AgencyConnection`.
   // Mirror-check u `agency-commission-statement/route.ts`.
   const linked = await prisma.agencyConnection.findFirst({
     where: {

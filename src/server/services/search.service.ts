@@ -55,7 +55,7 @@ async function loadItems<T>(
  *
  * A logged-in user without an active organization (typical for SUPER_ADMIN
  * / Property Desk operators in `/administracija`) must still get a 200
- * with whatever platform hits they are allowed to see — never a 401.
+ * with whatever platform hits they are allowed to see - never a 401.
  */
 export async function runGlobalSearch(input: {
   caller: SearchCaller;

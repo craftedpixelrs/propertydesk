@@ -37,11 +37,11 @@ export const GET = apiHandler({}, async ({ searchParams }) => {
  *       **Auth:** `requirePropertyDeskAccess() + pd_lead_task.read`
  *
  *       `view` određuje šta se vraća:
- *       - `MINE_OPEN` — moji nezavršeni taskovi
- *       - `MINE_OVERDUE` — moji taskovi sa `dueAt < now()` bez `completedAt`
- *       - `OPEN` — svi nezavršeni u okviru `leadScope`
- *       - `OVERDUE` — svi overdue u okviru `leadScope`
- *       - `ALL` — svi taskovi u `leadScope`
+ *       - `MINE_OPEN` - moji nezavršeni taskovi
+ *       - `MINE_OVERDUE` - moji taskovi sa `dueAt < now()` bez `completedAt`
+ *       - `OPEN` - svi nezavršeni u okviru `leadScope`
+ *       - `OVERDUE` - svi overdue u okviru `leadScope`
+ *       - `ALL` - svi taskovi u `leadScope`
  *
  *       Sa `counts=1` vraća brojače za dashboard tile-ove (bez liste).
  *     parameters:

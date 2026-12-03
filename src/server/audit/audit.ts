@@ -8,7 +8,7 @@ import type { Prisma } from "@prisma/client";
  * Audit trail service.
  *
  * `AuditLog` records are conceptually immutable. This module intentionally
- * exposes only a `record()` function — there is no `update`, `delete`, or
+ * exposes only a `record()` function - there is no `update`, `delete`, or
  * `patch`. Application code has no path to mutate audit rows.
  */
 
@@ -141,7 +141,7 @@ export type AuditAction =
   // Comments
   | "comment.created"
   | "comment.deleted"
-  // Billing — SaaS invoicing / subscriptions / payments
+  // Billing - SaaS invoicing / subscriptions / payments
   | "billing.global_settings_updated"
   | "billing.org_settings_updated"
   | "billing.company_profile_updated"
@@ -186,7 +186,7 @@ export type AuditAction =
   | "billing.email_template_test_sent"
   | "billing.exchange_rate_created"
   | "billing.exchange_rate_deleted"
-  // Faza 8 — v1 launch closer
+  // Faza 8 - v1 launch closer
   | "sale_contract_template.created"
   | "sale_contract_template.updated"
   | "sale_contract_template.deleted"
@@ -213,6 +213,8 @@ export type AuditAction =
   | "share_link.revoked"
   | "agency.referral_generated"
   | "agency.referral_rotated"
+  | "document.shared"
+  | "document.share_revoked"
   | "document.set_cover"
   | "document.reordered"
   | "onboarding.dismissed"
@@ -231,7 +233,7 @@ export type AuditAction =
   | "marketing_lead.assigned"
   | "marketing_lead.converted"
   | "marketing_lead.bulk_updated"
-  // Faza 11 — Upravnici zgrada (building managers)
+  // Faza 11 - Upravnici zgrada (building managers)
   | "manager.building_created"
   | "manager.building_updated"
   | "manager.building_archived"

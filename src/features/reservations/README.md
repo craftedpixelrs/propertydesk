@@ -1,16 +1,16 @@
 # reservations
 
-Reservation workflow — introduce a customer, hold a unit, escalate to
+Reservation workflow - introduce a customer, hold a unit, escalate to
 a sale.
 
 Routes:
 
-- `/rezervacije` — list *and* Kanban board (`?view=board`). Drag a
+- `/rezervacije` - list *and* Kanban board (`?view=board`). Drag a
   card between allowed FSM columns; disallowed columns are dimmed
   during the drag so the mistake is prevented before the server has
   to refuse it. Dropping on `CONVERTED` redirects to `/prodaje/nova`
   because conversion requires a price.
-- `/rezervacije/[id]` — detail with actions (approve/reject/cancel)
+- `/rezervacije/[id]` - detail with actions (approve/reject/cancel)
   and the full status history.
 
 Service: `src/server/services/reservations.service.ts`. FSM lives in

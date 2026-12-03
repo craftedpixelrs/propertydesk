@@ -11,7 +11,7 @@ const paramsSchema = z.object({
 });
 
 /**
- * GET /api/v1/public/reservation-requests/[id]/qr — Faza 8.1 (A2).
+ * GET /api/v1/public/reservation-requests/[id]/qr - Faza 8.1 (A2).
  *
  * Serves the pre-rendered IPS QR PNG for a `PENDING` reservation
  * request. The public confirmation page (`/rezervacija/[id]`) uses
@@ -65,7 +65,7 @@ export const GET = apiHandler({ paramsSchema }, async ({ req, params }) => {
  *     summary: IPS QR za javnu rezervaciju
  *     description: |
  *       **Auth:** `javno + rate-limit (bez sesije)`
- *       Javni endpoint — vraća QR PNG/SVG za uplatu kapare.
+ *       Javni endpoint - vraća QR PNG/SVG za uplatu kapare.
  *     security: []
  *     parameters:
  *       - in: path

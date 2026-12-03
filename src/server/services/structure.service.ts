@@ -5,7 +5,7 @@ import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 
 /**
- * Structural inventory service — buildings, entrances, floors.
+ * Structural inventory service - buildings, entrances, floors.
  *
  * These are all lightweight tree nodes under a project. Every operation
  * verifies tenant scope by requiring an `organizationId` that matches the

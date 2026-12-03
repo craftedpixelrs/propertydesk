@@ -43,7 +43,7 @@ export default async function BuyersReportPage({ searchParams }: PageProps) {
   }
 
   function sourceLabel(source: string | null) {
-    if (!source) return "—";
+    if (!source) return "-";
     const key = `ops.buyerSource.${source}` as TranslationKey;
     const out = t(key);
     return out === key ? source : out;

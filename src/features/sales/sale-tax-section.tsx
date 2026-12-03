@@ -97,7 +97,7 @@ export function SaleTaxSection({
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
                 }).format(Number(taxAmount))} ${currency}`
-              : "—"
+              : "-"
           }
         />
         <Row
@@ -160,7 +160,7 @@ export function SaleTaxSection({
               {t("deals.tax.autoCalculated")}
             </span>
             <span className="font-mono text-sm">
-              {derived ?? "—"} {currency}
+              {derived ?? "-"} {currency}
             </span>
           </div>
           <label className="mt-2 flex items-center gap-2 text-xs">

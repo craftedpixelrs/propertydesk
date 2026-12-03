@@ -7,10 +7,10 @@ export const metadata: Metadata = {
 };
 
 /**
- * Faza 11 — Resident portal shell.
+ * Faza 11 - Resident portal shell.
  *
  * Separate route group from `(dashboard)` because residents are NOT
- * `User`s in the manager org — they authenticate through the signed
+ * `User`s in the manager org - they authenticate through the signed
  * `pd_resident` cookie set by the magic-link accept page. No sidebar,
  * no app chrome, no tenant switcher. The individual pages render only
  * what the resident is authorized to see for their unit(s).

@@ -102,7 +102,7 @@ export async function recordPayment(
     }
 
     if (!allocations || allocations.length === 0) {
-      // Nothing to allocate against — leave the payment as unapplied credit.
+      // Nothing to allocate against - leave the payment as unapplied credit.
       return { payment, updatedInvoices: [] as Invoice[], totalAllocated: new Prisma.Decimal(0) };
     }
 
@@ -205,7 +205,7 @@ export async function recordPayment(
 /**
  * Reverse a previously recorded payment. Undoes the allocations, updates
  * invoice statuses, and marks the payment as REVERSED. Does NOT revert
- * subscription extensions that were already granted — that's a policy
+ * subscription extensions that were already granted - that's a policy
  * choice: the tenant already had the benefit of extended access.
  */
 export async function reversePayment(

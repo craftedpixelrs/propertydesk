@@ -9,7 +9,7 @@ import {
 } from "@/server/services/manager/buildings.service";
 
 /**
- * Faza 11 — upravnici zgrada / stambene zajednice (MANAGED organizacije).
+ * Faza 11 - upravnici zgrada / stambene zajednice (MANAGED organizacije).
  *
  * **Auth:** `requirePermission("building.read")` (GET) /
  *           `requirePermission("building.manage")` (POST).

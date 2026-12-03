@@ -104,7 +104,7 @@ export async function addSettlementLine(input: {
   if (preset.code === "CUSTOM") {
     label = (input.label ?? "").trim();
     if (label.length < 2 || label.length > 80) {
-      throw DomainErrors.badRequest("Unesite naziv stavke (2–80 znakova).");
+      throw DomainErrors.badRequest("Unesite naziv stavke (2-80 znakova).");
     }
   } else {
     label = settlementPresetLabel(preset.code) ?? preset.code;

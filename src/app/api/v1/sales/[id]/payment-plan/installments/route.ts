@@ -16,7 +16,7 @@ const bodySchema = z.object({
 /**
  * Append a single installment to an existing PaymentPlan. The
  * "sum(installments) == finalPrice" invariant is intentionally NOT
- * enforced here — the client shows a yellow banner when the totals
+ * enforced here - the client shows a yellow banner when the totals
  * diverge, but the write goes through.
  */
 export const POST = apiHandler({ paramsSchema, bodySchema }, async ({ params, body }) => {

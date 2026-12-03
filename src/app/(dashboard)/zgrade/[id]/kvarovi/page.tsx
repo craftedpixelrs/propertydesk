@@ -104,7 +104,7 @@ export default async function BuildingTicketsTab({ params, searchParams }: Props
                       {ticket.title}
                     </OpenTicketButton>
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs">{ticket.unit?.code ?? "—"}</td>
+                  <td className="px-4 py-3 font-mono text-xs">{ticket.unit?.code ?? "-"}</td>
                   <td className="px-4 py-3 text-xs">
                     {t(`manager.ticket.categories.${ticket.category}`)}
                   </td>

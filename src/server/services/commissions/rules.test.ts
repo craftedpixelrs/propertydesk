@@ -7,7 +7,7 @@ import { resolveCommissionRule } from "./rules";
 /**
  * Precedence resolver tests.
  *
- * The resolver is pure so we drive it with plain fixtures — no DB or ORM
+ * The resolver is pure so we drive it with plain fixtures - no DB or ORM
  * dependencies. Every tier of the hierarchy has its own case, plus a
  * validity-window test that must skip rules outside their window.
  */

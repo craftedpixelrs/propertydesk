@@ -129,7 +129,7 @@ export default async function HandoverDetailPage({ params }: Props) {
             projectAddress={request.sourceProject.address ?? ""}
             buildings={existingBuildings.map((b) => ({
               id: b.id,
-              label: `${b.name} — ${b.city}`,
+              label: `${b.name} - ${b.city}`,
             }))}
           />
         )

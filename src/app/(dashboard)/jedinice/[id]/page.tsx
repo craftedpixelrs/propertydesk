@@ -112,8 +112,8 @@ export default async function UnitDetail({ params }: Props) {
           <div className="text-sm text-[var(--color-foreground-muted)]">
             {t("inventory.units.areaRooms", {
               area: unit.totalArea.toString(),
-              bedrooms: unit.bedrooms ?? "—",
-              bathrooms: unit.bathrooms ?? "—",
+              bedrooms: unit.bedrooms ?? "-",
+              bathrooms: unit.bathrooms ?? "-",
             })}
           </div>
         </div>
@@ -125,7 +125,7 @@ export default async function UnitDetail({ params }: Props) {
             <div className="text-2xl font-semibold tabular-nums">
               {listedUnitTotal(unit)
                 ? formatMoney(listedUnitTotal(unit)!, unit.currency as "EUR" | "RSD")
-                : "—"}
+                : "-"}
             </div>
             {unit.pricePerSquareMeter ? (
               <div className="text-xs text-[var(--color-foreground-muted)]">
@@ -196,30 +196,30 @@ export default async function UnitDetail({ params }: Props) {
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-3 text-sm">
             <InfoRow label={t("units.fields.type")} value={unitTypeLabel(unit.type, t)} />
-            <InfoRow label={t("units.columns.structure")} value={unit.structure ?? "—"} />
+            <InfoRow label={t("units.columns.structure")} value={unit.structure ?? "-"} />
             <InfoRow
               label={t("inventory.units.totalAreaShort")}
               value={`${unit.totalArea.toString()} m²`}
             />
             <InfoRow
               label={t("inventory.units.gross")}
-              value={unit.internalArea ? `${unit.internalArea.toString()} m²` : "—"}
+              value={unit.internalArea ? `${unit.internalArea.toString()} m²` : "-"}
             />
             <InfoRow
               label={t("inventory.units.terrace")}
-              value={unit.terraceArea ? `${unit.terraceArea.toString()} m²` : "—"}
+              value={unit.terraceArea ? `${unit.terraceArea.toString()} m²` : "-"}
             />
             <InfoRow
               label={t("inventory.units.garden")}
-              value={unit.gardenArea ? `${unit.gardenArea.toString()} m²` : "—"}
+              value={unit.gardenArea ? `${unit.gardenArea.toString()} m²` : "-"}
             />
-            <InfoRow label={t("units.fields.orientation")} value={unit.orientation ?? "—"} />
+            <InfoRow label={t("units.fields.orientation")} value={unit.orientation ?? "-"} />
             <InfoRow
               label={t("inventory.units.vat")}
               value={
                 unit.vatRate
                   ? `${unit.vatRate.toString()}% ${unit.vatIncluded ? t("inventory.units.vatIncluded") : t("inventory.units.vatAdded")}`
-                  : "—"
+                  : "-"
               }
             />
           </CardContent>
@@ -231,9 +231,9 @@ export default async function UnitDetail({ params }: Props) {
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-3 text-sm">
             <InfoRow label={t("units.columns.project")} value={unit.project.name} />
-            <InfoRow label={t("units.columns.building")} value={unit.building?.name ?? "—"} />
-            <InfoRow label={t("units.columns.entrance")} value={unit.entrance?.name ?? "—"} />
-            <InfoRow label={t("units.columns.floor")} value={unit.floor?.label ?? "—"} />
+            <InfoRow label={t("units.columns.building")} value={unit.building?.name ?? "-"} />
+            <InfoRow label={t("units.columns.entrance")} value={unit.entrance?.name ?? "-"} />
+            <InfoRow label={t("units.columns.floor")} value={unit.floor?.label ?? "-"} />
             <InfoRow
               label={t("inventory.units.agencyVisibility")}
               value={unit.isVisibleToAgencies ? t("common.yes") : t("common.no")}
@@ -284,11 +284,11 @@ export default async function UnitDetail({ params }: Props) {
                     <div className="font-medium">
                       {h.previousBasePrice
                         ? formatMoney(h.previousBasePrice, h.currency as "EUR" | "RSD")
-                        : "—"}{" "}
+                        : "-"}{" "}
                       →{" "}
                       {h.newBasePrice
                         ? formatMoney(h.newBasePrice, h.currency as "EUR" | "RSD")
-                        : "—"}
+                        : "-"}
                     </div>
                     {h.reason ? (
                       <div className="text-xs text-[var(--color-foreground-muted)]">{h.reason}</div>

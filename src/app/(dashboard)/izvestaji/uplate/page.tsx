@@ -205,7 +205,7 @@ export default async function PaymentsReportPage({ searchParams }: PageProps) {
                       {formatMoney(p.amount, p.currency as SupportedCurrency)}
                     </td>
                     <td className="py-1.5">{methodLabel(p.method)}</td>
-                    <td className="py-1.5">{p.reversed ? t("common.yes") : "—"}</td>
+                    <td className="py-1.5">{p.reversed ? t("common.yes") : "-"}</td>
                   </tr>
                 ))
               )}

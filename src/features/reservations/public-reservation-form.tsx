@@ -7,7 +7,7 @@ import { useI18n } from "@/components/app/i18n-provider";
 import { intlLocale } from "@/lib/i18n";
 
 /**
- * Faza 8.1 (A2) — public reservation form on `/p/[token]`.
+ * Faza 8.1 (A2) - public reservation form on `/p/[token]`.
  *
  * Two-step UI:
  *   1. Collect buyer + deposit amount, POST to
@@ -15,7 +15,7 @@ import { intlLocale } from "@/lib/i18n";
  *   2. On 201, show the IPS QR (if pre-rendered) + reference and a
  *      "kapara ističe u X" countdown.
  *
- * The form is intentionally minimal — no address, no ID number.
+ * The form is intentionally minimal - no address, no ID number.
  * KYC happens later, only if the investor confirms the deposit.
  */
 export function PublicReservationForm(props: {

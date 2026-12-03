@@ -14,7 +14,7 @@ import { rateLimit, rateLimitKey, type RateLimitOptions } from "./index";
  *   3. The `x-real-ip` header.
  *   4. `unknown` (still segments by scope so it isn't a global lock).
  *
- * This is intentionally simple and single-process — swap the storage
+ * This is intentionally simple and single-process - swap the storage
  * backend in `./index.ts` when running behind multiple app instances.
  */
 export function enforceRateLimit(input: {

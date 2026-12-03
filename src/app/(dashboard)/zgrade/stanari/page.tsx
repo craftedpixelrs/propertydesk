@@ -99,7 +99,7 @@ export default async function ResidentAccessPage({
               {rows.map((r) => {
                 const personName =
                   r.person.legalName ??
-                  ([r.person.firstName, r.person.lastName].filter(Boolean).join(" ") || "—");
+                  ([r.person.firstName, r.person.lastName].filter(Boolean).join(" ") || "-");
                 return (
                   <tr key={r.id} className="hover:bg-[var(--color-surface-inset)]">
                     <td className="px-4 py-3 font-mono text-xs">{r.email}</td>
@@ -131,7 +131,7 @@ export default async function ResidentAccessPage({
                       {formatDate(r.invitedAt)}
                     </td>
                     <td className="px-4 py-3 text-xs text-[var(--color-foreground-muted)]">
-                      {r.acceptedAt ? formatDate(r.acceptedAt) : "—"}
+                      {r.acceptedAt ? formatDate(r.acceptedAt) : "-"}
                     </td>
                     <td className="px-4 py-3 text-right">
                       {r.status !== "REVOKED" ? (

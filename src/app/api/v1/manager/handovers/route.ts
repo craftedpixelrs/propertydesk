@@ -34,9 +34,9 @@ export const POST = apiHandler({ bodySchema }, async ({ body }) => {
  * /api/v1/manager/handovers:
  *   post:
  *     tags: [manager]
- *     summary: Investor-side — request handover of a project to a manager
+ *     summary: Investor-side - request handover of a project to a manager
  *     description: |
  *       **Auth:** `requirePermission("project.handover_manager")` (INVESTOR org)
- *       The target MANAGER organization may be unknown at request time —
+ *       The target MANAGER organization may be unknown at request time -
  *       `targetContactEmail` is the common denominator.
  */

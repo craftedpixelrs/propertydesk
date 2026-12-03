@@ -11,7 +11,7 @@ import {
 import { formatDate } from "@/lib/formatters";
 
 /**
- * Resident notices page — shows published `BuildingNotice` entries for
+ * Resident notices page - shows published `BuildingNotice` entries for
  * every building the signed-in resident has active access to, filtered
  * so a resident with only unit 3B does not see a notice addressed to
  * entrance B when they live in entrance A. Centralised in

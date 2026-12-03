@@ -41,7 +41,7 @@ async function checkOrgRolePermission(
   permission: PermissionString,
 ): Promise<boolean> {
   if (!(role in organizationRoles)) return false;
-  // Consult the override layer first — a SUPER_ADMIN may have granted or
+  // Consult the override layer first - a SUPER_ADMIN may have granted or
   // revoked this specific `(role, permission)` pair via
   // `/administracija/role`. When no override row exists, the check falls
   // through to the compile-time default declared in `roles.ts`.

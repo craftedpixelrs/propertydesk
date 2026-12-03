@@ -174,7 +174,7 @@ export default async function BuildingFinanceTab({ params }: Props) {
                         </span>
                       ) : null}
                     </td>
-                    <td className="py-2">{unit.owner ?? "—"}</td>
+                    <td className="py-2">{unit.owner ?? "-"}</td>
                     <td className="py-2 text-right tabular-nums">
                       {formatMoney(unit.billed, "RSD")}
                     </td>
@@ -250,7 +250,7 @@ export default async function BuildingFinanceTab({ params }: Props) {
                     <td className="py-2 text-xs text-[var(--color-foreground-muted)]">
                       {formatDate(tr.effectiveFrom)}
                     </td>
-                    <td className="py-2 text-xs">{tr.active ? "✅" : "—"}</td>
+                    <td className="py-2 text-xs">{tr.active ? "✅" : "-"}</td>
                     <td className="py-2 text-right">
                       <PermissionGuard permission="dues.tariff.manage">
                         <TariffToggleButton tariffId={tr.id} active={tr.active} label={tr.name} />
@@ -374,7 +374,7 @@ export default async function BuildingFinanceTab({ params }: Props) {
                     </td>
                     <td className="py-2">{e.description}</td>
                     <td className="py-2 text-xs">{FUND_LABEL_SR[e.fund]}</td>
-                    <td className="py-2 text-xs">{e.supplier?.name ?? "—"}</td>
+                    <td className="py-2 text-xs">{e.supplier?.name ?? "-"}</td>
                     <td className="py-2 text-right tabular-nums">{formatMoney(e.amount, "RSD")}</td>
                   </tr>
                 ))}

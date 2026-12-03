@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, htmlLang, parseLocale, t, type Locale } from "@/lib/i18n";
 
 /**
- * Root-level error boundary. Catches exceptions in the root layout —
+ * Root-level error boundary. Catches exceptions in the root layout -
  * because it replaces the entire document, it must render its own
  * `<html>` / `<body>` and cannot depend on `Providers` or i18n bootstrap.
  */
@@ -46,7 +46,7 @@ export default function GlobalError({
       body: t(
         "pages.globalErrorBody",
         {
-          digest: error.digest ?? "—",
+          digest: error.digest ?? "-",
         },
         locale,
       ),

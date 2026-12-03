@@ -1,7 +1,7 @@
 /**
  * Machine-readable error codes exposed via the API envelope.
  *
- * Keep this list stable — the future mobile client depends on it.
+ * Keep this list stable - the future mobile client depends on it.
  */
 export type ApiErrorCode =
   | "UNAUTHENTICATED"

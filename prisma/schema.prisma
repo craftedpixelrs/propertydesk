@@ -102,6 +102,8 @@ model User {
 
   documentsUploaded Document[]  @relation("DocumentUploader")
   shareLinksCreated ShareLink[] @relation("ShareLinkCreator")
+  documentSharesReceived DocumentShare[] @relation("DocumentShareRecipient")
+  documentSharesCreated  DocumentShare[] @relation("DocumentShareCreator")
 
   commentsAuthored Comment[] @relation("CommentAuthor")
 
@@ -261,6 +263,7 @@ model Organization {
   reservationRequests           ReservationRequest[]
   payments                      Payment[]
   documents                     Document[]
+  documentShares                DocumentShare[]
   shareLinks                    ShareLink[]
   comments                      Comment[]
   floorPlanAreas                FloorPlanArea[]
@@ -2215,11 +2218,36 @@ model Document {
   organization       Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   uploadedByUser     User?           @relation("DocumentUploader", fields: [uploadedByUserId], references: [id], onDelete: SetNull)
   uploadedByPerson   BuildingPerson? @relation("DocumentPersonUploader", fields: [uploadedByPersonId], references: [id], onDelete: SetNull)
+  shares             DocumentShare[]
 
   @@index([organizationId, category])
   @@index([entityType, entityId])
   @@index([deletedAt, storagePurgedAt])
   @@map("document")
+}
+
+/// Emailed link to one organization file. Null `expiresAt` stays valid until revoked.
+model DocumentShare {
+  id              String    @id @default(cuid())
+  organizationId  String
+  documentId      String
+  token           String    @unique
+  recipientUserId String
+  recipientEmail  String
+  recipientName   String
+  createdByUserId String
+  expiresAt       DateTime?
+  revokedAt       DateTime?
+  lastOpenedAt    DateTime?
+  createdAt       DateTime  @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  document     Document     @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  recipient    User         @relation("DocumentShareRecipient", fields: [recipientUserId], references: [id], onDelete: Cascade)
+  createdBy    User         @relation("DocumentShareCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, documentId])
+  @@map("document_share")
 }
 
 model Commission {

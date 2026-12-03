@@ -6,14 +6,14 @@ the shared chart wrappers under `src/components/charts/`.
 
 Routes (`/izvestaji/*`):
 
-- `prodaje` — sales by status, contracted value by status, monthly
+- `prodaje` - sales by status, contracted value by status, monthly
   trend (`buildSalesTrend`).
-- `zalihe` — inventory by status, stacked bar per project × status.
-- `uplate` — payment volumes by method.
-- `rezervacije` — reservations by status/source and the
+- `zalihe` - inventory by status, stacked bar per project × status.
+- `uplate` - payment volumes by method.
+- `rezervacije` - reservations by status/source and the
   reservation-to-sale conversion funnel (`buildConversionFunnel`).
-- `kupci` — buyers by status and source.
-- `agencije` — sales per agency, commissions, top agents.
+- `kupci` - buyers by status and source.
+- `agencije` - sales per agency, commissions, top agents.
 
 `buildSalesTrend` and `buildConversionFunnel` in
 `src/server/services/reports/reports.service.ts` use `$queryRaw` with

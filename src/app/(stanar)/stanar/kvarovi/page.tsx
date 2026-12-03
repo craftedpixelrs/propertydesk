@@ -8,7 +8,7 @@ import { formatDate } from "@/lib/formatters";
 import type { MaintenanceStatus } from "@prisma/client";
 
 /**
- * Resident ticket inbox — tickets the signed-in resident filed, plus
+ * Resident ticket inbox - tickets the signed-in resident filed, plus
  * tickets on units they can access. Status and the last manager note
  * are shown; the detail page carries the visible work log.
  */

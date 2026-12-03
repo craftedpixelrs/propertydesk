@@ -2,7 +2,7 @@
  * Which public hosts Google may index.
  *
  * Only the marketing apex is crawlable. Authenticated / preview app
- * hosts must never appear in search results — even if a crawler hits
+ * hosts must never appear in search results - even if a crawler hits
  * them directly or follows a leaked dashboard URL.
  */
 

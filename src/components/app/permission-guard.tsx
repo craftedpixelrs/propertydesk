@@ -6,7 +6,7 @@ import type { PermissionString } from "@/server/permissions/access-control";
 
 /**
  * Client-side permission gate. Hides UI that the caller has no right to
- * interact with. This is a UX affordance ONLY — every mutation must be
+ * interact with. This is a UX affordance ONLY - every mutation must be
  * re-checked on the server via `requirePermission`.
  *
  * Reads from the shared `UserContext` (populated by the dashboard layout),

@@ -9,7 +9,7 @@ import { listOrganizationsForUser } from "@/server/services/organizations.servic
  * - SUPER_ADMIN: sees all organizations (paginated).
  * - Regular user: sees only organizations they are a member of.
  *
- * This is intentionally the ONLY entry point for org listing — all
+ * This is intentionally the ONLY entry point for org listing - all
  * scoping happens inside `listOrganizationsForUser`, not here.
  */
 export const GET = apiHandler({}, async ({ query }) => {
@@ -39,7 +39,7 @@ export const GET = apiHandler({}, async ({ query }) => {
  *       - organizations
  *     summary: List / read organizations
  *     description: |
- *       **Auth:** `sesija (ulogovan + aktivna org) — bez posebne permission`
+ *       **Auth:** `sesija (ulogovan + aktivna org) - bez posebne permission`
  *     responses:
  *       "200":
  *         description: |

@@ -3,7 +3,7 @@ import "server-only";
 import { prisma } from "@/server/db/prisma";
 
 /**
- * Faza 11 — manager dashboard aggregate.
+ * Faza 11 - manager dashboard aggregate.
  *
  * Returns the headline KPIs for the manager landing page:
  *   - buildings + units count (active)

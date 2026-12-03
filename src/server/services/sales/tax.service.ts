@@ -1,15 +1,15 @@
 /**
- * Faza 8.2 — B2. Serbian real-estate tax mode on Sale.
+ * Faza 8.2 - B2. Serbian real-estate tax mode on Sale.
  *
  * The Serbian real-estate market has two distinct tax regimes:
  *
- *   - `NEW_BUILD_10`         — 10% VAT (PDV) on new-build sales. In practice
+ *   - `NEW_BUILD_10`         - 10% VAT (PDV) on new-build sales. In practice
  *                              the price is quoted *net* and the buyer pays
  *                              price + 10% VAT.
- *   - `SECONDARY_MARKET_2_5` — 2.5% property transfer tax (Porez na prenos
- *                              apsolutnih prava — PPAP). Paid on top of the
+ *   - `SECONDARY_MARKET_2_5` - 2.5% property transfer tax (Porez na prenos
+ *                              apsolutnih prava - PPAP). Paid on top of the
  *                              contract price.
- *   - `NONE`                 — no tax applies (rare, e.g. some agency-only
+ *   - `NONE`                 - no tax applies (rare, e.g. some agency-only
  *                              transactions or foreign jurisdictions).
  *
  * `computeSaleTax(finalPrice, vatMode)` returns the tax amount in the same
@@ -100,7 +100,7 @@ export function saleTaxPayerLabel(payer: "BUYER" | "SELLER" | null | undefined):
     case "SELLER":
       return "Prodavac";
     default:
-      return "—";
+      return "-";
   }
 }
 

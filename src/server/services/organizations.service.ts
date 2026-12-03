@@ -1,7 +1,7 @@
 import { prisma } from "@/server/db/prisma";
 
 /**
- * Organization service — reads scoped by membership.
+ * Organization service - reads scoped by membership.
  *
  * Every function that takes a `userId` treats it as the sole tenant boundary
  * and applies `member.userId = userId` in the query. The `isSuperAdmin`

@@ -91,7 +91,7 @@ export function NewNoticeDialog({
       submitLabel={t("common.save")}
       onSubmit={async () => {
         // Trim empty audience params so the server records exactly what
-        // the operator chose — otherwise an ALL notice would carry a
+        // the operator chose - otherwise an ALL notice would carry a
         // stale `unitIds: []` that confuses the audit trail.
         const audienceParams: {
           entranceIds?: string[];
@@ -179,7 +179,7 @@ export function NewNoticeDialog({
               label={t("manager.notices.audiences.BY_ENTRANCE")}
               items={buildingEntrances.map((e) => ({
                 value: e.id,
-                label: e.label ? `${e.code} — ${e.label}` : e.code,
+                label: e.label ? `${e.code} - ${e.label}` : e.code,
               }))}
               selected={entranceIds}
               onToggle={(v) => setEntranceIds((cur) => toggle(cur, v))}
@@ -240,7 +240,7 @@ function CheckboxList<V extends string>({
         {label}
       </div>
       {items.length === 0 ? (
-        <p className="text-xs text-[var(--color-foreground-muted)]">{empty ?? "—"}</p>
+        <p className="text-xs text-[var(--color-foreground-muted)]">{empty ?? "-"}</p>
       ) : (
         <div className="grid max-h-40 grid-cols-2 gap-1 overflow-y-auto rounded border border-[var(--color-border)] bg-[var(--color-surface)] p-2 text-sm">
           {items.map((it) => (

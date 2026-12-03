@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Global 403. Rendered when a server component calls `forbidden()`.
  * Distinct from 404 so users understand the resource exists but they
- * don't have access to it — a helpful signal without leaking metadata.
+ * don't have access to it - a helpful signal without leaking metadata.
  */
 export default async function Forbidden() {
   const t = createT(await resolveRequestLocale());

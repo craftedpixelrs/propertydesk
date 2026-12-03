@@ -91,7 +91,7 @@ export function UnitOfferPdf(data: UnitOfferPdfData) {
         <View style={pdfStyles.totalRow}>
           <Text style={pdfStyles.totalLabel}>Ukupna cena</Text>
           <Text style={pdfStyles.totalValue}>
-            {data.unit.price ? formatMoney(data.unit.price, data.unit.currency) : "—"}
+            {data.unit.price ? formatMoney(data.unit.price, data.unit.currency) : "-"}
           </Text>
         </View>
       </View>

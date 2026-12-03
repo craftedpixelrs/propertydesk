@@ -26,7 +26,7 @@ const numberFmt = new Intl.NumberFormat("sr-Latn");
  * Donut chart for status/enum distributions. Renders a centered
  * "total" label unless a custom `centerValue` is provided.
  *
- * The chart itself is deliberately unstyled beyond colours — the parent
+ * The chart itself is deliberately unstyled beyond colours - the parent
  * `ChartCard` supplies the title and card chrome.
  */
 export function StatusDonut({

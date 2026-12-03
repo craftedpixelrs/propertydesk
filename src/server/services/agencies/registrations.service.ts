@@ -111,7 +111,7 @@ export async function registerAgencyBuyer(
     ).id;
 
   if (hasConflict) {
-    // Persist a CONFLICT_REVIEW row for the investor's inbox — but surface
+    // Persist a CONFLICT_REVIEW row for the investor's inbox - but surface
     // ONLY the confidential message to the agency. No other-agency data is
     // ever included in the response.
     const registration = await prisma.agencyBuyerRegistration.create({

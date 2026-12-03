@@ -82,11 +82,11 @@ export default async function BuildingOverviewTab({ params }: Props) {
             <Row label={t("manager.building.fields.city")} value={building.city} />
             <Row
               label={t("manager.building.fields.municipality")}
-              value={building.municipality ?? "—"}
+              value={building.municipality ?? "-"}
             />
             <Row
               label={t("manager.building.fields.postalCode")}
-              value={building.postalCode ?? "—"}
+              value={building.postalCode ?? "-"}
             />
             <Row
               label={t("manager.building.fields.entranceCount")}
@@ -94,7 +94,7 @@ export default async function BuildingOverviewTab({ params }: Props) {
             />
             <Row
               label={t("manager.building.fields.storeyCount")}
-              value={building.storeyCount != null ? String(building.storeyCount) : "—"}
+              value={building.storeyCount != null ? String(building.storeyCount) : "-"}
             />
           </CardContent>
         </Card>
@@ -104,12 +104,12 @@ export default async function BuildingOverviewTab({ params }: Props) {
             <CardTitle className="text-sm">{t("manager.building.overview.sectionLegal")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm">
-            <Row label={t("manager.building.fields.legalName")} value={building.legalName ?? "—"} />
+            <Row label={t("manager.building.fields.legalName")} value={building.legalName ?? "-"} />
             <Row
               label={t("manager.building.fields.registrationNumber")}
-              value={building.registrationNumber ?? "—"}
+              value={building.registrationNumber ?? "-"}
             />
-            <Row label={t("manager.building.fields.taxNumber")} value={building.taxNumber ?? "—"} />
+            <Row label={t("manager.building.fields.taxNumber")} value={building.taxNumber ?? "-"} />
           </CardContent>
         </Card>
 
@@ -122,11 +122,11 @@ export default async function BuildingOverviewTab({ params }: Props) {
           <CardContent className="space-y-2 text-sm">
             <Row
               label={t("manager.building.fields.paymentAccountNumber")}
-              value={building.paymentAccountNumber ?? "—"}
+              value={building.paymentAccountNumber ?? "-"}
             />
             <Row
               label={t("manager.building.fields.paymentBankName")}
-              value={building.paymentBankName ?? "—"}
+              value={building.paymentBankName ?? "-"}
             />
           </CardContent>
         </Card>
@@ -140,11 +140,11 @@ export default async function BuildingOverviewTab({ params }: Props) {
           <CardContent className="space-y-2 text-sm">
             <Row
               label={t("manager.building.fields.cadastralLot")}
-              value={building.cadastralLot ?? "—"}
+              value={building.cadastralLot ?? "-"}
             />
             <Row
               label={t("manager.building.fields.cadastralMunicipality")}
-              value={building.cadastralMunicipality ?? "—"}
+              value={building.cadastralMunicipality ?? "-"}
             />
           </CardContent>
         </Card>
@@ -158,11 +158,11 @@ export default async function BuildingOverviewTab({ params }: Props) {
           <CardContent className="space-y-2 text-sm">
             <Row
               label={t("manager.building.fields.contactEmail")}
-              value={building.contactEmail ?? "—"}
+              value={building.contactEmail ?? "-"}
             />
             <Row
               label={t("manager.building.fields.contactPhone")}
-              value={building.contactPhone ?? "—"}
+              value={building.contactPhone ?? "-"}
             />
           </CardContent>
         </Card>
@@ -194,7 +194,7 @@ export default async function BuildingOverviewTab({ params }: Props) {
                 {building.entrances.map((e) => (
                   <tr key={e.id}>
                     <td className="py-2 font-mono text-xs">{e.code}</td>
-                    <td className="py-2">{e.label ?? "—"}</td>
+                    <td className="py-2">{e.label ?? "-"}</td>
                     <td className="py-2 text-right tabular-nums">{e.sortOrder}</td>
                     <td className="py-2 text-right">
                       <PermissionGuard permission="building.manage">

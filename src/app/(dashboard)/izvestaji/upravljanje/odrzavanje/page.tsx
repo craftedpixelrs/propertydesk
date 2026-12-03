@@ -29,7 +29,7 @@ interface PageProps {
 }
 
 /**
- * Program održavanja — total number of maintenance tickets per
+ * Program održavanja - total number of maintenance tickets per
  * building × category, status mix and realised vs estimated cost. Lets
  * managers justify fund usage to the assembly and plan next year.
  */
@@ -154,7 +154,7 @@ export default async function MaintenanceProgramReport({ searchParams }: PagePro
       {report.rows.length === 0 ? (
         <Card>
           <CardContent className="py-10 text-center text-sm text-[var(--color-foreground-muted)]">
-            —
+            -
           </CardContent>
         </Card>
       ) : (

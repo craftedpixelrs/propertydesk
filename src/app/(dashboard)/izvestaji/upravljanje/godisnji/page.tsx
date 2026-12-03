@@ -68,7 +68,7 @@ export default async function ManagerAnnualReport({ searchParams }: PageProps) {
         </CardHeader>
         <CardContent>
           {report.buildings.length === 0 ? (
-            <p className="text-sm text-[var(--color-foreground-muted)]">—</p>
+            <p className="text-sm text-[var(--color-foreground-muted)]">-</p>
           ) : (
             <ul className="divide-y divide-[var(--color-border)] text-sm">
               {report.buildings.map((b) => (
@@ -109,7 +109,7 @@ export default async function ManagerAnnualReport({ searchParams }: PageProps) {
       <div>
         <h2 className="mb-2 text-sm font-semibold">{t("manager.reports.annual.expensesBlock")}</h2>
         {report.expensesByFund.length === 0 ? (
-          <p className="text-sm text-[var(--color-foreground-muted)]">—</p>
+          <p className="text-sm text-[var(--color-foreground-muted)]">-</p>
         ) : (
           <div className="grid gap-3 md:grid-cols-3">
             {report.expensesByFund.map((f) => (

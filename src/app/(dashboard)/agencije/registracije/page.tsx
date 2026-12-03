@@ -139,7 +139,7 @@ export default async function RegistracijePage({ searchParams }: PageProps) {
                         {r.status === "PENDING" || r.status === "CONFLICT_REVIEW" ? (
                           <RegistrationReviewActions registrationId={r.id} />
                         ) : (
-                          <span className="text-xs text-[var(--color-foreground-muted)]">—</span>
+                          <span className="text-xs text-[var(--color-foreground-muted)]">-</span>
                         )}
                       </td>
                     </tr>

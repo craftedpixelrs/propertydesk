@@ -10,9 +10,9 @@ import type {
  * Provider abstraction for electronic invoice delivery.
  *
  * PropertyDesk supports two concrete providers today:
- *   - MANUAL — passthrough that always marks the record as ACCEPTED; used
+ *   - MANUAL - passthrough that always marks the record as ACCEPTED; used
  *     when the operator submits e-invoices outside the platform.
- *   - SERBIAN_SEF — stub implementation of the Serbian Sistem Elektronskih
+ *   - SERBIAN_SEF - stub implementation of the Serbian Sistem Elektronskih
  *     Faktura (SEF) API. Real transport is added later; the stub simulates
  *     accept/reject and exercises the retry loop.
  */
@@ -45,7 +45,7 @@ class ManualElectronicInvoiceProvider implements ElectronicInvoiceProvider {
     return {
       status: "SENT",
       providerReference: null,
-      responsePayload: { note: "Manual passthrough — operator submits externally." },
+      responsePayload: { note: "Manual passthrough - operator submits externally." },
       errorMessage: null,
     };
   }

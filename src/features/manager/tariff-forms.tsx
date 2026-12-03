@@ -102,7 +102,7 @@ export function NewTariffDialog({ buildingId }: { buildingId: string }) {
               id="t-utf"
               value={unitTypeFilter}
               options={[
-                { value: "", label: "— svi —" },
+                { value: "", label: "- svi -" },
                 ...UNIT_FILTERS.map((u) => ({ value: u, label: u })),
               ]}
               onChange={setUnitTypeFilter}

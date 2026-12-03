@@ -9,5 +9,5 @@ Planned:
 - Organization provisioning (create INVESTOR / AGENCY tenants)
 - Suspend / reactivate organization
 - User bans and unbans (via Better Auth admin plugin)
-- Impersonation launcher — every impersonation writes an audit log
+- Impersonation launcher - every impersonation writes an audit log
 - Audit log viewer

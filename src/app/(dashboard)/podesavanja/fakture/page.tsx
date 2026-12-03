@@ -140,10 +140,10 @@ export default async function TenantInvoicesPage({ searchParams }: PageProps) {
                       </Badge>
                     </td>
                     <td className="px-3 py-2 text-xs">
-                      {inv.issueDate ? formatDate(inv.issueDate) : "—"}
+                      {inv.issueDate ? formatDate(inv.issueDate) : "-"}
                     </td>
                     <td className="px-3 py-2 text-xs">
-                      {inv.dueDate ? formatDate(inv.dueDate) : "—"}
+                      {inv.dueDate ? formatDate(inv.dueDate) : "-"}
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">
                       {formatMoney(

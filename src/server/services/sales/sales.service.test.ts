@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { computeFinalPrice } from "./sales.service";
 
 /**
- * Pure discount math — must never leak IEEE-754 rounding into money.
+ * Pure discount math - must never leak IEEE-754 rounding into money.
  * Anything that touches `.finalPrice` on the Sale row goes through this
  * function, so a regression here would silently corrupt every future sale.
  */

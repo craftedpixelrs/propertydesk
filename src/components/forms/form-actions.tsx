@@ -10,7 +10,7 @@ export interface FormActionsProps {
 /**
  * Container for primary form buttons. On mobile it optionally sticks to the
  * bottom of the viewport (with a safe-area padding) so long forms remain
- * ergonomic — desktop keeps a static row above the fold.
+ * ergonomic - desktop keeps a static row above the fold.
  */
 export function FormActions({ children, sticky, className }: FormActionsProps) {
   return (

@@ -39,7 +39,7 @@ export function PropertyDeskDocument(props: PropertyDeskDocumentProps) {
         {props.children}
 
         <View style={pdfStyles.footer} fixed>
-          <Text>{APP_NAME} — dokument generisan automatski.</Text>
+          <Text>{APP_NAME} - dokument generisan automatski.</Text>
           <Text render={({ pageNumber, totalPages }) => `Strana ${pageNumber} / ${totalPages}`} />
         </View>
       </Page>

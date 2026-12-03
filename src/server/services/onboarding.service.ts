@@ -8,7 +8,7 @@ export type OrganizationType = "INVESTOR" | "AGENCY" | "MANAGER";
 /**
  * Onboarding service.
  *
- * The checklist is always recomputed from real data — the operator
+ * The checklist is always recomputed from real data - the operator
  * cannot mark a step "done" if the underlying entity doesn't exist,
  * and cannot un-do a step that has already produced data. The two
  * `OrganizationProfile.onboardingCompletedAt` / `onboardingDismissedAt`
@@ -80,7 +80,7 @@ export async function loadOnboardingState(
   const allDone = completedCount === totalCount;
 
   // If everything is done but `completedAt` isn't stamped yet, stamp it
-  // once — this is cheap and self-healing.
+  // once - this is cheap and self-healing.
   if (allDone && profile && !profile.onboardingCompletedAt) {
     try {
       await prisma.organizationProfile.update({
@@ -150,7 +150,7 @@ export async function resurfaceOnboarding(
 }
 
 // ---------------------------------------------------------------------------
-// Per-org-type step builders — invoked from `loadOnboardingState`.
+// Per-org-type step builders - invoked from `loadOnboardingState`.
 // ---------------------------------------------------------------------------
 
 async function loadInvestorAgencySteps(
@@ -196,7 +196,7 @@ async function loadInvestorAgencySteps(
 }
 
 /**
- * Faza 11 — MANAGER onboarding branch. Each step reads real data so an
+ * Faza 11 - MANAGER onboarding branch. Each step reads real data so an
  * operator can't check off something that doesn't exist, and once a
  * building/unit is created the step stays done forever (not toggled).
  */

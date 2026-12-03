@@ -20,7 +20,7 @@ import {
 import { serverEnv } from "@/lib/env";
 
 /**
- * C2 — Generate a short, URL-safe referral code for an agency connection.
+ * C2 - Generate a short, URL-safe referral code for an agency connection.
  *
  * 8 characters from a 32-character no-look-alike alphabet (Crockford
  * base32 minus I/O/1/0 to avoid transcription ambiguity when the code
@@ -476,7 +476,7 @@ export async function setProtectionDays(input: {
 }
 
 // -----------------------------------------------------------------------------
-// C2 — Referral code helpers (agency-facing)
+// C2 - Referral code helpers (agency-facing)
 // -----------------------------------------------------------------------------
 
 /**
@@ -521,7 +521,7 @@ export async function listAgencyReferralCards(agencyOrganizationId: string) {
 
 /**
  * Rotate an agency's referral code for a given investor connection.
- * The old code is invalidated immediately — any in-flight `?ref=` URLs
+ * The old code is invalidated immediately - any in-flight `?ref=` URLs
  * pointing at the previous code will no longer resolve to this agency.
  */
 export async function rotateReferralCode(input: {

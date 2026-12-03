@@ -33,7 +33,7 @@ export const POST = apiHandler({ paramsSchema }, async ({ params }) => {
  *       - platform
  *     summary: Create platform
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     parameters:
  *       - in: path
  *         name: role

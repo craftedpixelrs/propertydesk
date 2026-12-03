@@ -40,7 +40,7 @@ export const PATCH = apiHandler(
  *
  * Hard-deletes a plan. The service refuses if any subscription or invoice
  * still references it. To remove a plan in production, use `archive`
- * (`POST .../archive`) instead — that keeps the historical link intact
+ * (`POST .../archive`) instead - that keeps the historical link intact
  * while making it invisible for new sign-ups.
  */
 export const DELETE = apiHandler({ paramsSchema }, async ({ params }) => {
@@ -57,7 +57,7 @@ export const DELETE = apiHandler({ paramsSchema }, async ({ params }) => {
  *       - platform
  *     summary: Update platform
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     parameters:
  *       - in: path
  *         name: id
@@ -84,7 +84,7 @@ export const DELETE = apiHandler({ paramsSchema }, async ({ params }) => {
  *       - platform
  *     summary: Delete platform
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     parameters:
  *       - in: path
  *         name: id

@@ -13,6 +13,7 @@ import {
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
+import { OpenInDocuments } from "@/features/documents/open-in-documents";
 import { EmptyState } from "@/components/app/empty-state";
 import { useT } from "@/components/app/i18n-provider";
 import { formatDate } from "@/lib/formatters";
@@ -21,7 +22,7 @@ import type { TranslationKey } from "@/lib/i18n";
 /**
  * Serialisable shape passed from RSC into this client list. The parent
  * page pre-fetches through `listDocuments()` and hands us a JSON-safe
- * subset — Dates are ISO strings, Decimals are already numbers.
+ * subset - Dates are ISO strings, Decimals are already numbers.
  */
 export interface DocumentItem {
   id: string;
@@ -235,6 +236,7 @@ export function DocumentList({
                     {formatDate(doc.createdAt)}
                   </div>
                 </div>
+                <OpenInDocuments id={doc.id} />
                 <a
                   href={`/api/v1/documents/${doc.id}/download`}
                   target="_blank"

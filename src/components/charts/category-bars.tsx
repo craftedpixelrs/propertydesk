@@ -40,7 +40,7 @@ export interface CategoryBarsProps {
   colorPerBar?: boolean;
   /**
    * Client-side callback for numeric-axis tick formatting. Only usable
-   * from other Client Components — Server Components cannot serialize
+   * from other Client Components - Server Components cannot serialize
    * functions across the RSC boundary. Prefer `yTickFormat` in that case.
    */
   yTickFormatter?: (value: number) => string;

@@ -32,7 +32,7 @@ describe("listOrganizationsForUser (cross-tenant scoping)", () => {
 
     const [countArgs] = prismaMock.organization.count.mock.calls[0] ?? [];
     expect(countArgs).toBeDefined();
-    // The service must include the membership filter — otherwise a user
+    // The service must include the membership filter - otherwise a user
     // could list ALL organizations in the system.
     expect(JSON.stringify(countArgs.where)).toContain('"members"');
     expect(JSON.stringify(countArgs.where)).toContain('"userId":"user-a"');

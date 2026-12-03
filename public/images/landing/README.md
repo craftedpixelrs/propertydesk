@@ -10,7 +10,7 @@ Ovaj folder sadrži marketing slike koje se pojavljuju na `https://propertydesk.
 | `mobile.webp` | Personas sekcija (mobilni frame) | 1122 × 1402 (~4:5) |
 | `logo.png` | Marketing header + footer, favicon, Apple touch icon, PWA manifest ikone | 649 × 621 (≈ kvadrat) |
 
-Landing komponente čitaju putanje i intrinsic dimenzije iz `LANDING_IMAGES` konstante u [`src/lib/constants/app.ts`](../../../src/lib/constants/app.ts). Ako želiš da neku sliku privremeno sakriješ i vratiš placeholder — postavi vrednost na `null` u konstanti umesto da brišeš fajl.
+Landing komponente čitaju putanje i intrinsic dimenzije iz `LANDING_IMAGES` konstante u [`src/lib/constants/app.ts`](../../../src/lib/constants/app.ts). Ako želiš da neku sliku privremeno sakriješ i vratiš placeholder - postavi vrednost na `null` u konstanti umesto da brišeš fajl.
 
 ## Kako se logo koristi za favicon
 
@@ -21,8 +21,8 @@ Kad `logo.png` ovde postoji, treba ga kopirati u dva mesta koja Next.js file-con
 
 I u dve PWA-manifest ikone koje generišemo iz izvornog `logo.png` sa transparentnom pozadinom:
 
-- `public/icons/icon-192.png` — 192 × 192 (Android install prompt)
-- `public/icons/icon-512.png` — 512 × 512 (splash screen, PWA)
+- `public/icons/icon-192.png` - 192 × 192 (Android install prompt)
+- `public/icons/icon-512.png` - 512 × 512 (splash screen, PWA)
 
 Generisanje PWA ikona (kad promeniš logo):
 
@@ -56,10 +56,10 @@ Copy-Item 'public\images\landing\logo.png' 'src\app\apple-icon.png' -Force
 
 ## Format i optimizacija
 
-- **PNG** je uvek OK — Next.js svakako reoptimizuje pri isporuci
+- **PNG** je uvek OK - Next.js svakako reoptimizuje pri isporuci
 - **WebP** kvalitet 85: ~1/3 veličine PNG-a bez vidljive razlike (kvalitet za landing)
 - **AVIF** još bolja kompresija, ali sporija konverzija
-- **Ne kopiraj RAW/PSD/TIFF** — samo finalne rasterske slike
+- **Ne kopiraj RAW/PSD/TIFF** - samo finalne rasterske slike
 
 **Konverzija PNG → WebP (opciono):**
 ```powershell

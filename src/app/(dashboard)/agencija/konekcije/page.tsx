@@ -81,7 +81,7 @@ export default async function KonekcijePage() {
                       <td className="px-4 py-3">
                         {req.investor.profile?.displayName ?? req.investor.name}
                       </td>
-                      <td className="px-4 py-3">{req.project?.name ?? "—"}</td>
+                      <td className="px-4 py-3">{req.project?.name ?? "-"}</td>
                       <td className="px-4 py-3 text-right">
                         <CancelConnectionRequest requestId={req.id} />
                       </td>
@@ -138,7 +138,7 @@ export default async function KonekcijePage() {
                         {c.status === "INVITED" ? (
                           <ConnectionInvitationActions connectionId={c.id} />
                         ) : (
-                          <span className="text-xs text-[var(--color-foreground-muted)]">—</span>
+                          <span className="text-xs text-[var(--color-foreground-muted)]">-</span>
                         )}
                       </td>
                     </tr>

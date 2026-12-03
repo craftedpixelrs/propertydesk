@@ -4,7 +4,7 @@ import { t } from "@/lib/i18n";
 /**
  * Configure Zod to emit Serbian error messages by default.
  *
- * This is a lightweight override — we only translate the error codes
+ * This is a lightweight override - we only translate the error codes
  * that show up commonly in form validation. Anything unmapped falls
  * through to Zod's built-in message.
  *

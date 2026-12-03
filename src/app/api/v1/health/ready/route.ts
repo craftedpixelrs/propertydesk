@@ -2,7 +2,7 @@ import { apiHandler } from "@/lib/api/handler";
 import { prisma } from "@/server/db/prisma";
 
 /**
- * Readiness probe. Public — no auth required.
+ * Readiness probe. Public - no auth required.
  * Verifies that the database is reachable. Used by container orchestrators
  * and monitoring systems.
  */
@@ -38,7 +38,7 @@ export const GET = apiHandler({}, async () => {
  *     summary: Readiness probe
  *     description: |
  *       **Auth:** `javno (bez sesije)`
- *       Javni endpoint — proverava da li app može da služi saobraćaj.
+ *       Javni endpoint - proverava da li app može da služi saobraćaj.
  *     security: []
  *     responses:
  *       "200":

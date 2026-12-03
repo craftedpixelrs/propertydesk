@@ -20,12 +20,12 @@ import { toDecimal, type MoneyInput } from "@/lib/formatters/money";
  * Semantics:
  *   - A row means "on and after `effectiveDate`, 1 baseCurrency = rate
  *     quoteCurrency". The lookup picks the newest row with
- *     `effectiveDate <= issueDate` — the same rule Serbian tax law uses
+ *     `effectiveDate <= issueDate` - the same rule Serbian tax law uses
  *     ("srednji kurs na dan izdavanja fakture").
  *   - `MANUAL` rows are entered by SUPER_ADMIN; `NBS` is reserved for a
  *     future automation (see `fetchNbsMiddleRate`) but the persistence
  *     shape is the same.
- *   - Rates are `Decimal(18,6)` — we need the extra precision because
+ *   - Rates are `Decimal(18,6)` - we need the extra precision because
  *     the multiplier is applied to invoice totals in the thousands.
  */
 
@@ -94,7 +94,7 @@ export async function listExchangeRates(
 }
 
 /**
- * Return the exchange rate that applies to `date` — the newest row with
+ * Return the exchange rate that applies to `date` - the newest row with
  * `effectiveDate <= date`. Throws a helpful Serbian error when no such row
  * exists, because that is a fatal condition for an issuer trying to bill
  * a domestic client.
@@ -125,7 +125,7 @@ export async function getRateForDate(input: GetRateForDateInput): Promise<Exchan
 // -----------------------------------------------------------------------------
 
 /**
- * Convert a money amount using the given rate. Rounds to 2 decimals — the
+ * Convert a money amount using the given rate. Rounds to 2 decimals - the
  * same precision as our invoice columns.
  */
 export function convertAmount(amount: MoneyInput, rate: MoneyInput): Decimal {
@@ -208,11 +208,11 @@ export async function deleteExchangeRate(id: string, actorUserId: string | null)
 }
 
 // -----------------------------------------------------------------------------
-// NBS automation stub — extension point
+// NBS automation stub - extension point
 // -----------------------------------------------------------------------------
 
 /**
- * Fetch the NBS middle rate for a given date. Not implemented yet — the
+ * Fetch the NBS middle rate for a given date. Not implemented yet - the
  * `ExchangeRateSource.NBS` enum value and this function reserve the shape
  * so a future cron job can pre-populate the list from
  * https://webservices.nbs.rs (or the public JSON feed).

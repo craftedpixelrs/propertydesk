@@ -16,7 +16,7 @@ import { sendEmail } from "@/server/auth/email";
 import { appOrigin } from "@/server/http/app-origin";
 
 /**
- * Faza 11 — Handover of a project/building from an INVESTOR organization
+ * Faza 11 - Handover of a project/building from an INVESTOR organization
  * to a MANAGER organization.
  *
  * Lifecycle:
@@ -28,7 +28,7 @@ import { appOrigin } from "@/server/http/app-origin";
  * Data boundaries:
  *   - On ACCEPT we COPY (never share) `Unit` → `ManagedUnit` and
  *     `Buyer`/`Reservation.buyer` → `BuildingPerson` + `UnitOwnership`.
- *   - **JMBG / identityNumber / taxId are NEVER copied** (ZZPL — data
+ *   - **JMBG / identityNumber / taxId are NEVER copied** (ZZPL - data
  *     minimization). The manager only gets the fields they need to send
  *     uplatnicas and host assemblies: name, email, phone, address.
  *   - Only `Sale` rows in `PAID` or `HANDED_OVER` seed ownership; others
@@ -90,7 +90,7 @@ export interface HandoverSummary {
 }
 
 // -----------------------------------------------------------------------------
-// Summary (what will be copied) — used for both the request panel and the
+// Summary (what will be copied) - used for both the request panel and the
 // accept confirmation.
 // -----------------------------------------------------------------------------
 
@@ -129,7 +129,7 @@ export async function buildHandoverSummary(
       unitCode: s.unit.code,
       buyerName:
         s.buyer.legalName ??
-        ([s.buyer.firstName, s.buyer.lastName].filter(Boolean).join(" ") || "—"),
+        ([s.buyer.firstName, s.buyer.lastName].filter(Boolean).join(" ") || "-"),
     });
   }
 
@@ -143,7 +143,7 @@ export async function buildHandoverSummary(
 }
 
 // -----------------------------------------------------------------------------
-// Requests — investor side
+// Requests - investor side
 // -----------------------------------------------------------------------------
 
 export async function createHandoverRequest(input: CreateHandoverRequestInput) {
@@ -215,7 +215,7 @@ export async function createHandoverRequest(input: CreateHandoverRequestInput) {
   const acceptUrl = `${appOrigin()}/zgrade/predaje/${created.id}`;
   await sendEmail({
     to: email,
-    subject: `PropertyDesk — predaja zgrade: ${project.name}`,
+    subject: `PropertyDesk - predaja zgrade: ${project.name}`,
     text: [
       `Investitor je pokrenuo predaju projekta "${project.name}" (${project.code}) na upravljanje.`,
       ``,
@@ -271,7 +271,7 @@ export async function cancelHandoverRequest(input: {
 }
 
 // -----------------------------------------------------------------------------
-// Listing — both sides
+// Listing - both sides
 // -----------------------------------------------------------------------------
 
 export async function listSourceHandovers(input: {
@@ -393,7 +393,7 @@ export async function rejectHandoverRequest(input: {
 }
 
 // -----------------------------------------------------------------------------
-// Accept — the big one. One transaction, no partial copy, no JMBG.
+// Accept - the big one. One transaction, no partial copy, no JMBG.
 // -----------------------------------------------------------------------------
 
 export async function acceptHandoverRequest(input: AcceptHandoverInput) {
@@ -462,11 +462,11 @@ export async function acceptHandoverRequest(input: AcceptHandoverInput) {
 
   if (eligibleUnits.length === 0) {
     throw DomainErrors.validation(
-      "Nema jedinica u statusu PAID/HANDED_OVER — nema šta da se preda.",
+      "Nema jedinica u statusu PAID/HANDED_OVER - nema šta da se preda.",
     );
   }
 
-  // Quota check — if the manager would blow the limit we abort before any
+  // Quota check - if the manager would blow the limit we abort before any
   // writes.
   await assertQuota(input.targetOrganizationId, "managedUnits", eligibleUnits.length);
 
@@ -485,8 +485,8 @@ export async function acceptHandoverRequest(input: AcceptHandoverInput) {
         data: {
           organizationId: input.targetOrganizationId,
           name: input.newBuildingName?.trim() || req.sourceProject.name,
-          address: input.newBuildingAddress?.trim() || req.sourceProject.address || "—",
-          city: input.newBuildingCity?.trim() || req.sourceProject.city || "—",
+          address: input.newBuildingAddress?.trim() || req.sourceProject.address || "-",
+          city: input.newBuildingCity?.trim() || req.sourceProject.city || "-",
           country: "RS",
           entranceCount: 1,
           sourceProjectId: req.sourceProjectId,
@@ -511,7 +511,7 @@ export async function acceptHandoverRequest(input: AcceptHandoverInput) {
     if (!defaultEntrance)
       throw DomainErrors.validation("Zgrada nema nijedan ulaz. Dodajte ulaz pre prihvatanja.");
 
-    // 2. For each eligible unit — upsert ManagedUnit, upsert BuildingPerson,
+    // 2. For each eligible unit - upsert ManagedUnit, upsert BuildingPerson,
     //    create UnitOwnership.
     let copiedUnits = 0;
     let copiedPeople = 0;

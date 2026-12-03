@@ -83,7 +83,7 @@ export default async function ManagerFinancialReport({ searchParams }: PageProps
             defaultValue={month ?? ""}
             className="h-9 w-32 rounded-md border border-[var(--color-border)] bg-white px-2 text-sm"
           >
-            <option value="">—</option>
+            <option value="">-</option>
             {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
               <option key={m} value={m}>
                 {String(m).padStart(2, "0")}
@@ -144,7 +144,7 @@ export default async function ManagerFinancialReport({ searchParams }: PageProps
       {report.rows.length === 0 ? (
         <Card>
           <CardContent className="py-10 text-center text-sm text-[var(--color-foreground-muted)]">
-            —
+            -
           </CardContent>
         </Card>
       ) : (

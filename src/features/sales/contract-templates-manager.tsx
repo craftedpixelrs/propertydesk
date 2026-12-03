@@ -18,7 +18,7 @@ export interface ContractTemplateRow {
 }
 
 /**
- * Faza 8.1 (A1) — admin CRUD for `SaleContractTemplate`. Follows the
+ * Faza 8.1 (A1) - admin CRUD for `SaleContractTemplate`. Follows the
  * same pattern as `/podesavanja/planovi-placanja` (payment plan
  * templates manager): list on the left, editor on the right, no
  * modal dialogs.

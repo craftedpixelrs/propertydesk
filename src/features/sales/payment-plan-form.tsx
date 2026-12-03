@@ -122,7 +122,7 @@ export function PaymentPlanForm({ saleId, currency, finalPrice, projectId }: Pro
         }
       })
       .catch(() => {
-        // Ignore — user gets a helpful empty select.
+        // Ignore - user gets a helpful empty select.
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [template, projectId]);

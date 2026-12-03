@@ -49,7 +49,7 @@ export interface UserContext {
   /**
    * Property Desk internal-team membership. `null` for regular users and
    * for a bare SUPER_ADMIN who wasn't explicitly added to the team.
-   * SUPER_ADMIN nonetheless has full access — see `isSuperAdmin`.
+   * SUPER_ADMIN nonetheless has full access - see `isSuperAdmin`.
    */
   propertyDeskTeam: {
     teamRole: PropertyDeskTeamRole;
@@ -94,7 +94,7 @@ async function computePermissions(
       if (isPermittedWithOverrides(role, perm, overrides)) allowed.push(perm);
     }
   }
-  // Layer C — merge Property Desk `pd_*` grants for the caller's team role.
+  // Layer C - merge Property Desk `pd_*` grants for the caller's team role.
   // A user can be both a tenant member and a Property Desk team member; the
   // two permission surfaces are additive.
   if (pdTeamRole) {

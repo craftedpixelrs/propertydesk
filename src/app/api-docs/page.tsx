@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 /**
  * Renders Swagger UI against `/api/docs`. The JSON itself is a build-time
- * snapshot (`public/api-docs.json` via `scripts/build-swagger-spec.ts`) —
+ * snapshot (`public/api-docs.json` via `scripts/build-swagger-spec.ts`) -
  * regenerates on every `pnpm build`.
  *
  * Za Try it out na zaštićenim rutama: uloguj se na `/sign-in` u istom

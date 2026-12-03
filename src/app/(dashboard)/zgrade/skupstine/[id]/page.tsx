@@ -8,6 +8,7 @@ import { loadUserContext, requireTenantPage } from "@/server/auth/context";
 import { getAssembly } from "@/server/services/manager/assemblies.service";
 import { listDocuments } from "@/server/services/documents.service";
 import { DocumentVisibilityButton, UploadDocumentDialog } from "@/features/manager/document-forms";
+import { OpenInDocuments } from "@/features/documents/open-in-documents";
 import { prisma } from "@/server/db/prisma";
 import { isDomainError } from "@/lib/errors";
 import { formatDateTime } from "@/lib/formatters";
@@ -386,12 +387,15 @@ export default async function AssemblyDetailPage({ params }: Props) {
             <ul className="space-y-2 text-sm">
               {assemblyDocs.items.map((file) => (
                 <li key={file.id} className="flex flex-wrap items-center justify-between gap-2">
-                  <a
-                    href={`/api/v1/documents/${file.id}/download`}
-                    className="text-[var(--color-brand-700)] hover:underline"
-                  >
-                    {file.originalFileName}
-                  </a>
+                  <span className="flex min-w-0 items-center gap-3">
+                    <a
+                      href={`/api/v1/documents/${file.id}/download`}
+                      className="truncate text-[var(--color-brand-700)] hover:underline"
+                    >
+                      {file.originalFileName}
+                    </a>
+                    <OpenInDocuments id={file.id} />
+                  </span>
                   <PermissionGuard permission="document.manage">
                     <DocumentVisibilityButton documentId={file.id} visibility={file.visibility} />
                   </PermissionGuard>

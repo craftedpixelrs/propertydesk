@@ -10,7 +10,7 @@ import { t, type Locale } from "@/lib/i18n";
 import { resolveRequestLocale } from "@/lib/i18n/resolve-locale";
 
 /**
- * Auth layout — split-screen shell used by every unauthenticated page
+ * Auth layout - split-screen shell used by every unauthenticated page
  * (sign-in, forgot / reset password, accept invitation, verify email).
  *
  * On `lg+` viewports the left column is a branded hero: product photo,

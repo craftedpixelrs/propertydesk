@@ -8,7 +8,7 @@ import { formatDate } from "@/lib/formatters";
 
 /**
  * Resident-facing document inbox. Shows every document the signed-in
- * resident may see per `listResidentDocuments` — RESIDENT_SHARED on their
+ * resident may see per `listResidentDocuments` - RESIDENT_SHARED on their
  * buildings and units, shared assembly records, and files on their
  * tickets. Download goes
  * through `/api/v1/public/resident/documents/[id]/download`, which runs

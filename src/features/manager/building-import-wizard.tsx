@@ -9,7 +9,7 @@ import { useT } from "@/components/app/i18n-provider";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 
 /**
- * Faza 11 — guided XLSX/CSV import of a building's units + primary owners.
+ * Faza 11 - guided XLSX/CSV import of a building's units + primary owners.
  *
  * Steps: upload → parse → validate → commit. Field mapping uses heuristic
  * header auto-detection (header text or lowercased header matches the
@@ -221,7 +221,7 @@ export function BuildingImportWizard({ buildingId }: { buildingId: string }) {
                       }))
                     }
                   >
-                    <option value="">—</option>
+                    <option value="">-</option>
                     {fieldOptions.map((f) => (
                       <option key={f} value={f}>
                         {f}

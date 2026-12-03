@@ -6,7 +6,7 @@ import { AnnualActivityPdf } from "@/server/pdf/documents/annual-activity";
 import { buildAnnualActivityReport } from "@/server/services/manager/reports.service";
 
 /**
- * Faza 11 — Annual activity PDF generator.
+ * Faza 11 - Annual activity PDF generator.
  *
  * Pulls the manager organization name + the aggregate from
  * `buildAnnualActivityReport` and renders a single A4 PDF ready for the

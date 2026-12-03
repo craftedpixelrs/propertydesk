@@ -21,7 +21,7 @@ interface PageProps {
 
 /**
  * Emit `noindex` so shared offers never surface in Google. Twitter
- * and Open Graph tags come from the resolved offer — this is what
+ * and Open Graph tags come from the resolved offer - this is what
  * makes the link render nicely inside Viber / WhatsApp previews.
  */
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -269,7 +269,7 @@ function InfoRow({ label, value }: { label: string; value: string }) {
 /**
  * Only `AVAILABLE` and `ON_HOLD` accept new public reservation
  * requests. `RESERVED` / `DEPOSIT_PAID` already have a buyer working
- * on the unit — anonymous requests would create false hope.
+ * on the unit - anonymous requests would create false hope.
  */
 function isReservable(status: string): boolean {
   return status === "AVAILABLE" || status === "ON_HOLD";
@@ -277,7 +277,7 @@ function isReservable(status: string): boolean {
 
 /**
  * Suggest a 10% deposit rounded to nearest 100 as a starting point.
- * Buyers can override — this is just a UX nudge.
+ * Buyers can override - this is just a UX nudge.
  */
 function suggestedDeposit(offer: PublicUnitOffer): string | null {
   if (!offer.unit.price) return null;

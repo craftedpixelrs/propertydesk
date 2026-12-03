@@ -15,7 +15,7 @@ const bodySchema = z.object({
 
 /**
  * Faza 8.1 (A1). Generate a PDF contract from a template + Sale.
- * Streams the PDF directly and — unless `attachToSale=false` — also
+ * Streams the PDF directly and - unless `attachToSale=false` - also
  * files it as a `Document(entityType=Sale, category=SALE)` so the
  * "Dokumenti prodaje" section on the sale detail page shows it.
  */

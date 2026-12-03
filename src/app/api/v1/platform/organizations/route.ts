@@ -71,7 +71,7 @@ export const POST = apiHandler({ bodySchema: createSchema }, async ({ body }) =>
  *       - platform
  *     summary: List / read platform
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     responses:
  *       "200":
  *         description: |
@@ -85,7 +85,7 @@ export const POST = apiHandler({ bodySchema: createSchema }, async ({ body }) =>
  *       - platform
  *     summary: Create platform
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     requestBody:
  *       required: true
  *       content:

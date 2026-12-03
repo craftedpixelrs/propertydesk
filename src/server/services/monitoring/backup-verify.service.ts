@@ -18,12 +18,12 @@ import { APP_NAME } from "@/lib/constants/app";
 import { captureException } from "@/server/monitoring";
 
 /**
- * Automatic backup verifier — Faza 8.3 (C4).
+ * Automatic backup verifier - Faza 8.3 (C4).
  *
  * The job downloads the most recent `pg_dump` file from either a local
  * directory or an S3-compatible bucket and runs `pg_restore --list` to
  * confirm the archive header is well-formed. It does not restore any
- * data — the check is intentionally lightweight so it can run weekly
+ * data - the check is intentionally lightweight so it can run weekly
  * without touching production data.
  *
  * The outcome is written to the `SystemHealthCheck` table so operators
@@ -46,7 +46,7 @@ export interface BackupVerifyOutcome {
 }
 
 /**
- * Public API — records a new `SystemHealthCheck` row and returns the
+ * Public API - records a new `SystemHealthCheck` row and returns the
  * saved row (or `null` when persistence itself failed).
  */
 export async function runBackupVerify(): Promise<{
@@ -59,7 +59,7 @@ export async function runBackupVerify(): Promise<{
   try {
     outcome = await performVerification();
   } catch (err) {
-    // Should never bubble up — performVerification returns an outcome
+    // Should never bubble up - performVerification returns an outcome
     // even on failure. Belt and braces.
     outcome = {
       status: "FAIL",
@@ -114,7 +114,7 @@ async function verifyLocalBackup(): Promise<BackupVerifyOutcome> {
   if (!dir) {
     return {
       status: "FAIL",
-      message: "BACKUP_VERIFY_LOCAL_DIR nije postavljen — nema gde da tražim pg_dump fajl.",
+      message: "BACKUP_VERIFY_LOCAL_DIR nije postavljen - nema gde da tražim pg_dump fajl.",
     };
   }
 
@@ -180,7 +180,7 @@ async function verifyLocalBackup(): Promise<BackupVerifyOutcome> {
 }
 
 // ---------------------------------------------------------------------------
-// S3 source — reuses STORAGE_* credentials, but is deliberately isolated
+// S3 source - reuses STORAGE_* credentials, but is deliberately isolated
 // from the main storage() singleton because backups usually live in a
 // different bucket than user documents.
 // ---------------------------------------------------------------------------
@@ -190,7 +190,7 @@ async function verifyS3Backup(): Promise<BackupVerifyOutcome> {
   if (!bucket) {
     return {
       status: "FAIL",
-      message: "BACKUP_VERIFY_S3_BUCKET nije postavljen — nema odakle da preuzmem pg_dump.",
+      message: "BACKUP_VERIFY_S3_BUCKET nije postavljen - nema odakle da preuzmem pg_dump.",
     };
   }
 
@@ -414,7 +414,7 @@ function pgRestoreList(filePath: string): Promise<PgRestoreResult> {
       }
     });
 
-    // Hard timeout — 60 seconds is plenty for a header-only list even
+    // Hard timeout - 60 seconds is plenty for a header-only list even
     // on gigabytes of data.
     setTimeout(() => {
       child.kill("SIGKILL");
@@ -468,7 +468,7 @@ async function maybeAlertOnConsecutiveFailures(): Promise<void> {
     }
 
     const failureAt = recent[0].runAt.toISOString();
-    const subject = `[${APP_NAME}] Backup verifier — 2 uzastopna neuspeha`;
+    const subject = `[${APP_NAME}] Backup verifier - 2 uzastopna neuspeha`;
     const text = [
       "Provera backup-a za PostgreSQL bazu nije prošla dva puta zaredom.",
       "",

@@ -5,13 +5,37 @@ and agencies. Storage is abstracted behind `StorageProvider`
 (`src/server/storage/`) so we can swap between local disk and any
 S3-compatible bucket.
 
-Route: `/dokumenti` — central repository. Documents also surface in-
-line on entity detail pages:
+Route: `/dokumenti` - central repository. Without a filter the page
+shows the latest 50 files in the organization. `q`, `projekat`,
+`jedinica`, `kupac`, or `kategorija` searches the whole organization,
+up to 100. A project or unit filter also includes `Sale` and
+`Reservation` files for that place. A buyer filter includes that
+buyer's sales and reservations. Several filters apply together.
+`?dokument={id}` pins one row. The service is
+`document-library.ts`.
 
-- `photo-gallery.tsx` — grid + lightbox for `image/*` documents on
+`document.manage` sends a teammate email from the same page
+(`document-share.service.ts`, table `document_share`). The default
+link works for 24 hours. A permanent link works until it is withdrawn.
+`GET /d/:token` does not require a session. Each open still uses a
+5-minute signed URL and keeps the original file name. The token is
+not returned to the library UI.
+
+`OpenInDocuments` links here from buyer KYC, both sale lists, unit and
+project photos, building files, assemblies, managed units, tickets,
+and agency offer photos. It is not on the public buyer page, the
+resident portal, or bank-statement rows.
+
+Upload on `/dokumenti` (`document-uploader.tsx`) asks for category,
+visibility, and a file. It stores `entityType=General` and
+`entityId=general`. Entity pages upload with their own type and id.
+
+Documents also surface in-line on entity detail pages:
+
+- `photo-gallery.tsx` - grid + lightbox for `image/*` documents on
   unit and project detail pages. Reads use the `imagesOnly` filter and
   respect `Document.sortOrder` / `isCover` for ordering.
-- `document-uploader.tsx` — reusable drag-and-drop uploader.
+- `document-list.tsx` - file list used by buyer KYC and the sale.
 
 Public share tokens (`ShareLink`) reuse the same rows: the
 unauthenticated `/api/public/share/[token]/image/[documentId]` route

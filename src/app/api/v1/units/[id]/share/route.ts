@@ -21,7 +21,7 @@ const createBody = z.object({
  * Create a public-share link for a single unit. Investor callers can
  * share their own units; agency callers can share only units that
  * they can already see via `offer.service`. The service enforces the
- * visibility check — the API layer only does permission gating.
+ * visibility check - the API layer only does permission gating.
  */
 export const POST = apiHandler(
   { paramsSchema, bodySchema: createBody },

@@ -17,7 +17,7 @@ import { recordAudit } from "@/server/audit/audit";
  *   - Time the run, capture counts and summary, write terminal row state.
  *   - Emit audit log entry for the run.
  *
- * The core job logic stays framework-agnostic — it just returns a summary.
+ * The core job logic stays framework-agnostic - it just returns a summary.
  */
 
 export interface BillingJobSummary {
@@ -60,7 +60,7 @@ export async function runBillingJob(
     runId = created.id;
   } catch (err) {
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
-      // Another run is in progress — skip.
+      // Another run is in progress - skip.
       logger.warn("billing.job_already_running", { jobType });
       return {
         status: "CANCELED",

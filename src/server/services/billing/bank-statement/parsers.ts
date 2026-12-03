@@ -14,7 +14,7 @@ import type { BankStatementRow } from "./service";
  *          NLB, Raiffeisen, UniCredit and OTP land in the same shape.
  *   - XLSX: uses ExcelJS. First worksheet, header row detected as the first
  *           row whose first cell is `Datum` or `Date`.
- *   - MT940 / CAMT053: stubbed — the file is stored, but parsing is deferred
+ *   - MT940 / CAMT053: stubbed - the file is stored, but parsing is deferred
  *           to a follow-up PR (see docs/bank-statement-import.md).
  */
 
@@ -140,7 +140,7 @@ export async function parseXlsx(buffer: Buffer): Promise<BankStatementRow[]> {
   return rows;
 }
 
-/** MT940 / CAMT053 parsing is intentionally stubbed — see docs. */
+/** MT940 / CAMT053 parsing is intentionally stubbed - see docs. */
 export function parseSwiftLike(_content: string): BankStatementRow[] {
   throw DomainErrors.badRequest(
     "Podrška za MT940 / CAMT053 format je u pripremi. Uvezite CSV ili XLSX.",

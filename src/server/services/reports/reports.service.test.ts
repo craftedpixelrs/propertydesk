@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import Decimal from "decimal.js";
 
 /**
- * Reports service — fixture-driven accuracy checks.
+ * Reports service - fixture-driven accuracy checks.
  *
  * Each test stubs `prisma.*.aggregate` / `.groupBy` / `.findMany` with a
  * known fixture and asserts that:
@@ -11,7 +11,7 @@ import Decimal from "decimal.js";
  *   - outstanding = contracted - paid (never negative in dashboards).
  *   - status buckets and money aggregates match what the SQL returned.
  *
- * These tests never touch the database — they lock in the compute layer
+ * These tests never touch the database - they lock in the compute layer
  * so a regression in reduction/rounding is caught without live data.
  */
 
@@ -166,7 +166,7 @@ describe("buildBuyerPipelineReport", () => {
     const report = await buildBuyerPipelineReport({ organizationId: "org-1" });
     expect(report.totals.buyers).toBe(4);
     expect(report.byStatus).toHaveLength(2);
-    expect(report.bySource.find((r) => r.source === "—")?.count).toBe(1);
+    expect(report.bySource.find((r) => r.source === "-")?.count).toBe(1);
   });
 });
 
@@ -287,7 +287,7 @@ describe("buildSalesTrend", () => {
     const report = await buildSalesTrend({ organizationId: "org-1" });
 
     expect(report.points).toHaveLength(2);
-    // Same bucketLabel but different currency lines — never merged into
+    // Same bucketLabel but different currency lines - never merged into
     // a single number.
     expect(new Set(report.points.map((p) => p.currency))).toEqual(new Set(["EUR", "RSD"]));
     expect(report.currencies).toEqual(["EUR", "RSD"]);
@@ -373,7 +373,7 @@ describe("buildAgencyReport", () => {
     expect(report.totals.agencies).toBe(2);
     expect(report.totals.salesCount).toBe(2);
     expect(report.totals.salesTotal).toBe("200000");
-    // 6000 (CALCULATED) + 2000 (PAID) — both count toward "calculated" (not-canceled)
+    // 6000 (CALCULATED) + 2000 (PAID) - both count toward "calculated" (not-canceled)
     expect(report.totals.commissionCalculated).toBe("8000");
     expect(report.totals.commissionPaid).toBe("2000");
     const agA = report.rows.find((r) => r.agencyOrganizationId === "ag-1");

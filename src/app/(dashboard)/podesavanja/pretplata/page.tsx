@@ -203,14 +203,14 @@ export default async function SubscriptionPage() {
                             href={`/podesavanja/fakture/${inv.id}`}
                             className="text-[var(--color-brand-700)] hover:underline"
                           >
-                            {inv.invoiceNumber ?? "—"}
+                            {inv.invoiceNumber ?? "-"}
                           </Link>
                         ) : (
-                          (inv.invoiceNumber ?? "—")
+                          (inv.invoiceNumber ?? "-")
                         )}
                       </td>
                       <td className="px-3 py-2 text-xs">
-                        {inv.issueDate ? formatDate(inv.issueDate) : "—"}
+                        {inv.issueDate ? formatDate(inv.issueDate) : "-"}
                       </td>
                       <td className="px-3 py-2">
                         <Badge

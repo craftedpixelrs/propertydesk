@@ -89,7 +89,7 @@ export function isAgencyProfileComplete(
 }
 
 // -----------------------------------------------------------------------------
-// Faza 11 — MANAGER (building-manager) organization profile.
+// Faza 11 - MANAGER (building-manager) organization profile.
 //
 // Upravnici zgrada moraju imati sva osnovna identifikaciona polja da bi se
 // uplatnice i obaveštenja mogli slati stanarima u ime stambene zajednice.

@@ -29,10 +29,10 @@ export {
  *
  * The import flow works in three logical phases so the UI can guide the
  * operator without ever writing partial data:
- *   1. `parseFile`   — decode the raw bytes into a header + rows array.
- *   2. `validateRows`— run each row against the Zod-ish rules below and
+ *   1. `parseFile`   - decode the raw bytes into a header + rows array.
+ *   2. `validateRows`- run each row against the Zod-ish rules below and
  *                     return `{ok, errors}` per row. Nothing persisted.
- *   3. `commitRows`  — transactionally create the accepted rows and emit
+ *   3. `commitRows`  - transactionally create the accepted rows and emit
  *                     `unit.import_batch` audit record with counts.
  *
  * Header mapping is provided by the caller so we support arbitrary column

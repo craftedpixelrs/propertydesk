@@ -16,7 +16,7 @@ import { resolveBillingSettings } from "../settings/resolved.service";
  * on the resolved reminder schedule for each org, sends the next-eligible
  * reminder stage. Per-invoice/per-stage idempotency is achieved by writing
  * a marker on the `Notification.entityType/entityId` (invoice + stage key)
- * — a duplicate send is a no-op.
+ * - a duplicate send is a no-op.
  */
 
 export interface RemindersRunSummary {
@@ -79,7 +79,7 @@ export async function sendDueReminders(
       }
       const marker = `${invoice.id}:${stage.templateKey}`;
 
-      // Idempotency check — has this exact stage already been sent?
+      // Idempotency check - has this exact stage already been sent?
       const previous = await prisma.notification.findFirst({
         where: {
           category: "BILLING",
@@ -168,7 +168,7 @@ export async function sendDueReminders(
 /**
  * Pick the current reminder stage for a given invoice due date. Returns the
  * stage whose `offsetDays` is closest to (dueDate - now) without overshooting
- * — that is, the most recent stage whose day has arrived.
+ * - that is, the most recent stage whose day has arrived.
  */
 export function pickReminderStage(
   dueDate: Date,

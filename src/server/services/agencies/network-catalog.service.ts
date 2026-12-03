@@ -30,7 +30,7 @@ export interface NetworkCatalogTeaser {
  * Teaser catalogue for verified-or-pending agencies.
  *
  * Only projects with `networkCatalogEnabled` are listed. Exact unit
- * rows, floor plans, addresses and internal notes stay out — those
+ * rows, floor plans, addresses and internal notes stay out - those
  * require an ACTIVE connection + AgencyProjectAccess.
  */
 export async function listNetworkCatalog(input: {

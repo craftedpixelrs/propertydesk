@@ -7,7 +7,7 @@ import { recordAudit } from "@/server/audit/audit";
 import { assertQuota } from "@/server/services/quotas.service";
 
 /**
- * Faza 11 — Managed buildings service.
+ * Faza 11 - Managed buildings service.
  *
  * Scope: CRUD for `ManagedBuilding`, `BuildingEntranceSection`, `ManagedUnit`,
  * `BuildingPerson` + `UnitOwnership`.

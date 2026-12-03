@@ -10,7 +10,7 @@ import { trialExpiringEmail } from "@/server/email/templates";
  * Runs daily; scans `OrganizationSubscription` rows in `TRIAL` status whose
  * `trialEndsAt` is within `windowDays` days. For each match, emits one
  * in-app + email notification to each owner-role member of the organization
- * — but only once per (subscription, windowBucket). Idempotency is enforced
+ * - but only once per (subscription, windowBucket). Idempotency is enforced
  * by matching a notification of the same entityId+category within the last
  * 24h window.
  */

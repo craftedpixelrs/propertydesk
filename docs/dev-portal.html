@@ -2188,7 +2188,7 @@ deploy/                  <span class="c"># git-deploy.ps1, provision…</span></
             <h3>Interfejs</h3>
             <pre><code><span class="k">interface</span> StorageProvider {
   put(input: PutObjectInput): Promise&lt;PutObjectResult&gt;;
-  getSignedUrl(storageKey: string, expiresInSec?: number): Promise&lt;string&gt;;
+  getSignedUrl(storageKey: string, expiresInSec?: number, responseContentDisposition?: string): Promise&lt;string&gt;;
   delete(storageKey: string): Promise&lt;void&gt;;
   read(storageKey: string): Promise&lt;Buffer&gt;;
 }</code></pre>
@@ -2228,6 +2228,67 @@ deploy/                  <span class="c"># git-deploy.ps1, provision…</span></
               u bucketu. Cron
               <code>POST /api/v1/jobs/purge-deleted-documents</code> (dnevno 04:00) briše objekte
               starije od <strong>45 dana</strong> i postavlja <code>storagePurgedAt</code>.
+            </p>
+
+            <h3>Biblioteka <code>/dokumenti</code></h3>
+            <p>
+              Stranica nije REST. Čita <code>q</code>, <code>projekat</code>, <code>jedinica</code>,
+              <code>kupac</code>, <code>kategorija</code>, <code>dokument</code>. Bez filtera uzima
+              poslednjih 50 redova firme sa <code>deletedAt = null</code>. Naziv ili filter ide
+              kroz celu firmu, do 100. <code>dokument</code> je jedan red. Nepoznat id ostavlja
+              prazno, ne pada na poslednjih 50.
+            </p>
+            <p>
+              Projekat i jedinica nisu samo <code>entityType</code> tog zapisa. U rezultat ulaze i
+              <code>Sale</code> i <code>Reservation</code> te jedinice ili tog projekta, jer ugovor
+              stoji na prodaji. Kupac isto vuče svoje prodaje i rezervacije. Više filtera je AND.
+              Izbor jedinice u UI upisuje i njen <code>projekat</code>.
+            </p>
+            <p>
+              Otpremanje sa ove stranice šalje <code>entityType=General</code> i
+              <code>entityId=general</code>. Polja za ručni id nisu u formi. Ugovor, stan i kupac
+              i dalje otpremaju na svojoj stranici.
+            </p>
+
+            <h3>Link članu tima</h3>
+            <p>
+              <code>document.manage</code>. Model <code>DocumentShare</code> (<code>document_share</code>,
+              migracija <code>20261203200000_document_share</code>). Token je 24 bajta
+              <code>base64url</code>. <code>expiresAt = null</code> znači trajni link.
+              Podrazumevano je <code>now + 24h</code>, ne kraj kalendarskog dana.
+            </p>
+            <ul>
+              <li>
+                <code>POST /api/v1/documents/:id/share</code> body
+                <code>{ recipientUserId, permanent }</code>. Primaoc je <code>Member</code> iste
+                firme, <code>deactivatedAt</code> prazan, <code>banned</code> nije true.
+              </li>
+              <li>
+                Mejl je <code>documentShareEmail</code>. Link je
+                <code>{APP_URL}/d/{token}</code>. Ako <code>sendEmail</code> baci, red se briše.
+              </li>
+              <li>
+                <code>GET /api/v1/documents/:id/share</code> ne vraća token. Vraća primaoca, rok,
+                <code>revokedAt</code>, <code>lastOpenedAt</code>.
+              </li>
+              <li>
+                <code>DELETE /api/v1/documents/:id/share/:shareId</code> postavlja
+                <code>revokedAt</code>. Važi i za trajni link.
+              </li>
+              <li>
+                <code>GET /d/:token</code> nema sesiju. Aktivan red radi 302 na signed URL od 300 s
+                sa <code>ResponseContentDisposition</code> (originalno ime). Lokalno strimuje fajl.
+                Istek ili povlačenje: 410. Nepoznat, obrisan ili <code>storagePurgedAt</code>: 404.
+              </li>
+              <li>
+                Audit: <code>document.shared</code>, <code>document.share_revoked</code>. Token ne
+                ulazi u audit.
+              </li>
+            </ul>
+            <p>
+              Ovo nije javna ponuda <code>/p/[token]</code> i nije portal kupca
+              <code>/p/kupac/[token]</code>. Prečica „U dokumentima“ samo otvara biblioteku na
+              postojeći <code>Document.id</code>.
             </p>
           </section>
 

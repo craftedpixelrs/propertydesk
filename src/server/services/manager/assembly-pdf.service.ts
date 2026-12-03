@@ -11,7 +11,7 @@ import {
 import { uploadDocument } from "@/server/services/documents.service";
 
 /**
- * Faza 11 — generate and attach assembly minutes.
+ * Faza 11 - generate and attach assembly minutes.
  *
  * Produces an A4 PDF of the final tally, uploads it as a `Document` with
  * category `ASSEMBLY`, and stamps the resulting document id on

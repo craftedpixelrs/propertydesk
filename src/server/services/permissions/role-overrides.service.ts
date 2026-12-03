@@ -256,7 +256,7 @@ export interface SetRolePermissionInput {
   role: string;
   permission: string;
   /**
-   * `true` — force grant, `false` — force revoke, `"default"` — remove the
+   * `true` - force grant, `false` - force revoke, `"default"` - remove the
    * override so the compile-time default applies again.
    */
   granted: boolean | "default";
@@ -268,12 +268,12 @@ export async function setRolePermission(input: SetRolePermissionInput) {
   assertKnownRole(input.role);
   assertKnownPermission(input.permission);
 
-  // SUPER_ADMIN's own grants are frozen — the operator must never lock
+  // SUPER_ADMIN's own grants are frozen - the operator must never lock
   // themselves out of the platform. If they want a different platform
   // role they should introduce a new one in code, not weaken this one.
   if (input.role === "SUPER_ADMIN" && input.permission.startsWith("platform.")) {
     throw DomainErrors.invalidState(
-      "SUPER_ADMIN mora zadržati sve `platform.*` dozvole — ne može se osloboditi kontrole platforme.",
+      "SUPER_ADMIN mora zadržati sve `platform.*` dozvole - ne može se osloboditi kontrole platforme.",
     );
   }
 

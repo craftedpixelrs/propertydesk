@@ -31,7 +31,7 @@ import { useT } from "@/components/app/i18n-provider";
  * types we POST the current draft to `/billing/templates/{key}/preview`
  * (debounced with `useDeferredValue` + a short debounce). This keeps
  * the preview 100 % faithful to what the customer will actually
- * receive — the composition pipeline lives on the server and is not
+ * receive - the composition pipeline lives on the server and is not
  * duplicated in the browser.
  */
 
@@ -135,7 +135,7 @@ export function TemplateEditor(props: Props) {
   }, [deferredSubject, deferredBodyText, deferredBodyHtml, fetchPreview]);
 
   // -----------------------------------------------------------------------
-  // Variable chip insertion — insert `{{name}}` at the current cursor
+  // Variable chip insertion - insert `{{name}}` at the current cursor
   // position inside the HTML textarea (falls back to append).
   // -----------------------------------------------------------------------
 

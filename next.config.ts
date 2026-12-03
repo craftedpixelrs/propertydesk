@@ -107,7 +107,7 @@ const nextConfig: NextConfig = {
     config.resolve.alias = {
       ...(config.resolve.alias ?? {}),
       // `process.cwd()` is the project root when `next build` runs.
-      // Avoid `import.meta.url` / `__dirname` here — Next compiles this
+      // Avoid `import.meta.url` / `__dirname` here - Next compiles this
       // file into a CJS shim and the resulting `.js` runs inside an ESM
       // scope (see package.json `"type": "module"`), breaking both.
       "@": path.resolve(process.cwd(), "src"),

@@ -80,7 +80,7 @@ export default async function BuildingUnitsTab({ params }: Props) {
                 const owner = primary?.person
                   ? (primary.person.legalName ??
                     [primary.person.firstName, primary.person.lastName].filter(Boolean).join(" "))
-                  : "—";
+                  : "-";
                 return (
                   <tr key={u.id} className="hover:bg-[var(--color-surface-inset)]">
                     <td className="px-4 py-3 font-mono text-xs">
@@ -92,9 +92,9 @@ export default async function BuildingUnitsTab({ params }: Props) {
                       </Link>
                     </td>
                     <td className="px-4 py-3">{u.type}</td>
-                    <td className="px-4 py-3">{u.entrance?.code ?? "—"}</td>
+                    <td className="px-4 py-3">{u.entrance?.code ?? "-"}</td>
                     <td className="px-4 py-3 text-right tabular-nums">
-                      {u.floor != null ? u.floor : "—"}
+                      {u.floor != null ? u.floor : "-"}
                     </td>
                     <td className="px-4 py-3 text-right tabular-nums">
                       {Number(u.totalArea).toFixed(2)}

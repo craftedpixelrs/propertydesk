@@ -37,8 +37,8 @@ export function DocumentUploader({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [category, setCategory] = useState("OTHER");
   const [visibility, setVisibility] = useState("INTERNAL");
-  const [entityType, setEntityType] = useState(defaultEntityType);
-  const [entityId, setEntityId] = useState(defaultEntityId);
+  const entityType = defaultEntityType;
+  const entityId = defaultEntityId;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -88,6 +88,7 @@ export function DocumentUploader({
           {success}
         </div>
       ) : null}
+      <p className="text-sm text-[var(--color-foreground-muted)]">{t("ops.documents.uploadHint")}</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <label className="block text-xs text-[var(--color-foreground-muted)]">
@@ -120,26 +121,6 @@ export function DocumentUploader({
               </option>
             ))}
           </select>
-        </div>
-        <div>
-          <label className="block text-xs text-[var(--color-foreground-muted)]">
-            {t("ops.documents.entityType")}
-          </label>
-          <input
-            value={entityType}
-            onChange={(e) => setEntityType(e.target.value)}
-            className="h-10 w-full rounded-md border border-[var(--color-border)] px-3 text-sm"
-          />
-        </div>
-        <div>
-          <label className="block text-xs text-[var(--color-foreground-muted)]">
-            {t("ops.documents.entityId")}
-          </label>
-          <input
-            value={entityId}
-            onChange={(e) => setEntityId(e.target.value)}
-            className="h-10 w-full rounded-md border border-[var(--color-border)] px-3 text-sm"
-          />
         </div>
       </div>
       <input

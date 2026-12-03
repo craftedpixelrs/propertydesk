@@ -15,7 +15,7 @@ import { resolveRequestLocale } from "@/lib/i18n/resolve-locale";
 export const dynamic = "force-dynamic";
 
 /**
- * Platform-admin monitoring dashboard — Faza 8.3 (C4).
+ * Platform-admin monitoring dashboard - Faza 8.3 (C4).
  *
  * Currently shows the last 30 entries from the automatic backup
  * verifier. Additional kinds (DB_MIGRATE_STATUS, etc.) will slot in

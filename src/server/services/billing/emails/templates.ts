@@ -26,10 +26,10 @@ import {
  * Two moving parts collaborate to produce the final HTML:
  *
  *   1. The DB row (or the fallback in `DEFAULT_TEMPLATES` below) supplies the
- *      *content* of the message — the subject, plaintext body, and a small
+ *      *content* of the message - the subject, plaintext body, and a small
  *      block of "intro" HTML that operators can freely edit.
  *
- *   2. `TEMPLATE_LAYOUTS[key]` supplies the *structure* around that intro —
+ *   2. `TEMPLATE_LAYOUTS[key]` supplies the *structure* around that intro -
  *      the branded shell, the status badge, the key-value information card,
  *      any callout box, and the CTA button. This structure is intentionally
  *      NOT editable through the admin UI: it guarantees every billing email
@@ -39,7 +39,7 @@ import {
  *   - Substitutes `{{name}}` placeholders through `safeSubstitute`.
  *   - Feeds the substituted intro + layout parts into `wrapBillingEmail`.
  *   - Legacy full-document templates (starting with `<!doctype`) bypass the
- *     wrapper — that's the escape hatch for one-off manually-authored HTML.
+ *     wrapper - that's the escape hatch for one-off manually-authored HTML.
  */
 
 export type BillingTemplateKey =
@@ -69,7 +69,7 @@ export const DEFAULT_TEMPLATES: Array<{
 }> = [
   {
     key: "subscription.trial_started",
-    name: "Pretplata — probni period započeo",
+    name: "Pretplata - probni period započeo",
     description: "Šalje se korisniku odmah nakon aktivacije probne pretplate.",
     subject: "Vaš probni period za PropertyDesk je aktiviran",
     bodyText: `Poštovani {{organizationName}},
@@ -87,7 +87,7 @@ Tim PropertyDesk`,
   },
   {
     key: "subscription.trial_ending",
-    name: "Pretplata — probni period ističe",
+    name: "Pretplata - probni period ističe",
     description: "Šalje se 3 dana pre isteka probnog perioda.",
     subject: "Vaš probni period ističe za {{daysRemaining}} dana",
     bodyText: `Poštovani {{organizationName}},
@@ -162,7 +162,7 @@ Tim PropertyDesk`,
     key: "invoice.sent",
     name: "Faktura poslata",
     description: "Šalje se korisniku sa PDF-om fakture u prilogu.",
-    subject: "Faktura {{invoiceNumber}} — PDF u prilogu",
+    subject: "Faktura {{invoiceNumber}} - PDF u prilogu",
     bodyText: `Poštovani {{organizationName}},
 
 U prilogu se nalazi Vaša faktura {{invoiceNumber}} u iznosu od {{totalAmount}} {{currency}}. Rok plaćanja: {{dueDate}}.
@@ -185,7 +185,7 @@ Tim PropertyDesk`,
     key: "invoice.paid",
     name: "Faktura plaćena",
     description: "Potvrda evidentiranja uplate.",
-    subject: "Uplata evidentirana — faktura {{invoiceNumber}}",
+    subject: "Uplata evidentirana - faktura {{invoiceNumber}}",
     bodyText: `Poštovani {{organizationName}},
 
 Vaša uplata za fakturu {{invoiceNumber}} u iznosu od {{amountPaid}} {{currency}} je evidentirana.
@@ -218,7 +218,7 @@ Tim PropertyDesk`,
   },
   {
     key: "reminder.pre_due",
-    name: "Podsetnik — 3 dana pre isteka",
+    name: "Podsetnik - 3 dana pre isteka",
     description: "Šalje se 3 dana pre roka plaćanja fakture.",
     subject: "Podsetnik: faktura {{invoiceNumber}} dospeva {{dueDate}}",
     bodyText: `Poštovani {{organizationName}},
@@ -241,7 +241,7 @@ Tim PropertyDesk`,
   },
   {
     key: "reminder.due_day",
-    name: "Podsetnik — dan dospeća",
+    name: "Podsetnik - dan dospeća",
     description: "Šalje se na sam dan dospeća fakture.",
     subject: "Faktura {{invoiceNumber}} dospeva danas",
     bodyText: `Poštovani {{organizationName}},
@@ -261,7 +261,7 @@ Tim PropertyDesk`,
   },
   {
     key: "reminder.post_due",
-    name: "Podsetnik — 3 dana posle dospeća",
+    name: "Podsetnik - 3 dana posle dospeća",
     description: "Šalje se 3 dana nakon roka plaćanja.",
     subject: "Faktura {{invoiceNumber}} u kašnjenju",
     bodyText: `Poštovani {{organizationName}},
@@ -282,9 +282,9 @@ Tim PropertyDesk`,
   },
   {
     key: "reminder.final_notice",
-    name: "Poslednja opomena — 7 dana",
+    name: "Poslednja opomena - 7 dana",
     description: "Šalje se 7 dana nakon dospeća; najavljuje ograničavanje pristupa.",
-    subject: "POSLEDNJA OPOMENA — faktura {{invoiceNumber}}",
+    subject: "POSLEDNJA OPOMENA - faktura {{invoiceNumber}}",
     bodyText: `Poštovani {{organizationName}},
 
 Ovo je poslednja opomena za fakturu {{invoiceNumber}} u iznosu od {{amountDue}} {{currency}}, dospelu {{dueDate}}.
@@ -307,7 +307,7 @@ Tim PropertyDesk`,
     key: "subscription.restricted",
     name: "Pristup ograničen",
     description: "Šalje se kada je pristup organizacije ograničen zbog neizmirenih obaveza.",
-    subject: "Vaš pristup je ograničen — potrebna uplata",
+    subject: "Vaš pristup je ograničen - potrebna uplata",
     bodyText: `Poštovani {{organizationName}},
 
 Vaš pristup PropertyDesk platformi je ograničen zbog neizmirenih obaveza.
@@ -360,7 +360,7 @@ interface TemplateLayout {
  */
 export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
   "subscription.trial_started": {
-    preheader: "Vaš probni period je aktivan do {{trialEndsAt}} — sve funkcionalnosti dostupne.",
+    preheader: "Vaš probni period je aktivan do {{trialEndsAt}} - sve funkcionalnosti dostupne.",
     badge: { label: "Probni period aktivan", tone: "info" },
     title: "Dobrodošli u PropertyDesk",
     keyValues: [
@@ -371,7 +371,7 @@ export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
     footerNote: "Sve funkcionalnosti su dostupne tokom probnog perioda.",
   },
   "subscription.trial_ending": {
-    preheader: "Vaš probni period ističe {{trialEndsAt}} — odaberite plan da nastavite.",
+    preheader: "Vaš probni period ističe {{trialEndsAt}} - odaberite plan da nastavite.",
     badge: { label: "Probni period ističe", tone: "warning" },
     title: "Probni period se približava kraju",
     keyValues: [
@@ -382,7 +382,7 @@ export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
     cta: { label: "Odaberi plan", href: "{{appUrl}}/podesavanja/pretplata" },
   },
   "subscription.activated": {
-    preheader: "Plan {{planName}} je aktiviran — sledeća naplata: {{nextBillingDate}}.",
+    preheader: "Plan {{planName}} je aktiviran - sledeća naplata: {{nextBillingDate}}.",
     badge: { label: "Aktivirano", tone: "success" },
     title: "Pretplata je uspešno aktivirana",
     keyValues: [
@@ -397,7 +397,7 @@ export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
   },
   "subscription.plan_changed": {
     preheader:
-      "Prešli ste sa plana {{previousPlan}} na {{planName}} — {{price}} {{currency}} po ciklusu.",
+      "Prešli ste sa plana {{previousPlan}} na {{planName}} - {{price}} {{currency}} po ciklusu.",
     badge: { label: "Promena plana", tone: "info" },
     title: "Plan pretplate je promenjen",
     keyValues: [
@@ -413,7 +413,7 @@ export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
   },
   "invoice.issued": {
     preheader:
-      "Faktura {{invoiceNumber}} u iznosu od {{totalAmount}} {{currency}} — rok {{dueDate}}.",
+      "Faktura {{invoiceNumber}} u iznosu od {{totalAmount}} {{currency}} - rok {{dueDate}}.",
     badge: { label: "Izdata", tone: "info" },
     title: "Faktura {{invoiceNumber}}",
     keyValues: [
@@ -430,9 +430,9 @@ export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
   },
   "invoice.sent": {
     preheader:
-      "PDF fakture {{invoiceNumber}} — iznos {{totalAmount}} {{currency}}, rok {{dueDate}}.",
+      "PDF fakture {{invoiceNumber}} - iznos {{totalAmount}} {{currency}}, rok {{dueDate}}.",
     badge: { label: "PDF u prilogu", tone: "info" },
-    title: "Faktura {{invoiceNumber}} — PDF u prilogu",
+    title: "Faktura {{invoiceNumber}} - PDF u prilogu",
     keyValues: [
       { label: "Broj fakture", value: "{{invoiceNumber}}" },
       { label: "Iznos", value: "{{totalAmount}} {{currency}}", emphasize: true },
@@ -445,7 +445,7 @@ export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
     },
   },
   "invoice.paid": {
-    preheader: "Uplata za fakturu {{invoiceNumber}} je evidentirana — {{amountPaid}} {{currency}}.",
+    preheader: "Uplata za fakturu {{invoiceNumber}} je evidentirana - {{amountPaid}} {{currency}}.",
     badge: { label: "Plaćeno", tone: "success" },
     title: "Uplata je evidentirana",
     keyValues: [
@@ -460,7 +460,7 @@ export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
     footerNote: "Hvala Vam na blagovremenoj uplati.",
   },
   "invoice.canceled": {
-    preheader: "Faktura {{invoiceNumber}} je otkazana — {{reason}}.",
+    preheader: "Faktura {{invoiceNumber}} je otkazana - {{reason}}.",
     badge: { label: "Otkazano", tone: "muted" },
     title: "Faktura {{invoiceNumber}} je otkazana",
     keyValues: [
@@ -474,7 +474,7 @@ export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
   },
   "reminder.pre_due": {
     preheader:
-      "Podsetnik: faktura {{invoiceNumber}} dospeva {{dueDate}} — {{amountDue}} {{currency}}.",
+      "Podsetnik: faktura {{invoiceNumber}} dospeva {{dueDate}} - {{amountDue}} {{currency}}.",
     badge: { label: "Podsetnik", tone: "info" },
     title: "Faktura dospeva {{dueDate}}",
     keyValues: [
@@ -488,7 +488,7 @@ export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
     },
   },
   "reminder.due_day": {
-    preheader: "Faktura {{invoiceNumber}} dospeva danas — {{amountDue}} {{currency}}.",
+    preheader: "Faktura {{invoiceNumber}} dospeva danas - {{amountDue}} {{currency}}.",
     badge: { label: "Dospeva danas", tone: "warning" },
     title: "Faktura dospeva danas",
     keyValues: [
@@ -502,7 +502,7 @@ export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
   },
   "reminder.post_due": {
     preheader:
-      "Faktura {{invoiceNumber}} u kašnjenju — {{daysOverdue}} dana, {{amountDue}} {{currency}}.",
+      "Faktura {{invoiceNumber}} u kašnjenju - {{daysOverdue}} dana, {{amountDue}} {{currency}}.",
     badge: { label: "U kašnjenju", tone: "warning" },
     title: "Faktura je u kašnjenju",
     keyValues: [
@@ -520,7 +520,7 @@ export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
     },
   },
   "reminder.final_notice": {
-    preheader: "POSLEDNJA OPOMENA: faktura {{invoiceNumber}} — pristup će biti ograničen.",
+    preheader: "POSLEDNJA OPOMENA: faktura {{invoiceNumber}} - pristup će biti ograničen.",
     badge: { label: "Poslednja opomena", tone: "danger" },
     title: "Poslednja opomena za fakturu {{invoiceNumber}}",
     keyValues: [
@@ -538,7 +538,7 @@ export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
     },
   },
   "subscription.restricted": {
-    preheader: "Vaš pristup je ograničen — otvorene stavke {{amountDue}} {{currency}}.",
+    preheader: "Vaš pristup je ograničen - otvorene stavke {{amountDue}} {{currency}}.",
     badge: { label: "Pristup ograničen", tone: "danger" },
     title: "Pristup je privremeno ograničen",
     keyValues: [
@@ -559,7 +559,7 @@ export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
     },
   },
   "subscription.suspended": {
-    preheader: "Vaša pretplata je suspendovana — kontaktirajte {{supportEmail}}.",
+    preheader: "Vaša pretplata je suspendovana - kontaktirajte {{supportEmail}}.",
     badge: { label: "Suspendovano", tone: "danger" },
     title: "Pretplata je suspendovana",
     keyValues: [
@@ -578,7 +578,7 @@ export const TEMPLATE_LAYOUTS: Record<BillingTemplateKey, TemplateLayout> = {
 };
 
 // -----------------------------------------------------------------------------
-// Rendering — strict, whitelist-only variable substitution
+// Rendering - strict, whitelist-only variable substitution
 // -----------------------------------------------------------------------------
 
 const VARIABLE_RE = /\{\{\s*([a-zA-Z][a-zA-Z0-9_]*)\s*\}\}/g;
@@ -651,7 +651,7 @@ export function composeBillingEmailHtml(
 
   const layout = TEMPLATE_LAYOUTS[key as BillingTemplateKey];
   if (!layout) {
-    // Unknown key — wrap with a minimal shell so it still looks branded.
+    // Unknown key - wrap with a minimal shell so it still looks branded.
     return wrapBillingEmail({
       contentHtml: substitutedIntro,
       supportEmail: variables.supportEmail,
@@ -701,7 +701,7 @@ export async function renderBillingEmail(
       templateKey: row.key,
     };
   }
-  // DB miss (or inactive row) — fall through to hardcoded defaults so
+  // DB miss (or inactive row) - fall through to hardcoded defaults so
   // email delivery keeps working before the seed runs.
   const fallback = DEFAULT_TEMPLATES.find((t) => t.key === key);
   if (!fallback) {
@@ -760,7 +760,7 @@ export async function updateBillingEmailTemplate(
 
 /**
  * Idempotent seeder for the default template set. Safe to call from
- * migrations or on-boot bootstraps — existing rows are never overwritten.
+ * migrations or on-boot bootstraps - existing rows are never overwritten.
  */
 export async function seedDefaultBillingTemplates(): Promise<{ inserted: number }> {
   let inserted = 0;

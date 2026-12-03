@@ -10,7 +10,7 @@ import {
 const statusSchema = z.enum(["PENDING", "CONFIRMED", "DECLINED", "EXPIRED", "ALL"]);
 
 /**
- * GET /api/v1/reservation-requests — Faza 8.1 (A2).
+ * GET /api/v1/reservation-requests - Faza 8.1 (A2).
  * Investor-facing list of public reservation requests. Opportunistically
  * expires stale PENDING rows so the counter stays honest.
  */

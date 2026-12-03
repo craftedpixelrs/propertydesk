@@ -11,6 +11,7 @@ import { formatDate, formatMoney } from "@/lib/formatters";
 import { createT } from "@/lib/i18n";
 import { AdjustmentDialog } from "@/features/manager/adjustment-dialog";
 import { DocumentVisibilityButton, UploadDocumentDialog } from "@/features/manager/document-forms";
+import { OpenInDocuments } from "@/features/documents/open-in-documents";
 import { listDocuments } from "@/server/services/documents.service";
 
 interface Props {
@@ -64,7 +65,7 @@ export default async function UnitFinanceCardPage({ params }: Props) {
             {` · ${t("manager.ledger.area")} ${card.area} m² · ${t("manager.ledger.share")} ${card.share}`}
           </p>
           <p className="text-sm">
-            {card.owner ?? "—"}
+            {card.owner ?? "-"}
             {card.ownerEmail ? ` · ${card.ownerEmail}` : ""}
             {card.ownerPhone ? ` · ${card.ownerPhone}` : ""}
           </p>
@@ -242,7 +243,7 @@ export default async function UnitFinanceCardPage({ params }: Props) {
                       </span>
                     </div>
                     <span className="text-xs text-[var(--color-foreground-muted)] tabular-nums">
-                      {work.actualCost ? formatMoney(work.actualCost, "RSD") : "—"}
+                      {work.actualCost ? formatMoney(work.actualCost, "RSD") : "-"}
                     </span>
                   </div>
                   {work.expenses.length > 0 ? (
@@ -292,12 +293,15 @@ export default async function UnitFinanceCardPage({ params }: Props) {
             <ul className="space-y-2 text-sm">
               {unitDocs.items.map((file) => (
                 <li key={file.id} className="flex flex-wrap items-center justify-between gap-2">
-                  <a
-                    href={`/api/v1/documents/${file.id}/download`}
-                    className="text-[var(--color-brand-700)] hover:underline"
-                  >
-                    {file.originalFileName}
-                  </a>
+                  <span className="flex min-w-0 items-center gap-3">
+                    <a
+                      href={`/api/v1/documents/${file.id}/download`}
+                      className="truncate text-[var(--color-brand-700)] hover:underline"
+                    >
+                      {file.originalFileName}
+                    </a>
+                    <OpenInDocuments id={file.id} />
+                  </span>
                   <span className="text-xs text-[var(--color-foreground-muted)]">
                     {file.visibility === "RESIDENT_SHARED"
                       ? t("manager.documents.visibility.RESIDENT_SHARED")

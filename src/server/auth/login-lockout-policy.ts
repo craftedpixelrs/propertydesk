@@ -2,7 +2,7 @@ export const LOGIN_FAILS_BEFORE_LOCK = 3;
 export const LOGIN_LOCK_SUSPENDED_LEVEL = 6;
 export const LOGIN_LOCK_MAX_TIMED_LEVEL = 5;
 
-/** Minutes for timed levels 1–5. Level 6 is permanent until admin unlock. */
+/** Minutes for timed levels 1-5. Level 6 is permanent until admin unlock. */
 export const LOGIN_LOCK_MINUTES = {
   1: 30,
   2: 60,

@@ -520,7 +520,7 @@ export async function updateUnit(input: UpdateUnitInput) {
 }
 
 /**
- * UnitStatusService — sole authorized path for changing `unit.status`.
+ * UnitStatusService - sole authorized path for changing `unit.status`.
  *
  * The reservation & sale services (Phases 3 & 5) call into this function
  * from inside their own transactions to keep everything consistent. All

@@ -41,7 +41,7 @@ export const PATCH = apiHandler(
  *       - platform
  *     summary: Ažuriraj nalog korisnika platforme
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *
  *       Menja nalog (ime, e-mail, verifikacija, ban, odblokada prijave,
  *       platformska uloga) i

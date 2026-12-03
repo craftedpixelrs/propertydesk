@@ -6,17 +6,17 @@ import { DomainErrors } from "@/lib/errors";
 import { toDecimal } from "@/lib/formatters/money";
 
 /**
- * Project P&L service — Faza 8.1 (A5).
+ * Project P&L service - Faza 8.1 (A5).
  *
  * Prihod = SUM(sale.finalPrice) filtered
  *   `status IN CONTRACTED, PAYMENT_IN_PROGRESS, PAID, HANDED_OVER`.
  * Trošak = SUM(project.landCost, constructionCost, marketingCost,
  *           otherCost) + SUM(commission.adjustedAmount ?? calculatedAmount).
- * Commission has no `paidAmount` column — paid is `status = PAID` /
+ * Commission has no `paidAmount` column - paid is `status = PAID` /
  * `paidAt`. P&L uses the recognized amount, not a fictional field.
  * Neto  = Prihod − Trošak.
  *
- * Sve troškovne stavke su opcione — ako investitor još nije uneo
+ * Sve troškovne stavke su opcione - ako investitor još nije uneo
  * pare, panel prikazuje "još nema unetih troškova" umesto haosa.
  */
 
@@ -92,7 +92,7 @@ export async function computeProjectPnl(input: {
       _count: { _all: true },
     }),
     // One Commission row per sale (`saleId` is unique). Sum only real
-    // Decimal columns — there is no `paidAmount` on this model.
+    // Decimal columns - there is no `paidAmount` on this model.
     prisma.commission.groupBy({
       by: ["saleId"],
       where: {
@@ -130,7 +130,7 @@ export async function computeProjectPnl(input: {
 
   const rows: ProjectPnlRow[] = projects.map((p) => {
     const projectSales = salesAgg.filter((s) => s.projectId === p.id);
-    // Pick the "dominant" currency for the project — most projects
+    // Pick the "dominant" currency for the project - most projects
     // sell in a single currency; pick the project's default when the
     // sales list is empty.
     const dominantCurrency =

@@ -10,7 +10,7 @@ const entityTypeSchema = z.enum(["Buyer", "Sale"]);
 
 function permissionForEntity(entityType: "Buyer" | "Sale"): PermissionString {
   // Buyers are gated by `lead.*` everywhere else (list/get/KYC/tasks).
-  // `buyer.read` is not a permission in the matrix — requiring it 403s
+  // `buyer.read` is not a permission in the matrix - requiring it 403s
   // every role, including INVESTOR_OWNER.
   return entityType === "Buyer" ? "lead.read" : "sale.read";
 }
@@ -59,7 +59,7 @@ export const POST = apiHandler({ bodySchema: createSchema }, async ({ body }) =>
  *       - comments
  *     summary: List / read comments
  *     description: |
- *       **Auth:** `requirePermission(permissionForEntity(...)) — Buyer→"lead.read", Sale→"sale.read"`
+ *       **Auth:** `requirePermission(permissionForEntity(...)) - Buyer→"lead.read", Sale→"sale.read"`
  *     responses:
  *       "200":
  *         description: |
@@ -73,7 +73,7 @@ export const POST = apiHandler({ bodySchema: createSchema }, async ({ body }) =>
  *       - comments
  *     summary: Create comments
  *     description: |
- *       **Auth:** `requirePermission(permissionForEntity(...)) — Buyer→"lead.read", Sale→"sale.read"`
+ *       **Auth:** `requirePermission(permissionForEntity(...)) - Buyer→"lead.read", Sale→"sale.read"`
  *     requestBody:
  *       required: true
  *       content:

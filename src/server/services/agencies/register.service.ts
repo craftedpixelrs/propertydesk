@@ -61,7 +61,7 @@ async function uniqueAgencySlug(base: string): Promise<string> {
  * Public self-registration for an agency partner account.
  *
  * Creates User + credential Account + AGENCY org on the free `partner`
- * plan. Profile starts `PENDING` — the agency can browse the network
+ * plan. Profile starts `PENDING` - the agency can browse the network
  * catalog, but cannot send connection requests until a super-admin
  * (or a later investor accept) marks them `VERIFIED`.
  */

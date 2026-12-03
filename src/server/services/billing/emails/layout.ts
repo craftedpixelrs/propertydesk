@@ -2,8 +2,8 @@
  * Branded email layout for billing lifecycle emails.
  *
  * The point of this module is to keep every billing email (14 templates and
- * counting) inside a single, opinionated visual shell — logo, brand bar,
- * card, buttons, footer — while letting the individual templates provide
+ * counting) inside a single, opinionated visual shell - logo, brand bar,
+ * card, buttons, footer - while letting the individual templates provide
  * only the "inner" content. That way we can polish the shell in one place
  * and every notification (invoice issued, reminders, subscription events)
  * benefits at once.
@@ -24,18 +24,18 @@
  *
  * Email HTML conventions used below:
  *   - `<table role="presentation">` scaffold (Outlook + iOS Mail need this).
- *   - Inline CSS on every element that matters — hosted email clients strip
+ *   - Inline CSS on every element that matters - hosted email clients strip
  *     most `<style>` blocks. The tiny `<style>` block we keep is only for
  *     mobile media queries and dark-mode hints.
  *   - CTA buttons use the "bulletproof" `<v:roundrect>` trick for Outlook
- *     (2007–2019 on Windows) — otherwise Outlook renders `<a>` as blue
+ *     (2007-2019 on Windows) - otherwise Outlook renders `<a>` as blue
  *     underlined text and users don't recognise it as a button.
  *   - Rounded corners are 8px; we intentionally avoid heavier radii because
  *     Outlook doesn't render them at all.
  */
 
 // -----------------------------------------------------------------------------
-// Palette — mirrors the app tokens but kept as literal hex strings because
+// Palette - mirrors the app tokens but kept as literal hex strings because
 // email clients don't understand CSS custom properties.
 // -----------------------------------------------------------------------------
 
@@ -109,7 +109,7 @@ export interface WrapBillingEmailInput {
 }
 
 // -----------------------------------------------------------------------------
-// Escaping — small local helper. We only escape "text" values a template
+// Escaping - small local helper. We only escape "text" values a template
 // might inject; markup produced by our own helpers is already safe.
 // -----------------------------------------------------------------------------
 
@@ -231,7 +231,7 @@ export function renderCallout(text: string, tone: BillingEmailTone = "warning"):
 }
 
 /**
- * Simple paragraph helper — pre-styled with the correct line-height and
+ * Simple paragraph helper - pre-styled with the correct line-height and
  * text color so template authors don't have to repeat inline CSS.
  */
 export function renderParagraph(text: string): string {
@@ -350,7 +350,7 @@ ${cta ? `            ${cta}\n` : ""}${footerNote ? `            ${footerNote}\n`
 }
 
 // -----------------------------------------------------------------------------
-// Detection helper — used by the renderer to avoid double-wrapping legacy
+// Detection helper - used by the renderer to avoid double-wrapping legacy
 // or hand-authored full-HTML templates.
 // -----------------------------------------------------------------------------
 

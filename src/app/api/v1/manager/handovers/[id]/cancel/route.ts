@@ -25,7 +25,7 @@ export const POST = apiHandler({ paramsSchema, bodySchema }, async ({ params, bo
  * /api/v1/manager/handovers/{id}/cancel:
  *   post:
  *     tags: [manager]
- *     summary: Investor-side — cancel a pending handover request
+ *     summary: Investor-side - cancel a pending handover request
  *     description: |
  *       **Auth:** `requirePermission("project.handover_manager")` (INVESTOR org)
  */

@@ -12,6 +12,7 @@ import {
   DocumentVisibilityButton,
   UploadDocumentDialog,
 } from "@/features/manager/document-forms";
+import { OpenInDocuments } from "@/features/documents/open-in-documents";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -73,14 +74,17 @@ export default async function BuildingDocumentsTab({ params }: Props) {
               {docs.map((d) => (
                 <tr key={d.id} className="hover:bg-[var(--color-surface-inset)]">
                   <td className="px-4 py-3 font-medium">
-                    <a
-                      href={`/api/v1/documents/${d.id}/download`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[var(--color-brand-700)] hover:underline"
-                    >
-                      {d.fileName}
-                    </a>
+                    <span className="flex min-w-0 items-center gap-3">
+                      <a
+                        href={`/api/v1/documents/${d.id}/download`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="truncate text-[var(--color-brand-700)] hover:underline"
+                      >
+                        {d.fileName}
+                      </a>
+                      <OpenInDocuments id={d.id} />
+                    </span>
                   </td>
                   <td className="px-4 py-3 text-xs">
                     <Link href={d.placeHref} className="hover:underline">
@@ -105,7 +109,7 @@ export default async function BuildingDocumentsTab({ params }: Props) {
                     {formatDate(d.createdAt)}
                   </td>
                   <td className="px-4 py-3 text-xs text-[var(--color-foreground-muted)]">
-                    {d.uploadedByUser?.name ?? "—"}
+                    {d.uploadedByUser?.name ?? "-"}
                   </td>
                   <td className="px-4 py-3 text-right">
                     <PermissionGuard permission="document.manage">

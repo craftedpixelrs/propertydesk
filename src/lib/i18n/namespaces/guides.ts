@@ -38,7 +38,7 @@ export const guidesSr = {
     ],
     [
       "Kako da čitate brojke",
-      "Kartice gore su KPI iz vaše organizacije. Klik na izveštaj ili projekat vodi u detalj — ništa se ovde ne unosi.",
+      "Kartice gore su KPI iz vaše organizacije. Klik na izveštaj ili projekat vodi u detalj - ništa se ovde ne unosi.",
     ],
     [
       "Prvi koraci",
@@ -56,7 +56,7 @@ export const guidesSr = {
     ],
     [
       "Novi projekat",
-      "Kliknite Novi projekat. Obavezni su šifra i naziv. Grad, adresu i opštinu birate iz predloga — PTT i mapa se popune. Možete odmah otpremiti naslovnu sliku.",
+      "Kliknite Novi projekat. Obavezni su šifra i naziv. Grad, adresu i opštinu birate iz predloga - PTT i mapa se popune. Možete odmah otpremiti naslovnu sliku.",
     ],
     [
       "Struktura",
@@ -100,13 +100,13 @@ export const guidesSr = {
     ],
     [
       "Zaštita i KYC",
-      "Agencijski kupac može imati buyer protection. Tab KYC je checklist + skenovi — to ne ide agenciji.",
+      "Agencijski kupac može imati buyer protection. Tab KYC je checklist + skenovi - to ne ide agenciji.",
     ],
   ]),
   tasks: page("Zadaci", [
     [
       "Čemu služi",
-      "Vaši zadaci: Moji, Danas, Prekoračeni, Nadolazeći, Završeni. Vlasnik i admin vide i Tim — sve otvorene zadatke kolega, ko je zadužen i šta kasni.",
+      "Vaši zadaci: Moji, Danas, Prekoračeni, Nadolazeći, Završeni. Vlasnik i admin vide i Tim - sve otvorene zadatke kolega, ko je zadužen i šta kasni.",
     ],
     [
       "Kako da dodate",
@@ -114,13 +114,13 @@ export const guidesSr = {
     ],
     [
       "Dodela",
-      "Vlasnik/admin bira kolegu u formi — kolega dobija notifikaciju i email. Agent vidi svoje zadatke i označava Završi.",
+      "Vlasnik/admin bira kolegu u formi - kolega dobija notifikaciju i email. Agent vidi svoje zadatke i označava Završi.",
     ],
   ]),
   reservations: page("Rezervacije", [
     [
       "Čemu služi",
-      "Drži jedinicu za kupca na ograničeno vreme. Aktivna rezervacija je jedinstvena po stanu — drugi dobija konflikt.",
+      "Drži jedinicu za kupca na ograničeno vreme. Aktivna rezervacija je jedinstvena po stanu - drugi dobija konflikt.",
     ],
     [
       "Interna",
@@ -170,7 +170,7 @@ export const guidesSr = {
   payments: page("Uplate", [
     [
       "Čemu služi",
-      "Uplate kupaca na prodaju. FIFO ide na najstariju otvorenu ratu. Ništa se ne briše — storno pravi negativan par.",
+      "Uplate kupaca na prodaju. FIFO ide na najstariju otvorenu ratu. Ništa se ne briše - storno pravi negativan par.",
     ],
     ["Unos", "Iznos, datum, način, referenca. Višak ostaje kao neprimenjen iznos."],
     [
@@ -185,7 +185,7 @@ export const guidesSr = {
   agencies: page("Agencije", [
     [
       "Čemu služi",
-      "Partnerske agencije koje prodaju vaš inventar. Nisu plaćeni nalog — pristup ide samo preko vašeg poziva.",
+      "Partnerske agencije koje prodaju vaš inventar. Nisu plaćeni nalog - pristup ide samo preko vašeg poziva.",
     ],
     [
       "Poziv",
@@ -236,12 +236,12 @@ export const guidesSr = {
   reports: page("Izveštaji", [
     [
       "Čemu služi",
-      "Zalihe, prodaje, uplate, agencije — filteri u URL-u da podelite isti pogled sa timom.",
+      "Zalihe, prodaje, uplate, agencije - filteri u URL-u da podelite isti pogled sa timom.",
     ],
     ["Izvoz", "CSV/XLSX za računovodstvo. P&L gleda ugovorene prodaje, ne draft."],
     [
       "Share",
-      "Link filterisanog izveštaja šaljete kolegi. Prava i dalje važe — agent ne vidi tuđe kupce.",
+      "Link filterisanog izveštaja šaljete kolegi. Prava i dalje važe - agent ne vidi tuđe kupce.",
     ],
   ]),
   settings: page("Podešavanja", [
@@ -251,7 +251,7 @@ export const guidesSr = {
     ],
     [
       "Kartice gore",
-      "Prvo Moj nalog, pa Organizacija i ostalo. Agencija nema Pretplatu/Fakture — partner je besplatan.",
+      "Prvo Moj nalog, pa Organizacija i ostalo. Agencija nema Pretplatu/Fakture - partner je besplatan.",
     ],
     ["Vodič", "Svaka kartica ima svoj vodič. Kliknite „Kako se koristi“ na toj stranici."],
   ]),
@@ -272,7 +272,7 @@ export const guidesSr = {
   settingsAccount: page("Moj nalog", [
     [
       "Čemu služi",
-      "Vaše ime, email, dvofaktorska prijava, lozinka, jezik i tema. To nije profil firme — firmu menjate na kartici Organizacija.",
+      "Vaše ime, email, dvofaktorska prijava, lozinka, jezik i tema. To nije profil firme - firmu menjate na kartici Organizacija.",
     ],
     [
       "Dvofaktorska prijava",
@@ -295,7 +295,7 @@ export const guidesSr = {
   settingsSubscription: page("Pretplata", [
     [
       "Čemu služi",
-      "Vaš PropertyDesk paket, rok i fakture. Samo investitor — agencija ovaj meni nema.",
+      "Vaš PropertyDesk paket, rok i fakture. Samo investitor - agencija ovaj meni nema.",
     ],
     [
       "Plan",
@@ -328,7 +328,7 @@ export const guidesSr = {
       "HTML/tekst šabloni sa {{seller.*}} i {{buyer.*}} placeholderima. Izlaz je PDF.",
     ],
     ["Kako", "Dodajte kind (predugovor/ugovor), pa tekst. Testirajte na draft prodaji."],
-    ["Ograničenje", "e-potpis još nije u v1 — poslato/potpisano je ručna oznaka."],
+    ["Ograničenje", "e-potpis još nije u v1 - poslato/potpisano je ručna oznaka."],
   ]),
   offer: page("Ponuda", [
     ["Čemu služi", "Inventar koji vam je investitor otvorio. Tuđe rezervacije se ne nude."],
@@ -359,7 +359,7 @@ export const guidesSr = {
       "Statusi",
       "Na čekanju dok investitor ne odobri, zatim spremno kad je kupac dovoljno platio, pa isplaćeno.",
     ],
-    ["Pitanja", "Ako iznos „ne liči“ na novo pravilo — gledate stari snapshot. To je namerno."],
+    ["Pitanja", "Ako iznos „ne liči“ na novo pravilo - gledate stari snapshot. To je namerno."],
   ]),
   agents: page("Agenti", [
     ["Čemu služi", "Članovi vaše agencije. Vlasnik/admin poziva agente i menja uloge."],
@@ -379,7 +379,7 @@ export const guidesSr = {
   ]),
   connections: page("Konekcije", [
     ["Čemu služi", "Pozivi investitora i zahtevi koje ste poslali iz kataloga."],
-    ["Prihvati", "Novi poziv stoji kao INVITED. Kliknite Prihvati — tek tada vidite Ponudu."],
+    ["Prihvati", "Novi poziv stoji kao INVITED. Kliknite Prihvati - tek tada vidite Ponudu."],
     ["Prvi nalog", "Dok ne popunite profil agencije (sve sem sajta), portal je zaključan."],
     ["Referral", "Na konekciji je 8-znak kod + QR. Rotacija gasi stare linkove."],
   ]),
@@ -387,7 +387,7 @@ export const guidesSr = {
     ["Čemu služi", "Platforma: organizacije, planovi, naplata, role, Property Desk CRM."],
     [
       "Organizacije",
-      "Lista tenanata. Agencija je partner nalog — Naplata pokazuje samo napomenu, bez fakture.",
+      "Lista tenanata. Agencija je partner nalog - Naplata pokazuje samo napomenu, bez fakture.",
     ],
     [
       "Naplata",
@@ -402,7 +402,7 @@ export const guidesSr = {
     ],
     ["Dozvole", "pd_* prava menjate u Administracija → Role, isto kao ostale uloge."],
   ]),
-  // Faza 11 — upravnici zgrada
+  // Faza 11 - upravnici zgrada
   buildings: page("Zgrade", [
     [
       "Katalog",
@@ -413,7 +413,7 @@ export const guidesSr = {
     ["Portal stanara", "Vlasnici i zakupci pristupaju portalu preko magic linka."],
   ]),
   dues: page("Zaduženja", [
-    ["Automatski", "Cron 1. u mesecu pravi zaduženja po tarifama. Idempotentno — bez duplikata."],
+    ["Automatski", "Cron 1. u mesecu pravi zaduženja po tarifama. Idempotentno - bez duplikata."],
     [
       "Uplatnica",
       "Svako zaduženje ima PDF uplatnicu (IPS QR, model 97); dugme „Masovno uplatnice (PDF)” sklapa jedan PDF za celu zgradu.",
@@ -424,14 +424,14 @@ export const guidesSr = {
     ],
   ]),
   debtors: page("Dužnici", [
-    ["Lista", "Posebni delovi sa otvorenim dugom — sortirano po iznosu."],
+    ["Lista", "Posebni delovi sa otvorenim dugom - sortirano po iznosu."],
     ["Opomene", "Jednim klikom šaljete email opomenu i pamtite istoriju."],
     ["Izvoz", "CSV i XLSX za računovodstvo."],
   ]),
   tickets: page("Kvarovi", [
     [
       "Prijave",
-      "Stanari prijavljuju iz portala — svaka prijava šalje in-app + email obaveštenje upravnicima.",
+      "Stanari prijavljuju iz portala - svaka prijava šalje in-app + email obaveštenje upravnicima.",
     ],
     [
       "Dodela i kanban",
@@ -489,8 +489,8 @@ export const guidesSr = {
   ]),
   handovers: page("Predaje zgrada", [
     ["Investitor", 'Dugme „Predaj upravniku" na stranici projekta pokreće zahtev.'],
-    ["Upravnik", "Prihvatate iz /zgrade/predaje — struktura i vlasnici se kopiraju bez JMBG-a."],
-    ["Čista granica", "Nema deljenja baze posle prenosa — samo kopija + audit."],
+    ["Upravnik", "Prihvatate iz /zgrade/predaje - struktura i vlasnici se kopiraju bez JMBG-a."],
+    ["Čista granica", "Nema deljenja baze posle prenosa - samo kopija + audit."],
   ]),
 } as const;
 
@@ -512,7 +512,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
     ],
     [
       "How to read it",
-      "The cards are KPIs for this organization. Clicks open a report or project — you don’t enter data here.",
+      "The cards are KPIs for this organization. Clicks open a report or project - you don’t enter data here.",
     ],
     [
       "First steps",
@@ -530,7 +530,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
     ],
     [
       "New project",
-      "Click New project. Code and name are required. Pick city, address, and municipality from suggestions — postal code and map fill in. You can upload a cover photo immediately.",
+      "Click New project. Code and name are required. Pick city, address, and municipality from suggestions - postal code and map fill in. You can upload a cover photo immediately.",
     ],
     [
       "Structure",
@@ -548,7 +548,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
     ],
     [
       "Statuses",
-      "Available, reserved, sold… Reservations and sales change status — don’t invent it. Internal notes stay private.",
+      "Available, reserved, sold… Reservations and sales change status - don’t invent it. Internal notes stay private.",
     ],
     [
       "Import",
@@ -571,13 +571,13 @@ export const guidesEn: Leaves<typeof guidesSr> = {
     ],
     [
       "Protection and KYC",
-      "Agency buyers can have buyer protection. The KYC tab is a checklist plus scans — agencies never see it.",
+      "Agency buyers can have buyer protection. The KYC tab is a checklist plus scans - agencies never see it.",
     ],
   ]),
   tasks: page("Tasks", [
     [
       "What it is",
-      "Your work: Mine, Today, Overdue, Upcoming, Completed. Owners and admins also see Team — every open teammate task, who is assigned, and what is late.",
+      "Your work: Mine, Today, Overdue, Upcoming, Completed. Owners and admins also see Team - every open teammate task, who is assigned, and what is late.",
     ],
     [
       "How to add",
@@ -585,13 +585,13 @@ export const guidesEn: Leaves<typeof guidesSr> = {
     ],
     [
       "Assignment",
-      "Owner/admin pick a teammate in the form — they get an in-app notification and email. Agents see their own tasks and tap Complete.",
+      "Owner/admin pick a teammate in the form - they get an in-app notification and email. Agents see their own tasks and tap Complete.",
     ],
   ]),
   reservations: page("Reservations", [
     [
       "What it is",
-      "Holds a unit for a buyer for a limited time. Only one active reservation per unit — the second request conflicts.",
+      "Holds a unit for a buyer for a limited time. Only one active reservation per unit - the second request conflicts.",
     ],
     [
       "Internal",
@@ -635,7 +635,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
   payments: page("Payments", [
     [
       "What it is",
-      "Buyer payments on a sale. FIFO hits the oldest open installment. Nothing is deleted — a reversal creates a paired negative.",
+      "Buyer payments on a sale. FIFO hits the oldest open installment. Nothing is deleted - a reversal creates a paired negative.",
     ],
     ["Entry", "Amount, date, method, reference. Surplus stays unapplied."],
     [
@@ -650,7 +650,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
   agencies: page("Agencies", [
     [
       "What it is",
-      "Partner agencies that sell your inventory. They are not a paid tenant — access comes only from your invite.",
+      "Partner agencies that sell your inventory. They are not a paid tenant - access comes only from your invite.",
     ],
     [
       "Invite",
@@ -698,12 +698,12 @@ export const guidesEn: Leaves<typeof guidesSr> = {
   reports: page("Reports", [
     [
       "What it is",
-      "Inventory, sales, payments, agencies — filters live in the URL so you can share the same view.",
+      "Inventory, sales, payments, agencies - filters live in the URL so you can share the same view.",
     ],
     ["Export", "CSV/XLSX for accounting. P&L uses contracted sales, not drafts."],
     [
       "Share",
-      "Send the filtered link. Permissions still apply — an agent never sees another agent’s buyers.",
+      "Send the filtered link. Permissions still apply - an agent never sees another agent’s buyers.",
     ],
   ]),
   settings: page("Settings", [
@@ -713,7 +713,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
     ],
     [
       "Tabs",
-      "My account first, then Organization and the rest. Agencies have no Subscription/Invoices — the partner account is free.",
+      "My account first, then Organization and the rest. Agencies have no Subscription/Invoices - the partner account is free.",
     ],
     ["Guides", "Each tab has its own guide. Click “How this page works” there."],
   ]),
@@ -734,7 +734,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
   settingsAccount: page("My account", [
     [
       "What it is",
-      "Your name, email, two-factor sign-in, password, language, and theme. This is not the company profile — that lives on the Organization tab.",
+      "Your name, email, two-factor sign-in, password, language, and theme. This is not the company profile - that lives on the Organization tab.",
     ],
     [
       "Two-factor sign-in",
@@ -760,7 +760,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
   settingsSubscription: page("Subscription", [
     [
       "What it is",
-      "Your PropertyDesk plan, dates, and invoices. Investors only — agencies don’t have this menu.",
+      "Your PropertyDesk plan, dates, and invoices. Investors only - agencies don’t have this menu.",
     ],
     [
       "Plan",
@@ -769,7 +769,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
     ["Cancel", "Access stays until the paid period ends, then a grace window to export data."],
   ]),
   settingsInvoices: page("SaaS invoices", [
-    ["What it is", "Bills for using PropertyDesk — not the invoices you send apartment buyers."],
+    ["What it is", "Bills for using PropertyDesk - not the invoices you send apartment buyers."],
     ["Pay", "The PDF has an IPS QR. Status updates when payment arrives or an admin records it."],
     ["Late", "PAST_DUE can temporarily block new projects until you pay."],
   ]),
@@ -790,7 +790,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
       "HTML/text templates with {{seller.*}} and {{buyer.*}} placeholders. Output is PDF.",
     ],
     ["How", "Add a kind (pre-contract/contract), then the text. Test on a draft sale."],
-    ["Limit", "e-sign is not in v1 — sent/signed is a manual mark."],
+    ["Limit", "e-sign is not in v1 - sent/signed is a manual mark."],
   ]),
   offer: page("Offer", [
     ["What it is", "Inventory the investor opened for you. Units reserved by others are hidden."],
@@ -820,7 +820,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
     ["Statuses", "Pending until approved, ready when the buyer has paid enough, then paid."],
     [
       "Questions",
-      "If the amount “doesn’t match” a new rule — you’re looking at the old snapshot. That’s on purpose.",
+      "If the amount “doesn’t match” a new rule - you’re looking at the old snapshot. That’s on purpose.",
     ],
   ]),
   agents: page("Agents", [
@@ -844,7 +844,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
   ]),
   connections: page("Connections", [
     ["What it is", "Investor invites and requests you sent from the catalogue."],
-    ["Accept", "A new invite stays INVITED. Click Accept — only then does Offer fill."],
+    ["Accept", "A new invite stays INVITED. Click Accept - only then does Offer fill."],
     [
       "First account",
       "Until the agency profile is complete (everything except website), the portal stays locked.",
@@ -855,7 +855,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
     ["What it is", "Platform: organizations, plans, billing, roles, Property Desk CRM."],
     [
       "Organizations",
-      "Tenant list. An agency is a partner account — Billing shows a note only, no invoice.",
+      "Tenant list. An agency is a partner account - Billing shows a note only, no invoice.",
     ],
     [
       "Billing",
@@ -870,7 +870,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
     ],
     ["Permissions", "Edit pd_* rights under Administration → Roles, same as other roles."],
   ]),
-  // Faza 11 — building managers
+  // Faza 11 - building managers
   buildings: page("Buildings", [
     [
       "Catalog",
@@ -881,7 +881,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
     ["Resident portal", "Owners and tenants access the portal via a magic link."],
   ]),
   dues: page("Dues", [
-    ["Automatic", "A cron on day 1 generates dues from tariffs. Idempotent — no duplicates."],
+    ["Automatic", "A cron on day 1 generates dues from tariffs. Idempotent - no duplicates."],
     [
       "Invoice",
       "Every charge has a PDF uplatnica (IPS QR, model 97); “Bulk uplatnica (PDF)” builds one PDF for the whole building.",
@@ -892,7 +892,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
     ],
   ]),
   debtors: page("Debtors", [
-    ["List", "Units with open debt — sorted by amount."],
+    ["List", "Units with open debt - sorted by amount."],
     ["Reminders", "Send email reminders in one click and keep history."],
     ["Export", "CSV and XLSX for accounting."],
   ]),
@@ -954,7 +954,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
   ]),
   handovers: page("Handovers", [
     ["Investor", "The “Hand over to manager” button on a project starts the request."],
-    ["Manager", "Accept from /zgrade/predaje — structure and owners are copied without JMBG."],
-    ["Clean boundary", "No shared tables after transfer — only a copy + audit."],
+    ["Manager", "Accept from /zgrade/predaje - structure and owners are copied without JMBG."],
+    ["Clean boundary", "No shared tables after transfer - only a copy + audit."],
   ]),
 };

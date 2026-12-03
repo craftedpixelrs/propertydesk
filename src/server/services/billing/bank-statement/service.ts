@@ -97,7 +97,7 @@ export async function createBankStatementImport(
 }
 
 // -----------------------------------------------------------------------------
-// Auto-match — 5-signal scorer
+// Auto-match - 5-signal scorer
 // -----------------------------------------------------------------------------
 
 export interface AutoMatchSummary {

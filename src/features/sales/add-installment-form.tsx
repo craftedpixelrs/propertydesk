@@ -18,7 +18,7 @@ interface Props {
  * Append-installment modal for an existing PaymentPlan.
  *
  * We deliberately do NOT try to preserve the "sum == finalPrice"
- * invariant here — the plan detail page shows a yellow banner when
+ * invariant here - the plan detail page shows a yellow banner when
  * the totals diverge. Operators use this to handle penalty rows,
  * agreed adjustments, or corrections that arrived after the plan
  * was signed.

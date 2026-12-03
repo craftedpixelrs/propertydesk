@@ -173,7 +173,7 @@ export function TicketDrawer({
               <section className="space-y-1">
                 <h3 className="text-sm font-medium">{t("manager.ticket.descriptionField")}</h3>
                 <p className="text-sm whitespace-pre-wrap text-[var(--color-foreground)]">
-                  {ticket.description?.trim() || "—"}
+                  {ticket.description?.trim() || "-"}
                 </p>
               </section>
               <History ticket={ticket} />
@@ -243,8 +243,8 @@ function Facts({ ticket }: { ticket: TicketDrawerData }) {
   const { t, locale } = useI18n();
   const reporter =
     ticket.reporterKind === "none"
-      ? "—"
-      : `${ticket.reporterName ?? "—"} · ${
+      ? "-"
+      : `${ticket.reporterName ?? "-"} · ${
           ticket.reporterKind === "resident"
             ? t("manager.ticket.reporterResident")
             : t("manager.ticket.reporterStaff")
@@ -288,11 +288,11 @@ function Facts({ ticket }: { ticket: TicketDrawerData }) {
       ) : null}
       <Fact
         label={t("manager.ticket.assigneeField")}
-        value={ticket.assigneeName ?? `— ${t("manager.ticket.noAssignee")} —`}
+        value={ticket.assigneeName ?? `- ${t("manager.ticket.noAssignee")} -`}
       />
       <Fact
         label={t("manager.ticket.supplierField")}
-        value={ticket.supplierName ?? "—"}
+        value={ticket.supplierName ?? "-"}
         href={ticket.supplierId ? "/zgrade/izvodjaci" : undefined}
       />
       <Fact
@@ -315,7 +315,7 @@ function History({ ticket }: { ticket: TicketDrawerData }) {
     <section className="space-y-2">
       <h3 className="text-sm font-medium">{t("manager.ticket.statusHistory")}</h3>
       {ticket.history.length === 0 ? (
-        <p className="text-sm text-[var(--color-foreground-muted)]">—</p>
+        <p className="text-sm text-[var(--color-foreground-muted)]">-</p>
       ) : (
         <ul className="space-y-2">
           {ticket.history.map((row) => (
@@ -551,7 +551,7 @@ function TicketStatusForm({
             id={`drawer-fund-${ticketId}`}
             value={fund}
             options={[
-              { value: "", label: "—" },
+              { value: "", label: "-" },
               ...(["CURRENT_MAINTENANCE", "INVESTMENT_FUND", "OTHER"] as const).map((item) => ({
                 value: item,
                 label: t(`manager.expenseFund.${item}`),
@@ -566,7 +566,7 @@ function TicketStatusForm({
         id={`drawer-supplier-${ticketId}`}
         value={supplierId}
         options={[
-          { value: "", label: "—" },
+          { value: "", label: "-" },
           ...suppliers.map((supplier) => ({ value: supplier.id, label: supplier.name })),
         ]}
         onChange={setSupplierId}

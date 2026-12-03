@@ -154,12 +154,12 @@ export function InvoicePdf(data: InvoicePdfData) {
           <View style={[pdfStyles.col, pdfStyles.card]}>
             <Text style={pdfStyles.cardTitle}>Datum izdavanja</Text>
             <Text style={pdfStyles.cardValue}>
-              {data.issueDate ? formatDate(data.issueDate) : "—"}
+              {data.issueDate ? formatDate(data.issueDate) : "-"}
             </Text>
           </View>
           <View style={[pdfStyles.col, pdfStyles.card]}>
             <Text style={pdfStyles.cardTitle}>Rok plaćanja</Text>
-            <Text style={pdfStyles.cardValue}>{data.dueDate ? formatDate(data.dueDate) : "—"}</Text>
+            <Text style={pdfStyles.cardValue}>{data.dueDate ? formatDate(data.dueDate) : "-"}</Text>
           </View>
         </View>
       </View>
@@ -167,7 +167,7 @@ export function InvoicePdf(data: InvoicePdfData) {
       {data.servicePeriodStart && data.servicePeriodEnd ? (
         <View style={pdfStyles.section}>
           <Text style={pdfStyles.sectionTitle}>
-            Period usluge: {formatDate(data.servicePeriodStart)} –{" "}
+            Period usluge: {formatDate(data.servicePeriodStart)} -{" "}
             {formatDate(new Date(data.servicePeriodEnd.getTime() - 24 * 60 * 60 * 1000))}
           </Text>
         </View>
@@ -214,7 +214,7 @@ export function InvoicePdf(data: InvoicePdfData) {
                 <Text>Poziv na broj: {data.invoiceNumber}</Text>
               </>
             ) : (
-              <Text>—</Text>
+              <Text>-</Text>
             )}
           </View>
           <View style={pdfStyles.col}>
@@ -255,7 +255,7 @@ export function InvoicePdf(data: InvoicePdfData) {
 
       {data.ipsQrPngBase64 ? (
         <View style={pdfStyles.section}>
-          <Text style={pdfStyles.sectionTitle}>IPS QR — brzo plaćanje</Text>
+          <Text style={pdfStyles.sectionTitle}>IPS QR - brzo plaćanje</Text>
           <View style={pdfStyles.row}>
             <View style={pdfStyles.col}>
               <Image

@@ -292,7 +292,7 @@ export default async function TicketsListPage({ searchParams }: PageProps) {
                       {ticket.building.name}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs">{ticket.unit?.code ?? "—"}</td>
+                  <td className="px-4 py-3 font-mono text-xs">{ticket.unit?.code ?? "-"}</td>
                   <td className="px-4 py-3 text-xs">
                     {t(`manager.ticket.categories.${ticket.category}`)}
                   </td>

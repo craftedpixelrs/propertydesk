@@ -11,7 +11,7 @@ import { runGlobalSearch, toSearchCaller, type SearchHit } from "@/server/servic
  * Tenant hits (projects / units / buyers) are included only when the
  * caller has an active organization and the matching `*.read` permission.
  * SUPER_ADMIN and Property Desk operators can search without an active
- * org — they get organizations, users and marketing leads instead.
+ * org - they get organizations, users and marketing leads instead.
  */
 
 const querySchema = z.object({
@@ -54,7 +54,7 @@ export const GET = apiHandler({}, async ({ req }) => {
  *       - search
  *     summary: Globalna pretraga
  *     description: |
- *       **Auth:** sesija (ulogovan). Aktivna organizacija nije obavezna —
+ *       **Auth:** sesija (ulogovan). Aktivna organizacija nije obavezna -
  *       platform admin i Property Desk tim pretražuju svoje entitete i
  *       bez nje.
  *     responses:

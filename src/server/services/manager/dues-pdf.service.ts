@@ -11,7 +11,7 @@ import { formatModel97 } from "@/lib/payments/model97";
 import { assertBuildingBelongsToOrg } from "@/server/services/manager/buildings.service";
 
 /**
- * Faza 11 — render the uplatnica (payment-slip) PDF for a single `DuesCharge`.
+ * Faza 11 - render the uplatnica (payment-slip) PDF for a single `DuesCharge`.
  *
  * The IPS QR is embedded as inline base64 PNG. If the building hasn't got a
  * payment account or currency is not RSD, the QR is omitted and the slip
@@ -132,7 +132,7 @@ async function buildUplatnicaPdfData(charge: ChargeWithRelations): Promise<Uplat
     outstandingAmount: outstanding,
     currency: "RSD",
     reference,
-    payeeAccount: payeeAccount || "—",
+    payeeAccount: payeeAccount || "-",
     payeeBankName: charge.building.paymentBankName ?? null,
     payeeLegalName: charge.building.legalName ?? charge.building.name ?? charge.organization.name,
     breakdown,
@@ -154,12 +154,12 @@ export async function renderDuesUplatnicaPdf(input: {
 }
 
 /**
- * Faza 11 — one PDF with every outstanding uplatnica for a building and
+ * Faza 11 - one PDF with every outstanding uplatnica for a building and
  * a given month/year. Operators use this to print and distribute slips
  * in buildings without universal email, or to attach a single file to a
  * targeted email reminder.
  *
- * By default we only include unpaid charges — a paid charge produces a
+ * By default we only include unpaid charges - a paid charge produces a
  * misleading slip (outstanding = 0, QR embeds 0 RSD). Pass
  * `includePaid: true` to override.
  */

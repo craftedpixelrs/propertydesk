@@ -107,7 +107,7 @@ export default async function NoticesListPage() {
                     {t(`manager.notices.audiences.${n.audience}` as const)}
                   </td>
                   <td className="px-4 py-3 text-xs text-[var(--color-foreground-muted)]">
-                    {n.publishedAt ? formatDate(n.publishedAt) : "—"}
+                    {n.publishedAt ? formatDate(n.publishedAt) : "-"}
                   </td>
                   <td className="px-4 py-3 text-right tabular-nums">{n.emailDeliveredCount}</td>
                   <td className="px-4 py-3 text-right">

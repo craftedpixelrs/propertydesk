@@ -15,7 +15,7 @@ import { guidesSr } from "./namespaces/guides";
  * Serbian (Latin script) translations.
  *
  * Keep keys deeply structured by feature/namespace. Every UI string in the
- * app must come from this dictionary — do not inline Serbian text in
+ * app must come from this dictionary - do not inline Serbian text in
  * components. This makes future locale additions (Cyrillic, English) a
  * matter of adding another file with the same shape.
  */
@@ -139,7 +139,7 @@ export const srLatn = {
     groupFinance: "Finansije",
     groupNetwork: "Partneri",
     groupLibrary: "Ostalo",
-    // Faza 11 — upravnici zgrada
+    // Faza 11 - upravnici zgrada
     groupBuildings: "Zgrade",
     groupMaintenance: "Održavanje",
     groupCommunity: "Zajednica",
@@ -264,7 +264,7 @@ export const srLatn = {
       "Probni period ili pretplata su istekli. Aplikacija je zaključana dok se paket ne aktivira ili faktura ne plati. Možete otvoriti neplaćenu fakturu i pregledati pretplatu.",
     restrictedCta: "Otvori pretplatu",
     openUnpaidInvoice: "Otvori neplaćenu fakturu",
-    unpaidInvoice: "Neplaćena faktura {{number}} — dug {{amount}}",
+    unpaidInvoice: "Neplaćena faktura {{number}} - dug {{amount}}",
     noUnpaidInvoice:
       "Još nema izdate fakture. Kada administrator izda fakturu, ovde ćete moći da je otvorite.",
     exportTitle: "Izvoz podataka",
@@ -583,7 +583,7 @@ export const srLatn = {
     },
     errorRow: "Red {{row}}",
     execute: "Pokreni uvoz",
-    executeConfirm: "Potvrđujete uvoz — nastavljate?",
+    executeConfirm: "Potvrđujete uvoz - nastavljate?",
     successTitle: "Uvoz uspešan",
     successMessage: "Dodato: {{created}} • Ažurirano: {{updated}}",
     fileTooLarge: "Datoteka je prevelika. Ograničenje je 10 MB.",
@@ -698,7 +698,7 @@ export const srLatn = {
       currencyMismatch: "Valuta uplate i fakture se ne poklapaju.",
       cannotIssueDraft: "Fakturu je moguće izdati samo iz stanja DRAFT.",
       cannotCancelIssued:
-        "Fakture koje imaju uplate ne mogu se otkazati — koristite VOID sa napomenom.",
+        "Fakture koje imaju uplate ne mogu se otkazati - koristite VOID sa napomenom.",
       reasonRequired: "Molimo unesite razlog. Ova akcija se beleži u reviziji.",
     },
 

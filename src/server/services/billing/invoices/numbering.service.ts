@@ -14,7 +14,7 @@ import { DomainErrors } from "@/lib/errors";
  *   3. Format the number using the caller's template.
  *
  * The `Invoice.invoiceNumber` column has a UNIQUE constraint that acts as a
- * belt-and-braces guard if two callers ever squeeze past the row lock — the
+ * belt-and-braces guard if two callers ever squeeze past the row lock - the
  * second INSERT will fail and can be retried.
  *
  * IMPORTANT: this function does its own transaction. Callers must NOT pass

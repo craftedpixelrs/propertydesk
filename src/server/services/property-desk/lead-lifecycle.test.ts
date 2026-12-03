@@ -53,7 +53,7 @@ describe("isForwardTransition", () => {
     expect(isForwardTransition("CONTACTED", "WON")).toBe(false);
   });
 
-  it("NURTURING is a park within L1 — CONTACTED ↔ NURTURING is forward", () => {
+  it("NURTURING is a park within L1 - CONTACTED ↔ NURTURING is forward", () => {
     expect(isForwardTransition("CONTACTED", "NURTURING")).toBe(true);
     expect(isForwardTransition("NURTURING", "CONTACTED")).toBe(true);
     expect(isForwardTransition("NURTURING", "QUALIFIED")).toBe(true);
@@ -74,7 +74,7 @@ describe("nextAllowedStages", () => {
     expect(nextAllowedStages("WON", null)).toEqual([]);
   });
 
-  it("SETTER can push into the next level (QUALIFIED → DEMO) — sistem obavlja handover", () => {
+  it("SETTER can push into the next level (QUALIFIED → DEMO) - sistem obavlja handover", () => {
     // The plan design: SETTER may promote to CLOSING and thereby lose
     // visibility. Stage buttons remain enabled; nothing filters DEMO out.
     expect(nextAllowedStages("QUALIFIED", "SETTER")).toContain("DEMO");

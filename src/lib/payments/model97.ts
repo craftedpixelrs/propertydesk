@@ -47,7 +47,7 @@ export function formatModel97(compact: string): string {
  * Generate a brand-new 12-digit reference. The caller usually persists
  * the compact form on the invoice/payment so collisions can be checked
  * against existing records. The compact form combines a 10-digit epoch
- * suffix with a 2-digit random salt — collisions at 12 digits are
+ * suffix with a 2-digit random salt - collisions at 12 digits are
  * astronomically unlikely but the caller should still assume uniqueness.
  */
 export function generateModel97Reference(): Model97Reference {
@@ -62,7 +62,7 @@ export function generateModel97Reference(): Model97Reference {
 
 /**
  * Deterministic reference from a numeric key (e.g. a DuesCharge auto-id
- * sequence) — useful when regenerating a lost invoice should produce
+ * sequence) - useful when regenerating a lost invoice should produce
  * the exact same reference. Returns compact + formatted model-97 form.
  */
 export function deterministicModel97(numericKey: string | number | bigint): Model97Reference {

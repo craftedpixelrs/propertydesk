@@ -21,8 +21,8 @@ const patchBody = z.object({
 /**
  * PATCH /api/v1/platform/property-desk/team/{id}
  *
- * SUPER_ADMIN — any change.
- * MANAGER     — `enabled`, `leadScope`, `notes`. Changing `teamRole` is
+ * SUPER_ADMIN - any change.
+ * MANAGER     - `enabled`, `leadScope`, `notes`. Changing `teamRole` is
  *               reserved for SUPER_ADMIN so a MANAGER cannot self-promote or
  *               promote another manager.
  */
@@ -54,7 +54,7 @@ export const PATCH = apiHandler(
       body.leadScope === undefined &&
       body.enabled === undefined
     ) {
-      // Purely a notes edit — allow anyone that can view the team.
+      // Purely a notes edit - allow anyone that can view the team.
       await requirePdPermission(ctx, "pd_team.view");
     }
 

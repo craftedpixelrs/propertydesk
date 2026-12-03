@@ -171,7 +171,7 @@ export function UnitSharePanel({
       setCopiedId(link.id);
       setTimeout(() => setCopiedId((current) => (current === link.id ? null : current)), 1500);
     } catch {
-      // Ignore — user will see the URL beside the copy button.
+      // Ignore - user will see the URL beside the copy button.
     }
   }
 
@@ -344,7 +344,7 @@ export function UnitSharePanel({
                   className="flex flex-wrap items-center justify-between gap-2 py-3"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm font-medium">{link.forBuyerName ?? "—"}</div>
+                    <div className="text-sm font-medium">{link.forBuyerName ?? "-"}</div>
                     <a
                       href={link.publicUrl}
                       target="_blank"

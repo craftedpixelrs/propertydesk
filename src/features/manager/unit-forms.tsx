@@ -108,7 +108,7 @@ export function NewUnitDialog({
                 id="u-entrance"
                 value={values.entranceId}
                 options={[
-                  { value: "", label: "—" },
+                  { value: "", label: "-" },
                   ...entrances.map((e) => ({ value: e.id, label: e.code })),
                 ]}
                 onChange={(v) => set("entranceId", v)}
@@ -223,7 +223,7 @@ export function EditUnitDialog({
                 id="eu-entrance"
                 value={values.entranceId}
                 options={[
-                  { value: "", label: "—" },
+                  { value: "", label: "-" },
                   ...entrances.map((e) => ({ value: e.id, label: e.code })),
                 ]}
                 onChange={(v) => set("entranceId", v)}

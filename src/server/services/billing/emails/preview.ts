@@ -15,15 +15,15 @@ import {
  * Its job is to answer two questions from the admin UI without ever
  * sending real email:
  *
- *   1. "What will this template look like with realistic data?" —
+ *   1. "What will this template look like with realistic data?" -
  *      `previewBillingEmail(key, overrides?)`.
- *   2. "Which variables can I use inside this template?" —
+ *   2. "Which variables can I use inside this template?" -
  *      `getTemplateVariables(key)`.
  *
  * Sample data lives here rather than in the template files themselves,
  * because we want to keep the shipped default HTML lean and predictable
  * for the render pipeline. Adding a new template key means adding one
- * entry here and one to `DEFAULT_TEMPLATES` — nothing else.
+ * entry here and one to `DEFAULT_TEMPLATES` - nothing else.
  */
 
 // -----------------------------------------------------------------------------
@@ -93,7 +93,7 @@ export const SAMPLE_VARIABLES: Record<BillingTemplateKey, Record<string, string>
   "invoice.canceled": {
     ...BASE_SAMPLE,
     invoiceNumber: "PD-2026-000147",
-    reason: "Duplo izdato — zamenjeno fakturom PD-2026-000148.",
+    reason: "Duplo izdato - zamenjeno fakturom PD-2026-000148.",
   },
   "reminder.pre_due": {
     ...BASE_SAMPLE,
@@ -155,7 +155,7 @@ export interface BillingEmailPreviewOptions {
    */
   variables?: Record<string, string>;
   /**
-   * Optional draft content — when supplied, these values take precedence
+   * Optional draft content - when supplied, these values take precedence
    * over the DB row (or the shipped default). This is what powers the
    * live preview inside the admin editor: as the admin types, the client
    * posts the current `bodyHtml` / `subject` / `bodyText` here so the
@@ -166,7 +166,7 @@ export interface BillingEmailPreviewOptions {
 
 /**
  * Build a full render of the template with sample data (plus optional
- * overrides). Never writes to the DB — used by the admin preview and the
+ * overrides). Never writes to the DB - used by the admin preview and the
  * "send test email" flow.
  */
 export async function previewBillingEmail(

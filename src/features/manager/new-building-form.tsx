@@ -10,9 +10,9 @@ import { useT } from "@/components/app/i18n-provider";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 
 /**
- * Faza 11 — create-managed-building form.
+ * Faza 11 - create-managed-building form.
  *
- * Minimal form — only requires name, address, city. Legal / bank / cadastre
+ * Minimal form - only requires name, address, city. Legal / bank / cadastre
  * details are editable later from the building's "Pregled" tab.
  */
 export function NewBuildingForm({ onCancel }: { onCancel?: () => void }) {

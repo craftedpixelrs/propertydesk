@@ -36,7 +36,7 @@ export const dynamic = "force-dynamic";
  * Property Desk operativni dashboard.
  *
  * Vidi ga SUPER_ADMIN i svaki aktivan `property_desk_team_member`. Sadržaj
- * je scoping-aware — SETTER vidi pipeline u okviru svog `leadScope`,
+ * je scoping-aware - SETTER vidi pipeline u okviru svog `leadScope`,
  * MANAGER i SUPER_ADMIN vide sve.
  */
 const STAGE_TONE: Record<

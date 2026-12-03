@@ -6,7 +6,7 @@ export function readCookieConsent(): CookieConsent | null {
     const raw = window.localStorage.getItem(COOKIE_CONSENT_KEY);
     if (raw === "accepted" || raw === "rejected") return raw;
   } catch {
-    // Private mode / blocked storage — treat as no choice yet.
+    // Private mode / blocked storage - treat as no choice yet.
   }
   return null;
 }

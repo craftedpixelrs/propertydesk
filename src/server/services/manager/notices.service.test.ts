@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
- * Faza 11 — resolveNoticeUnitIds: ensure the audience discriminator is
+ * Faza 11 - resolveNoticeUnitIds: ensure the audience discriminator is
  * honoured and that short-circuit cases (empty audienceParams, missing
  * entranceIds, etc.) return an empty set instead of silently falling
  * back to ALL. These scenarios are what guarantees the resident portal
@@ -110,7 +110,7 @@ describe("resolveNoticeUnitIds", () => {
   });
 
   it("ignores irrelevant audience params for the chosen audience", async () => {
-    // BY_ENTRANCE audience with stale unitIds from a previous draft — the
+    // BY_ENTRANCE audience with stale unitIds from a previous draft - the
     // helper must only honour entranceIds.
     await resolveNoticeUnitIds({
       ...baseNotice,

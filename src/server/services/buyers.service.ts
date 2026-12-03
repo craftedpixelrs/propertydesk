@@ -15,7 +15,7 @@ import { normalizeEmail, normalizePhone } from "@/lib/normalize";
  *     done per organization on the normalized values so cosmetic differences
  *     don't create duplicate buyers.
  *   - `findDuplicates` powers a soft warning at the API layer (it does not
- *     block creation — the operator decides).
+ *     block creation - the operator decides).
  *   - Every mutation is tenant-scoped and audited.
  */
 
@@ -50,7 +50,7 @@ export interface BuyerContactInput {
   source?: string | null;
   status?: BuyerStatus;
   assignedUserId?: string | null;
-  // Faza 8.2 (B1) — KYC + legal-entity fields.
+  // Faza 8.2 (B1) - KYC + legal-entity fields.
   entityType?: "NATURAL" | "LEGAL";
   legalName?: string | null;
   jmbg?: string | null;
@@ -420,7 +420,7 @@ const ANON_BODY = "[uklonjeno anonimizacijom]";
 
 /**
  * Strip personal data from a buyer. Sale amounts, unit links and
- * generated contracts stay — those are kept for statutory accounting.
+ * generated contracts stay - those are kept for statutory accounting.
  * The audit row records that a wipe happened, not the old JMBG or phone.
  */
 export async function anonymizeBuyer(input: {

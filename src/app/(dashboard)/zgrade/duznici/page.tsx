@@ -83,15 +83,15 @@ export default async function DebtorsPage({
                       {d.unitCode}
                     </Link>
                   </td>
-                  <td className="px-4 py-3">{d.primaryOwner ?? "—"}</td>
+                  <td className="px-4 py-3">{d.primaryOwner ?? "-"}</td>
                   <td className="px-4 py-3 text-right font-semibold tabular-nums">
                     {formatMoney(d.outstanding, "RSD")}
                   </td>
                   <td className="px-4 py-3 text-[var(--color-foreground-muted)]">
-                    {d.oldestDueDate ? formatDate(d.oldestDueDate) : "—"}
+                    {d.oldestDueDate ? formatDate(d.oldestDueDate) : "-"}
                   </td>
                   <td className="px-4 py-3 text-xs text-[var(--color-foreground-muted)]">
-                    {[d.contactEmail, d.contactPhone].filter(Boolean).join(" · ") || "—"}
+                    {[d.contactEmail, d.contactPhone].filter(Boolean).join(" · ") || "-"}
                   </td>
                 </tr>
               ))}

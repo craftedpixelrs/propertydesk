@@ -57,7 +57,7 @@ function toResult(summary: { status: string; summary: BillingJobSummary; duratio
 }
 
 // -----------------------------------------------------------------------------
-// 1) generate-invoices — daily
+// 1) generate-invoices - daily
 // -----------------------------------------------------------------------------
 
 ensure("billing-generate-invoices", () =>
@@ -90,14 +90,14 @@ ensure("billing-generate-invoices", () =>
 );
 
 // -----------------------------------------------------------------------------
-// 2) auto-send — hourly (issued invoices become sent)
+// 2) auto-send - hourly (issued invoices become sent)
 // -----------------------------------------------------------------------------
 
 ensure("billing-send-invoices", () =>
   registerJob({
     name: "billing-send-invoices",
     description:
-      "Šalje izdate (ISSUED) fakture — email + in-app obaveštenje — kada je autoSend uključen.",
+      "Šalje izdate (ISSUED) fakture - email + in-app obaveštenje - kada je autoSend uključen.",
     suggestedCron: "15 * * * *",
     run: async () => {
       if (!(await isBillingMasterEnabled())) {
@@ -123,7 +123,7 @@ ensure("billing-send-invoices", () =>
 );
 
 // -----------------------------------------------------------------------------
-// 3) send-reminders — daily
+// 3) send-reminders - daily
 // -----------------------------------------------------------------------------
 
 ensure("billing-send-reminders", () =>
@@ -156,7 +156,7 @@ ensure("billing-send-reminders", () =>
 );
 
 // -----------------------------------------------------------------------------
-// 4) process-overdue — daily
+// 4) process-overdue - daily
 // -----------------------------------------------------------------------------
 
 ensure("billing-process-overdue", () =>
@@ -189,7 +189,7 @@ ensure("billing-process-overdue", () =>
 );
 
 // -----------------------------------------------------------------------------
-// 5) extend-subscriptions — daily reconciliation
+// 5) extend-subscriptions - daily reconciliation
 // -----------------------------------------------------------------------------
 
 ensure("billing-extend-subscriptions", () =>
@@ -223,7 +223,7 @@ ensure("billing-extend-subscriptions", () =>
 );
 
 // -----------------------------------------------------------------------------
-// 6) sync-sef — hourly
+// 6) sync-sef - hourly
 // -----------------------------------------------------------------------------
 
 ensure("billing-sync-sef", () =>
@@ -257,7 +257,7 @@ ensure("billing-sync-sef", () =>
 );
 
 // -----------------------------------------------------------------------------
-// 7) match-payments — daily (auto-match pending bank statement transactions)
+// 7) match-payments - daily (auto-match pending bank statement transactions)
 // -----------------------------------------------------------------------------
 
 ensure("billing-match-payments", () =>

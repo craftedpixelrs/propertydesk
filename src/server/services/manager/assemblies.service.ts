@@ -21,7 +21,7 @@ import { logger } from "@/server/logger";
 import type { AssemblyPresenceMode } from "@prisma/client";
 
 /**
- * Faza 11 — Assemblies ("skupština stanara") service.
+ * Faza 11 - Assemblies ("skupština stanara") service.
  *
  * Lifecycle:
  *   SCHEDULED  → OPEN_FOR_VOTING → COMPLETED
@@ -415,10 +415,10 @@ export async function closeVoting(input: {
   const lines = existing.items.map((item, index) => {
     const result = results.find((row) => row.itemId === item.id)?.result;
     if (!result || result.informational || result.passed == null) {
-      return `${index + 1}. ${item.title} — informacija`;
+      return `${index + 1}. ${item.title} - informacija`;
     }
-    if (!result.quorumMet) return `${index + 1}. ${item.title} — nema kvoruma`;
-    return `${index + 1}. ${item.title} — ${result.passed ? "usvojeno" : "nije usvojeno"}`;
+    if (!result.quorumMet) return `${index + 1}. ${item.title} - nema kvoruma`;
+    return `${index + 1}. ${item.title} - ${result.passed ? "usvojeno" : "nije usvojeno"}`;
   });
   await publishAssemblyBoardNotice({
     organizationId: input.organizationId,
@@ -526,7 +526,7 @@ export async function castVote(input: CastVoteInput) {
         ? "IN_PERSON"
         : "ELECTRONIC";
 
-  // Upsert — a unit can change its vote until voting closes.
+  // Upsert - a unit can change its vote until voting closes.
   const vote = await prisma.$transaction(async (tx) => {
     const row = await tx.assemblyVote.upsert({
       where: {

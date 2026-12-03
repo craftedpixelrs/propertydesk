@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
- * Automatic backup verifier — safety net tests.
+ * Automatic backup verifier - safety net tests.
  *
  * The verifier must NEVER throw out of `runBackupVerify` (the cron
  * dispatcher relies on that promise resolving) and must always record

@@ -25,7 +25,7 @@ export async function resolveRequestLocale(): Promise<Locale> {
       if (fromUser) return fromUser;
     }
   } catch {
-    // No session / DB blip — fall through to the cookie.
+    // No session / DB blip - fall through to the cookie.
   }
 
   try {

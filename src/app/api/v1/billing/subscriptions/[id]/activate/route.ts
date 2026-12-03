@@ -46,7 +46,7 @@ export const POST = apiHandler({ paramsSchema, bodySchema }, async ({ params, bo
  *       - billing
  *     summary: Create billing
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     parameters:
  *       - in: path
  *         name: id

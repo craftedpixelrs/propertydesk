@@ -71,7 +71,7 @@ describe("Property Desk role defaults (from roles.ts)", () => {
     expect(defaultAllowsPermission("MANAGER", "pd_lead.reopen")).toBe(true);
     expect(defaultAllowsPermission("MANAGER", "pd_lead.update_classification")).toBe(true);
     expect(defaultAllowsPermission("MANAGER", "pd_lead_task.assign")).toBe(true);
-    // But NOT team membership management — that is SUPER_ADMIN only.
+    // But NOT team membership management - that is SUPER_ADMIN only.
     expect(defaultAllowsPermission("MANAGER", "pd_team.add_member")).toBe(false);
     expect(defaultAllowsPermission("MANAGER", "pd_team.manage_role")).toBe(false);
     expect(defaultAllowsPermission("MANAGER", "pd_team.manage_scope")).toBe(false);
@@ -150,7 +150,7 @@ describe("isPermittedWithOverrides", () => {
   });
 
   it("grants a permission that the default denies", () => {
-    // Give SETTER the ability to convert — the common case when Setters
+    // Give SETTER the ability to convert - the common case when Setters
     // and Closers are the same person on a small team.
     overrides.set(cacheKey("SETTER", "pd_lead.convert"), true);
     expect(isPermittedWithOverrides("SETTER", "pd_lead.convert", overrides)).toBe(true);

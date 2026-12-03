@@ -82,7 +82,7 @@ export function Hero() {
           />
           <BrowserFrame
             screen={LANDING_IMAGES.screens.reservations}
-            alt={`${APP_NAME} — ${t("marketing.features.items.reservations.title")}`}
+            alt={`${APP_NAME} - ${t("marketing.features.items.reservations.title")}`}
             sizes="(min-width: 1152px) 1040px, 94vw"
             priority
             className="relative hidden sm:block"
@@ -90,7 +90,7 @@ export function Hero() {
           {/* On a phone the whole window would be unreadable: show the board itself. */}
           <BrowserFrame
             screen={LANDING_IMAGES.screens.reservations}
-            alt={`${APP_NAME} — ${t("marketing.features.items.reservations.title")}`}
+            alt={`${APP_NAME} - ${t("marketing.features.items.reservations.title")}`}
             sizes="190vw"
             crop="aspect-[10/9]"
             detail

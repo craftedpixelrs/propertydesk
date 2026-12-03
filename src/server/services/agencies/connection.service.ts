@@ -108,7 +108,7 @@ export async function rejectInvitation(input: {
 /**
  * Load the active connection for a given (investor, agency) pair. Used by
  * the agency portal to gate every read/write. Returns `null` when no active
- * link exists — callers must treat that as "no access" (404/empty).
+ * link exists - callers must treat that as "no access" (404/empty).
  */
 export async function findActiveConnectionForAgency(input: {
   agencyOrganizationId: string;

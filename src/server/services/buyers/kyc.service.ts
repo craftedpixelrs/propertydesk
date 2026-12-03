@@ -6,7 +6,7 @@ import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 
 /**
- * Buyer KYC service — Faza 8.2 (B1).
+ * Buyer KYC service - Faza 8.2 (B1).
  *
  * The `BuyerKycChecklist` row is a UI-driven "we have looked at all
  * required documents" toggle set. It's intentionally kept separate
@@ -17,7 +17,7 @@ import { recordAudit } from "@/server/audit/audit";
  *   NATURAL → idFrontOk + idBackOk + addressProofOk
  *   LEGAL   → idFrontOk (representative id) + taxCertOk + addressProofOk
  * The `enforceKyc` flag on the org can later block sale.CONTRACTED
- * transitions when this returns false — hook is exposed here but the
+ * transitions when this returns false - hook is exposed here but the
  * transition service wires it in.
  */
 

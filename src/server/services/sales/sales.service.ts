@@ -15,7 +15,7 @@ import { computeSaleTax } from "@/server/services/sales/tax.service";
 import type { SaleTaxPayer, SaleVatMode } from "@prisma/client";
 
 /**
- * SaleService — the transaction-critical core of Phase 5.
+ * SaleService - the transaction-critical core of Phase 5.
  *
  * Invariants:
  *   - At most ONE non-canceled sale per unit. Enforced at THREE layers:
@@ -23,13 +23,13 @@ import type { SaleTaxPayer, SaleVatMode } from "@prisma/client";
  *     migration), (2) an explicit precheck inside the create transaction, and
  *     (3) allowed-status transitions.
  *   - Discount math is Decimal-safe. `finalPrice` is always derived from
- *     `listPrice` and `discountValue` inside this module — callers never
+ *     `listPrice` and `discountValue` inside this module - callers never
  *     compute money in JavaScript number space.
  *   - Every state change writes a `SaleStatusHistory` row, moves the unit
  *     through `changeUnitStatus` when appropriate, and bumps `version`.
  *   - When the sale reaches CONTRACTED, a `Commission` row is snapshotted
  *     from the currently-applicable `AgencyCommissionRule`. The snapshot is
- *     immutable — later rule changes never affect existing sales.
+ *     immutable - later rule changes never affect existing sales.
  *   - Conversion of a reservation transitions BOTH entities in a single
  *     transaction: `Reservation` → CONVERTED, `Sale` created.
  */
@@ -270,7 +270,7 @@ export interface SaleBoardColumn {
 /**
  * Board-shaped listing for the Kanban view. One bucket per SaleStatus,
  * each capped so a big tenant doesn't stream thousands of rows at once.
- * `PAYMENT_IN_PROGRESS` is derived from payments — the column is still
+ * `PAYMENT_IN_PROGRESS` is derived from payments - the column is still
  * populated for visibility but the UI marks it as read-only.
  */
 export async function listSalesBoard(
@@ -321,9 +321,9 @@ export async function listSalesBoard(
       id: r.id,
       status: r.status,
       version: r.version,
-      unitCode: r.unit?.code ?? "—",
-      projectName: r.project?.name ?? "—",
-      buyerName: r.buyer ? `${r.buyer.firstName} ${r.buyer.lastName}` : "—",
+      unitCode: r.unit?.code ?? "-",
+      projectName: r.project?.name ?? "-",
+      buyerName: r.buyer ? `${r.buyer.firstName} ${r.buyer.lastName}` : "-",
       finalPrice: r.finalPrice.toString(),
       currency: r.currency,
       contractDate: r.contractDate,
@@ -384,7 +384,7 @@ export async function createSale(input: CreateSaleInput) {
       if (!unit) throw DomainErrors.notFound("Jedinica");
       if (unit.status === "SOLD") {
         throw DomainErrors.invalidState(
-          "Jedinica je već prodata — nemoguće kreirati novu prodaju.",
+          "Jedinica je već prodata - nemoguće kreirati novu prodaju.",
         );
       }
 
@@ -527,7 +527,7 @@ export async function createSaleFromReservation(input: CreateFromReservationInpu
         throw DomainErrors.invalidState("Rezervacija mora biti odobrena pre konverzije u prodaju.");
       }
 
-      // Row-lock the unit — same pattern as `createReservation` / `createSale`.
+      // Row-lock the unit - same pattern as `createReservation` / `createSale`.
       await tx.$queryRaw`SELECT id FROM "unit" WHERE id = ${reservation.unitId} AND "organizationId" = ${input.organizationId} FOR UPDATE`;
 
       await assertNoActiveSale(tx, reservation.unitId);
@@ -874,7 +874,7 @@ export async function cancelSale(input: {
 
 /**
  * Recompute a sale's status based on the aggregate payments recorded so far.
- * Only transitions between CONTRACTED / PAYMENT_IN_PROGRESS / PAID — the
+ * Only transitions between CONTRACTED / PAYMENT_IN_PROGRESS / PAID - the
  * other statuses (DRAFT, CANCELED, HANDED_OVER) are set explicitly elsewhere
  * and must not be overridden by payment accounting.
  */
@@ -941,7 +941,7 @@ export async function propagateSaleStatusFromPayments(input: {
 }
 
 // -----------------------------------------------------------------------------
-// B2 — Tax settings (VAT / PPAP)
+// B2 - Tax settings (VAT / PPAP)
 // -----------------------------------------------------------------------------
 
 /**
@@ -949,7 +949,7 @@ export async function propagateSaleStatusFromPayments(input: {
  * `taxAmount`, we re-derive it from `finalPrice` + `vatMode` using the pure
  * `computeSaleTax()` helper so operators cannot forget to keep it in sync.
  *
- * When `vatMode` is cleared (set to null), `taxAmount` is cleared as well —
+ * When `vatMode` is cleared (set to null), `taxAmount` is cleared as well -
  * "not configured" is a first-class state.
  */
 export interface UpdateSaleTaxInput {

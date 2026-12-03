@@ -31,7 +31,7 @@ export const POST = apiHandler({}, async () => {
  *       - platform
  *     summary: Create platform
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     requestBody:
  *       required: true
  *       content:

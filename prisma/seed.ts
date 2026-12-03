@@ -176,7 +176,7 @@ async function ensureTenant(spec: TenantSpec) {
   });
   if (!plan) throw new Error(`Plan ${spec.planCode} missing`);
 
-  // Agency ne koristi trial model — pristup je uvek aktivan dok traje
+  // Agency ne koristi trial model - pristup je uvek aktivan dok traje
   // konekcija ka investitoru. Investor i Manager imaju 30 dana trial-a.
   const isAgency = spec.type === "AGENCY";
   const orgStatus = isAgency ? "ACTIVE" : "TRIAL";
@@ -275,7 +275,7 @@ async function ensureTenant(spec: TenantSpec) {
  *
  * Platform mode only ensures the singleton settings row so the admin UI
  * can open. Demo mode also drops in a placeholder company profile + bank
- * accounts — never run that on the real `my.` database.
+ * accounts - never run that on the real `my.` database.
  */
 async function seedBilling(mode: "platform" | "full"): Promise<void> {
   const global = await prisma.globalBillingSettings.findFirst({ where: { active: true } });
@@ -423,7 +423,7 @@ async function main() {
     sortOrder: 20,
   });
 
-  // Faza 11 — pretplate za upravnike zgrada. Audience fiksiran na MANAGER,
+  // Faza 11 - pretplate za upravnike zgrada. Audience fiksiran na MANAGER,
   // tako da super-admin ne može ovaj plan dodeliti investitoru ili agenciji.
   // Cene u prvoj iteraciji su placeholder (super-admin ih podesi u panelu).
   await upsertPlan("upravnik-start", {
@@ -492,7 +492,7 @@ async function main() {
 
   if (SEED_MODE === "platform") {
     await seedBilling("platform");
-    console.log("PropertyDesk seed: done (platform — plans + super-admin only)");
+    console.log("PropertyDesk seed: done (platform - plans + super-admin only)");
     console.log(`  SUPER_ADMIN: ${SUPER_ADMIN_EMAIL}`);
     return;
   }
@@ -557,7 +557,7 @@ async function main() {
     ],
   });
 
-  // Faza 11 — demo upravnik. Prazna organizacija: zgrade, vlasnici i
+  // Faza 11 - demo upravnik. Prazna organizacija: zgrade, vlasnici i
   // zaduženja se dodaju u Fazi 10 (admin-docs-tests) kad bude pun seed.
   const managerOrg = await ensureTenant({
     slug: "upravnik-plus",
@@ -588,7 +588,7 @@ async function main() {
       },
     ],
   });
-  // Faza 11 — demo content for the manager org. Idempotent via upsert
+  // Faza 11 - demo content for the manager org. Idempotent via upsert
   // and content filters so re-running seed is safe. Showcase rows cover
   // the statuses a manager walks on a demo (paid, partial, open ticket
   // stages, portal invite, notice, assembly).
@@ -636,11 +636,11 @@ async function main() {
 }
 
 // ---------------------------------------------------------------------------
-// Faza 11 — Manager demo content
+// Faza 11 - Manager demo content
 // ---------------------------------------------------------------------------
 
 async function seedManagerDemoContent(organizationId: string) {
-  // Building 1 — Bulevar oslobođenja 123
+  // Building 1 - Bulevar oslobođenja 123
   const b1 = await upsertManagedBuilding(organizationId, {
     name: "Bulevar oslobođenja 123",
     address: "Bulevar oslobođenja 123",
@@ -683,7 +683,7 @@ async function seedManagerDemoContent(organizationId: string) {
   await upsertOwnership(unit1a.id, owner1.id);
   await upsertOwnership(unit1b.id, owner2.id);
 
-  // Building 2 — Kneza Mihaila 45
+  // Building 2 - Kneza Mihaila 45
   const b2 = await upsertManagedBuilding(organizationId, {
     name: "Kneza Mihaila 45",
     address: "Kneza Mihaila 45",
@@ -708,7 +708,7 @@ async function seedManagerDemoContent(organizationId: string) {
   });
   await upsertOwnership(unit2a.id, owner3.id);
 
-  // Tariffs — current maintenance + manager fee per m² for both buildings
+  // Tariffs - current maintenance + manager fee per m² for both buildings
   for (const b of [b1, b2]) {
     await upsertTariff(organizationId, b.id, {
       name: "Tekuće održavanje",

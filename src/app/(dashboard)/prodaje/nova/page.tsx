@@ -136,11 +136,11 @@ export default async function NovaProdajaPage({ searchParams }: PageProps) {
               <CardContent className="flex flex-wrap items-center justify-between gap-3 py-3">
                 <div>
                   <div className="font-medium">
-                    {r.unit?.code ?? "—"} · {r.project?.name ?? ""}
+                    {r.unit?.code ?? "-"} · {r.project?.name ?? ""}
                   </div>
                   <div className="text-xs text-[var(--color-foreground-muted)]">
                     {t("deals.buyer")}: {r.buyer?.firstName} {r.buyer?.lastName} ·{" "}
-                    {t("deals.sales.approvedOn")} {r.approvedAt ? formatDate(r.approvedAt) : "—"}
+                    {t("deals.sales.approvedOn")} {r.approvedAt ? formatDate(r.approvedAt) : "-"}
                     {r.reservationAmount ? (
                       <>
                         {" "}

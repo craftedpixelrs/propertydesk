@@ -6,7 +6,7 @@ import { prisma } from "@/server/db/prisma";
 /**
  * Agency-scoped read of Commission rows.
  *
- * Phase 4 does not create/mutate any `Commission` rows — that is Phase 5's
+ * Phase 4 does not create/mutate any `Commission` rows - that is Phase 5's
  * job (snapshot at sale, approve/invoice/paid lifecycle). This service only
  * exposes existing rows to the agency portal, and only with agency-safe
  * fields.

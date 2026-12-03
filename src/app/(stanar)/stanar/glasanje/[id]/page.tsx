@@ -16,7 +16,7 @@ interface Props {
 /**
  * One assembly's agenda, one voting form per agenda item, scoped to the
  * resident's selected unit. The vote weight is derived server-side from
- * the unit's `participationShare` — the client cannot forge it.
+ * the unit's `participationShare` - the client cannot forge it.
  */
 export default async function ResidentAssemblyVotePage({ params, searchParams }: Props) {
   const { id } = await params;
@@ -150,7 +150,7 @@ export default async function ResidentAssemblyVotePage({ params, searchParams }:
                 </div>
                 {item.voteKind === "INFORMATION" ? (
                   <p className="text-sm text-[var(--color-foreground-muted)]">
-                    Informacija — ova tačka se ne glasa.
+                    Informacija - ova tačka se ne glasa.
                   </p>
                 ) : null}
                 {assembly.status === "COMPLETED" && item.voteKind !== "INFORMATION" ? (

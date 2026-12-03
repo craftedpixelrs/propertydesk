@@ -19,7 +19,7 @@ const bodySchema = z.object({
 });
 
 /**
- * POST /api/v1/public/share/[token]/reserve — Faza 8.1 (A2).
+ * POST /api/v1/public/share/[token]/reserve - Faza 8.1 (A2).
  *
  * Public, unauthenticated endpoint. Consumers land on `/p/[token]`
  * (a share-link offer page), fill in the reservation form, and this
@@ -75,7 +75,7 @@ export const POST = apiHandler({ paramsSchema, bodySchema }, async ({ req, param
  *     summary: Online rezervacija preko javnog share linka
  *     description: |
  *       **Auth:** `javno + rate-limit (bez sesije)`
- *       Faza 8.1 (A2). Javni endpoint — bez autentikacije.
+ *       Faza 8.1 (A2). Javni endpoint - bez autentikacije.
  *
  *       Kupac dolazi na `/p/[token]` (javna stranica jedinice), popunjava
  *       formu za rezervaciju i ovaj endpoint:
@@ -129,7 +129,7 @@ export const POST = apiHandler({ paramsSchema, bodySchema }, async ({ req, param
  *                   type: object
  *                   properties:
  *                     id: { type: string }
- *                     qrUrl: { type: string, nullable: true, description: "Ako investitor nema IBAN — null." }
+ *                     qrUrl: { type: string, nullable: true, description: "Ako investitor nema IBAN - null." }
  *                     expiresAt: { type: string, format: date-time, description: "+48h od kreiranja" }
  *       "404":
  *         $ref: "#/components/responses/NotFound"

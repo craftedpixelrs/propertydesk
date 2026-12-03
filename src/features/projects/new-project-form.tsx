@@ -226,7 +226,7 @@ export function NewProjectForm({
         }
         if (v === "" || v === undefined) {
           // On edit, an empty string means "clear the value" for optional
-          // text fields — send it through so the server can null it out.
+          // text fields - send it through so the server can null it out.
           if (isEdit && k !== "code" && k !== "name") {
             payload[k] = null;
           }

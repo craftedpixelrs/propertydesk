@@ -10,7 +10,7 @@ const paramsSchema = z.object({ name: z.string().min(1) });
 
 /**
  * Manual billing-job trigger. Super-admin only. Bypasses `CRON_SECRET` since
- * the caller is authenticated as a human — but still routes through the same
+ * the caller is authenticated as a human - but still routes through the same
  * job registry so lock/summary/audit behaviour is identical to the cron run.
  */
 export const POST = apiHandler({ paramsSchema }, async ({ params }) => {
@@ -34,7 +34,7 @@ export const POST = apiHandler({ paramsSchema }, async ({ params }) => {
  *       - billing
  *     summary: Create billing
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     parameters:
  *       - in: path
  *         name: name

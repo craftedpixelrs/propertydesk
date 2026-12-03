@@ -13,7 +13,7 @@ import { useT } from "@/components/app/i18n-provider";
 import type { TranslateFn, TranslationKey } from "@/lib/i18n";
 
 /**
- * Property Desk lead list — checkbox selection + bulk action bar, plus the
+ * Property Desk lead list - checkbox selection + bulk action bar, plus the
  * "Novi lead" dialog trigger. The heavy filter form and pagination stay on
  * the server component; this widget renders only the selectable table body
  * and its accompanying controls.
@@ -887,7 +887,7 @@ function NewLeadDialog({ onClose, onCreated, teamMembers, canReassign }: NewLead
 function extractExistingLeadId(err: ApiClientError): string | null {
   // The server encodes the existing lead id in the CONFLICT message as
   // "... (id=abc123)" so the UI can offer a deep-link without another API
-  // roundtrip. Format is stable — see marketing-leads.service.ts.
+  // roundtrip. Format is stable - see marketing-leads.service.ts.
   const match = /\(id=([a-zA-Z0-9]+)\)/.exec(err.message);
   return match?.[1] ?? null;
 }

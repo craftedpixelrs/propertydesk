@@ -24,7 +24,7 @@ export const POST = apiHandler({}, async () => {
  *       - onboarding
  *     summary: Create onboarding
  *     description: |
- *       **Auth:** `sesija (ulogovan + aktivna org) — bez posebne permission`
+ *       **Auth:** `sesija (ulogovan + aktivna org) - bez posebne permission`
  *     requestBody:
  *       required: true
  *       content:

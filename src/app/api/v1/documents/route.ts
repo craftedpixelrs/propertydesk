@@ -62,11 +62,11 @@ export const GET = apiHandler({}, async ({ query, searchParams }) => {
  * Multipart upload endpoint.
  *
  * Expects fields:
- *   - file        (File)          — the document payload
- *   - category    (string)        — DocumentCategory
- *   - visibility  (string?)       — DocumentVisibility (defaults to INTERNAL)
- *   - entityType  (string)        — e.g. "Sale", "Unit"
- *   - entityId    (string)        — target entity id
+ *   - file        (File)          - the document payload
+ *   - category    (string)        - DocumentCategory
+ *   - visibility  (string?)       - DocumentVisibility (defaults to INTERNAL)
+ *   - entityType  (string)        - e.g. "Sale", "Unit"
+ *   - entityId    (string)        - target entity id
  */
 export const POST = apiHandler({}, async ({ req }) => {
   const ctx = await requirePermission("document.manage");

@@ -7,12 +7,12 @@ import { resolveRequestLocale } from "@/lib/i18n/resolve-locale";
 export const dynamic = "force-dynamic";
 
 /**
- * Kursna lista — manually-maintained EUR/RSD exchange rates.
+ * Kursna lista - manually-maintained EUR/RSD exchange rates.
  *
  * When an organization has "fakturisi u dinarskoj protivvrednosti"
  * enabled, `issueInvoice` looks up the newest rate whose
  * `effectiveDate <= issueDate` and converts the invoice to RSD. Rates are
- * plain rows here — no ranges, no interpolation: the pick-newest rule is
+ * plain rows here - no ranges, no interpolation: the pick-newest rule is
  * both simple and matches the Serbian tax-law convention of "srednji
  * kurs na dan izdavanja".
  */

@@ -57,7 +57,7 @@ export async function listLeadActivities(
 }
 
 // -----------------------------------------------------------------------------
-// Manual create — CALL / EMAIL / MEETING / NOTE
+// Manual create - CALL / EMAIL / MEETING / NOTE
 // -----------------------------------------------------------------------------
 
 export interface CreateManualActivityInput {
@@ -99,7 +99,7 @@ export async function recordManualActivity(
 }
 
 // -----------------------------------------------------------------------------
-// System-emitted rows — called from other services on lifecycle events.
+// System-emitted rows - called from other services on lifecycle events.
 // These bypass the pd_lead_activity.create permission check because they
 // are triggered by an already-authorized parent operation (stage change,
 // reassign, convert, or landing form submission).

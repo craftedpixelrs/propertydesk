@@ -27,7 +27,7 @@ import { convertAmount, getRateForDate, DEFAULT_QUOTE_CURRENCY } from "../exchan
 import { allocateInvoiceNumber } from "./numbering.service";
 
 /**
- * Invoice service — draft creation, issuance, sending, cancellation.
+ * Invoice service - draft creation, issuance, sending, cancellation.
  *
  * State machine:
  *
@@ -296,7 +296,7 @@ export async function createInvoiceDraft(
 }
 
 // -----------------------------------------------------------------------------
-// Issue — DRAFT → ISSUED
+// Issue - DRAFT → ISSUED
 // -----------------------------------------------------------------------------
 
 export interface IssueInvoiceOptions {
@@ -306,7 +306,7 @@ export interface IssueInvoiceOptions {
   dueInDays?: number;
   /**
    * When set, use this date to pick the exchange rate instead of the
-   * issue date. Rare — only used when the tax authority requires the rate
+   * issue date. Rare - only used when the tax authority requires the rate
    * from a specific business day.
    */
   fxRateDate?: Date;
@@ -358,7 +358,7 @@ export async function issueInvoice(
   });
 
   // -----------------------------------------------------------------------
-  // FX conversion — EUR → RSD for domestic clients.
+  // FX conversion - EUR → RSD for domestic clients.
   //
   // The draft is priced in the plan currency (EUR). If the org (or the
   // global default) is configured to invoice in RSD, we convert every
@@ -625,7 +625,7 @@ export async function markInvoicePaid(
 ): Promise<Invoice> {
   // This is a manual override used by SUPER_ADMIN when reconciling payments
   // that were made outside the normal flow. It DOES NOT create a
-  // `SubscriptionPayment` — use `recordPayment` for that.
+  // `SubscriptionPayment` - use `recordPayment` for that.
   if (!reason || reason.trim().length === 0) {
     throw DomainErrors.badRequest("Molimo unesite razlog.");
   }

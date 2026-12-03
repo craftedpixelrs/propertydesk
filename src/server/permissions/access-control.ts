@@ -9,7 +9,7 @@ import { createAccessControl } from "better-auth/plugins/access";
  *
  * This is the ONLY place where permissions are defined. Do not scatter
  * role-name checks (`if (role === "SALES_MANAGER")`) throughout the codebase
- * — always ask "does this member have this permission?" via `requirePermission`.
+ * - always ask "does this member have this permission?" via `requirePermission`.
  */
 export const permissionStatement = {
   organization: [
@@ -43,7 +43,7 @@ export const permissionStatement = {
   audit: ["read"],
   platform: ["organization:manage", "impersonate", "user:manage"],
   // Billing resource: SaaS invoicing, subscriptions, payments, automation.
-  // Actions map 1:1 to the surfaces documented in the billing spec — read
+  // Actions map 1:1 to the surfaces documented in the billing spec - read
   // (view own tenant), settings.manage (global toggles), plan.manage,
   // subscription.{read,manage}, invoice.{read,manage,cancel}, payment.{read,record,reverse},
   // bank-statement.import/review, sef.manage, jobs.run, template.manage.
@@ -67,7 +67,7 @@ export const permissionStatement = {
     "profile.manage",
     "bankaccount.manage",
   ],
-  // Property Desk internal team (Sloj C) — sve dozvole vezane za rad
+  // Property Desk internal team (Sloj C) - sve dozvole vezane za rad
   // internog SaaS marketing/sales tima. Ova sekcija je odvojena od
   // aplikacionih (Sloj B) resursa da bi jasno razgraničila tenant CRM
   // (`lead.*`) od SaaS marketing CRM (`pd_lead.*`).
@@ -105,13 +105,13 @@ export const permissionStatement = {
     "pipeline", // pipeline i konverzioni izveštaji
   ],
   // ----------------------------------------------------------------------
-  // Faza 11 — Upravnici zgrada (building managers, Sloj B / MANAGER tenant)
+  // Faza 11 - Upravnici zgrada (building managers, Sloj B / MANAGER tenant)
   // ----------------------------------------------------------------------
   // Svi ovi resursi su scoped po MANAGER organizaciji. Investitorske i
   // agencijske uloge NE smeju dobijati `building.*`, `dues.*`, `ticket.*`,
   // `assembly.*`, `notice.*`, `resident.*` grantove.
   //
-  // Jedini "dodir" sa investitorom je `project.handover_manager` — pravo
+  // Jedini "dodir" sa investitorom je `project.handover_manager` - pravo
   // da investitorska uloga pokrene prenos projekta/zgrade upravniku.
   // Investitor NE dobija nove dozvole nad building-manager resursima.
   building: [
@@ -152,9 +152,9 @@ export const permissionStatement = {
   ],
   // These two resources mirror the Better Auth `admin` plugin's default
   // statements (see node_modules/better-auth/.../admin/access/statement.mjs).
-  // We include them in our own `ac` so that its `hasPermission` check —
+  // We include them in our own `ac` so that its `hasPermission` check -
   // which is what the plugin uses when it enforces `user.impersonate`,
-  // `user.ban`, `session.revoke`, etc. — resolves against our SUPER_ADMIN
+  // `user.ban`, `session.revoke`, etc. - resolves against our SUPER_ADMIN
   // role. Do not use these directly in application code; use the
   // `platform.*` resource for our own gates.
   user: [

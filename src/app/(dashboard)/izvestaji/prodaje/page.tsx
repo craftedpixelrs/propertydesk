@@ -303,7 +303,7 @@ export default async function SalesReportPage({ searchParams }: PageProps) {
                       </Link>
                     </td>
                     <td className="py-1.5">{r.buyerName}</td>
-                    <td className="py-1.5">{r.agencyName ?? "—"}</td>
+                    <td className="py-1.5">{r.agencyName ?? "-"}</td>
                     <td className="py-1.5">{saleLabel(r.status, t)}</td>
                     <td className="py-1.5 text-right">
                       {formatMoney(r.finalPrice, r.currency as SupportedCurrency)}

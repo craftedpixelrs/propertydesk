@@ -25,7 +25,7 @@ export const CITY_EN: Record<string, CityEnCopy> = {
       },
       {
         q: "We work with 10 agencies per project. Can that live in one place?",
-        a: "Yes. An investor can have as many partner agencies as needed, each with its own commission rules per project and per unit. Agencies see only what you allow — the price list, available units and reservation status — and reserve with one click, without a Viber thread.",
+        a: "Yes. An investor can have as many partner agencies as needed, each with its own commission rules per project and per unit. Agencies see only what you allow - the price list, available units and reservation status - and reserve with one click, without a Viber thread.",
       },
       {
         q: "How does PropertyDesk help with boutique projects in Vračar and Dedinje?",
@@ -51,7 +51,7 @@ export const CITY_EN: Record<string, CityEnCopy> = {
       },
       {
         q: "Novi Sad has many small agencies. Does the system work with them?",
-        a: "Yes. Agencies sign up on their own and you connect them with a click. They get their own portal and referral code, and they see only the projects and units you approve — without a new Excel file every morning.",
+        a: "Yes. Agencies sign up on their own and you connect them with a click. They get their own portal and referral code, and they see only the projects and units you approve - without a new Excel file every morning.",
       },
       {
         q: "Buyers in the diaspora cannot come to Novi Sad. How do we collect the deposit?",
@@ -59,7 +59,7 @@ export const CITY_EN: Record<string, CityEnCopy> = {
       },
       {
         q: "Does PropertyDesk work with EUR prices and RSD payments?",
-        a: "Yes. Keep the price list in EUR, enter the EUR/RSD rate (or import the National Bank list), and RSD payments are converted and allocated FIFO to open instalments — without a manual calculation on every statement.",
+        a: "Yes. Keep the price list in EUR, enter the EUR/RSD rate (or import the National Bank list), and RSD payments are converted and allocated FIFO to open instalments - without a manual calculation on every statement.",
       },
     ],
   },
@@ -143,7 +143,7 @@ export const CITY_EN: Record<string, CityEnCopy> = {
     faqs: [
       {
         q: "We sell apartments to buyers in Belgrade and abroad. How, without a trip to Zlatibor?",
-        a: "The buyer opens the public project link, sees the gallery and the floor plan, reserves a unit and pays the deposit by scanning an IPS QR — without coming to the office. You send the contract as a PDF from the template and agree the signature around the buyer’s schedule.",
+        a: "The buyer opens the public project link, sees the gallery and the floor plan, reserves a unit and pays the deposit by scanning an IPS QR - without coming to the office. You send the contract as a PDF from the template and agree the signature around the buyer’s schedule.",
       },
       {
         q: "We have several smaller projects (apart-hotels, villas). Can they share one account?",

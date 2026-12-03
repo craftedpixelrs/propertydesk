@@ -7,7 +7,7 @@ import type { LegalDoc } from "./copy";
  *
  * The visible article tree is rendered normally through React. We also
  * emit a pair of zero-width `<span>` nodes that each contain just a
- * single HTML comment via `dangerouslySetInnerHTML` — these form the
+ * single HTML comment via `dangerouslySetInnerHTML` - these form the
  * Cloudflare `<!--email_off-->...<!--/email_off-->` opt-out pair that
  * stops Cloudflare's "Email Address Obfuscation" from rewriting the
  * contact email mentions inside the paragraphs (Ahrefs flagged

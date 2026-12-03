@@ -48,7 +48,7 @@ export interface NotificationBellProps {
    *   right edge of the viewport (mobile top bar).
    * - `"start"`: popover appears *to the right* of the button, expanding
    *   into the main content area. Use when the bell is inside a narrow
-   *   left sidebar (desktop) — otherwise the panel would extend off-screen.
+   *   left sidebar (desktop) - otherwise the panel would extend off-screen.
    */
   align?: "start" | "end";
 }
@@ -76,7 +76,7 @@ export function NotificationBell({ align = "end" }: NotificationBellProps) {
       setItems(body.data ?? []);
       setUnread(body.meta?.unreadCount ?? 0);
     } catch {
-      // Silent — the bell is non-critical UI.
+      // Silent - the bell is non-critical UI.
     }
   }, []);
 

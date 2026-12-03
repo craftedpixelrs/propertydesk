@@ -393,7 +393,7 @@ export async function setMemberActivation(
 }
 
 // -----------------------------------------------------------------------------
-// Invitations — we write the `invitation` row ourselves. Better Auth 1.6
+// Invitations - we write the `invitation` row ourselves. Better Auth 1.6
 // createInvitation injects fields (`createdAt`, `teamId`) that the plugin
 // adapter then sends to Prisma; a stale or narrower client rejects them and
 // the tenant "Pošalji poziv" flow 500s. Accept is our own public flow

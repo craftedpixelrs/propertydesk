@@ -69,7 +69,7 @@ export default async function KatalogPage() {
           {items.map((item) => {
             const min = money(item.priceMin, item.currency);
             const max = money(item.priceMax, item.currency);
-            const range = min && max && min !== max ? `${min} – ${max}` : (min ?? max ?? "—");
+            const range = min && max && min !== max ? `${min} - ${max}` : (min ?? max ?? "-");
             return (
               <Card key={item.projectId}>
                 <CardHeader>
@@ -101,7 +101,7 @@ export default async function KatalogPage() {
                       <div>
                         {item.expectedCompletionDate
                           ? formatDate(item.expectedCompletionDate)
-                          : "—"}
+                          : "-"}
                       </div>
                     </div>
                   </div>

@@ -48,7 +48,7 @@ const bodySchema = z
       .optional(),
   })
   .refine((body) => Boolean(body.organizationId) !== Boolean(body.createOrganization), {
-    message: "Pošaljite organizationId ili createOrganization — tačno jedno.",
+    message: "Pošaljite organizationId ili createOrganization - tačno jedno.",
   });
 
 export const POST = apiHandler({ paramsSchema, bodySchema }, async ({ params, body }) => {
@@ -81,9 +81,9 @@ export const POST = apiHandler({ paramsSchema, bodySchema }, async ({ params, bo
  *       **Auth:** `requirePropertyDeskAccess() + pd_lead.convert + canViewMarketingLead(lead)`
  *
  *       Dva moda (tačno jedan):
- *       1. `organizationId` — veži postojeći tenant. Default: CLOSER,
+ *       1. `organizationId` - veži postojeći tenant. Default: CLOSER,
  *          OPERATIONS, MANAGER, SUPER_ADMIN.
- *       2. `createOrganization` — napravi novi tenant + vlasnika najvišeg
+ *       2. `createOrganization` - napravi novi tenant + vlasnika najvišeg
  *          stepena (`INVESTOR_OWNER` / `AGENCY_OWNER` iz zaključane
  *          publike) i veži lead. Samo SUPER_ADMIN i OPERATIONS. Tip
  *          organizacije i paket se uzimaju iz lead-a / `planCode`.

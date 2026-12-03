@@ -16,7 +16,7 @@ export const POST = apiHandler({}, async () => {
  *       - notifications
  *     summary: Create notifications
  *     description: |
- *       **Auth:** `sesija (ulogovan + aktivna org) — bez posebne permission`
+ *       **Auth:** `sesija (ulogovan + aktivna org) - bez posebne permission`
  *     requestBody:
  *       required: true
  *       content:

@@ -194,7 +194,7 @@ export function CommissionRulesManager({
                     <tr key={r.id}>
                       <td className="px-4 py-3">{tierLabel(r)}</td>
                       <td className="px-4 py-3">
-                        {projects.find((p) => p.id === r.projectId)?.name ?? "—"}
+                        {projects.find((p) => p.id === r.projectId)?.name ?? "-"}
                       </td>
                       <td className="px-4 py-3">
                         {r.calculationType === "PERCENTAGE"

@@ -305,7 +305,7 @@ export async function updateMarketingLead(
   if (!(await canWriteLead(ctx, existing))) {
     throw new DomainError(
       "FORBIDDEN",
-      "Ovaj lead više nije u vašem level-u — samo MANAGER može da ga menja.",
+      "Ovaj lead više nije u vašem level-u - samo MANAGER može da ga menja.",
     );
   }
 
@@ -550,7 +550,7 @@ export async function updateMarketingLead(
 export function isAudienceLocked(audience: MarketingLeadAudience): boolean {
   // Posle promocije u konkretan tenant tip, audience se zaključava jer
   // provisioning zavisi od njega (OrganizationType, planovi, uloge). OTHER
-  // je privremena oznaka — može se ponovo klasifikovati.
+  // je privremena oznaka - može se ponovo klasifikovati.
   return audience === "INVESTOR" || audience === "AGENCY" || audience === "MANAGER";
 }
 
@@ -724,7 +724,7 @@ export async function provisionMarketingLead(
     );
   }
 
-  // Faza 11 — mapiraj zaključanu publiku na tip tenant organizacije i
+  // Faza 11 - mapiraj zaključanu publiku na tip tenant organizacije i
   // odgovarajuću "owner" ulogu. OTHER je filtrirano gore, pa ne stiže ovde.
   const orgType: "INVESTOR" | "AGENCY" | "MANAGER" =
     existing.audience === "AGENCY"
@@ -839,7 +839,7 @@ function asCountryCode(raw: string | null | undefined): string {
 }
 
 // -----------------------------------------------------------------------------
-// Manual create — used by "New lead" dialog inside Property Desk. Landing
+// Manual create - used by "New lead" dialog inside Property Desk. Landing
 // form uses `upsertMarketingLead` in landing-marketing.service.ts.
 // -----------------------------------------------------------------------------
 
@@ -853,7 +853,7 @@ export interface CreateMarketingLeadInput {
   note?: string | null;
   source?: string | null;
   assignedToUserId?: string | null;
-  // Bogatija polja — opciono.
+  // Bogatija polja - opciono.
   companyName?: string | null;
   companyWebsite?: string | null;
   companySize?: number | null;
@@ -907,7 +907,7 @@ export async function createMarketingLead(
   }
 
   // Ako pozivalac ne prosleđuje assignedTo, dodeli samog sebe (osim ako je
-  // SUPER_ADMIN — u tom slučaju ostavi neraspoređeno, jer SA nije član tima).
+  // SUPER_ADMIN - u tom slučaju ostavi neraspoređeno, jer SA nije član tima).
   const defaultAssignee = ctx.isSuperAdmin ? null : ctx.teamMember.userId;
   const assignedToUserId =
     input.assignedToUserId === undefined ? defaultAssignee : input.assignedToUserId;
@@ -1024,7 +1024,7 @@ export async function bulkUpdateMarketingLeads(
   }
 
   // Filtriraj samo lead-ove koje pozivalac stvarno sme da vidi. Sve što
-  // ne prođe ide u `skipped` — nikad ne editujemo van scope-a.
+  // ne prođe ide u `skipped` - nikad ne editujemo van scope-a.
   const scopeFilter = (await buildMarketingLeadScopeFilter(ctx)) as Prisma.MarketingLeadWhereInput;
   const visible = await prisma.marketingLead.findMany({
     where: { AND: [{ id: { in: input.ids } }, scopeFilter] },
@@ -1059,7 +1059,7 @@ export async function bulkUpdateMarketingLeads(
       });
     } else if (input.action.kind === "stage") {
       if (lead.stage === input.action.stage) continue;
-      // Poštuj forward-only pravilo i u bulk-u — pozivalac koji nema
+      // Poštuj forward-only pravilo i u bulk-u - pozivalac koji nema
       // reopen ne može da vraća/preskače stage-ove bez razloga.
       if (!canReopen && !isForwardTransition(lead.stage, input.action.stage)) {
         skipped += 1;

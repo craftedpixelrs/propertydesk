@@ -16,7 +16,7 @@ import { sendEmail } from "@/server/auth/email";
 import { appOrigin } from "@/server/http/app-origin";
 
 /**
- * Faza 11 — Dues (zajedničke takse) service for building managers.
+ * Faza 11 - Dues (zajedničke takse) service for building managers.
  *
  * Pipeline:
  *   1. operator defines `DuesTariff` records (per building, per fund kind)
@@ -151,7 +151,7 @@ export interface GenerateDuesResult {
 
 /**
  * Generate a batch of `DuesCharge` rows for one building and one period
- * (year/month). Idempotent: existing (unit, period) rows are skipped —
+ * (year/month). Idempotent: existing (unit, period) rows are skipped -
  * charges are *not* overwritten. This matches operator expectations:
  * once a charge is issued and printed on an uplatnica, it must stay
  * exactly as it was (regenerating would void the paper trail).
@@ -258,7 +258,7 @@ export async function generateDuesForBuilding(
         },
       });
 
-      // Deterministic model-97 reference from the auto cuid — guarantees
+      // Deterministic model-97 reference from the auto cuid - guarantees
       // a stable `97 CC-XXXXXXXXXXXX` for reprints and bank matching.
       // We take the last 12 numeric digits of a numeric hash of the id.
       const numericKey = numericHash(charge.id);
@@ -707,7 +707,7 @@ export function duesChargeReference(charge: { reference: string | null }): strin
 
 /**
  * Collapse a cuid (base36 string) into a 12-digit numeric string.
- * We do NOT need cryptographic strength — only "stable per id".
+ * We do NOT need cryptographic strength - only "stable per id".
  */
 function numericHash(id: string): string {
   let acc = 0n;
@@ -748,7 +748,7 @@ export async function writeOffDuesCharge(input: {
     where: { id: charge.id },
     data: {
       status: "WRITTEN_OFF",
-      // Keep paidAmount intact — the delta is now "written off" so reports
+      // Keep paidAmount intact - the delta is now "written off" so reports
       // can still show the actual money collected vs. the originally
       // charged amount.
     },
@@ -943,7 +943,7 @@ export interface SendDuesRemindersInput {
   /**
    * Minimum number of days that must have elapsed since the last
    * reminder email dispatched to the SAME unit before another one is
-   * allowed. Defaults to 7 — a weekly cadence matches the Serbian
+   * allowed. Defaults to 7 - a weekly cadence matches the Serbian
    * practice of a once-per-week opomena. Pass 0 to disable the guard
    * (used by tests and operator "force resend" actions).
    */
@@ -962,7 +962,7 @@ export interface SendDuesRemindersResult {
 /**
  * Email every debtor (unique email) with an outstanding dues sum. The
  * amount shown is the full outstanding across all open/partially-paid
- * charges on that unit — operators call this once per billing cycle so
+ * charges on that unit - operators call this once per billing cycle so
  * residents get a single consolidated message, not one per charge.
  */
 export async function sendDuesReminders(
@@ -987,7 +987,7 @@ export async function sendDuesReminders(
 
   // Preload the most-recent reminder per unit for this org so we can
   // decide dedupe without an N+1. The cooldown is checked per unit, not
-  // per email — co-owners sharing an email still deserve one combined
+  // per email - co-owners sharing an email still deserve one combined
   // reminder, not two.
   const cutoff =
     cooldownDays > 0 ? new Date(Date.now() - cooldownDays * 24 * 60 * 60 * 1000) : null;
@@ -1017,7 +1017,7 @@ export async function sendDuesReminders(
       skipped += 1;
       continue;
     }
-    // Dedupe guard — a reminder for this unit went out within cooldown.
+    // Dedupe guard - a reminder for this unit went out within cooldown.
     if (cutoff && lastByUnit.has(d.unitId)) {
       dedupedSkipped += 1;
       continue;
@@ -1052,7 +1052,7 @@ export async function sendDuesReminders(
           },
         });
       } catch {
-        // Logging is best-effort — never fail the reminder because the
+        // Logging is best-effort - never fail the reminder because the
         // dedupe log couldn't be written.
       }
     } catch {

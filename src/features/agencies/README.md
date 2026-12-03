@@ -17,7 +17,7 @@ invite and platform-admin create still mark the agency `VERIFIED`.
 
 ## Investor: invite by email
 
-Route: `/agencije` — [`invite-agency-form.tsx`](./invite-agency-form.tsx).
+Route: `/agencije` - [`invite-agency-form.tsx`](./invite-agency-form.tsx).
 
 The investor enters an **email** (name optional). They do not need to
 know whether the agency already has an account.

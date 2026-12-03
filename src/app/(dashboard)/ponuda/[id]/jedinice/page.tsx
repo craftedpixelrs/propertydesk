@@ -101,7 +101,7 @@ export default async function JedinicePage({ params, searchParams }: PageProps) 
                       <td className="px-4 py-3 text-right tabular-nums">
                         {(u.price?.final ?? u.price?.base)
                           ? `${u.price?.final ?? u.price?.base} ${u.price?.currency}`
-                          : "—"}
+                          : "-"}
                       </td>
                       <td className="px-4 py-3">
                         <span className="text-xs">{unitStatusLabel(u.status, t)}</span>

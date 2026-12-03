@@ -71,7 +71,7 @@ export const LAUNCH_DATE_ISO = "2026-11-15";
 
 /**
  * Stable "last updated" date for sitemap `lastmod`. Do not use
- * `new Date()` per request — that tells Google every crawl is a new edit.
+ * `new Date()` per request - that tells Google every crawl is a new edit.
  */
 export const MARKETING_CONTENT_UPDATED = "2026-10-18";
 
@@ -87,7 +87,7 @@ export const LAUNCH_DATE_LABEL = "15.11.2026.";
  * so a mailbox or phone change is a single diff.
  *
  * Registry identifiers (PIB, MB, street address) are intentionally
- * omitted until the invoicing entity is registered — inventing them
+ * omitted until the invoicing entity is registered - inventing them
  * on the impressum would be worse than leaving them blank.
  */
 export const COMPANY = {

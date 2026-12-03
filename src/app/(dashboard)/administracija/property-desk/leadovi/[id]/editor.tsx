@@ -44,7 +44,7 @@ const STAGE_TONE: Record<Stage, BadgeTone> = {
   NURTURING: "neutral",
 };
 
-/** Popunjena boja za forward dugmad — LOST je uvek crven, ostalo po fazi. */
+/** Popunjena boja za forward dugmad - LOST je uvek crven, ostalo po fazi. */
 const STAGE_ACTION_CLASS: Record<Stage, string> = {
   NEW: "border-transparent bg-[var(--color-brand-600)] text-white hover:bg-[var(--color-brand-700)]",
   CONTACTED: "border-transparent bg-[var(--color-info)] text-white hover:opacity-90",
@@ -117,7 +117,7 @@ interface Props {
 }
 
 /**
- * Detalj marketing lead-a — kartice po sekcijama sa forward-only stage
+ * Detalj marketing lead-a - kartice po sekcijama sa forward-only stage
  * bar-om i „Vrati unazad" dijalogom koji je vidljiv samo korisnicima sa
  * `pd_lead.reopen`.
  */

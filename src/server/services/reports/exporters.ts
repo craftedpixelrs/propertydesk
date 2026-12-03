@@ -3,7 +3,7 @@ import Papa from "papaparse";
 import ExcelJS from "exceljs";
 
 /**
- * Report exporters — thin adapters over papaparse / ExcelJS. Reports pass in
+ * Report exporters - thin adapters over papaparse / ExcelJS. Reports pass in
  * ordered `columns` + serialized `rows`; we produce byte payloads suitable for
  * `new NextResponse(buffer, { headers: { 'Content-Type': … } })`.
  */

@@ -4,7 +4,7 @@ import { PropertyDeskDocument, formatDate } from "../layout";
 import { pdfStyles } from "../theme";
 
 /**
- * Faza 11 — Assembly minutes ("zapisnik sa skupštine stambene zajednice").
+ * Faza 11 - Assembly minutes ("zapisnik sa skupštine stambene zajednice").
  *
  * Rendered after the voting is closed. Lists every agenda item with the
  * final tally (yes/no/abstain in share weight) and whether the item passed
@@ -103,7 +103,7 @@ export function AssemblyMinutesPdf(data: AssemblyMinutesPdfData) {
             {item.description ? <Text>{item.description}</Text> : null}
             <Text>Većina: {MAJORITY_LABELS[item.majority] ?? item.majority}</Text>
             {item.voteKind === "INFORMATION" || item.result?.informational ? (
-              <Text>Informacija — nije se glasalo.</Text>
+              <Text>Informacija - nije se glasalo.</Text>
             ) : item.result ? (
               <>
                 <Text>

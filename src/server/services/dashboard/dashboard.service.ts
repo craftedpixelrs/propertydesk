@@ -6,15 +6,15 @@ import { prisma } from "@/server/db/prisma";
 import { toDecimal } from "@/lib/formatters/money";
 
 /**
- * Dashboard aggregate service — the single source of aggregate data for the
+ * Dashboard aggregate service - the single source of aggregate data for the
  * three landing screens (investor / agency / platform admin).
  *
  * The three characteristics we care about:
- *   1. Batched — every dashboard load fires ONE `Promise.all` per role and
+ *   1. Batched - every dashboard load fires ONE `Promise.all` per role and
  *      never issues per-row lookups from the UI.
- *   2. Indexed — every filter clause here maps to a composite index defined
+ *   2. Indexed - every filter clause here maps to a composite index defined
  *      in the Phase 1 migration.
- *   3. Server-computed — no JS-side reduction over large row sets. Sums use
+ *   3. Server-computed - no JS-side reduction over large row sets. Sums use
  *      `prisma.aggregate({ _sum: … })` and counts use `groupBy` / `count`.
  */
 
@@ -104,7 +104,7 @@ export async function loadInvestorDashboard(organizationId: string): Promise<Inv
     // Total catalog value of the inventory. We sum `basePrice` since that
     // is the persisted list price on every unit; `finalPrice` only appears
     // after a specific negotiation. Restricted to EUR to match the rest of
-    // the financial panel below — mixed-currency dashboards would need a
+    // the financial panel below - mixed-currency dashboards would need a
     // wider redesign and are out of scope here.
     prisma.unit.aggregate({
       where: { organizationId, archivedAt: null, currency: "EUR" },
@@ -253,8 +253,8 @@ export async function loadInvestorDashboard(organizationId: string): Promise<Inv
     recentReservations: recentReservations.map((r) => ({
       id: r.id,
       createdAt: r.createdAt,
-      unitCode: r.unit?.code ?? "—",
-      buyerName: r.buyer ? `${r.buyer.firstName} ${r.buyer.lastName}` : "—",
+      unitCode: r.unit?.code ?? "-",
+      buyerName: r.buyer ? `${r.buyer.firstName} ${r.buyer.lastName}` : "-",
       status: r.status,
     })),
     recentSales: recentSales.map((s) => ({
@@ -269,7 +269,7 @@ export async function loadInvestorDashboard(organizationId: string): Promise<Inv
     upcomingInstallments: upcomingInstallments.map((i) => ({
       id: i.id,
       saleId: i.paymentPlan.saleId,
-      unitCode: i.paymentPlan.sale?.unit?.code ?? "—",
+      unitCode: i.paymentPlan.sale?.unit?.code ?? "-",
       name: i.name,
       amount: i.amount.toString(),
       currency: i.paymentPlan.currency,
@@ -421,7 +421,7 @@ export async function loadAgencyDashboard(agencyOrganizationId: string): Promise
       id: r.id,
       createdAt: r.createdAt,
       status: r.status,
-      unitCode: r.unit?.code ?? "—",
+      unitCode: r.unit?.code ?? "-",
     })),
   };
 }

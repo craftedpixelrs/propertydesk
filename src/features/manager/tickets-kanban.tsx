@@ -44,7 +44,7 @@ export interface KanbanTicket {
 }
 
 /**
- * Faza 11 — board view for `/zgrade/kvarovi?view=board`. Columns are the
+ * Faza 11 - board view for `/zgrade/kvarovi?view=board`. Columns are the
  * canonical status pipeline. Drag-and-drop is HTML5 native (no extra deps)
  * and only triggers a PATCH when the destination status differs. On
  * success we `router.refresh()` so the server page re-reads the ticket

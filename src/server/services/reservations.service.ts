@@ -16,7 +16,7 @@ import {
 import { logger } from "@/server/logger";
 
 /**
- * ReservationService — the transaction-critical core of Phase 3.
+ * ReservationService - the transaction-critical core of Phase 3.
  *
  * Invariants:
  *   - At most ONE active reservation (REQUESTED or APPROVED) per unit. Enforced
@@ -190,9 +190,9 @@ export async function listReservationsBoard(input: {
       id: r.id,
       status: r.status,
       version: r.version,
-      unitCode: r.unit?.code ?? "—",
-      projectName: r.project?.name ?? "—",
-      buyerName: r.buyer ? `${r.buyer.firstName} ${r.buyer.lastName}` : "—",
+      unitCode: r.unit?.code ?? "-",
+      projectName: r.project?.name ?? "-",
+      buyerName: r.buyer ? `${r.buyer.firstName} ${r.buyer.lastName}` : "-",
       createdAt: r.createdAt,
       expiresAt: r.expiresAt,
     })),
@@ -236,7 +236,7 @@ export interface CreateReservationInput {
   sourceType?: ReservationSource;
   agencyOrganizationId?: string | null;
   agencyAgentUserId?: string | null;
-  /** C2 — copied from the originating `ReservationRequest.referralCode`. */
+  /** C2 - copied from the originating `ReservationRequest.referralCode`. */
   referralCode?: string | null;
 }
 
@@ -697,7 +697,7 @@ async function notifyReservationParticipants(
     created: {
       title: "Nova rezervacija",
       category: "RESERVATION",
-      message: `${unitCode} — ${buyerName}`,
+      message: `${unitCode} - ${buyerName}`,
       email: reservationRequestedEmail({ unitCode, projectName, buyerName, actionUrl }),
     },
     approved: {

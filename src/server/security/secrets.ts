@@ -12,7 +12,7 @@ import { serverEnv } from "@/lib/env";
  *
  * The `v1` prefix lets us evolve the format later without breaking existing
  * rows. Any consumer that reads secrets from the DB MUST go through this
- * module — never store or log the plaintext.
+ * module - never store or log the plaintext.
  */
 
 const ALGO = "aes-256-gcm";
@@ -93,7 +93,7 @@ export function decryptSecret(ciphertext: string | null | undefined): string | n
 
 /**
  * Return a masked, human-readable preview of a stored secret for admin UIs.
- * Never returns the plaintext — always shows only a fixed-width dot mask.
+ * Never returns the plaintext - always shows only a fixed-width dot mask.
  */
 export function maskSecret(ciphertext: string | null | undefined): string {
   if (!ciphertext) return "";

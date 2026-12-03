@@ -108,7 +108,7 @@ describe("resolveDueDates", () => {
   });
 });
 
-describe("createTemplate — assertItems", () => {
+describe("createTemplate - assertItems", () => {
   it("rejects when percentages do not sum to 100", async () => {
     await expect(
       createTemplate({

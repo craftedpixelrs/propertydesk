@@ -89,6 +89,14 @@ empty for real AWS S3):
 - Bucket policy denies `s3:GetObject` for anyone but the app's IAM role.
 - Reads go through `/api/v1/documents/:id/download`: local storage
   streams bytes; S3 302-redirects to a short-lived signed URL.
+- A teammate link (`GET /d/:token`) is the one unauthenticated read.
+  `document.manage` sends it to an active member of the same
+  organization. The token is 192 bits. It expires after 24 hours
+  unless the sender chose a permanent link, which lasts until
+  withdrawn. Each open still redirects to a 5-minute signed URL.
+  The token is not returned by the share list. A failed email deletes
+  the row. Unknown, expired, withdrawn, and deleted files do not
+  return bytes.
 - MIME + size validation runs before the upload, then again by the
   provider on write.
 - Delete in the app is **soft** (`document.deletedAt`). The object

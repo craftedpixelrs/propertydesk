@@ -36,7 +36,7 @@ const privacySr: LegalDoc = {
         "Zakazivanje demoa: ime, email i termin koji unesete u Google Calendar Appointment Schedules. Te podatke prima Google kao nezavisni rukovalac svog kalendara.",
         "Aplikacija (nakon aktivacije naloga): nalog, članovi tima, projekti, kupci, rezervacije, ugovori, uplate i dokumenta koje Vi unesete. To su poslovni podaci Vaše organizacije.",
         "Tehnički podaci: IP adresa, tip pregledača i osnovni server logovi potrebni za bezbednost i rad sajta. Ako prihvatite analitičke kolačiće, Google Analytics 4 prima skraćenu IP adresu, stranice koje otvorite i opšte informacije o uređaju, a Microsoft Clarity beleži stranice, klikove i anonimizovan snimak sesije radi mape ponašanja.",
-        "Ahrefs Web Analytics se učitava na svim marketing stranicama radi praćenja SEO performansi. Ne postavlja kolačiće i ne prikuplja lične podatke — beleži samo anonimnu statistiku poseta (stranica, izvor, zemlja), pa se ne vezuje za saglasnost za kolačiće.",
+        "Ahrefs Web Analytics se učitava na svim marketing stranicama radi praćenja SEO performansi. Ne postavlja kolačiće i ne prikuplja lične podatke - beleži samo anonimnu statistiku poseta (stranica, izvor, zemlja), pa se ne vezuje za saglasnost za kolačiće.",
       ],
     },
     {
@@ -103,7 +103,7 @@ const privacyEn: LegalDoc = {
         "Demo booking: the name, email and slot you enter in Google Calendar Appointment Schedules. Google receives that data as an independent controller of its calendar.",
         "App (after an account is activated): the account, team members, projects, buyers, reservations, contracts, payments and documents you enter. Those are your organisation’s business data.",
         "Technical data: IP address, browser type and basic server logs needed for security and to run the site. If you accept analytics cookies, Google Analytics 4 receives a truncated IP, the pages you open and general device information, and Microsoft Clarity records pages, clicks and an anonymised session replay for behaviour maps.",
-        "Ahrefs Web Analytics runs on every marketing page to track SEO performance. It sets no cookies and collects no personal data — only anonymous visit stats (page, source, country), so it does not require cookie consent.",
+        "Ahrefs Web Analytics runs on every marketing page to track SEO performance. It sets no cookies and collects no personal data - only anonymous visit stats (page, source, country), so it does not require cookie consent.",
       ],
     },
     {
@@ -258,12 +258,12 @@ const imprintSr: LegalDoc = {
   title: "Impresum",
   updated: UPDATED_SR,
   intro:
-    "Podaci o tome ko stoji iza PropertyDesk-a. PIB, matični broj i ulica sedišta biće dopunjeni na ovoj stranici čim bude završena registracija subjekta za naplatu pretplate — ne objavljujemo izmišljene brojeve.",
+    "Podaci o tome ko stoji iza PropertyDesk-a. PIB, matični broj i ulica sedišta biće dopunjeni na ovoj stranici čim bude završena registracija subjekta za naplatu pretplate - ne objavljujemo izmišljene brojeve.",
   sections: [
     {
       heading: "Proizvod",
       paragraphs: [
-        `${COMPANY.productName} — softver za prodaju novogradnje.`,
+        `${COMPANY.productName} - softver za prodaju novogradnje.`,
         `Sajt: https://propertydesk.app`,
         `Aplikacija (nakon lansiranja): https://my.propertydesk.app`,
       ],
@@ -298,12 +298,12 @@ const imprintEn: LegalDoc = {
   title: "Legal notice",
   updated: UPDATED_EN,
   intro:
-    "Who stands behind PropertyDesk. Tax ID, company number and a street address will be added here once the invoicing entity is registered — we do not publish invented numbers.",
+    "Who stands behind PropertyDesk. Tax ID, company number and a street address will be added here once the invoicing entity is registered - we do not publish invented numbers.",
   sections: [
     {
       heading: "Product",
       paragraphs: [
-        `${COMPANY.productName} — software for new-build sales.`,
+        `${COMPANY.productName} - software for new-build sales.`,
         `Website: https://propertydesk.app`,
         `App (after launch): https://my.propertydesk.app`,
       ],

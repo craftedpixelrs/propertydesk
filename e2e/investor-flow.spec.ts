@@ -52,7 +52,7 @@ test.describe("investor flow", () => {
     const res = await page.goto("/projekti/definitely-not-a-real-id-9999");
     expect(res?.status()).toBeLessThanOrEqual(404);
     // Either the app redirects unauthenticated users OR shows a not-found
-    // — both are acceptable for security-flow: no tenant data must leak.
+    // - both are acceptable for security-flow: no tenant data must leak.
     const url = page.url();
     const notFoundVisible = await page.getByText(/Stranica nije pronađena|Prijava/).count();
     expect(notFoundVisible).toBeGreaterThan(0);

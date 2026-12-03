@@ -9,14 +9,14 @@ import { referralUnlocksProject } from "@/server/services/agencies/referral-cata
 import { listedUnitTotal } from "@/server/services/unit-price";
 
 /**
- * Share-link service — creates opaque public tokens for the `/p/[token]`
+ * Share-link service - creates opaque public tokens for the `/p/[token]`
  * unit offer page and resolves them into a whitelisted payload that is
  * safe to render without authentication.
  *
  * Whitelist rules:
  *   - never expose `internalNotes`, `basePrice`, `discountValue`,
  *     `discountType`, or any buyer-side PII.
- *   - never expose the full document object — public callers only ever
+ *   - never expose the full document object - public callers only ever
  *     get `documentId + originalFileName + mimeType`, and files stream
  *     through a token-scoped route that validates parentage.
  *
@@ -27,7 +27,7 @@ import { listedUnitTotal } from "@/server/services/unit-price";
  */
 
 /**
- * ~192 bits of entropy — high enough that brute-forcing the URL is not
+ * ~192 bits of entropy - high enough that brute-forcing the URL is not
  * feasible even at millions of tries per second. Base64url so the
  * token is safe inside a path segment without percent-encoding.
  */
@@ -126,7 +126,7 @@ export async function createShareLink(input: CreateShareLinkInput) {
   const link = await prisma.shareLink.create({
     data: {
       // The link always belongs to the investor org that owns the
-      // unit — that way public offers are branded by the seller, not
+      // unit - that way public offers are branded by the seller, not
       // the agency, and revocation stays with the seller.
       organizationId: unitOrganizationId,
       entityType: input.entityType,
@@ -395,7 +395,7 @@ export async function resolvePublicUnitOffer(token: string): Promise<PublicUnitO
 
 /**
  * Increment the `viewCount` and stamp `lastViewedAt` on the given
- * token. Ignores unknown tokens silently — the caller has already
+ * token. Ignores unknown tokens silently - the caller has already
  * resolved the offer at this point.
  */
 export async function recordShareView(token: string): Promise<void> {
@@ -417,7 +417,7 @@ export async function recordShareView(token: string): Promise<void> {
 /**
  * Resolve a token + `documentId` into a `document` row, verifying
  * that the document is an image AND belongs to the same unit the
- * token points at. Returns `null` when anything is off — the API
+ * token points at. Returns `null` when anything is off - the API
  * route renders a 404 in that case.
  *
  * This is the ONLY function through which unauthenticated callers may
@@ -459,7 +459,7 @@ export async function resolveShareImage(input: {
 }
 
 // -----------------------------------------------------------------------------
-// C1 — Public project microsite
+// C1 - Public project microsite
 // -----------------------------------------------------------------------------
 
 export interface PublicProjectSite {
@@ -504,7 +504,7 @@ export interface PublicProjectSite {
  *
  * The slug can be either `project.publicMicrositeSlug` (custom, unique) or
  * the standard `project.slug`. When `publicMicrositeEnabled` is `false`
- * we return `null` regardless — the operator has explicitly opted out.
+ * we return `null` regardless - the operator has explicitly opted out.
  *
  * For each available unit we return a fresh, on-the-fly share link so
  * the "Detalji" CTA on the microsite deep-links into `/p/[token]` with

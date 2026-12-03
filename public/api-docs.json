@@ -16,7 +16,7 @@
   "servers": [
     {
       "url": "/",
-      "description": "Trenutni host (same-origin — koristi za Try it out)"
+      "description": "Trenutni host (same-origin - koristi za Try it out)"
     },
     {
       "url": "https://my.propertydesk.app",
@@ -183,7 +183,7 @@
         "type": "apiKey",
         "in": "cookie",
         "name": "__Secure-propertydesk.session_token",
-        "description": "Better Auth session cookie (`cookiePrefix: propertydesk`).\nU produkciji: `__Secure-propertydesk.session_token` (HttpOnly, Secure, SameSite=Lax).\nU lokalnom dev-u (bez Secure): `propertydesk.session_token`.\n\nSwagger Authorize **ne može** da setuje HttpOnly cookie — za Try it out\nprvo se uloguj na `/sign-in` u istom browseru (isti origin), pa tek onda\npozovi zaštićene endpointe. Cookie se šalje automatski."
+        "description": "Better Auth session cookie (`cookiePrefix: propertydesk`).\nU produkciji: `__Secure-propertydesk.session_token` (HttpOnly, Secure, SameSite=Lax).\nU lokalnom dev-u (bez Secure): `propertydesk.session_token`.\n\nSwagger Authorize **ne može** da setuje HttpOnly cookie - za Try it out\nprvo se uloguj na `/sign-in` u istom browseru (isti origin), pa tek onda\npozovi zaštićene endpointe. Cookie se šalje automatski."
       }
     },
     "schemas": {
@@ -241,7 +241,7 @@
                     "type": "string"
                   }
                 },
-                "description": "Po polju — mapirane Zod greške. Samo za 422 VALIDATION_ERROR."
+                "description": "Po polju - mapirane Zod greške. Samo za 422 VALIDATION_ERROR."
               }
             }
           }
@@ -364,7 +364,7 @@
     },
     "responses": {
       "Unauthenticated": {
-        "description": "401 — sesija ne postoji ili je istekla.",
+        "description": "401 - sesija ne postoji ili je istekla.",
         "content": {
           "application/json": {
             "schema": {
@@ -381,7 +381,7 @@
         }
       },
       "Forbidden": {
-        "description": "403 — nemaš dozvolu za ovu akciju.",
+        "description": "403 - nemaš dozvolu za ovu akciju.",
         "content": {
           "application/json": {
             "schema": {
@@ -398,7 +398,7 @@
         }
       },
       "NotFound": {
-        "description": "404 — resurs ne postoji u ovoj organizaciji.",
+        "description": "404 - resurs ne postoji u ovoj organizaciji.",
         "content": {
           "application/json": {
             "schema": {
@@ -408,7 +408,7 @@
         }
       },
       "Conflict": {
-        "description": "409 — konflikt sa postojećim stanjem (duplikat, optimistic lock, kvota, poslovna pravila).",
+        "description": "409 - konflikt sa postojećim stanjem (duplikat, optimistic lock, kvota, poslovna pravila).",
         "content": {
           "application/json": {
             "schema": {
@@ -418,7 +418,7 @@
         }
       },
       "ValidationFailed": {
-        "description": "422 — ulazni podaci nisu validni.",
+        "description": "422 - ulazni podaci nisu validni.",
         "content": {
           "application/json": {
             "schema": {
@@ -443,7 +443,7 @@
         }
       },
       "RateLimited": {
-        "description": "429 — previše zahteva. Pogledaj `Retry-After` header (u sekundama).",
+        "description": "429 - previše zahteva. Pogledaj `Retry-After` header (u sekundama).",
         "headers": {
           "Retry-After": {
             "schema": {
@@ -473,8 +473,8 @@
         "tags": [
           "auth"
         ],
-        "summary": "Better Auth — catch-all",
-        "description": "**Auth:** `Better Auth (javne auth rute / session cookie)`\nSve autentifikacione rute idu kroz Better Auth (`better-auth/next-js`).\nOvaj catch-all obrađuje **sve** auth endpointe.\n\nZnačajne podrute (sve počinju sa `/api/auth/`):\n- `POST /api/auth/sign-in/email` — email + lozinka. Telo: `{ email, password }`.\n- `POST /api/auth/sign-up/email` — registracija. Telo: `{ email, password, name }`.\n- `POST /api/auth/sign-out` — odjava.\n- `POST /api/auth/forget-password` — zahtev za reset link.\n- `POST /api/auth/reset-password` — postavljanje nove lozinke sa tokenom.\n- `POST /api/auth/verify-email` — potvrda email adrese tokenom.\n- `GET  /api/auth/session` — vraća trenutnu sesiju + korisnika.\n- `POST /api/auth/organization/create` — kreira novu organizaciju (tenant).\n- `POST /api/auth/organization/set-active` — menja aktivnu organizaciju.\n- `POST /api/auth/organization/invite-member` — pozivnica članu.\n- `POST /api/auth/organization/accept-invitation` — prihvatanje poziva.\n- `POST /api/auth/admin/impersonate-user` — super-admin impersonacija.\n- `POST /api/auth/admin/stop-impersonating` — prekid impersonacije.\n",
+        "summary": "Better Auth - catch-all",
+        "description": "**Auth:** `Better Auth (javne auth rute / session cookie)`\nSve autentifikacione rute idu kroz Better Auth (`better-auth/next-js`).\nOvaj catch-all obrađuje **sve** auth endpointe.\n\nZnačajne podrute (sve počinju sa `/api/auth/`):\n- `POST /api/auth/sign-in/email` - email + lozinka. Telo: `{ email, password }`.\n- `POST /api/auth/sign-up/email` - registracija. Telo: `{ email, password, name }`.\n- `POST /api/auth/sign-out` - odjava.\n- `POST /api/auth/forget-password` - zahtev za reset link.\n- `POST /api/auth/reset-password` - postavljanje nove lozinke sa tokenom.\n- `POST /api/auth/verify-email` - potvrda email adrese tokenom.\n- `GET  /api/auth/session` - vraća trenutnu sesiju + korisnika.\n- `POST /api/auth/organization/create` - kreira novu organizaciju (tenant).\n- `POST /api/auth/organization/set-active` - menja aktivnu organizaciju.\n- `POST /api/auth/organization/invite-member` - pozivnica članu.\n- `POST /api/auth/organization/accept-invitation` - prihvatanje poziva.\n- `POST /api/auth/admin/impersonate-user` - super-admin impersonacija.\n- `POST /api/auth/admin/stop-impersonating` - prekid impersonacije.\n",
         "security": [],
         "parameters": [
           {
@@ -489,7 +489,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Zavisi od konkretne rute — vidi Better Auth docs za tačan shape."
+            "description": "Zavisi od konkretne rute - vidi Better Auth docs za tačan shape."
           },
           "302": {
             "description": "Neki endpointi (verify-email, reset-password potvrda) rade redirect."
@@ -503,8 +503,8 @@
         "tags": [
           "auth"
         ],
-        "summary": "Better Auth — catch-all (POST)",
-        "description": "**Auth:** `Better Auth (javne auth rute / session cookie)`\nIsto kao GET — Better Auth koristi POST za mutacije.\n",
+        "summary": "Better Auth - catch-all (POST)",
+        "description": "**Auth:** `Better Auth (javne auth rute / session cookie)`\nIsto kao GET - Better Auth koristi POST za mutacije.\n",
         "security": [],
         "parameters": [
           {
@@ -549,7 +549,7 @@
           "auth"
         ],
         "summary": "Prijava email + lozinka",
-        "description": "**Auth:** `Better Auth (javne auth rute / session cookie)`\nVraća session cookie (`__Secure-propertydesk.session_token` u\nprodukciji; `propertydesk.session_token` lokalno — HttpOnly,\nSameSite=Lax) i user objekat. `requireEmailVerification: true`\nznači da se ne može ući dok email nije potvrđen.\n\nTri pogrešne lozinke zaključavaju nalog: 30 min, pa 1h, 6h, 12h,\n24h, zatim suspenzija dok SUPER_ADMIN ne odblokira\n(`/administracija/korisnici` ili SQL na `user.loginLockLevel`).\n\n**Swagger Try it out:** Authorize ne može da setuje HttpOnly cookie.\nPozovi ovaj endpoint iz Swaggera na istom originu — browser će sam\nsačuvati Set-Cookie i koristiti ga za sledeće pozive.\n",
+        "description": "**Auth:** `Better Auth (javne auth rute / session cookie)`\nVraća session cookie (`__Secure-propertydesk.session_token` u\nprodukciji; `propertydesk.session_token` lokalno - HttpOnly,\nSameSite=Lax) i user objekat. `requireEmailVerification: true`\nznači da se ne može ući dok email nije potvrđen.\n\nTri pogrešne lozinke zaključavaju nalog: 30 min, pa 1h, 6h, 12h,\n24h, zatim suspenzija dok SUPER_ADMIN ne odblokira\n(`/administracija/korisnici` ili SQL na `user.loginLockLevel`).\n\n**Swagger Try it out:** Authorize ne može da setuje HttpOnly cookie.\nPozovi ovaj endpoint iz Swaggera na istom originu - browser će sam\nsačuvati Set-Cookie i koristiti ga za sledeće pozive.\n",
         "security": [],
         "requestBody": {
           "required": true,
@@ -1725,7 +1725,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -1766,7 +1766,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -1807,7 +1807,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -1838,7 +1838,7 @@
           "billing"
         ],
         "summary": "Delete billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -1868,7 +1868,7 @@
           "billing"
         ],
         "summary": "List / read billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "responses": {
           "200": {
             "description": "\nOK\n"
@@ -1886,7 +1886,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -1947,7 +1947,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -1988,7 +1988,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -2029,7 +2029,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -2070,7 +2070,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -2111,7 +2111,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -2152,7 +2152,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -2193,7 +2193,7 @@
           "billing"
         ],
         "summary": "Issue the current subscription invoice now",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -2223,7 +2223,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -2264,7 +2264,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -2305,7 +2305,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -2346,7 +2346,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -2387,7 +2387,7 @@
           "billing"
         ],
         "summary": "Create billing",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -2916,7 +2916,7 @@
           "comments"
         ],
         "summary": "List / read comments",
-        "description": "**Auth:** `requirePermission(permissionForEntity(...)) — Buyer→\"lead.read\", Sale→\"sale.read\"`\n",
+        "description": "**Auth:** `requirePermission(permissionForEntity(...)) - Buyer→\"lead.read\", Sale→\"sale.read\"`\n",
         "responses": {
           "200": {
             "description": "OK\n"
@@ -2934,7 +2934,7 @@
           "comments"
         ],
         "summary": "Create comments",
-        "description": "**Auth:** `requirePermission(permissionForEntity(...)) — Buyer→\"lead.read\", Sale→\"sale.read\"`\n",
+        "description": "**Auth:** `requirePermission(permissionForEntity(...)) - Buyer→\"lead.read\", Sale→\"sale.read\"`\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -3544,7 +3544,7 @@
           "health"
         ],
         "summary": "Readiness probe",
-        "description": "**Auth:** `javno (bez sesije)`\nJavni endpoint — proverava da li app može da služi saobraćaj.\n",
+        "description": "**Auth:** `javno (bez sesije)`\nJavni endpoint - proverava da li app može da služi saobraćaj.\n",
         "security": [],
         "responses": {
           "200": {
@@ -3562,7 +3562,7 @@
           "health"
         ],
         "summary": "Liveness probe",
-        "description": "**Auth:** `javno (bez sesije)`\nJavni endpoint — nema autentikacije. Vraća status + verziju.\n",
+        "description": "**Auth:** `javno (bez sesije)`\nJavni endpoint - nema autentikacije. Vraća status + verziju.\n",
         "security": [],
         "responses": {
           "200": {
@@ -3618,7 +3618,7 @@
           "marketing"
         ],
         "summary": "Prijava lead-a sa marketing landing stranice",
-        "description": "**Auth:** `javno + rate-limit (bez sesije)`\nJavni endpoint — bez autentikacije. Rate-limitovan.\n",
+        "description": "**Auth:** `javno + rate-limit (bez sesije)`\nJavni endpoint - bez autentikacije. Rate-limitovan.\n",
         "security": [],
         "requestBody": {
           "required": true,
@@ -3705,7 +3705,7 @@
           "me"
         ],
         "summary": "List / read me",
-        "description": "**Auth:** `sesija (ulogovan + aktivna org) — bez posebne permission`\n",
+        "description": "**Auth:** `sesija (ulogovan + aktivna org) - bez posebne permission`\n",
         "responses": {
           "200": {
             "description": "\nOK\n"
@@ -3725,7 +3725,7 @@
           "notifications"
         ],
         "summary": "Create notifications",
-        "description": "**Auth:** `sesija (ulogovan + aktivna org) — bez posebne permission`\n",
+        "description": "**Auth:** `sesija (ulogovan + aktivna org) - bez posebne permission`\n",
         "parameters": [
           {
             "in": "path",
@@ -3766,7 +3766,7 @@
           "notifications"
         ],
         "summary": "Create notifications",
-        "description": "**Auth:** `sesija (ulogovan + aktivna org) — bez posebne permission`\n",
+        "description": "**Auth:** `sesija (ulogovan + aktivna org) - bez posebne permission`\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -3797,7 +3797,7 @@
           "notifications"
         ],
         "summary": "List / read notifications",
-        "description": "**Auth:** `sesija (ulogovan + aktivna org) — bez posebne permission`\n",
+        "description": "**Auth:** `sesija (ulogovan + aktivna org) - bez posebne permission`\n",
         "responses": {
           "200": {
             "description": "OK\n"
@@ -3817,7 +3817,7 @@
           "onboarding"
         ],
         "summary": "Create onboarding",
-        "description": "**Auth:** `sesija (ulogovan + aktivna org) — bez posebne permission`\n",
+        "description": "**Auth:** `sesija (ulogovan + aktivna org) - bez posebne permission`\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -3848,7 +3848,7 @@
           "onboarding"
         ],
         "summary": "Create onboarding",
-        "description": "**Auth:** `sesija (ulogovan + aktivna org) — bez posebne permission`\n",
+        "description": "**Auth:** `sesija (ulogovan + aktivna org) - bez posebne permission`\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -4072,7 +4072,7 @@
           "organizations"
         ],
         "summary": "List / read organizations",
-        "description": "**Auth:** `sesija (ulogovan + aktivna org) — bez posebne permission`\n",
+        "description": "**Auth:** `sesija (ulogovan + aktivna org) - bez posebne permission`\n",
         "responses": {
           "200": {
             "description": "\nOK\n"
@@ -4429,7 +4429,7 @@
           "platform"
         ],
         "summary": "List / read platform",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "responses": {
           "200": {
             "description": "OK\n"
@@ -4449,7 +4449,7 @@
           "platform"
         ],
         "summary": "Create platform",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -4549,7 +4549,7 @@
           "platform"
         ],
         "summary": "Update platform",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -4614,7 +4614,7 @@
           "platform"
         ],
         "summary": "List / read platform",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "responses": {
           "200": {
             "description": "OK\n"
@@ -4632,7 +4632,7 @@
           "platform"
         ],
         "summary": "Create platform",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -4663,7 +4663,7 @@
           "platform"
         ],
         "summary": "Create platform",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -4704,7 +4704,7 @@
           "platform"
         ],
         "summary": "Update platform",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -4743,7 +4743,7 @@
           "platform"
         ],
         "summary": "Delete platform",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -4773,7 +4773,7 @@
           "platform"
         ],
         "summary": "List / read platform",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "responses": {
           "200": {
             "description": "\nOK\n"
@@ -4791,7 +4791,7 @@
           "platform"
         ],
         "summary": "Create platform",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -4956,7 +4956,7 @@
           "platform-property-desk"
         ],
         "summary": "Konvertuj marketing lead u tenant organizaciju",
-        "description": "**Auth:** `requirePropertyDeskAccess() + pd_lead.convert + canViewMarketingLead(lead)`\n\nDva moda (tačno jedan):\n1. `organizationId` — veži postojeći tenant. Default: CLOSER,\n   OPERATIONS, MANAGER, SUPER_ADMIN.\n2. `createOrganization` — napravi novi tenant + vlasnika najvišeg\n   stepena (`INVESTOR_OWNER` / `AGENCY_OWNER` iz zaključane\n   publike) i veži lead. Samo SUPER_ADMIN i OPERATIONS. Tip\n   organizacije i paket se uzimaju iz lead-a / `planCode`.\n\nOba moda postavljaju `stage=WON`, `convertedOrganizationId`,\n`convertedAt`. Ako lead još nije bio u L3, auto-unassign ide u\nOperations pool.\n",
+        "description": "**Auth:** `requirePropertyDeskAccess() + pd_lead.convert + canViewMarketingLead(lead)`\n\nDva moda (tačno jedan):\n1. `organizationId` - veži postojeći tenant. Default: CLOSER,\n   OPERATIONS, MANAGER, SUPER_ADMIN.\n2. `createOrganization` - napravi novi tenant + vlasnika najvišeg\n   stepena (`INVESTOR_OWNER` / `AGENCY_OWNER` iz zaključane\n   publike) i veži lead. Samo SUPER_ADMIN i OPERATIONS. Tip\n   organizacije i paket se uzimaju iz lead-a / `planCode`.\n\nOba moda postavljaju `stage=WON`, `convertedOrganizationId`,\n`convertedAt`. Ako lead još nije bio u L3, auto-unassign ide u\nOperations pool.\n",
         "parameters": [
           {
             "in": "path",
@@ -5167,7 +5167,7 @@
           "platform-property-desk"
         ],
         "summary": "Lista marketing lead-ova (scope-filtered)",
-        "description": "**Auth:** `requirePropertyDeskAccess() — SUPER_ADMIN ili aktivan property_desk_team_member`\n\nRezultat je filtriran prema `leadScope` člana tima ili `pd_lead.view_team`.\nParametar `assignedTo=me` filtrira po korisniku, `assignedTo=unassigned`\nvraća lead-ove bez vlasnika, a `hasOverdueTask=1` samo one koji imaju\nnezavršen task čiji je `dueAt` u prošlosti.\n",
+        "description": "**Auth:** `requirePropertyDeskAccess() - SUPER_ADMIN ili aktivan property_desk_team_member`\n\nRezultat je filtriran prema `leadScope` člana tima ili `pd_lead.view_team`.\nParametar `assignedTo=me` filtrira po korisniku, `assignedTo=unassigned`\nvraća lead-ove bez vlasnika, a `hasOverdueTask=1` samo one koji imaju\nnezavršen task čiji je `dueAt` u prošlosti.\n",
         "parameters": [
           {
             "in": "query",
@@ -5250,7 +5250,7 @@
           "platform-property-desk"
         ],
         "summary": "Ručno kreiraj marketing lead",
-        "description": "**Auth:** `requirePropertyDeskAccess() + pd_lead.create`\n\nDuplikat email-a vraća `409 CONFLICT` sa `context.existingLeadId`.\nAko `assignedToUserId` nije prosleđen, dodela ide na pozivaoca (osim\nza SUPER_ADMIN — njima ostaje neraspoređeno).\n",
+        "description": "**Auth:** `requirePropertyDeskAccess() + pd_lead.create`\n\nDuplikat email-a vraća `409 CONFLICT` sa `context.existingLeadId`.\nAko `assignedToUserId` nije prosleđen, dodela ide na pozivaoca (osim\nza SUPER_ADMIN - njima ostaje neraspoređeno).\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -5284,7 +5284,7 @@
           "platform-property-desk"
         ],
         "summary": "Cross-lead lista taskova (dashboard tabovi)",
-        "description": "**Auth:** `requirePropertyDeskAccess() + pd_lead_task.read`\n\n`view` određuje šta se vraća:\n- `MINE_OPEN` — moji nezavršeni taskovi\n- `MINE_OVERDUE` — moji taskovi sa `dueAt < now()` bez `completedAt`\n- `OPEN` — svi nezavršeni u okviru `leadScope`\n- `OVERDUE` — svi overdue u okviru `leadScope`\n- `ALL` — svi taskovi u `leadScope`\n\nSa `counts=1` vraća brojače za dashboard tile-ove (bez liste).\n",
+        "description": "**Auth:** `requirePropertyDeskAccess() + pd_lead_task.read`\n\n`view` određuje šta se vraća:\n- `MINE_OPEN` - moji nezavršeni taskovi\n- `MINE_OVERDUE` - moji taskovi sa `dueAt < now()` bez `completedAt`\n- `OPEN` - svi nezavršeni u okviru `leadScope`\n- `OVERDUE` - svi overdue u okviru `leadScope`\n- `ALL` - svi taskovi u `leadScope`\n\nSa `counts=1` vraća brojače za dashboard tile-ove (bez liste).\n",
         "parameters": [
           {
             "in": "query",
@@ -5390,7 +5390,7 @@
           "platform-property-desk"
         ],
         "summary": "Lista članova Property Desk internog tima",
-        "description": "**Auth:** `requirePropertyDeskAccess() + pd_team.view`\n\nSa `?addable=1` vraća korisnike koji još nisu u timu — dostupno\nsamo pozivaocu sa `pd_team.add_member` (default: SUPER_ADMIN).\n",
+        "description": "**Auth:** `requirePropertyDeskAccess() + pd_team.view`\n\nSa `?addable=1` vraća korisnike koji još nisu u timu - dostupno\nsamo pozivaocu sa `pd_team.add_member` (default: SUPER_ADMIN).\n",
         "responses": {
           "200": {
             "description": "OK"
@@ -5442,7 +5442,7 @@
           "platform"
         ],
         "summary": "Create platform",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -5483,7 +5483,7 @@
           "platform"
         ],
         "summary": "Update platform",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "parameters": [
           {
             "in": "path",
@@ -5524,7 +5524,7 @@
           "platform"
         ],
         "summary": "List / read platform",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n",
         "responses": {
           "200": {
             "description": "\nOK\n"
@@ -5544,7 +5544,7 @@
           "platform"
         ],
         "summary": "Ažuriraj nalog korisnika platforme",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n\nMenja nalog (ime, e-mail, verifikacija, ban, odblokada prijave,\nplatformska uloga) i\nopciono članstvo u Property Desk internom timu (Sloj C). Aplikacione\nuloge unutar tenanta (Sloj B) se ne menjaju ovde.\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n\nMenja nalog (ime, e-mail, verifikacija, ban, odblokada prijave,\nplatformska uloga) i\nopciono članstvo u Property Desk internom timu (Sloj C). Aplikacione\nuloge unutar tenanta (Sloj B) se ne menjaju ovde.\n",
         "parameters": [
           {
             "in": "path",
@@ -5588,7 +5588,7 @@
           "platform"
         ],
         "summary": "Kreiraj nalog i dodeli ga organizaciji i/ili Property Desk timu",
-        "description": "**Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`\n\nAko nalog sa tim e-mailom već postoji, dodaje se u izabranu\norganizaciju / Property Desk tim umesto da se pravi duplikat.\n",
+        "description": "**Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`\n\nAko nalog sa tim e-mailom već postoji, dodaje se u izabranu\norganizaciju / Property Desk tim umesto da se pravi duplikat.\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -6114,7 +6114,7 @@
           "public"
         ],
         "summary": "IPS QR za javnu rezervaciju",
-        "description": "**Auth:** `javno + rate-limit (bez sesije)`\nJavni endpoint — vraća QR PNG/SVG za uplatu kapare.\n",
+        "description": "**Auth:** `javno + rate-limit (bez sesije)`\nJavni endpoint - vraća QR PNG/SVG za uplatu kapare.\n",
         "security": [],
         "parameters": [
           {
@@ -6142,7 +6142,7 @@
           "public"
         ],
         "summary": "Online rezervacija preko javnog share linka",
-        "description": "**Auth:** `javno + rate-limit (bez sesije)`\nFaza 8.1 (A2). Javni endpoint — bez autentikacije.\n\nKupac dolazi na `/p/[token]` (javna stranica jedinice), popunjava\nformu za rezervaciju i ovaj endpoint:\n1. Validira unos (Zod).\n2. Proverava da jedinica nije već `RESERVED` (atomically, `UPDATE ... WHERE status = 'AVAILABLE'`).\n3. Kreira `ReservationRequest` (status `PENDING`).\n4. Generiše IPS QR za kaparu (ako investitor ima IBAN).\n5. Šalje email kupcu sa QR PNG-om i rokom od 48h.\n6. Šalje notifikaciju svim prodavcima investitora.\n\nRate limit: **5 pokušaja / 10 min po IP+token** i **20 pokušaja / sat po tokenu**.\n",
+        "description": "**Auth:** `javno + rate-limit (bez sesije)`\nFaza 8.1 (A2). Javni endpoint - bez autentikacije.\n\nKupac dolazi na `/p/[token]` (javna stranica jedinice), popunjava\nformu za rezervaciju i ovaj endpoint:\n1. Validira unos (Zod).\n2. Proverava da jedinica nije već `RESERVED` (atomically, `UPDATE ... WHERE status = 'AVAILABLE'`).\n3. Kreira `ReservationRequest` (status `PENDING`).\n4. Generiše IPS QR za kaparu (ako investitor ima IBAN).\n5. Šalje email kupcu sa QR PNG-om i rokom od 48h.\n6. Šalje notifikaciju svim prodavcima investitora.\n\nRate limit: **5 pokušaja / 10 min po IP+token** i **20 pokušaja / sat po tokenu**.\n",
         "security": [],
         "parameters": [
           {
@@ -6236,7 +6236,7 @@
                         "qrUrl": {
                           "type": "string",
                           "nullable": true,
-                          "description": "Ako investitor nema IBAN — null."
+                          "description": "Ako investitor nema IBAN - null."
                         },
                         "expiresAt": {
                           "type": "string",
@@ -7307,7 +7307,7 @@
           "search"
         ],
         "summary": "Globalna pretraga",
-        "description": "**Auth:** sesija (ulogovan). Aktivna organizacija nije obavezna —\nplatform admin i Property Desk tim pretražuju svoje entitete i\nbez nje.\n",
+        "description": "**Auth:** sesija (ulogovan). Aktivna organizacija nije obavezna -\nplatform admin i Property Desk tim pretražuju svoje entitete i\nbez nje.\n",
         "responses": {
           "200": {
             "description": "OK\n"

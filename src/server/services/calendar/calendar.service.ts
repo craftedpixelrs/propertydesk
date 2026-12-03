@@ -3,13 +3,13 @@ import "server-only";
 import { prisma } from "@/server/db/prisma";
 
 /**
- * Calendar service — joins four time-stamped sources into a single
+ * Calendar service - joins four time-stamped sources into a single
  * event stream:
  *
- *   1. `Reservation.expiresAt` — reservation hold deadline.
- *   2. `PaymentInstallment.dueDate` — planned installment due dates.
- *   3. `Task.dueAt`               — CRM follow-up deadlines.
- *   4. `Sale.plannedHandoverDate` — planned unit hand-over.
+ *   1. `Reservation.expiresAt` - reservation hold deadline.
+ *   2. `PaymentInstallment.dueDate` - planned installment due dates.
+ *   3. `Task.dueAt`               - CRM follow-up deadlines.
+ *   4. `Sale.plannedHandoverDate` - planned unit hand-over.
  *
  * Each source is queried independently with a narrow `where` clause so
  * the caller can drop entire types (e.g. hide tasks) without paying
@@ -21,7 +21,7 @@ export type CalendarEventType = "reservation-expiry" | "payment-due" | "task" | 
 export interface CalendarEvent {
   id: string;
   type: CalendarEventType;
-  /** ISO 8601 UTC — the client renders in local time. */
+  /** ISO 8601 UTC - the client renders in local time. */
   date: string;
   title: string;
   subtitle?: string;
@@ -126,12 +126,12 @@ export async function loadCalendarEvents(input: LoadCalendarEventsInput): Promis
       id: `res:${r.id}`,
       type: "reservation-expiry",
       date: r.expiresAt.toISOString(),
-      title: r.unit?.code ?? "—",
+      title: r.unit?.code ?? "-",
       subtitle: r.buyer ? `${r.buyer.firstName} ${r.buyer.lastName}` : undefined,
       href: `/rezervacije/${r.id}`,
       meta: {
         status: r.status,
-        unitCode: r.unit?.code ?? "—",
+        unitCode: r.unit?.code ?? "-",
         buyerEmail: r.buyer?.email ?? null,
       },
     });
@@ -145,7 +145,7 @@ export async function loadCalendarEvents(input: LoadCalendarEventsInput): Promis
       date: inst.dueDate.toISOString(),
       title: inst.name,
       subtitle: sale
-        ? `${sale.unit?.code ?? "—"}${
+        ? `${sale.unit?.code ?? "-"}${
             sale.buyer ? ` · ${sale.buyer.firstName} ${sale.buyer.lastName}` : ""
           }`
         : undefined,
@@ -177,10 +177,10 @@ export async function loadCalendarEvents(input: LoadCalendarEventsInput): Promis
       id: `handover:${sale.id}`,
       type: "sale-handover",
       date: sale.plannedHandoverDate.toISOString(),
-      title: sale.unit?.code ?? "—",
+      title: sale.unit?.code ?? "-",
       subtitle: sale.buyer ? `${sale.buyer.firstName} ${sale.buyer.lastName}` : undefined,
       href: `/prodaje/${sale.id}`,
-      meta: { unitCode: sale.unit?.code ?? "—", buyerEmail: sale.buyer?.email ?? null },
+      meta: { unitCode: sale.unit?.code ?? "-", buyerEmail: sale.buyer?.email ?? null },
     });
   }
 

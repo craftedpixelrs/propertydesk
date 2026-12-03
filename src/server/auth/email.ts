@@ -5,9 +5,9 @@ import { APP_NAME } from "@/lib/constants/app";
  * Transactional email adapter.
  *
  * V1 supports three providers, selected by `EMAIL_PROVIDER`:
- *   - `console` (default) — logs the email to stdout, useful during local dev
- *   - `smtp`               — plain SMTP via nodemailer-compatible fields
- *   - `resend`             — sends via the Resend HTTPS API
+ *   - `console` (default) - logs the email to stdout, useful during local dev
+ *   - `smtp`               - plain SMTP via nodemailer-compatible fields
+ *   - `resend`             - sends via the Resend HTTPS API
  *
  * Production: Resend sends as `noreply@propertydesk.app`. Replies go to
  * `hello@propertydesk.app` (Google Workspace). No extra Workspace seat.
@@ -175,7 +175,7 @@ export function changeEmailConfirmationEmail(url: string, newEmail: string): Ema
       ``,
       url,
       ``,
-      `Ako niste Vi zatražili promenu, ignorišite ovu poruku — stara adresa ostaje.`,
+      `Ako niste Vi zatražili promenu, ignorišite ovu poruku - stara adresa ostaje.`,
     ].join("\n"),
   };
 }

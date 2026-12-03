@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
- * Notifications — the unread-count contract.
+ * Notifications - the unread-count contract.
  *
  * `listNotifications` returns `unreadCount` computed from a SECOND count()
  * over `readAt: null`, independent of the pagination filter. This lets the

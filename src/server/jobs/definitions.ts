@@ -179,7 +179,7 @@ ensure("manager-generate-dues", () =>
   registerJob({
     name: "manager-generate-dues",
     description:
-      "Prvog u mesecu generiše mesečna zaduženja (zajedničku taksu) za sve aktivne zgrade svih MANAGER organizacija. Idempotentan — postojeća zaduženja za isti period se preskaču.",
+      "Prvog u mesecu generiše mesečna zaduženja (zajedničku taksu) za sve aktivne zgrade svih MANAGER organizacija. Idempotentan - postojeća zaduženja za isti period se preskaču.",
     // Run on the 1st of every month at 02:00 UTC. Admins can trigger it
     // manually from the jobs page any time to catch up missed periods.
     suggestedCron: "0 2 1 * *",

@@ -47,7 +47,7 @@ interface EmailLinkProps {
   /**
    * Optional pre-serialised HTML inserted before the email label inside
    * the `<a>` (used by callers who need an SVG icon alongside the email).
-   * Must be caller-trusted markup — not user input.
+   * Must be caller-trusted markup - not user input.
    */
   iconHtml?: string;
 }

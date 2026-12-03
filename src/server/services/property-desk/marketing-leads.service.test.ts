@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
- * Marketing leads service — pipeline invariants that the whole Property
+ * Marketing leads service - pipeline invariants that the whole Property
  * Desk CRM depends on:
  *
  *   1. `createMarketingLead` refuses a duplicate email and embeds the
  *      existing lead's id in the CONFLICT message so the UI can offer a
  *      deep-link. The client-side `extractExistingLeadId` regex depends
- *      on this exact wording — do NOT change it lightly.
+ *      on this exact wording - do NOT change it lightly.
  *   2. `bulkUpdateMarketingLeads` skips (does not update) any id that the
  *      caller cannot see through their PD scope, reports it in
  *      `skipped`, and never writes to those rows.
@@ -153,10 +153,10 @@ beforeEach(() => {
 });
 
 // ---------------------------------------------------------------------------
-// createMarketingLead — duplicate detection
+// createMarketingLead - duplicate detection
 // ---------------------------------------------------------------------------
 
-describe("createMarketingLead — duplicate email", () => {
+describe("createMarketingLead - duplicate email", () => {
   it("throws CONFLICT with the existing id embedded when the email is already in the pipeline", async () => {
     prismaMock.marketingLead.findUnique.mockResolvedValueOnce({
       id: "lead-existing-42",
@@ -171,7 +171,7 @@ describe("createMarketingLead — duplicate email", () => {
     }
 
     expect(caught?.code).toBe("CONFLICT");
-    // The client extracts the id via /\(id=([^)]+)\)/ — keep this contract.
+    // The client extracts the id via /\(id=([^)]+)\)/ - keep this contract.
     expect(caught?.message).toMatch(/\(id=lead-existing-42\)/);
     expect(prismaMock.marketingLead.create).not.toHaveBeenCalled();
   });
@@ -237,10 +237,10 @@ describe("createMarketingLead — duplicate email", () => {
 });
 
 // ---------------------------------------------------------------------------
-// bulkUpdateMarketingLeads — scope safety and permission gates
+// bulkUpdateMarketingLeads - scope safety and permission gates
 // ---------------------------------------------------------------------------
 
-describe("bulkUpdateMarketingLeads — scope + permission gates", () => {
+describe("bulkUpdateMarketingLeads - scope + permission gates", () => {
   it("skips ids that fall outside the caller's scope filter and updates the rest", async () => {
     // Caller asked to update 3 ids but their scope filter only exposes 2.
     prismaMock.marketingLead.findMany.mockResolvedValueOnce([
@@ -424,7 +424,7 @@ describe("bulkUpdateMarketingLeads — scope + permission gates", () => {
 });
 
 // ---------------------------------------------------------------------------
-// updateMarketingLead — forward-only, reopen, auto-unassign, classification
+// updateMarketingLead - forward-only, reopen, auto-unassign, classification
 // ---------------------------------------------------------------------------
 
 const baseLead: Record<string, unknown> = {
@@ -475,7 +475,7 @@ const baseLead: Record<string, unknown> = {
   updatedAt: new Date(),
 };
 
-describe("updateMarketingLead — forward-only pipeline", () => {
+describe("updateMarketingLead - forward-only pipeline", () => {
   it("allows a forward transition (QUALIFIED → DEMO) without pd_lead.reopen", async () => {
     prismaMock.marketingLead.findUnique.mockResolvedValueOnce({
       ...baseLead,
@@ -772,7 +772,7 @@ describe("provisionMarketingLead", () => {
     password: "PropertyDesk!2026",
   };
 
-  it("rejects CLOSER — only Super Admin and Operations may create a tenant", async () => {
+  it("rejects CLOSER - only Super Admin and Operations may create a tenant", async () => {
     await expect(
       provisionMarketingLead(
         memberCtx({ teamRole: "CLOSER" }),

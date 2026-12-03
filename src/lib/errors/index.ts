@@ -6,8 +6,8 @@
  * responses via the standard error envelope.
  *
  * We use two orthogonal error types:
- *   - `ApiError`     — HTTP-facing, defined in `@/lib/api/errors`
- *   - `DomainError`  — service-layer error carrying a stable code, a Serbian
+ *   - `ApiError`     - HTTP-facing, defined in `@/lib/api/errors`
+ *   - `DomainError`  - service-layer error carrying a stable code, a Serbian
  *                       user-facing message, and enough metadata for the
  *                       handler to translate it into an appropriate ApiError.
  *

@@ -12,7 +12,7 @@ import type {
 } from "@/server/services/reports/cash-flow.service";
 
 /**
- * Faza 8.1 (A3) — cash-flow projection card. Two visuals per
+ * Faza 8.1 (A3) - cash-flow projection card. Two visuals per
  * currency: a monthly Expected vs Received trend line and a
  * compact summary row (Očekivano / Naplaćeno / U dospeću).
  *

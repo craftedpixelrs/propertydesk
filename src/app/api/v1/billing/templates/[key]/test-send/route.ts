@@ -26,7 +26,7 @@ const bodySchema = z.object({
  *
  * Send a fully-rendered preview of a billing template to a chosen email.
  * When `to` is omitted, the recipient is the currently signed-in
- * super-admin — the common case ("send me a test").
+ * super-admin - the common case ("send me a test").
  *
  * This uses `sendEmail` directly (not `notify`) because a test send is
  * not a real business event and must NOT produce an in-app notification
@@ -72,7 +72,7 @@ export const POST = apiHandler({ paramsSchema, bodySchema }, async ({ params, bo
  *       - billing
  *     summary: Create billing
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     parameters:
  *       - in: path
  *         name: key

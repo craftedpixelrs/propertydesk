@@ -44,7 +44,7 @@ export interface ButtonProps
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild, loading, disabled, children, ...props }, ref) => {
-    // Radix Slot requires a *single* React element child — so when `asChild`
+    // Radix Slot requires a *single* React element child - so when `asChild`
     // is set we never inject the loading spinner (asChild callers can't be
     // "loading" anyway because they usually wrap a <Link>).
     const Comp = asChild ? Slot : "button";

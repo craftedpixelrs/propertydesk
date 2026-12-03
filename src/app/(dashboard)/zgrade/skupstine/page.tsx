@@ -113,7 +113,7 @@ export default async function AssembliesListPage() {
                         {t("manager.assemblies.minutesButton")}
                       </a>
                     ) : (
-                      "—"
+                      "-"
                     )}
                   </td>
                 </tr>

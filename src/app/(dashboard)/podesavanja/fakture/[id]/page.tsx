@@ -61,8 +61,8 @@ export default async function TenantInvoiceDetailPage({
           </h2>
           <p className="text-sm text-[var(--color-foreground-muted)]">
             {t("ops.invoices.period", {
-              from: invoice.servicePeriodStart ? formatDate(invoice.servicePeriodStart) : "—",
-              to: invoice.servicePeriodEnd ? formatDate(invoice.servicePeriodEnd) : "—",
+              from: invoice.servicePeriodStart ? formatDate(invoice.servicePeriodStart) : "-",
+              to: invoice.servicePeriodEnd ? formatDate(invoice.servicePeriodEnd) : "-",
             })}
           </p>
         </div>
@@ -75,13 +75,13 @@ export default async function TenantInvoiceDetailPage({
         <CardContent className="grid gap-3 p-4 text-sm md:grid-cols-3">
           <Field
             label={t("billing.columns.issueDate")}
-            value={invoice.issueDate ? formatDate(invoice.issueDate) : "—"}
+            value={invoice.issueDate ? formatDate(invoice.issueDate) : "-"}
           />
           <Field
             label={t("billing.columns.dueDate")}
-            value={invoice.dueDate ? formatDate(invoice.dueDate) : "—"}
+            value={invoice.dueDate ? formatDate(invoice.dueDate) : "-"}
           />
-          <Field label={t("ops.invoices.note")} value={invoice.note ?? "—"} />
+          <Field label={t("ops.invoices.note")} value={invoice.note ?? "-"} />
           <Field
             label={t("billing.columns.total")}
             value={formatMoney(

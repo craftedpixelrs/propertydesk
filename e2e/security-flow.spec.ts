@@ -12,7 +12,7 @@ import { expect, test } from "@playwright/test";
  *   - Response bodies must never leak entity IDs, tenant names, or
  *     user identifiers that weren't part of the request.
  *
- * The suite runs without seed data — it is a firewall test, not a
+ * The suite runs without seed data - it is a firewall test, not a
  * feature test.
  */
 test.describe("security flow", () => {
@@ -50,7 +50,7 @@ test.describe("security flow", () => {
     for (const ep of endpoints) {
       const res = await request.post(ep.path, { data: ep.body });
       // 401/403 for auth failure, 404 for tenant-scoped miss, 422 for
-      // schema validation failing before auth. All are acceptable — none
+      // schema validation failing before auth. All are acceptable - none
       // leak tenant data. What we forbid is a 200 or a 5xx.
       const status = res.status();
       expect(status).toBeGreaterThanOrEqual(400);
@@ -84,7 +84,7 @@ test.describe("security flow", () => {
     // Dev mode injects React Server Component payloads that reference
     // framework paths; production strips them. We only assert that the
     // response does not contain a real stack trace or a Prisma client
-    // panic message — both of which would indicate an unhandled 5xx.
+    // panic message - both of which would indicate an unhandled 5xx.
     const body = await res.text();
     expect(body).not.toContain("PrismaClientKnownRequestError");
     expect(body).not.toContain("PrismaClientInitializationError");

@@ -96,7 +96,8 @@ flowchart LR
 | Cash-flow projection | Dashboard card + `/izvestaji/uplate` | `GET /reports/cash-flow` | `reports/cash-flow.service.ts` | Prisma aggregation only |
 | Time-to-sale | `/izvestaji/zalihe` | Included in inventory report | `reports/inventory-velocity.service.ts` | Prisma aggregation |
 | Project cost & P&L | `/izvestaji/prodaje` panel + project edit form | `PATCH /projects/:id` (cost fields) | `projects/pnl.service.ts` | `Project.landCost/constructionCost/marketingCost/otherCost` |
-| Buyer KYC | `/kupci/[id]` KYC tab | `GET/PATCH /buyers/:id/kyc` | `buyers/kyc.service.ts` | `BuyerKycChecklist` + `DocumentCategory.KYC` |
+| Buyer KYC | `/kupci/[id]` KYC tab | `GET/PATCH /buyers/:id/kyc` | `buyers/kyc.service.ts` | `BuyerKycChecklist` + `DocumentCategory.KYC` (`INTERNAL`) |
+| Document library | `/dokumenti` | Page query `q`, `projekat`, `jedinica`, `kupac`, `kategorija`, `dokument`. `GET/POST /documents/:id/share`, `DELETE /documents/:id/share/:shareId`, `GET /d/:token` | `documents/document-library.ts`, `documents/document-share.service.ts` | `Document` + `DocumentShare`. Email link lasts 24 hours or until revoked. Each open mints a 5-minute signed URL. |
 | VAT / RPI on sales | Sale detail card | `PATCH /sales/:id/tax` | `sales/tax.service.ts` | `Sale.vatMode/taxAmount/taxPayer` |
 | CSV/XLSX unit import | `/projekti/[id]/uvoz` (3-step wizard) | `POST /projects/:id/import` | `projects/import-units.service.ts` | temporary in-memory parse |
 | Project clone | `/projekti/[id]` dropdown → `CloneProjectDialog` | `POST /projects/:id/clone` | `projects/clone.service.ts` | Structure only, no sales/payments carried over |

@@ -41,13 +41,13 @@ export const getApiDocs = () =>
       },
       // Relative "/" first so Swagger UI Try-it-out always hits the same
       // origin the docs are served from. Absolute URLs are opt-in for
-      // curling from elsewhere — putting localhost first used to make
+      // curling from elsewhere - putting localhost first used to make
       // production Try-it-out "Failed to fetch" (CSP blocks http:, mixed
       // content, no CORS).
       servers: [
         {
           url: "/",
-          description: "Trenutni host (same-origin — koristi za Try it out)",
+          description: "Trenutni host (same-origin - koristi za Try it out)",
         },
         {
           url: "https://my.propertydesk.app",
@@ -108,7 +108,7 @@ export const getApiDocs = () =>
               "U produkciji: `__Secure-propertydesk.session_token` (HttpOnly, Secure, SameSite=Lax).",
               "U lokalnom dev-u (bez Secure): `propertydesk.session_token`.",
               "",
-              "Swagger Authorize **ne može** da setuje HttpOnly cookie — za Try it out",
+              "Swagger Authorize **ne može** da setuje HttpOnly cookie - za Try it out",
               "prvo se uloguj na `/sign-in` u istom browseru (isti origin), pa tek onda",
               "pozovi zaštićene endpointe. Cookie se šalje automatski.",
             ].join("\n"),
@@ -163,7 +163,7 @@ export const getApiDocs = () =>
                       type: "array",
                       items: { type: "string" },
                     },
-                    description: "Po polju — mapirane Zod greške. Samo za 422 VALIDATION_ERROR.",
+                    description: "Po polju - mapirane Zod greške. Samo za 422 VALIDATION_ERROR.",
                   },
                 },
               },
@@ -247,7 +247,7 @@ export const getApiDocs = () =>
         },
         responses: {
           Unauthenticated: {
-            description: "401 — sesija ne postoji ili je istekla.",
+            description: "401 - sesija ne postoji ili je istekla.",
             content: {
               "application/json": {
                 schema: { $ref: "#/components/schemas/Error" },
@@ -262,7 +262,7 @@ export const getApiDocs = () =>
             },
           },
           Forbidden: {
-            description: "403 — nemaš dozvolu za ovu akciju.",
+            description: "403 - nemaš dozvolu za ovu akciju.",
             content: {
               "application/json": {
                 schema: { $ref: "#/components/schemas/Error" },
@@ -277,7 +277,7 @@ export const getApiDocs = () =>
             },
           },
           NotFound: {
-            description: "404 — resurs ne postoji u ovoj organizaciji.",
+            description: "404 - resurs ne postoji u ovoj organizaciji.",
             content: {
               "application/json": {
                 schema: { $ref: "#/components/schemas/Error" },
@@ -286,7 +286,7 @@ export const getApiDocs = () =>
           },
           Conflict: {
             description:
-              "409 — konflikt sa postojećim stanjem (duplikat, optimistic lock, kvota, poslovna pravila).",
+              "409 - konflikt sa postojećim stanjem (duplikat, optimistic lock, kvota, poslovna pravila).",
             content: {
               "application/json": {
                 schema: { $ref: "#/components/schemas/Error" },
@@ -294,7 +294,7 @@ export const getApiDocs = () =>
             },
           },
           ValidationFailed: {
-            description: "422 — ulazni podaci nisu validni.",
+            description: "422 - ulazni podaci nisu validni.",
             content: {
               "application/json": {
                 schema: { $ref: "#/components/schemas/Error" },
@@ -313,7 +313,7 @@ export const getApiDocs = () =>
             },
           },
           RateLimited: {
-            description: "429 — previše zahteva. Pogledaj `Retry-After` header (u sekundama).",
+            description: "429 - previše zahteva. Pogledaj `Retry-After` header (u sekundama).",
             headers: {
               "Retry-After": {
                 schema: { type: "integer" },

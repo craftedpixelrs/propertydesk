@@ -1,5 +1,5 @@
 /**
- * TanStack Query key builder — always org-scoped.
+ * TanStack Query key builder - always org-scoped.
  *
  * Every cached query must include the active organization id in its key
  * so switching orgs (or a fresh session for a different tenant) never

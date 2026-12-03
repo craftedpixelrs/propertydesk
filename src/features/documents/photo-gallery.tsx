@@ -5,6 +5,7 @@ import { Star, StarOff, Trash2, Upload, X, ChevronLeft, ChevronRight } from "luc
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
+import { OpenInDocuments } from "@/features/documents/open-in-documents";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/app/empty-state";
 import { useT } from "@/components/app/i18n-provider";
@@ -266,6 +267,12 @@ export function PhotoGallery({
                     </button>
                   </div>
                 ) : null}
+                <figcaption className="flex items-center justify-between gap-2 px-2 py-1.5">
+                  <span className="truncate text-xs text-[var(--color-foreground-muted)]">
+                    {photo.originalFileName}
+                  </span>
+                  <OpenInDocuments id={photo.id} />
+                </figcaption>
               </figure>
             ))}
           </div>

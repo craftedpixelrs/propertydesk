@@ -10,7 +10,7 @@ const bodySchema = z.object({
 });
 
 /**
- * POST /api/v1/reservation-requests/[id]/confirm — Faza 8.1 (A2).
+ * POST /api/v1/reservation-requests/[id]/confirm - Faza 8.1 (A2).
  * Investor confirms the deposit landed. Materialises a `Buyer` and
  * an `APPROVED` `Reservation` (attributing agency via referralCode).
  */

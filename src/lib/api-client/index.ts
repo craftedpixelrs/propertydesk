@@ -5,7 +5,7 @@ import { ApiClient } from "@/lib/api-client/client";
  * App-wide default API client (browser + Node contexts).
  *
  * In the browser we always use a same-origin base URL (`/api/v1`) so the
- * client works regardless of how the app was reached — `localhost:3000`,
+ * client works regardless of how the app was reached - `localhost:3000`,
  * `192.168.x.x:3000`, a LAN hostname, or a production domain. Cookies
  * flow naturally without cross-origin restrictions.
  *

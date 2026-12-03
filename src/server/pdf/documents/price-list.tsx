@@ -77,13 +77,13 @@ export function PriceListPdf(data: PriceListPdfData) {
             <Text style={[pdfStyles.td, { flex: 1.4 } as never]}>{u.code}</Text>
             <Text style={[pdfStyles.td, { flex: 1.1 } as never]}>{u.type}</Text>
             <Text style={[pdfStyles.td, { flex: 0.9 } as never]}>{u.area} m²</Text>
-            <Text style={[pdfStyles.td, { flex: 0.6 } as never]}>{u.rooms ?? "—"}</Text>
-            <Text style={[pdfStyles.td, { flex: 0.6 } as never]}>{u.floor ?? "—"}</Text>
+            <Text style={[pdfStyles.td, { flex: 0.6 } as never]}>{u.rooms ?? "-"}</Text>
+            <Text style={[pdfStyles.td, { flex: 0.6 } as never]}>{u.floor ?? "-"}</Text>
             <Text style={[pdfStyles.td, { flex: 1.1 } as never]}>
               {STATUS_LABELS[u.status] ?? u.status}
             </Text>
             <Text style={[pdfStyles.tdRight, { flex: 1.4 } as never]}>
-              {u.price ? formatMoney(u.price, u.currency) : "—"}
+              {u.price ? formatMoney(u.price, u.currency) : "-"}
             </Text>
           </View>
         ))

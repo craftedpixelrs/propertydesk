@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
  * Cross-tenant access tests for the offer service.
  *
  * An agency without an ACTIVE `AgencyProjectAccess` on a project must not
- * see anything about that project — the API returns 404/empty regardless of
+ * see anything about that project - the API returns 404/empty regardless of
  * how the request is shaped.
  */
 
@@ -24,7 +24,7 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 
-describe("offer.service — cross-tenant access", () => {
+describe("offer.service - cross-tenant access", () => {
   it("returns no projects when the agency has no ACTIVE access", async () => {
     prismaMock.agencyProjectAccess.findMany.mockResolvedValueOnce([]);
     const projects = await listOfferProjects({ agencyOrganizationId: "agency-1" });

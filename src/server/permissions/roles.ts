@@ -58,7 +58,7 @@ export const SALES_MANAGER = ac.newRole({
   organization: ["read"],
   project: ["read", "update"],
   // Sales managers change prices and statuses in normal operation but must
-  // not reopen sold units — that's an owner/admin-only escape hatch.
+  // not reopen sold units - that's an owner/admin-only escape hatch.
   inventory: ["read", "manage", "price", "status", "export", "bulk"],
   lead: ["read", "manage"],
   reservation: ["create", "approve", "cancel", "read"],
@@ -166,7 +166,7 @@ export const AGENCY_VIEWER = ac.newRole({
 });
 
 // -----------------------------------------------------------------------------
-// Faza 11 — MANAGER (building-manager) organization roles
+// Faza 11 - MANAGER (building-manager) organization roles
 //
 // MANAGER organizacije ne vide investitorski ni agencijski modul. Ni jedna
 // od ovih uloga ne dobija `project.*`, `inventory.*`, `lead.*`,
@@ -263,7 +263,7 @@ export const MANAGER_TECHNICIAN = ac.newRole({
 
 /**
  * Pregled samo. Namenjeno npr. predsedniku skupštine kao gostu kod
- * upravnika — vidi sve, ne menja ništa.
+ * upravnika - vidi sve, ne menja ništa.
  */
 export const MANAGER_VIEWER = ac.newRole({
   organization: ["read"],
@@ -278,7 +278,7 @@ export const MANAGER_VIEWER = ac.newRole({
 });
 
 // -----------------------------------------------------------------------------
-// Platform role — used by the Better Auth `admin` plugin
+// Platform role - used by the Better Auth `admin` plugin
 // -----------------------------------------------------------------------------
 
 export const SUPER_ADMIN = ac.newRole({
@@ -292,7 +292,7 @@ export const SUPER_ADMIN = ac.newRole({
   payment: ["read", "manage"],
   agency: ["manage", "customer:register", "read"],
   commission: ["read", "manage", "statement"],
-  // Faza 11 — SUPER_ADMIN uvek vidi i menja sve u MANAGER modulu.
+  // Faza 11 - SUPER_ADMIN uvek vidi i menja sve u MANAGER modulu.
   building: ["read", "manage", "import", "handover"],
   dues: [
     "read",
@@ -316,7 +316,7 @@ export const SUPER_ADMIN = ac.newRole({
   // Grants required by the Better Auth `admin` plugin for its own gates
   // (impersonate-user, ban, revoke sessions, etc.). Only SUPER_ADMIN gets
   // these. Note: we intentionally do NOT grant `user.impersonate-admins`
-  // — impersonating another SUPER_ADMIN must remain impossible.
+  // - impersonating another SUPER_ADMIN must remain impossible.
   user: [
     "create",
     "list",
@@ -419,7 +419,7 @@ export const OPERATIONS = ac.newRole({
 export const MANAGER = ac.newRole({
   // Menadžer tima vidi ceo pipeline, preraspoređuje, radi bulk akcije i
   // jedini (uz SUPER_ADMIN) sme da vraća stage unazad kroz `pd_lead.reopen`.
-  // Namerno NEMA `pd_team.add_member/manage_role/manage_scope/disable` —
+  // Namerno NEMA `pd_team.add_member/manage_role/manage_scope/disable` -
   // to je SUPER_ADMIN-only da bi granice tima bile jasne.
   pd_team: ["view"],
   pd_lead: [
@@ -440,7 +440,7 @@ export const MANAGER = ac.newRole({
 });
 
 // -----------------------------------------------------------------------------
-// Role maps — passed to Better Auth plugin config, and used by our own
+// Role maps - passed to Better Auth plugin config, and used by our own
 // authorization helpers as the single source of truth.
 // -----------------------------------------------------------------------------
 
@@ -461,7 +461,7 @@ export const agencyRoles = {
 } as const;
 
 /**
- * Faza 11 — building-manager (upravnik) organization roles. Posebno
+ * Faza 11 - building-manager (upravnik) organization roles. Posebno
  * izdvojene da bi `rolesForOrgType("MANAGER")` i matrix editor znali
  * koje uloge pripadaju ovom tipu.
  */

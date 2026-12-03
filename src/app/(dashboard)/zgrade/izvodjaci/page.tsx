@@ -53,17 +53,17 @@ export default async function SuppliersPage() {
                 <tr key={s.id} className="hover:bg-[var(--color-surface-inset)]">
                   <td className="px-4 py-3 font-medium">{s.name}</td>
                   <td className="px-4 py-3 text-[var(--color-foreground-muted)]">
-                    {s.category ?? "—"}
+                    {s.category ?? "-"}
                   </td>
                   <td className="px-4 py-3 text-xs text-[var(--color-foreground-muted)]">
-                    {[s.contactPerson, s.phone, s.email].filter(Boolean).join(" · ") || "—"}
+                    {[s.contactPerson, s.phone, s.email].filter(Boolean).join(" · ") || "-"}
                   </td>
                   <td className="px-4 py-3 text-xs">
                     {s.buildingId
                       ? t("manager.suppliers.scope.building")
                       : t("manager.suppliers.scope.platform")}
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs">{s.taxNumber ?? "—"}</td>
+                  <td className="px-4 py-3 font-mono text-xs">{s.taxNumber ?? "-"}</td>
                   <td className="px-4 py-3 text-right">
                     <PermissionGuard permission="ticket.manage">
                       <EditSupplierDialog

@@ -12,8 +12,8 @@ import { getProvider, type ElectronicInvoiceContext } from "./providers";
  * Individual providers (Manual passthrough, Serbian SEF stub) implement the
  * `ElectronicInvoiceProvider` interface. This module is the entry point used
  * by the automation layer:
- *   - `submitInvoiceElectronically(invoiceId, actor)` — first send
- *   - `retrySefSubmissions()` — cron reconciliation
+ *   - `submitInvoiceElectronically(invoiceId, actor)` - first send
+ *   - `retrySefSubmissions()` - cron reconciliation
  */
 
 export interface SefRetrySummary {

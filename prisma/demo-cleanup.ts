@@ -3,7 +3,7 @@
  * dataset. Deletes rows in FK-safe order for the "Gradnja Plus" org and
  * the "Top Nekretnine" agency mirror (commissions, agency access,
  * commission rules). Leaves users, org, subscription, and billing
- * scaffolding untouched — those come from the baseline `seed.ts`.
+ * scaffolding untouched - those come from the baseline `seed.ts`.
  *
  * SAFETY: refuses to run in production unless
  * `ALLOW_SEED_IN_PRODUCTION=true`, matching the pattern used by
@@ -34,14 +34,14 @@ async function main() {
     select: { id: true },
   });
   if (!investor || !agency) {
-    console.log("Investor or agency org missing — nothing to clean.");
+    console.log("Investor or agency org missing - nothing to clean.");
     return;
   }
 
   console.log("Cleaning demo data for investor + agency…");
 
   await prisma.$transaction(async (tx) => {
-    // Order matters — start from leaf entities that are FK targets from
+    // Order matters - start from leaf entities that are FK targets from
     // multiple sides (payments, commissions, notifications, tasks…).
     await tx.notification.deleteMany({
       where: { organizationId: { in: [investor.id, agency.id] } },

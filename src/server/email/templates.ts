@@ -5,13 +5,13 @@ import type { EmailMessage } from "@/server/auth/email";
 /**
  * Serbian (sr-Latn) transactional email templates for domain events.
  *
- * Each builder returns an `EmailMessage` with an empty `to` — the caller
+ * Each builder returns an `EmailMessage` with an empty `to` - the caller
  * (notification service) fills in the recipient. Keeping the copy here means
  * every event has a single, reviewable source of truth for wording.
  */
 
 function layout(lines: string[]): string {
-  return [...lines, "", `— ${APP_NAME}`].join("\n");
+  return [...lines, "", `- ${APP_NAME}`].join("\n");
 }
 
 export function reservationRequestedEmail(params: {
@@ -22,7 +22,7 @@ export function reservationRequestedEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Nova rezervacija — ${params.unitCode}`,
+    subject: `${APP_NAME}: Nova rezervacija - ${params.unitCode}`,
     text: layout([
       `Poštovani,`,
       ``,
@@ -49,7 +49,7 @@ export function publicReservationRequestEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Zahtev za rezervaciju — ${params.unitCode}`,
+    subject: `${APP_NAME}: Zahtev za rezervaciju - ${params.unitCode}`,
     text: layout([
       `Poštovani/a ${params.buyerName},`,
       ``,
@@ -76,7 +76,7 @@ export function publicReservationConfirmedEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Rezervacija potvrđena — ${params.unitCode}`,
+    subject: `${APP_NAME}: Rezervacija potvrđena - ${params.unitCode}`,
     text: layout([
       `Poštovani/a ${params.buyerName},`,
       ``,
@@ -99,7 +99,7 @@ export function reservationApprovedEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Rezervacija odobrena — ${params.unitCode}`,
+    subject: `${APP_NAME}: Rezervacija odobrena - ${params.unitCode}`,
     text: layout([
       `Poštovani,`,
       ``,
@@ -122,7 +122,7 @@ export function reservationRejectedEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Rezervacija odbijena — ${params.unitCode}`,
+    subject: `${APP_NAME}: Rezervacija odbijena - ${params.unitCode}`,
     text: layout([
       `Poštovani,`,
       ``,
@@ -142,7 +142,7 @@ export function reservationExpiredEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Rezervacija istekla — ${params.unitCode}`,
+    subject: `${APP_NAME}: Rezervacija istekla - ${params.unitCode}`,
     text: layout([
       `Poštovani,`,
       ``,
@@ -161,7 +161,7 @@ export function taskAssignedEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Novi zadatak — ${params.title}`,
+    subject: `${APP_NAME}: Novi zadatak - ${params.title}`,
     text: layout([
       `Poštovani,`,
       ``,
@@ -191,7 +191,7 @@ export function genericNotificationEmail(params: {
 }
 
 // -----------------------------------------------------------------------------
-// Section 28 — additional lifecycle emails
+// Section 28 - additional lifecycle emails
 // -----------------------------------------------------------------------------
 
 export function saleContractedEmail(params: {
@@ -204,7 +204,7 @@ export function saleContractedEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Ugovorena prodaja — ${params.unitCode}`,
+    subject: `${APP_NAME}: Ugovorena prodaja - ${params.unitCode}`,
     text: layout([
       `Poštovani,`,
       ``,
@@ -225,7 +225,7 @@ export function salePaidEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Prodaja plaćena — ${params.unitCode}`,
+    subject: `${APP_NAME}: Prodaja plaćena - ${params.unitCode}`,
     text: layout([
       `Poštovani,`,
       ``,
@@ -245,7 +245,7 @@ export function saleHandoverEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Primopredaja — ${params.unitCode}`,
+    subject: `${APP_NAME}: Primopredaja - ${params.unitCode}`,
     text: layout([
       `Poštovani,`,
       ``,
@@ -268,7 +268,7 @@ export function saleCanceledEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Prodaja otkazana — ${params.unitCode}`,
+    subject: `${APP_NAME}: Prodaja otkazana - ${params.unitCode}`,
     text: layout([
       `Poštovani,`,
       ``,
@@ -290,7 +290,7 @@ export function paymentReceivedEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Primljena uplata — ${params.unitCode}`,
+    subject: `${APP_NAME}: Primljena uplata - ${params.unitCode}`,
     text: layout([
       `Poštovani,`,
       ``,
@@ -313,7 +313,7 @@ export function paymentReversedEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Storno uplate — ${params.unitCode}`,
+    subject: `${APP_NAME}: Storno uplate - ${params.unitCode}`,
     text: layout([
       `Poštovani,`,
       ``,
@@ -336,7 +336,7 @@ export function commissionCalculatedEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Provizija kalkulisana — ${params.unitCode}`,
+    subject: `${APP_NAME}: Provizija kalkulisana - ${params.unitCode}`,
     text: layout([
       `Poštovani,`,
       ``,
@@ -465,7 +465,7 @@ export function taskDueSoonEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Zadatak uskoro dospeva — ${params.title}`,
+    subject: `${APP_NAME}: Zadatak uskoro dospeva - ${params.title}`,
     text: layout([
       `Poštovani,`,
       ``,
@@ -485,7 +485,7 @@ export function taskOverdueEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Prekoračen zadatak — ${params.title}`,
+    subject: `${APP_NAME}: Prekoračen zadatak - ${params.title}`,
     text: layout([
       `Poštovani,`,
       ``,
@@ -534,7 +534,7 @@ export function buyerInstallmentReminderEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Rata dospeva — ${params.unitCode}`,
+    subject: `${APP_NAME}: Rata dospeva - ${params.unitCode}`,
     text: layout([
       `Poštovani/a ${params.buyerName},`,
       ``,
@@ -558,7 +558,7 @@ export function buyerPaymentReceiptEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: ${params.reversed ? "Storno uplate" : "Potvrda uplate"} — ${params.unitCode}`,
+    subject: `${APP_NAME}: ${params.reversed ? "Storno uplate" : "Potvrda uplate"} - ${params.unitCode}`,
     text: layout([
       `Poštovani/a ${params.buyerName},`,
       ``,
@@ -566,6 +566,36 @@ export function buyerPaymentReceiptEmail(params: {
       ``,
       ...params.lines,
       ...extraLines(params.extra),
+    ]),
+  };
+}
+
+export function documentShareEmail(params: {
+  recipientName: string;
+  senderName: string;
+  fileName: string;
+  url: string;
+  expiresAt: Date | null;
+}): EmailMessage {
+  const until = params.expiresAt
+    ? params.expiresAt.toLocaleString("sr-Latn-RS", { timeZone: "Europe/Belgrade" })
+    : null;
+  return {
+    to: "",
+    subject: `${APP_NAME}: Dokument - ${params.fileName.slice(0, 80)}`,
+    text: layout([
+      `Poštovani/a ${params.recipientName},`,
+      ``,
+      `${params.senderName} Vam šalje dokument „${params.fileName}“.`,
+      ``,
+      `Otvorite ga ovde:`,
+      params.url,
+      ``,
+      until
+        ? `Link važi do ${until} (24 sata). Posle toga više ne otvara fajl.`
+        : `Ovo je trajni link. Važi dok ga organizacija ne povuče.`,
+      ``,
+      `Fajl se otvara u pregledaču. Odatle ga možete i preuzeti.`,
     ]),
   };
 }
@@ -579,7 +609,7 @@ export function buyerReservationExpiringEmail(params: {
 }): EmailMessage {
   return {
     to: "",
-    subject: `${APP_NAME}: Rezervacija uskoro ističe — ${params.unitCode}`,
+    subject: `${APP_NAME}: Rezervacija uskoro ističe - ${params.unitCode}`,
     text: layout([
       `Poštovani/a ${params.buyerName},`,
       ``,

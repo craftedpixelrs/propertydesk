@@ -22,6 +22,11 @@ Do **not** hard-code role names in feature code — always ask
 | `agency` | `manage`, `customer:register`, `read` |
 | `commission` | `read`, `manage`, `statement` |
 | `document` | `read`, `manage` |
+
+`document.read` opens `/dokumenti` and `GET /documents/:id/download`.
+`document.manage` uploads on that page and sends or withdraws a teammate
+link (`POST` / `DELETE /documents/:id/share`). `GET /d/:token` does not
+check a session: the token is the permission for that one file.
 | `report` | `read` |
 | `audit` | `read` |
 | `platform` | `organization:manage`, `impersonate`, `user:manage` |

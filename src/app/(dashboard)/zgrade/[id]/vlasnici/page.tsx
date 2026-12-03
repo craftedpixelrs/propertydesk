@@ -46,7 +46,7 @@ export default async function BuildingOwnersTab({ params }: Props) {
     id: p.id,
     label:
       p.legalName ??
-      ([p.firstName, p.lastName].filter(Boolean).join(" ") || p.email || "— bez imena —"),
+      ([p.firstName, p.lastName].filter(Boolean).join(" ") || p.email || "- bez imena -"),
     email: p.email,
   }));
   const unitOptions = units.map((u) => ({ id: u.id, code: u.code }));
@@ -88,7 +88,7 @@ export default async function BuildingOwnersTab({ params }: Props) {
             <tbody className="divide-y divide-[var(--color-border)]">
               {persons.map((p) => {
                 const name =
-                  p.legalName ?? ([p.firstName, p.lastName].filter(Boolean).join(" ") || "—");
+                  p.legalName ?? ([p.firstName, p.lastName].filter(Boolean).join(" ") || "-");
                 const contact = [p.email, p.phone].filter(Boolean).join(" · ");
                 return (
                   <tr key={p.id} className="hover:bg-[var(--color-surface-inset)]">
@@ -96,7 +96,7 @@ export default async function BuildingOwnersTab({ params }: Props) {
                     <td className="px-4 py-3">{p.primaryRole}</td>
                     <td className="px-4 py-3 font-mono text-xs">
                       {p.ownerships.length === 0 ? (
-                        "—"
+                        "-"
                       ) : (
                         <div className="space-y-1">
                           {p.ownerships.map((o) => (
@@ -117,7 +117,7 @@ export default async function BuildingOwnersTab({ params }: Props) {
                       )}
                     </td>
                     <td className="px-4 py-3 text-[var(--color-foreground-muted)]">
-                      {contact || "—"}
+                      {contact || "-"}
                     </td>
                     <td className="px-4 py-3"></td>
                   </tr>

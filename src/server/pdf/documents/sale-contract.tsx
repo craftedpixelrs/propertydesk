@@ -10,7 +10,7 @@ export interface SaleContractPdfData {
   templateName: string;
   /**
    * Rendered HTML string returned by `renderSaleContractHtml`. We do
-   * NOT try to reflow the operator's original layout — instead we
+   * NOT try to reflow the operator's original layout - instead we
    * strip tags into paragraphs and render each block with our own
    * A4 typography so the output stays consistent across templates.
    * Contract PDFs are meant to be a formal, printable version of the

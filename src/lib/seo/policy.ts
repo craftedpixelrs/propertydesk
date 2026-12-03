@@ -72,7 +72,7 @@ export function metadataRobotsForHost(host: string): RobotsObject {
  * Apex: allow marketing, list the sitemap.
  * App / unknown hosts: still allow crawl of public HTML so Google can
  * honor `noindex` + `X-Robots-Tag` and drop leaked app URLs. Do not
- * advertise a sitemap — `Disallow: /` would hide the noindex tag and
+ * advertise a sitemap - `Disallow: /` would hide the noindex tag and
  * can leave already-indexed `my.` URLs in the index forever.
  */
 export function buildRobotsPolicy(host: string): MetadataRoute.Robots {

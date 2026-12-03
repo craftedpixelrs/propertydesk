@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { loadUserContext } from "@/server/auth/context";
 import { getOfferUnit } from "@/server/services/agencies/offer.service";
 import { AgencyReserveButton } from "@/features/agency-portal/agency-reserve-button";
+import { OpenInDocuments } from "@/features/documents/open-in-documents";
 import { formatMoney } from "@/lib/formatters/money";
 import type { SupportedCurrency } from "@/lib/constants/app";
 import { createT, unitStatusLabel, unitTypeLabel } from "@/lib/i18n";
@@ -64,8 +65,8 @@ export default async function OfferUnitDetailPage({ params }: PageProps) {
           <p className="text-sm text-[var(--color-foreground-muted)]">
             {t("inventory.units.areaRooms", {
               area: unit.totalArea,
-              bedrooms: unit.bedrooms ?? "—",
-              bathrooms: unit.bathrooms ?? "—",
+              bedrooms: unit.bedrooms ?? "-",
+              bathrooms: unit.bathrooms ?? "-",
             })}
           </p>
         </div>
@@ -75,7 +76,7 @@ export default async function OfferUnitDetailPage({ params }: PageProps) {
               {t("units.detail.pricing")}
             </div>
             <div className="text-2xl font-semibold tabular-nums">
-              {price ? formatMoney(price, currency) : "—"}
+              {price ? formatMoney(price, currency) : "-"}
             </div>
             {unit.price?.perSquareMeter ? (
               <div className="text-xs text-[var(--color-foreground-muted)]">
@@ -97,13 +98,17 @@ export default async function OfferUnitDetailPage({ params }: PageProps) {
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-2 md:grid-cols-3">
             {photos.map((photo) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={photo.id}
-                src={`/api/v1/documents/${photo.id}/download`}
-                alt={photo.fileName}
-                className="aspect-[4/3] w-full rounded-md border border-[var(--color-border)] object-cover"
-              />
+              <figure key={photo.id} className="space-y-1">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/api/v1/documents/${photo.id}/download`}
+                  alt={photo.fileName}
+                  className="aspect-[4/3] w-full rounded-md border border-[var(--color-border)] object-cover"
+                />
+                <figcaption className="flex justify-end">
+                  <OpenInDocuments id={photo.id} />
+                </figcaption>
+              </figure>
             ))}
           </CardContent>
         </Card>
@@ -116,11 +121,11 @@ export default async function OfferUnitDetailPage({ params }: PageProps) {
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-3 text-sm">
             <InfoRow label={t("units.fields.type")} value={unitTypeLabel(unit.type, t)} />
-            <InfoRow label={t("units.columns.structure")} value={unit.structure ?? "—"} />
+            <InfoRow label={t("units.columns.structure")} value={unit.structure ?? "-"} />
             <InfoRow label={t("inventory.units.totalAreaShort")} value={`${unit.totalArea} m²`} />
             <InfoRow
               label={t("inventory.units.gross")}
-              value={unit.internalArea ? `${unit.internalArea} m²` : "—"}
+              value={unit.internalArea ? `${unit.internalArea} m²` : "-"}
             />
             <InfoRow
               label={t("inventory.units.terrace")}
@@ -129,23 +134,23 @@ export default async function OfferUnitDetailPage({ params }: PageProps) {
                   ? `${unit.terraceArea} m²`
                   : unit.hasTerrace
                     ? t("common.yes")
-                    : "—"
+                    : "-"
               }
             />
             <InfoRow
               label={t("inventory.units.garden")}
               value={
-                unit.gardenArea ? `${unit.gardenArea} m²` : unit.hasGarden ? t("common.yes") : "—"
+                unit.gardenArea ? `${unit.gardenArea} m²` : unit.hasGarden ? t("common.yes") : "-"
               }
             />
-            <InfoRow label={t("units.fields.orientation")} value={unit.orientation ?? "—"} />
+            <InfoRow label={t("units.fields.orientation")} value={unit.orientation ?? "-"} />
             <InfoRow
               label={t("units.fields.bedrooms")}
-              value={unit.bedrooms != null ? String(unit.bedrooms) : "—"}
+              value={unit.bedrooms != null ? String(unit.bedrooms) : "-"}
             />
             <InfoRow
               label={t("units.fields.bathrooms")}
-              value={unit.bathrooms != null ? String(unit.bathrooms) : "—"}
+              value={unit.bathrooms != null ? String(unit.bathrooms) : "-"}
             />
           </CardContent>
         </Card>
@@ -156,9 +161,9 @@ export default async function OfferUnitDetailPage({ params }: PageProps) {
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-3 text-sm">
             <InfoRow label={t("units.columns.project")} value={unit.project.name} />
-            <InfoRow label={t("units.columns.building")} value={unit.building ?? "—"} />
-            <InfoRow label={t("units.columns.entrance")} value={unit.entrance ?? "—"} />
-            <InfoRow label={t("units.columns.floor")} value={unit.floor ?? "—"} />
+            <InfoRow label={t("units.columns.building")} value={unit.building ?? "-"} />
+            <InfoRow label={t("units.columns.entrance")} value={unit.entrance ?? "-"} />
+            <InfoRow label={t("units.columns.floor")} value={unit.floor ?? "-"} />
             <InfoRow label={t("common.statusLabel")} value={unitStatusLabel(unit.status, t)} />
           </CardContent>
         </Card>

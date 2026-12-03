@@ -8,7 +8,7 @@ import { toDecimal, sumMoney } from "@/lib/formatters/money";
 import { listedUnitTotal } from "@/server/services/unit-price";
 
 /**
- * Report service — investor-side operational + financial reports.
+ * Report service - investor-side operational + financial reports.
  *
  * Every report accepts a `ReportFilters` object with server-side filters,
  * returns totals + rows, and NEVER pulls raw joined objects into the caller.
@@ -16,7 +16,7 @@ import { listedUnitTotal } from "@/server/services/unit-price";
  * serialize deterministically.
  *
  * All money is Decimal-safe. Aggregations use `prisma.groupBy` /
- * `prisma.aggregate` — no JS-side reduction on multi-tenant datasets.
+ * `prisma.aggregate` - no JS-side reduction on multi-tenant datasets.
  */
 
 export interface ReportFilters {
@@ -106,7 +106,7 @@ async function buildCurrentInventoryReport(
   const projectNames = new Map(projectsRaw.map((p) => [p.id, p.name] as const));
   const reportRows: InventoryReportRow[] = rows.map((row) => ({
     projectId: row.projectId,
-    projectName: projectNames.get(row.projectId) ?? "—",
+    projectName: projectNames.get(row.projectId) ?? "-",
     status: row.status,
     count: row._count._all,
     areaTotal: toDecimal(row._sum.totalArea ?? 0).toString(),
@@ -409,7 +409,7 @@ export async function buildBuyerPipelineReport(
     filters,
     totals: { buyers: total },
     byStatus: byStatus.map((row) => ({ status: row.status, count: row._count._all })),
-    bySource: bySource.map((row) => ({ source: row.source ?? "—", count: row._count._all })),
+    bySource: bySource.map((row) => ({ source: row.source ?? "-", count: row._count._all })),
   };
 }
 
@@ -484,9 +484,9 @@ export async function buildReservationsReport(filters: ReportFilters): Promise<R
       id: r.id,
       createdAt: r.createdAt,
       status: r.status,
-      unitCode: r.unit?.code ?? "—",
-      projectName: r.project?.name ?? "—",
-      buyerName: r.buyer ? `${r.buyer.firstName} ${r.buyer.lastName}` : "—",
+      unitCode: r.unit?.code ?? "-",
+      projectName: r.project?.name ?? "-",
+      buyerName: r.buyer ? `${r.buyer.firstName} ${r.buyer.lastName}` : "-",
       source: r.sourceType,
     })),
   };
@@ -573,7 +573,7 @@ export async function buildPaymentsReport(filters: ReportFilters): Promise<Payme
     rows: rows.map((p) => ({
       id: p.id,
       saleId: p.saleId,
-      unitCode: p.sale?.unit?.code ?? "—",
+      unitCode: p.sale?.unit?.code ?? "-",
       paymentDate: p.paymentDate,
       amount: p.amount.toString(),
       currency: p.currency,
@@ -588,7 +588,7 @@ export async function buildPaymentsReport(filters: ReportFilters): Promise<Payme
 // -----------------------------------------------------------------------------
 
 export interface AgencyReportRow {
-  /** AgencyConnection.id — safe to link to `/agencije/[id]`. */
+  /** AgencyConnection.id - safe to link to `/agencije/[id]`. */
   connectionId: string;
   agencyOrganizationId: string;
   agencyName: string;
@@ -598,7 +598,7 @@ export interface AgencyReportRow {
   commissionCalculated: string;
   commissionPaid: string;
   /**
-   * C2 — Sum of `finalPrice` on sales whose originating reservation
+   * C2 - Sum of `finalPrice` on sales whose originating reservation
    * came in via this agency's referral link. Populated for reservations
    * that carried `?ref=<code>` and were subsequently converted.
    */
@@ -666,7 +666,7 @@ export async function buildAgencyReport(filters: ReportFilters): Promise<AgencyR
     }),
   ]);
 
-  // C2 — Aggregate sales that came in through each agency's referral
+  // C2 - Aggregate sales that came in through each agency's referral
   // link. `Reservation.referralCode` is populated only when the sale
   // was converted from a public `ReservationRequest` that carried a
   // `?ref=<code>` parameter, so this column cleanly distinguishes
@@ -791,7 +791,7 @@ const REPORT_TIME_ZONE = "Europe/Belgrade";
 export interface SalesTrendPoint {
   /** ISO date of the first day of the bucket, at 00:00 Belgrade. */
   bucketStart: string;
-  /** Human bucket label, e.g. "2026-08" — safe to sort lexicographically. */
+  /** Human bucket label, e.g. "2026-08" - safe to sort lexicographically. */
   bucketLabel: string;
   currency: string;
   salesCount: number;
@@ -883,7 +883,7 @@ export interface ConversionFunnelReport {
   steps: ConversionFunnelStep[];
   /**
    * Overall conversion rate = contracted / reservations (0..1). Zero when
-   * the top of the funnel is empty (never NaN — protect the UI).
+   * the top of the funnel is empty (never NaN - protect the UI).
    */
   overallConversionRate: number;
 }
@@ -966,7 +966,7 @@ export async function buildConversionFunnel(
 }
 
 // -----------------------------------------------------------------------------
-// Inventory velocity — time-to-sale (Faza 8.1 A4)
+// Inventory velocity - time-to-sale (Faza 8.1 A4)
 // -----------------------------------------------------------------------------
 
 export interface InventoryVelocityProjectRow {
@@ -991,7 +991,7 @@ export interface InventoryVelocityReport {
 
 /**
  * Time-to-sale (dana od `unit.createdAt` do `sale.contractDate`,
- * fallback na `sale.createdAt`) — mean + p50 + p90 na nivou org-a i
+ * fallback na `sale.createdAt`) - mean + p50 + p90 na nivou org-a i
  * po projektu.
  *
  * Zašto ne `soldAt`? Nemamo eksplicitno polje; sam prelaz jedinice

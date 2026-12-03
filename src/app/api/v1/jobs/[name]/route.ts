@@ -12,7 +12,7 @@ const paramsSchema = z.object({ name: z.string().min(1) });
  *
  * Called by an external cron trigger with the shared `CRON_SECRET` in either
  * the `Authorization: Bearer <secret>` header or `x-cron-secret`. Never
- * authenticated as a user — this is machine-to-machine only.
+ * authenticated as a user - this is machine-to-machine only.
  */
 export const POST = apiHandler({ paramsSchema }, async ({ req, params }) => {
   const provided = req.headers.get("authorization") ?? req.headers.get("x-cron-secret");

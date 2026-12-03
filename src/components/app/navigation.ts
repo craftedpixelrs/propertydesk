@@ -44,7 +44,7 @@ export type NavGroup =
   | "finance"
   | "network"
   | "library"
-  // Faza 11 — upravnici zgrada
+  // Faza 11 - upravnici zgrada
   | "buildings"
   | "maintenance"
   | "community";
@@ -121,7 +121,7 @@ export interface NavItem {
     | "more"
     | "platformAdmin"
     | "propertyDesk"
-    // Faza 11 — upravnici
+    // Faza 11 - upravnici
     | "buildings"
     | "dues"
     | "debtors"
@@ -370,7 +370,7 @@ export const navigation: NavItem[] = [
   },
 
   // -------------------------------------------------------------------------
-  // Faza 11 — Upravnici zgrada (MANAGER organizacije)
+  // Faza 11 - Upravnici zgrada (MANAGER organizacije)
   // -------------------------------------------------------------------------
   {
     key: "buildings",
@@ -487,7 +487,7 @@ export function filterNavigation(items: NavItem[], ctx: NavContext): NavItem[] {
   const superAdminWithoutOrg = ctx.isSuperAdmin && !ctx.organizationType;
   // A user whose only relationship to the platform is Property Desk team
   // membership (not SUPER_ADMIN, not a tenant member). They shouldn't see
-  // any tenant-scoped items — those would all bounce them back to
+  // any tenant-scoped items - those would all bounce them back to
   // `/dashboard` anyway.
   const pdOnlyUser = !ctx.isSuperAdmin && !ctx.organizationType && ctx.hasPropertyDeskAccess;
   return items.filter((item) => {

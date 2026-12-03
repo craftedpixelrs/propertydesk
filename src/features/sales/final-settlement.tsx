@@ -166,13 +166,13 @@ export function FinalSettlement({
         <SummaryRow
           label={t("deals.settlement.deductions")}
           value={
-            summary.deductions.isZero() ? "—" : `− ${formatMoney(summary.deductions, currency)}`
+            summary.deductions.isZero() ? "-" : `− ${formatMoney(summary.deductions, currency)}`
           }
         />
         <SummaryRow
           label={t("deals.settlement.surcharges")}
           value={
-            summary.surcharges.isZero() ? "—" : `+ ${formatMoney(summary.surcharges, currency)}`
+            summary.surcharges.isZero() ? "-" : `+ ${formatMoney(summary.surcharges, currency)}`
           }
         />
         <SummaryRow

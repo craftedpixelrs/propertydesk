@@ -5,7 +5,7 @@
  *     tags: [webhooks]
  *     summary: Viber delivery report
  *     description: |
- *       **Auth:** `javno — token organizacije u upitu`
+ *       **Auth:** `javno - token organizacije u upitu`
  *     responses:
  *       "200":
  *         description: Accepted or ignored

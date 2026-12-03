@@ -8,13 +8,13 @@ import { isAppHost, NOINDEX_ROBOTS_TAG } from "@/lib/seo/hosts";
  *
  * Caddy terminates TLS and forwards by host. Marketing lives only on
  * the apex. Authenticated app hosts (`my.`, `demo.`, `staging.`) share
- * this code but each runs in its own container / database — see
+ * this code but each runs in its own container / database - see
  * `docs/environments.md`.
  *
  *   1) App subdomain `/` → 308 `/sign-in`.
  *   2) Marketing-only paths on an app host → 308 to
  *      `https://propertydesk.app/<path>`. `demo.` and `staging.` never
- *      serve the landing — only the authenticated app (+ public `/p/`).
+ *      serve the landing - only the authenticated app (+ public `/p/`).
  *   3) Everything else passes through.
  */
 
@@ -47,7 +47,7 @@ function resolveHost(request: NextRequest): string {
 }
 
 /**
- * C2 — Referral cookie handler.
+ * C2 - Referral cookie handler.
  *
  * On any request that carries a `?ref=CODE` query or lands on
  * `/p/r/CODE`, we persist the code to a 30-day `pd_ref` cookie. This
@@ -55,7 +55,7 @@ function resolveHost(request: NextRequest): string {
  *   - lands on a marketing page first, then browses to `/p/<token>`,
  *   - opens a public share link in a mobile browser and only later
  *     submits the reservation form,
- *   - shares the link with a family member — as long as they don't
+ *   - shares the link with a family member - as long as they don't
  *     manually strip the query, the cookie keeps the attribution.
  *
  * The cookie is deliberately **not** HttpOnly so the reservation form
@@ -73,7 +73,7 @@ function applyReferralCookie(request: NextRequest, response: NextResponse): Next
     path: "/",
     maxAge: REFERRAL_COOKIE_MAX_AGE,
     sameSite: "lax",
-    // NOT httpOnly — the reservation form (Client Component) needs it.
+    // NOT httpOnly - the reservation form (Client Component) needs it.
     secure: request.nextUrl.protocol === "https:",
   });
   return response;

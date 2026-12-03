@@ -4,7 +4,7 @@ import { PropertyDeskDocument } from "../layout";
 import { pdfStyles } from "../theme";
 
 /**
- * Faza 11 — Annual activity report for a MANAGER organization.
+ * Faza 11 - Annual activity report for a MANAGER organization.
  *
  * Printable one-pager (two if there are many buildings) that the manager
  * hands to the chairman of each building. Numbers come straight from
@@ -48,7 +48,7 @@ const FUND_LABEL: Record<string, string> = {
 export function AnnualActivityPdf(data: AnnualActivityPdfData) {
   return (
     <PropertyDeskDocument
-      title={`Godišnji izveštaj o radu — ${data.year}`}
+      title={`Godišnji izveštaj o radu - ${data.year}`}
       organizationName={data.managerName}
       issuedAt={new Date()}
     >
@@ -100,7 +100,7 @@ export function AnnualActivityPdf(data: AnnualActivityPdfData) {
         <Text style={pdfStyles.sectionTitle}>Održavane zgrade ({data.buildings.length})</Text>
         {data.buildings.map((b) => (
           <Text key={b.id} style={{ marginBottom: 2 }}>
-            {b.name} — {b.address} ({b.units} delova)
+            {b.name} - {b.address} ({b.units} delova)
           </Text>
         ))}
       </View>

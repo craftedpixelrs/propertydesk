@@ -97,7 +97,7 @@ export default async function MojeProvizijePage() {
                       <td className="px-4 py-3 text-xs">{commissionStatusLabel(c.status, t)}</td>
                       <td className="px-4 py-3 text-xs">
                         {c.calculationType === "PERCENTAGE"
-                          ? t("partners.percentageRate", { rate: c.rate ?? "—" })
+                          ? t("partners.percentageRate", { rate: c.rate ?? "-" })
                           : t("partners.fixedAmount")}
                       </td>
                       <td className="px-4 py-3 text-right tabular-nums">

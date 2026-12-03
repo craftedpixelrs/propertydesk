@@ -20,7 +20,7 @@ export const DELETE = apiHandler({ paramsSchema }, async ({ params }) => {
  *       - billing
  *     summary: Delete billing
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     parameters:
  *       - in: path
  *         name: id

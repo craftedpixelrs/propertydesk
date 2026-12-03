@@ -20,7 +20,7 @@ export const GET = apiHandler({ paramsSchema }, async ({ params }) => {
     documentId: params.id,
   });
 
-  // Local storage has no signed URL — stream the file through this route.
+  // Local storage has no signed URL - stream the file through this route.
   if (url.startsWith("local:")) {
     const buffer = await storage().read(doc.storageKey);
     return new NextResponse(new Uint8Array(buffer), {
@@ -34,7 +34,7 @@ export const GET = apiHandler({ paramsSchema }, async ({ params }) => {
   }
 
   // S3 (and other remote providers) return a time-limited signed URL.
-  // Gallery <img> and document <a href> need a real file, not JSON —
+  // Gallery <img> and document <a href> need a real file, not JSON -
   // redirect so the browser loads bytes from the bucket.
   return NextResponse.redirect(url, 302);
 });

@@ -25,7 +25,7 @@ import { propagatePlanStatusFromInstallments } from "./payment-plans.service";
 import { propagateSaleStatusFromPayments } from "./sales.service";
 
 /**
- * PaymentService — record and reverse payments with atomic propagation.
+ * PaymentService - record and reverse payments with atomic propagation.
  *
  * Invariants:
  *   - A payment mutation NEVER falls out of a `$transaction`. The chain runs:
@@ -69,7 +69,7 @@ function toDate(value: string | Date): Date {
 
 /**
  * Compute the correct installment status given cumulative active paid amount.
- * Never returns UPCOMING/OVERDUE — those depend on due-date and are set by
+ * Never returns UPCOMING/OVERDUE - those depend on due-date and are set by
  * the mark-installments-overdue cron.
  */
 function computeInstallmentStatus(
@@ -537,7 +537,7 @@ export async function getSalePaidTotal(saleId: string): Promise<Decimal> {
   return toDecimal(agg._sum.amount ?? 0);
 }
 
-/** Utility for internal reporting — returns aggregate breakdown by method. */
+/** Utility for internal reporting - returns aggregate breakdown by method. */
 export async function paymentSummaryForSale(saleId: string) {
   const payments = await prisma.payment.findMany({
     where: { saleId, reversedAt: null },

@@ -129,7 +129,7 @@ export const en: Dictionary = {
     search: "Search",
     groupOverview: "Overview",
     groupProperty: "Properties",
-    // Faza 11 — building managers
+    // Faza 11 - building managers
     groupBuildings: "Buildings",
     groupMaintenance: "Maintenance",
     groupCommunity: "Community",
@@ -259,7 +259,7 @@ export const en: Dictionary = {
       "The trial or subscription has expired. The app is locked until a plan is activated or the invoice is paid. You can open the unpaid invoice and view the subscription.",
     restrictedCta: "Open subscription",
     openUnpaidInvoice: "Open unpaid invoice",
-    unpaidInvoice: "Unpaid invoice {{number}} — due {{amount}}",
+    unpaidInvoice: "Unpaid invoice {{number}} - due {{amount}}",
     noUnpaidInvoice:
       "No invoice has been issued yet. Once an administrator issues one, you will be able to open it here.",
     exportTitle: "Data export",
@@ -577,7 +577,7 @@ export const en: Dictionary = {
     },
     errorRow: "Row {{row}}",
     execute: "Run import",
-    executeConfirm: "Confirm import — continue?",
+    executeConfirm: "Confirm import - continue?",
     successTitle: "Import successful",
     successMessage: "Created: {{created}} • Updated: {{updated}}",
     fileTooLarge: "The file is too large. The limit is 10 MB.",
@@ -692,7 +692,7 @@ export const en: Dictionary = {
       insufficientPermission: "You do not have permission for this billing action.",
       currencyMismatch: "Payment and invoice currencies do not match.",
       cannotIssueDraft: "An invoice can only be issued from DRAFT.",
-      cannotCancelIssued: "Invoices with payments cannot be canceled — use VOID with a note.",
+      cannotCancelIssued: "Invoices with payments cannot be canceled - use VOID with a note.",
       reasonRequired: "Please enter a reason. This action is written to the audit log.",
     },
 

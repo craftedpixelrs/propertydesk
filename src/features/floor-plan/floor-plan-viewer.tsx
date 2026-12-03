@@ -18,11 +18,11 @@ import { unitStatusLabel } from "@/lib/i18n";
  * The polygons are rendered as an SVG overlay on top of the raster
  * plan image. Coordinates are stored fractionally (0..1) so the same
  * polygon renders correctly across image resolutions. The SVG uses a
- * `viewBox="0 0 100 100"` coordinate system for the same reason —
+ * `viewBox="0 0 100 100"` coordinate system for the same reason -
  * the browser handles the scale.
  *
  * When there is no floor-plan image (i.e. `floorPlanUrl` is null) the
- * viewer degrades gracefully — for operators with `canManage`, an
+ * viewer degrades gracefully - for operators with `canManage`, an
  * inline upload form appears; otherwise a plain message is shown.
  */
 interface Props {

@@ -160,7 +160,7 @@ async function BoardView({
     organizationId,
     search: search || undefined,
   });
-  // Serialise dates for the client boundary — RSC won't let us pass
+  // Serialise dates for the client boundary - RSC won't let us pass
   // `Date` instances through to a `"use client"` boundary directly.
   const columns = board.map((col) => ({
     status: col.status,
@@ -249,12 +249,12 @@ async function ListView({
                         href={`/rezervacije/${r.id}`}
                         className="font-medium text-[var(--color-brand-700)] hover:underline"
                       >
-                        {r.unit?.code ?? "—"}
+                        {r.unit?.code ?? "-"}
                       </Link>
                     </td>
-                    <td className="px-4 py-3">{r.project?.name ?? "—"}</td>
+                    <td className="px-4 py-3">{r.project?.name ?? "-"}</td>
                     <td className="px-4 py-3">
-                      {r.buyer ? `${r.buyer.firstName} ${r.buyer.lastName}` : "—"}
+                      {r.buyer ? `${r.buyer.firstName} ${r.buyer.lastName}` : "-"}
                     </td>
                     <td className="px-4 py-3">
                       <span
@@ -281,7 +281,7 @@ async function ListView({
                       href={`/rezervacije/${r.id}`}
                       className="font-semibold text-[var(--color-brand-700)]"
                     >
-                      {r.unit?.code ?? "—"}
+                      {r.unit?.code ?? "-"}
                     </Link>
                     <span
                       className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_TONE[r.status]}`}
@@ -290,8 +290,8 @@ async function ListView({
                     </span>
                   </div>
                   <div className="text-xs text-[var(--color-foreground-muted)]">
-                    {r.project?.name ?? "—"} ·{" "}
-                    {r.buyer ? `${r.buyer.firstName} ${r.buyer.lastName}` : "—"}
+                    {r.project?.name ?? "-"} ·{" "}
+                    {r.buyer ? `${r.buyer.firstName} ${r.buyer.lastName}` : "-"}
                   </div>
                 </CardContent>
               </Card>

@@ -13,7 +13,7 @@ import { toDecimal } from "@/lib/formatters/money";
  * Auto-send job.
  *
  * Finds ISSUED invoices whose organization has `autoSendInvoicesEnabled` and
- * sends them via `notify()` — the resolved notification channel(s) end up
+ * sends them via `notify()` - the resolved notification channel(s) end up
  * as an in-app notification and (when configured) as an outbound email.
  *
  * A sent invoice transitions ISSUED → SENT. Re-runs are idempotent because

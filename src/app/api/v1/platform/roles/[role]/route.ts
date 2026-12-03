@@ -14,7 +14,7 @@ const paramsSchema = z.object({ role: z.string().min(1) });
 const changeSchema = z.object({
   permission: z.string().min(1),
   /**
-   * `true` — force grant, `false` — force revoke, `"default"` — clear the
+   * `true` - force grant, `false` - force revoke, `"default"` - clear the
    * override so the compile-time default applies again.
    */
   granted: z.union([z.boolean(), z.literal("default")]),
@@ -71,7 +71,7 @@ export const PATCH = apiHandler(
  *       - platform
  *     summary: Update platform
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     parameters:
  *       - in: path
  *         name: role

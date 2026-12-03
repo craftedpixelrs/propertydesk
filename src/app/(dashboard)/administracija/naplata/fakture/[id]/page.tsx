@@ -36,7 +36,7 @@ export default async function AdminInvoiceDetailPage({
   ]);
 
   const periodValue = invoice.servicePeriodStart
-    ? `${formatDate(invoice.servicePeriodStart)} — ${invoice.servicePeriodEnd ? formatDate(invoice.servicePeriodEnd) : t("admin.dash")}`
+    ? `${formatDate(invoice.servicePeriodStart)} - ${invoice.servicePeriodEnd ? formatDate(invoice.servicePeriodEnd) : t("admin.dash")}`
     : t("admin.dash");
 
   return (

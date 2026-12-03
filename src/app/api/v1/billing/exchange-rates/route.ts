@@ -55,7 +55,7 @@ export const POST = apiHandler({ bodySchema }, async ({ body }) => {
  *       - billing
  *     summary: List / read billing
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     responses:
  *       "200":
  *         description: |
@@ -70,7 +70,7 @@ export const POST = apiHandler({ bodySchema }, async ({ body }) => {
  *       - billing
  *     summary: Create billing
  *     description: |
- *       **Auth:** `requireSuperAdmin() — platform SUPER_ADMIN`
+ *       **Auth:** `requireSuperAdmin() - platform SUPER_ADMIN`
  *     requestBody:
  *       required: true
  *       content:

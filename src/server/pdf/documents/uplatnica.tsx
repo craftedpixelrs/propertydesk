@@ -5,7 +5,7 @@ import { pdfStyles } from "../theme";
 import { formatMoney } from "@/lib/formatters/money";
 
 /**
- * Faza 11 — "Uplatnica" PDF for monthly dues (zajednička taksa).
+ * Faza 11 - "Uplatnica" PDF for monthly dues (zajednička taksa).
  *
  * This is the slip (nalog za uplatu) sent to building residents. The
  * NBS IPS QR embeds the model-97 reference so Serbian banking apps
@@ -37,7 +37,7 @@ export function UplatnicaPdf(data: UplatnicaPdfData) {
       title={`Uplatnica · ${data.buildingName} · ${data.unitCode}`}
       subtitle={`Period: ${data.periodLabel}`}
       organizationName={data.managerName}
-      documentNumber={data.reference ?? "—"}
+      documentNumber={data.reference ?? "-"}
       issuedAt={new Date()}
     >
       <View style={pdfStyles.section}>
@@ -69,7 +69,7 @@ export function UplatnicaPdf(data: UplatnicaPdfData) {
           </View>
           <View style={[pdfStyles.col, pdfStyles.card]}>
             <Text style={pdfStyles.cardTitle}>Poziv na broj</Text>
-            <Text style={pdfStyles.cardValue}>{data.reference ?? "—"}</Text>
+            <Text style={pdfStyles.cardValue}>{data.reference ?? "-"}</Text>
           </View>
         </View>
       </View>

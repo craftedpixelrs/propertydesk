@@ -183,14 +183,43 @@ active organization. The dominant endpoints:
 
 ### Documents
 
+Biblioteka `/dokumenti` nije poseban REST spisak. Stranica čita
+`q`, `projekat`, `jedinica`, `kupac`, `kategorija` i `dokument`, pa
+bira redove firme kojima je `deletedAt` prazan. Bez filtera: poslednjih
+50. Sa nazivom ili filterom: do 100. `dokument` prikazuje jedan red.
+Projekat i jedinica uključuju i `Sale` / `Reservation` te veze. Kupac
+uključuje svoje redove i svoje prodaje i rezervacije. Više filtera je
+AND. Detalj: [`demo-tok.md`](./demo-tok.md) §10.
+
 - `POST /documents` (multipart). Kategorije zgrade su `BUILDING`,
   `TICKET`, `ASSEMBLY`, `DUES`, `INVOICE`, `OTHER`.
   `visibility: RESIDENT_SHARED` sme samo za zgradu, stan, kvar ili
   skupštinu. Prilog prijave stanar stana vidi i kad je `INTERNAL`.
+  Otpremanje sa `/dokumenti` šalje `entityType=General`,
+  `entityId=general`.
 - `PATCH /documents/:id` — `{ visibility: INTERNAL | RESIDENT_SHARED }`
   za te iste veze. Zapisnik skupštine se otprema kao `RESIDENT_SHARED`.
 - `GET /documents?entity=…&entityId=…`
-- `GET /documents/:id/url` — signed URL.
+- `GET /documents/:id/download` — `document.read`. Lokalno strimuje
+  fajl. Na S3 radi 302 na signed URL od oko 5 minuta. Investitor i
+  upravnik: fajl svoje firme. Agencija: samo `AGENCY_SHARED` ili
+  `BUYER_SHARED`, uz aktivnu konekciju.
+- `GET /documents/:id/share` — `document.manage`. Lista poslatih
+  linkova za taj fajl. Token se ne vraća.
+- `POST /documents/:id/share` — `document.manage`. Body
+  `{ recipientUserId, permanent }`. Primaoc je aktivan član iste
+  firme (nije deaktiviran, nije banovan). `permanent: false` ističe
+  tačno 24 sata od slanja. `permanent: true` traje dok se ne povuče.
+  Mejl nosi `{APP_URL}/d/{token}`. Ako slanje padne, red se briše.
+- `DELETE /documents/:id/share/:shareId` — povlači link. I 24-satni i
+  trajni posle toga vraćaju stranicu da link nije važeći.
+- `GET /d/:token` — nema sesije. Dok red nije povučen ni istekao, a
+  fajl nije obrisan, radi 302 na signed URL od 5 minuta (originalno
+  ime) ili strimuje lokalni fajl. Nepoznat token je 404. Istekao ili
+  povučen je 410.
+
+Tabela `document_share` (migracija `20261203200000_document_share`).
+Audit: `document.shared`, `document.share_revoked`.
 
 ### Reports & exports
 

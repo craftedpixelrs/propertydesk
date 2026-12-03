@@ -105,7 +105,7 @@ export function NewTicketDialog({
               id="nt-unit"
               value={unitId}
               options={[
-                { value: "", label: `— ${t("manager.ticket.noUnit")} —` },
+                { value: "", label: `- ${t("manager.ticket.noUnit")} -` },
                 ...unitsForBuilding.map((u) => ({ value: u.id, label: u.code })),
               ]}
               onChange={setUnitId}
@@ -147,7 +147,7 @@ export function NewTicketDialog({
               id="nt-sup"
               value={supplierId}
               options={[
-                { value: "", label: "—" },
+                { value: "", label: "-" },
                 ...suppliers.map((s) => ({ value: s.id, label: s.name })),
               ]}
               onChange={setSupplierId}
@@ -217,7 +217,7 @@ export function ChangeTicketStatusDialog({
             id="ts-supplier"
             value={supplierId}
             options={[
-              { value: "", label: "—" },
+              { value: "", label: "-" },
               ...suppliers.map((s) => ({ value: s.id, label: s.name })),
             ]}
             onChange={setSupplierId}
@@ -236,7 +236,7 @@ export function ChangeTicketStatusDialog({
                 id="ts-fund"
                 value={fund}
                 options={[
-                  { value: "", label: "—" },
+                  { value: "", label: "-" },
                   ...(["CURRENT_MAINTENANCE", "INVESTMENT_FUND", "OTHER"] as const).map((f) => ({
                     value: f,
                     label: t(`manager.expenseFund.${f}` as const),
@@ -342,7 +342,7 @@ export function EditTicketDialog({
               id="et-assignee"
               value={assignedToUserId}
               options={[
-                { value: "", label: `— ${t("manager.ticket.noAssignee")} —` },
+                { value: "", label: `- ${t("manager.ticket.noAssignee")} -` },
                 ...assignees.map((u) => ({ value: u.id, label: u.name })),
               ]}
               onChange={setAssignedToUserId}
@@ -352,7 +352,7 @@ export function EditTicketDialog({
               id="et-sup"
               value={supplierId}
               options={[
-                { value: "", label: "—" },
+                { value: "", label: "-" },
                 ...suppliers.map((s) => ({ value: s.id, label: s.name })),
               ]}
               onChange={setSupplierId}
@@ -450,7 +450,7 @@ export function NewSupplierDialog({ defaultBuildingId }: { defaultBuildingId?: s
               id="ns-cat"
               value={category}
               options={[
-                { value: "", label: "—" },
+                { value: "", label: "-" },
                 ...CATEGORIES.map((c) => ({ value: c, label: CATEGORY_LABEL_SR[c] })),
               ]}
               onChange={setCategory}
@@ -542,7 +542,7 @@ export function EditSupplierDialog({
               id="es-cat"
               value={category}
               options={[
-                { value: "", label: "—" },
+                { value: "", label: "-" },
                 ...CATEGORIES.map((c) => ({ value: c, label: CATEGORY_LABEL_SR[c] })),
               ]}
               onChange={setCategory}

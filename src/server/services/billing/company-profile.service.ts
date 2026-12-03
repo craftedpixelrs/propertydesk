@@ -8,7 +8,7 @@ import { DomainErrors } from "@/lib/errors";
 import { encryptSecret, maskSecret } from "@/server/security/secrets";
 
 /**
- * Company billing profile — the issuer identity used on every invoice.
+ * Company billing profile - the issuer identity used on every invoice.
  *
  * Kept as a table (not env vars) so operators can update the profile from
  * the admin UI. Historical invoices are shielded from changes via
@@ -65,7 +65,7 @@ export async function getCompanyBillingProfile(): Promise<CompanyBillingProfileP
 
 /**
  * Return the raw (encrypted-column-included) row. Never expose the ciphertext
- * to the client — this is intended for PDF rendering and SEF submission only.
+ * to the client - this is intended for PDF rendering and SEF submission only.
  */
 export async function getRawCompanyBillingProfile(): Promise<CompanyBillingProfile | null> {
   return prisma.companyBillingProfile.findFirst({ where: { active: true } });
@@ -81,7 +81,7 @@ export async function upsertCompanyBillingProfile(
 
   // Basic Serbian tax-number sanity check: 9 digits.
   if (!/^\d{7,13}$/.test(input.taxNumber.replace(/\s+/g, ""))) {
-    throw DomainErrors.badRequest("PIB / poreski broj mora sadržati samo cifre (7–13 znakova).");
+    throw DomainErrors.badRequest("PIB / poreski broj mora sadržati samo cifre (7-13 znakova).");
   }
 
   const encryptedKey =
