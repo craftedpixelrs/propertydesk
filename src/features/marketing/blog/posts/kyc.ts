@@ -18,7 +18,7 @@ export const kycPost: BlogPost = {
       blocks: [
         {
           type: "p",
-          text: "Ovo nije pravni savet i ne zamenjuje advokata koji piše ugovor o prodaji stana. Ovo je operativni red koji prodajni tim može da drži pre nego što PDF ugovora uopšte krene na potpis. Podatak koji nedostaje u petak popodne neće se pojaviti zato što je šablon lep. Pojaviće se kao aneks, ili kao stan koji je obećan licu koje na ugovoru nije ono koje je uplatilo kaparu.",
+          text: "Ovo nije pravni savet i ne zamenjuje advokata koji piše ugovor o prodaji stana. Ovo je operativni red koji prodajni tim može da drži pre nego što PDF ugovora uopšte krene na potpis. Podatak koji nedostaje u petak popodne neće se pojaviti zato što je šablon lep. Pojaviće se kao aneks pre potpisa, ili kao stan koji je obećan licu koje na ugovoru nije ono koje je uplatilo kaparu.",
         },
         {
           type: "p",
