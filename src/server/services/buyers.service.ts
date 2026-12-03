@@ -142,6 +142,15 @@ export async function getBuyerById(organizationId: string, buyerId: string) {
           project: { select: { id: true, name: true } },
         },
       },
+      sales: {
+        where: { status: { not: "CANCELED" } },
+        orderBy: { createdAt: "desc" },
+        take: 20,
+        include: {
+          unit: { select: { id: true, code: true } },
+          project: { select: { id: true, name: true } },
+        },
+      },
       interests: {
         orderBy: { createdAt: "desc" },
         take: 25,

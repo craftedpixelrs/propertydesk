@@ -18,7 +18,8 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiClient } from "@/lib/api-client";
 import { APP_TIMEZONE } from "@/lib/constants/app";
-import { formatDate } from "@/lib/formatters";
+import { formatDate, formatMoney } from "@/lib/formatters";
+import type { SupportedCurrency } from "@/lib/constants/app";
 import { enumLabel, type TranslationKey } from "@/lib/i18n";
 
 interface BuyerPreview {
@@ -54,6 +55,15 @@ interface BuyerPreview {
     id: string;
     status: string;
     createdAt: string;
+    unit: { code: string } | null;
+    project: { name: string } | null;
+  }>;
+  sales: Array<{
+    id: string;
+    status: string;
+    currency: string;
+    listPrice: string | number;
+    finalPrice: string | number;
     unit: { code: string } | null;
     project: { name: string } | null;
   }>;
@@ -200,6 +210,36 @@ function BuyerPreviewDrawer({
 
               <section className="space-y-2">
                 <h3 className="text-xs font-medium tracking-wide text-[var(--color-foreground-muted)] uppercase">
+                  {t("crm.buyers.purchased")}
+                </h3>
+                {(buyer.sales ?? []).length === 0 ? (
+                  <p className="text-sm text-[var(--color-foreground-muted)]">
+                    {t("crm.buyers.noPurchases")}
+                  </p>
+                ) : (
+                  <ul className="divide-y divide-[var(--color-border)] text-sm">
+                    {(buyer.sales ?? []).map((sale) => (
+                      <li key={sale.id} className="space-y-1 py-2">
+                        <Link
+                          href={`/prodaje/${sale.id}`}
+                          className="text-[var(--color-brand-700)] hover:underline"
+                        >
+                          {sale.unit?.code ?? "—"}
+                          {sale.project?.name ? ` · ${sale.project.name}` : ""}
+                        </Link>
+                        <p className="text-xs text-[var(--color-foreground-muted)]">
+                          {t("crm.buyers.lockedPrice")}: {previewMoney(sale.listPrice, sale.currency)}
+                          {" · "}
+                          {t("crm.buyers.agreedPrice")}: {previewMoney(sale.finalPrice, sale.currency)}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+
+              <section className="space-y-2">
+                <h3 className="text-xs font-medium tracking-wide text-[var(--color-foreground-muted)] uppercase">
                   {t("nav.reservations")}
                 </h3>
                 {buyer.reservations.length === 0 ? (
@@ -265,6 +305,13 @@ function BuyerPreviewDrawer({
       </DrawerContent>
     </Drawer>
   );
+}
+
+function previewMoney(value: string | number, currency: string): string {
+  if (currency === "EUR" || currency === "RSD") {
+    return formatMoney(value, currency as SupportedCurrency);
+  }
+  return `${value} ${currency}`;
 }
 
 function Row({ label, value }: { label: string; value: string }) {

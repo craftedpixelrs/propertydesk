@@ -8,7 +8,8 @@ import { loadUserContext } from "@/server/auth/context";
 import { getBuyerById } from "@/server/services/buyers.service";
 import { listDocuments } from "@/server/services/documents.service";
 import { DomainError } from "@/lib/errors";
-import { formatDate, formatDateTime } from "@/lib/formatters";
+import { formatDate, formatDateTime, formatMoney } from "@/lib/formatters";
+import type { SupportedCurrency } from "@/lib/constants/app";
 import { BuyerQuickActions } from "@/features/buyers/buyer-quick-actions";
 import { AnonymizeBuyerButton } from "@/features/buyers/anonymize-buyer-button";
 import { EditBuyerDrawer } from "@/features/buyers/edit-buyer-drawer";
@@ -227,6 +228,47 @@ export default async function KupacDetaljPage({ params }: PageProps) {
               )}
             </CardContent>
           </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-sm">{t("crm.buyers.purchased")}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {buyer.sales.length === 0 ? (
+                <p className="text-sm text-[var(--color-foreground-muted)]">
+                  {t("crm.buyers.noPurchases")}
+                </p>
+              ) : (
+                <ul className="divide-y divide-[var(--color-border)] text-sm">
+                  {buyer.sales.map((sale) => (
+                    <li key={sale.id} className="space-y-1 py-2">
+                      <div className="flex items-center justify-between gap-3">
+                        <Link
+                          href={`/prodaje/${sale.id}`}
+                          className="text-[var(--color-brand-700)] hover:underline"
+                        >
+                          {sale.unit?.code ?? "—"} · {sale.project?.name ?? ""}
+                        </Link>
+                        <span className="shrink-0 text-xs text-[var(--color-foreground-muted)]">
+                          {enumLabel(
+                            "sale",
+                            sale.status === "PRE_CONTRACT" ? "PRECONTRACT" : sale.status,
+                            t,
+                          )}{" "}
+                          · {formatDate(sale.createdAt)}
+                        </span>
+                      </div>
+                      <div className="text-xs text-[var(--color-foreground-muted)]">
+                        {t("crm.buyers.lockedPrice")}: {saleMoney(sale.listPrice, sale.currency)}
+                        {" · "}
+                        {t("crm.buyers.agreedPrice")}: {saleMoney(sale.finalPrice, sale.currency)}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
         </div>
 
         <div className="space-y-6">
@@ -307,6 +349,13 @@ export default async function KupacDetaljPage({ params }: PageProps) {
       </div>
     </div>
   );
+}
+
+function saleMoney(value: { toString(): string }, currency: string): string {
+  if (currency === "EUR" || currency === "RSD") {
+    return formatMoney(value, currency as SupportedCurrency);
+  }
+  return `${value.toString()} ${currency}`;
 }
 
 function Row({ label, value }: { label: string; value: string }) {
