@@ -39,8 +39,8 @@ export function NewBuyerForm({
   const isEdit = mode === "edit";
   const [values, setValues] = useState<Record<string, string>>(
     initialValues && Object.keys(initialValues).length > 0
-      ? { preferredContactMethod: "ANY", ...initialValues }
-      : { preferredContactMethod: "ANY" },
+      ? { preferredContactMethod: "ANY", entityType: "NATURAL", ...initialValues }
+      : { preferredContactMethod: "ANY", entityType: "NATURAL" },
   );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -122,6 +122,15 @@ export function NewBuyerForm({
         if (values.notes) payload.notes = values.notes;
         if (values.budgetMin) payload.budgetMin = Number(values.budgetMin);
         if (values.budgetMax) payload.budgetMax = Number(values.budgetMax);
+        payload.entityType = values.entityType === "LEGAL" ? "LEGAL" : "NATURAL";
+        payload.legalName = values.legalName || null;
+        payload.jmbg = values.jmbg || null;
+        payload.identityNumber = values.identityNumber || null;
+        payload.taxId = values.taxId || null;
+        payload.addressLine1 = values.addressLine1 || null;
+        payload.city = values.city || null;
+        payload.postalCode = values.postalCode || null;
+        payload.country = values.country || null;
 
         const buyer = await apiClient.post<{ id: string }>("/buyers", payload);
         if (variant === "embedded") {
@@ -260,8 +269,7 @@ export function NewBuyerForm({
           />
         </div>
 
-        {isEdit ? (
-          <div className="space-y-3 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-muted)]/30 p-4 sm:col-span-2">
+        <div className="space-y-3 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-muted)]/30 p-4 sm:col-span-2">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold">{t("crm.form.identityTitle")}</h3>
@@ -350,7 +358,6 @@ export function NewBuyerForm({
               />
             </div>
           </div>
-        ) : null}
 
         {error ? (
           <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700 sm:col-span-2">

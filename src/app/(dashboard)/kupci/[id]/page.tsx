@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ActivityTimeline } from "@/components/app/activity-timeline";
 import { loadUserContext } from "@/server/auth/context";
-import { getBuyerById } from "@/server/services/buyers.service";
+import { getBuyerById, listBuyerPayments } from "@/server/services/buyers.service";
 import { listDocuments } from "@/server/services/documents.service";
 import { DomainError } from "@/lib/errors";
-import { formatDate, formatDateTime, formatMoney } from "@/lib/formatters";
+import { formatDate, formatDateTime, formatMoney, sumMoney, toDecimal } from "@/lib/formatters";
 import type { SupportedCurrency } from "@/lib/constants/app";
 import { BuyerQuickActions } from "@/features/buyers/buyer-quick-actions";
 import { AnonymizeBuyerButton } from "@/features/buyers/anonymize-buyer-button";
@@ -54,14 +54,17 @@ export default async function KupacDetaljPage({ params }: PageProps) {
   const canAnonymize = ctx.permissions.includes("buyer.anonymize");
   const canReserve = ctx.permissions.includes("reservation.create");
 
-  const kycDocsResult = await listDocuments({
-    organizationId: ctx.activeOrganization.id,
-    entityType: "Buyer",
-    entityId: buyer.id,
-    category: "KYC",
-    page: 1,
-    pageSize: 50,
-  });
+  const [kycDocsResult, payments] = await Promise.all([
+    listDocuments({
+      organizationId: ctx.activeOrganization.id,
+      entityType: "Buyer",
+      entityId: buyer.id,
+      category: "KYC",
+      page: 1,
+      pageSize: 50,
+    }),
+    listBuyerPayments(ctx.activeOrganization.id, buyer.id),
+  ]);
   const kycDocuments: DocumentItem[] = kycDocsResult.items.map((d) => ({
     id: d.id,
     originalFileName: d.originalFileName,
@@ -347,6 +350,112 @@ export default async function KupacDetaljPage({ params }: PageProps) {
           </Card>
         </div>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-sm">{t("nav.payments")}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {payments.length === 0 ? (
+            <p className="text-sm text-[var(--color-foreground-muted)]">
+              {t("crm.buyers.noPayments")}
+            </p>
+          ) : (
+            <div className="space-y-6">
+              {groupBuyerPayments(payments).map((group) => {
+                const paid = sumMoney(
+                  group.rows
+                    .filter((row) => !row.reversedAt && row.currency === group.currency)
+                    .map((row) => row.amount),
+                );
+                const remaining = toDecimal(group.finalPrice).minus(paid);
+                return (
+                  <section key={group.saleId} className="space-y-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <Link
+                        href={`/prodaje/${group.saleId}`}
+                        className="text-sm font-medium text-[var(--color-brand-700)] hover:underline"
+                      >
+                        {group.unitCode} · {group.projectName}
+                      </Link>
+                      <p className="text-xs text-[var(--color-foreground-muted)]">
+                        {t("deals.contracted")}: {saleMoney(group.finalPrice, group.currency)}
+                        {" · "}
+                        {t("deals.paid")}: {saleMoney(paid, group.currency)}
+                        {" · "}
+                        {t("deals.remainingLabel")}: {saleMoney(remaining, group.currency)}
+                      </p>
+                    </div>
+                    <ul className="space-y-2">
+                      {group.rows.map((payment) => (
+                        <li
+                          key={payment.id}
+                          className={`rounded-md border border-[var(--color-border)] p-3 text-sm ${
+                            payment.reversedAt ? "opacity-70" : ""
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <span className="font-medium">
+                              {saleMoney(payment.amount, payment.currency)}
+                            </span>
+                            <span className="text-xs text-[var(--color-foreground-muted)]">
+                              {t("common.date")}: {formatDate(payment.paymentDate)}
+                            </span>
+                          </div>
+                          <dl className="mt-2 grid gap-1 text-xs text-[var(--color-foreground-muted)] sm:grid-cols-2">
+                            <Detail
+                              label={t("deals.method")}
+                              value={paymentMethodLabel(payment.paymentMethod, t)}
+                            />
+                            <Detail
+                              label={t("deals.payments.installment")}
+                              value={
+                                payment.installment
+                                  ? `${payment.installment.sequenceNumber}. ${payment.installment.name}`
+                                  : t("deals.payments.noInstallment")
+                              }
+                            />
+                            {payment.referenceNumber ? (
+                              <Detail
+                                label={t("deals.reference")}
+                                value={payment.referenceNumber}
+                              />
+                            ) : null}
+                            {payment.note ? (
+                              <Detail label={t("crm.form.note")} value={payment.note} />
+                            ) : null}
+                            <p className="sm:col-span-2">
+                              {t("crm.buyers.paymentRecorded", {
+                                name: payment.createdByUser.name,
+                              })}
+                              {" · "}
+                              {formatDateTime(payment.createdAt)}
+                            </p>
+                            {payment.reversedAt ? (
+                              <Detail
+                                label={t("deals.reversed")}
+                                value={[
+                                  formatDateTime(payment.reversedAt),
+                                  payment.reversedByUser?.name,
+                                  payment.reversalReason
+                                    ? `${t("crm.buyers.reversalReason")}: ${payment.reversalReason}`
+                                    : null,
+                                ]
+                                  .filter(Boolean)
+                                  .join(" · ")}
+                              />
+                            ) : null}
+                          </dl>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                );
+              })}
+            </div>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }
@@ -356,6 +465,52 @@ function saleMoney(value: { toString(): string }, currency: string): string {
     return formatMoney(value, currency as SupportedCurrency);
   }
   return `${value.toString()} ${currency}`;
+}
+
+type BuyerPayment = Awaited<ReturnType<typeof listBuyerPayments>>[number];
+
+function groupBuyerPayments(payments: BuyerPayment[]) {
+  const groups: Array<{
+    saleId: string;
+    unitCode: string;
+    projectName: string;
+    currency: string;
+    finalPrice: BuyerPayment["sale"]["finalPrice"];
+    rows: BuyerPayment[];
+  }> = [];
+  const index = new Map<string, number>();
+  for (const payment of payments) {
+    const existing = index.get(payment.sale.id);
+    if (existing == null) {
+      index.set(payment.sale.id, groups.length);
+      groups.push({
+        saleId: payment.sale.id,
+        unitCode: payment.sale.unit.code,
+        projectName: payment.sale.project.name,
+        currency: payment.sale.currency,
+        finalPrice: payment.sale.finalPrice,
+        rows: [payment],
+      });
+    } else {
+      groups[existing]?.rows.push(payment);
+    }
+  }
+  return groups;
+}
+
+function paymentMethodLabel(method: string, t: TranslateFn): string {
+  const key = `deals.paymentMethod.${method}` as TranslationKey;
+  const label = t(key);
+  return label === key ? method : label;
+}
+
+function Detail({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <dt className="inline">{label}: </dt>
+      <dd className="inline text-[var(--color-foreground)]">{value}</dd>
+    </div>
+  );
 }
 
 function Row({ label, value }: { label: string; value: string }) {

@@ -4,11 +4,19 @@ import type { SaleStatus } from "@prisma/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { loadUserContext, requireTenantPage } from "@/server/auth/context";
-import { listSales, listSalesBoard } from "@/server/services/sales/sales.service";
 import { formatDate, formatMoney } from "@/lib/formatters";
-import type { SupportedCurrency } from "@/lib/constants/app";
+import { SUPPORTED_CURRENCIES, type SupportedCurrency } from "@/lib/constants/app";
 import { SalesBoard } from "@/features/board/sales-board";
-import { StatusFilterBar } from "@/components/forms/status-filter-bar";
+import { SalesFilterBar, type SalesFilterValues } from "@/features/sales/sales-filter-bar";
+import { listProjects } from "@/server/services/projects.service";
+import { listMembers } from "@/server/services/organization-admin.service";
+import {
+  listSales,
+  listSalesBoard,
+  parseSaleAmount,
+  parseSaleDayBound,
+  type SalesListFilters,
+} from "@/server/services/sales/sales.service";
 import { createT, enumLabel, type TranslateFn } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
@@ -52,9 +60,47 @@ export default async function ProdajePage({ searchParams }: PageProps) {
   const t = createT(ctx.user.locale);
   const sp = await searchParams;
   const view = readParam(sp.view) === "board" ? "board" : "list";
-  const status = readParam(sp.status) as SaleStatus | undefined;
+  const status = SALE_STATUSES.find((value) => value === readParam(sp.status));
+  const currencyRaw = readParam(sp.currency);
+  const currency = SUPPORTED_CURRENCIES.find((value) => value === currencyRaw);
+  const sourceRaw = readParam(sp.source);
+  const sourceType = sourceRaw === "INTERNAL" || sourceRaw === "AGENCY" ? sourceRaw : undefined;
+  const filters: SalesListFilters = {
+    status: status ? [status] : undefined,
+    projectId: readParam(sp.projectId),
+    search: readParam(sp.q),
+    currency,
+    sourceType,
+    responsibleUserId: readParam(sp.responsibleUserId),
+    createdFrom: parseSaleDayBound(readParam(sp.dateFrom), "start"),
+    createdTo: parseSaleDayBound(readParam(sp.dateTo), "end"),
+    amountMin: parseSaleAmount(readParam(sp.amountFrom)),
+    amountMax: parseSaleAmount(readParam(sp.amountTo)),
+  };
+  const filterValues: SalesFilterValues = {
+    q: readParam(sp.q) ?? "",
+    status: status ?? "",
+    projectId: readParam(sp.projectId) ?? "",
+    currency: currency ?? "",
+    source: sourceType ?? "",
+    responsibleUserId: readParam(sp.responsibleUserId) ?? "",
+    dateFrom: readParam(sp.dateFrom) ?? "",
+    dateTo: readParam(sp.dateTo) ?? "",
+    amountFrom: readParam(sp.amountFrom) ?? "",
+    amountTo: readParam(sp.amountTo) ?? "",
+    view,
+  };
   const page = Number(readParam(sp.page) ?? "1") || 1;
   const pageSize = 20;
+  const [{ items: projects }, members] = await Promise.all([
+    listProjects({
+      organizationId: ctx.activeOrganization.id,
+      page: 1,
+      pageSize: 100,
+      activeOnly: true,
+    }),
+    listMembers(ctx.activeOrganization.id),
+  ]);
 
   return (
     <div className="space-y-6">
@@ -65,18 +111,39 @@ export default async function ProdajePage({ searchParams }: PageProps) {
             {t("deals.sales.subtitle")}
           </p>
         </div>
-        <ViewSwitcher view={view} status={status} t={t} />
+        <ViewSwitcher view={view} filters={filterValues} t={t} />
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-sm">{t("common.filter")}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <SalesFilterBar
+            values={filterValues}
+            projects={projects.map((project) => ({ id: project.id, name: project.name }))}
+            assignees={members
+              .filter((member) => !member.deactivatedAt)
+              .map((member) => ({ id: member.userId, name: member.name }))}
+            statusOptions={SALE_STATUSES.map((value) => ({
+              value,
+              label: saleStatusLabel(value, t),
+            }))}
+          />
+        </CardContent>
+      </Card>
 
       {view === "board" ? (
         <BoardView
           organizationId={ctx.activeOrganization.id}
           canManage={ctx.permissions.includes("sale.manage")}
+          filters={filters}
         />
       ) : (
         <ListView
           organizationId={ctx.activeOrganization.id}
-          status={status}
+          filters={filters}
+          filterValues={filterValues}
           page={page}
           pageSize={pageSize}
           t={t}
@@ -86,17 +153,31 @@ export default async function ProdajePage({ searchParams }: PageProps) {
   );
 }
 
+function filterQuery(filters: SalesFilterValues): Record<string, string> {
+  const query: Record<string, string> = {};
+  if (filters.q) query.q = filters.q;
+  if (filters.status) query.status = filters.status;
+  if (filters.projectId) query.projectId = filters.projectId;
+  if (filters.currency) query.currency = filters.currency;
+  if (filters.source) query.source = filters.source;
+  if (filters.responsibleUserId) query.responsibleUserId = filters.responsibleUserId;
+  if (filters.dateFrom) query.dateFrom = filters.dateFrom;
+  if (filters.dateTo) query.dateTo = filters.dateTo;
+  if (filters.amountFrom) query.amountFrom = filters.amountFrom;
+  if (filters.amountTo) query.amountTo = filters.amountTo;
+  return query;
+}
+
 function ViewSwitcher({
   view,
-  status,
+  filters,
   t,
 }: {
   view: "list" | "board";
-  status: SaleStatus | undefined;
+  filters: SalesFilterValues;
   t: TranslateFn;
 }) {
-  const query: Record<string, string> = {};
-  if (status) query.status = status;
+  const query = filterQuery(filters);
   return (
     <div className="inline-flex overflow-hidden rounded-md border border-[var(--color-border)] text-sm">
       <Link
@@ -126,11 +207,13 @@ function ViewSwitcher({
 async function BoardView({
   organizationId,
   canManage,
+  filters,
 }: {
   organizationId: string;
   canManage: boolean;
+  filters: SalesListFilters;
 }) {
-  const board = await listSalesBoard({ organizationId });
+  const board = await listSalesBoard({ organizationId, ...filters });
   const columns = board.map((col) => ({
     status: col.status,
     total: col.total,
@@ -145,13 +228,15 @@ async function BoardView({
 
 async function ListView({
   organizationId,
-  status,
+  filters,
+  filterValues,
   page,
   pageSize,
   t,
 }: {
   organizationId: string;
-  status: SaleStatus | undefined;
+  filters: SalesListFilters;
+  filterValues: SalesFilterValues;
   page: number;
   pageSize: number;
   t: TranslateFn;
@@ -160,33 +245,18 @@ async function ListView({
     organizationId,
     page,
     pageSize,
-    status: status ? [status] : undefined,
+    ...filters,
   });
 
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const hasFilters = Object.values(filterQuery(filterValues)).length > 0;
 
   return (
     <>
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-sm">{t("common.filter")}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <StatusFilterBar
-            path="/prodaje"
-            status={status ?? ""}
-            options={SALE_STATUSES.map((value) => ({
-              value,
-              label: saleStatusLabel(value, t),
-            }))}
-          />
-        </CardContent>
-      </Card>
-
       {items.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center text-sm text-[var(--color-foreground-muted)]">
-            {t("deals.sales.empty")}
+            {hasFilters ? t("deals.sales.filteredEmpty") : t("deals.sales.empty")}
           </CardContent>
         </Card>
       ) : (
@@ -277,7 +347,7 @@ async function ListView({
                       href={{
                         pathname: "/prodaje",
                         query: {
-                          ...(status ? { status } : {}),
+                          ...filterQuery(filterValues),
                           page: String(page - 1),
                         },
                       }}
@@ -292,7 +362,7 @@ async function ListView({
                       href={{
                         pathname: "/prodaje",
                         query: {
-                          ...(status ? { status } : {}),
+                          ...filterQuery(filterValues),
                           page: String(page + 1),
                         },
                       }}

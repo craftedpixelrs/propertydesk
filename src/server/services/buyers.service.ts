@@ -166,6 +166,33 @@ export async function getBuyerById(organizationId: string, buyerId: string) {
   return buyer;
 }
 
+/** Payments recorded on this buyer's sales, newest first. */
+export async function listBuyerPayments(organizationId: string, buyerId: string) {
+  return prisma.payment.findMany({
+    where: {
+      organizationId,
+      sale: { buyerId, organizationId },
+    },
+    orderBy: [{ paymentDate: "desc" }, { createdAt: "desc" }],
+    take: 100,
+    include: {
+      installment: { select: { name: true, sequenceNumber: true } },
+      createdByUser: { select: { name: true } },
+      reversedByUser: { select: { name: true } },
+      sale: {
+        select: {
+          id: true,
+          status: true,
+          currency: true,
+          finalPrice: true,
+          unit: { select: { code: true } },
+          project: { select: { name: true } },
+        },
+      },
+    },
+  });
+}
+
 export interface DuplicateCandidate {
   id: string;
   firstName: string;
@@ -253,6 +280,15 @@ export async function createBuyer(input: BuyerContactInput) {
       source: input.source ?? null,
       status: input.status ?? "NEW",
       assignedUserId: input.assignedUserId ?? input.actorUserId,
+      entityType: input.entityType ?? "NATURAL",
+      legalName: input.legalName ?? null,
+      jmbg: input.jmbg ?? null,
+      identityNumber: input.identityNumber ?? null,
+      taxId: input.taxId ?? null,
+      addressLine1: input.addressLine1 ?? null,
+      city: input.city ?? null,
+      postalCode: input.postalCode ?? null,
+      country: input.country ?? null,
     },
   });
 

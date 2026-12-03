@@ -1,7 +1,9 @@
 import "server-only";
 import { Prisma, type SaleStatus } from "@prisma/client";
 import Decimal from "decimal.js";
+import { fromZonedTime } from "date-fns-tz";
 
+import { APP_TIMEZONE } from "@/lib/constants/app";
 import { prisma } from "@/server/db/prisma";
 import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
@@ -139,24 +141,95 @@ async function assertNoActiveSale(tx: Prisma.TransactionClient, unitId: string):
 // List / read
 // -----------------------------------------------------------------------------
 
-export interface ListSalesInput {
-  organizationId: string;
-  page: number;
-  pageSize: number;
+export interface SalesListFilters {
   status?: SaleStatus[];
   projectId?: string;
   buyerId?: string;
   unitId?: string;
+  search?: string;
+  currency?: string;
+  sourceType?: "INTERNAL" | "AGENCY";
+  responsibleUserId?: string;
+  createdFrom?: Date;
+  createdTo?: Date;
+  amountMin?: number;
+  amountMax?: number;
+}
+
+export interface ListSalesInput extends SalesListFilters {
+  organizationId: string;
+  page: number;
+  pageSize: number;
+}
+
+/** `YYYY-MM-DD` as the start or end of that day in the app timezone. */
+export function parseSaleDayBound(
+  value: string | undefined,
+  bound: "start" | "end",
+): Date | undefined {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
+  const [year, month, day] = value.split("-").map(Number);
+  if (!year || !month || !day || month > 12 || day > 31) return undefined;
+  const clock = bound === "start" ? "00:00:00.000" : "23:59:59.999";
+  return fromZonedTime(`${value}T${clock}`, APP_TIMEZONE);
+}
+
+export function parseSaleAmount(value: string | undefined): number | undefined {
+  if (!value?.trim()) return undefined;
+  const normalized = value.trim().replace(",", ".");
+  if (!/^\d+(\.\d{1,2})?$/.test(normalized)) return undefined;
+  const amount = Number(normalized);
+  if (!Number.isFinite(amount) || amount > 1_000_000_000_000) return undefined;
+  return amount;
+}
+
+function salesWhere(organizationId: string, filters: SalesListFilters): Prisma.SaleWhereInput {
+  const search = filters.search?.trim();
+  const tokens = search ? search.split(/\s+/).filter(Boolean).slice(0, 5) : [];
+  const createdAt =
+    filters.createdFrom || filters.createdTo
+      ? {
+          ...(filters.createdFrom ? { gte: filters.createdFrom } : {}),
+          ...(filters.createdTo ? { lte: filters.createdTo } : {}),
+        }
+      : undefined;
+  const finalPrice =
+    filters.amountMin != null || filters.amountMax != null
+      ? {
+          ...(filters.amountMin != null ? { gte: filters.amountMin } : {}),
+          ...(filters.amountMax != null ? { lte: filters.amountMax } : {}),
+        }
+      : undefined;
+
+  return {
+    organizationId,
+    ...(filters.status?.length ? { status: { in: filters.status } } : {}),
+    ...(filters.projectId ? { projectId: filters.projectId } : {}),
+    ...(filters.buyerId ? { buyerId: filters.buyerId } : {}),
+    ...(filters.unitId ? { unitId: filters.unitId } : {}),
+    ...(filters.currency ? { currency: filters.currency } : {}),
+    ...(filters.sourceType ? { sourceType: filters.sourceType } : {}),
+    ...(filters.responsibleUserId ? { responsibleUserId: filters.responsibleUserId } : {}),
+    ...(createdAt ? { createdAt } : {}),
+    ...(finalPrice ? { finalPrice } : {}),
+    ...(tokens.length
+      ? {
+          AND: tokens.map((token) => ({
+            OR: [
+              { unit: { code: { contains: token, mode: "insensitive" as const } } },
+              { project: { name: { contains: token, mode: "insensitive" as const } } },
+              { buyer: { firstName: { contains: token, mode: "insensitive" as const } } },
+              { buyer: { lastName: { contains: token, mode: "insensitive" as const } } },
+              { buyer: { legalName: { contains: token, mode: "insensitive" as const } } },
+            ],
+          })),
+        }
+      : {}),
+  };
 }
 
 export async function listSales(input: ListSalesInput) {
-  const where: Prisma.SaleWhereInput = {
-    organizationId: input.organizationId,
-    ...(input.status?.length ? { status: { in: input.status } } : {}),
-    ...(input.projectId ? { projectId: input.projectId } : {}),
-    ...(input.buyerId ? { buyerId: input.buyerId } : {}),
-    ...(input.unitId ? { unitId: input.unitId } : {}),
-  };
+  const where = salesWhere(input.organizationId, input);
   const [total, rows] = await Promise.all([
     prisma.sale.count({ where }),
     prisma.sale.findMany({
@@ -200,16 +273,12 @@ export interface SaleBoardColumn {
  * `PAYMENT_IN_PROGRESS` is derived from payments — the column is still
  * populated for visibility but the UI marks it as read-only.
  */
-export async function listSalesBoard(input: {
-  organizationId: string;
-  projectId?: string;
-  perColumnLimit?: number;
-}): Promise<SaleBoardColumn[]> {
+export async function listSalesBoard(
+  input: { organizationId: string; perColumnLimit?: number } & SalesListFilters,
+): Promise<SaleBoardColumn[]> {
   const per = Math.min(Math.max(input.perColumnLimit ?? 50, 1), 200);
-  const baseWhere: Prisma.SaleWhereInput = {
-    organizationId: input.organizationId,
-    ...(input.projectId ? { projectId: input.projectId } : {}),
-  };
+  const baseWhere = salesWhere(input.organizationId, { ...input, status: undefined });
+  const allowed = input.status?.length ? new Set(input.status) : null;
   const statuses: SaleStatus[] = [
     "DRAFT",
     "PRE_CONTRACT",
@@ -223,12 +292,14 @@ export async function listSalesBoard(input: {
   const [totalsByStatus, rows] = await Promise.all([
     prisma.sale.groupBy({
       by: ["status"],
-      where: baseWhere,
+      where: allowed ? { ...baseWhere, status: { in: [...allowed] } } : baseWhere,
       _count: { _all: true },
     }),
     Promise.all(
       statuses.map((status) =>
-        prisma.sale.findMany({
+        allowed && !allowed.has(status)
+          ? Promise.resolve([])
+          : prisma.sale.findMany({
           where: { ...baseWhere, status },
           orderBy: { createdAt: "desc" },
           take: per,
