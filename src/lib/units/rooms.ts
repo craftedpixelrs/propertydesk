@@ -1,6 +1,8 @@
 import Decimal from "decimal.js";
 import { z } from "zod";
 
+import { decodeRoom, encodeRoom } from "@/lib/units/room-catalog";
+
 export const roomListSchema = z
   .array(
     z.object({
@@ -20,11 +22,19 @@ export interface RoomMeasure {
   area: number;
 }
 
-/** Drop blank rows. Area is kept only when the name is present and the area is positive. */
+/** Drop blank rows. "Drugo" needs a custom name. Known kinds stay as codes. */
 export function cleanRooms(rooms: RoomMeasure[]): RoomMeasure[] {
-  return rooms
-    .map((room) => ({ name: room.name.trim(), area: room.area }))
-    .filter((room) => room.name.length > 0 && Number.isFinite(room.area) && room.area > 0);
+  return rooms.flatMap((room) => {
+    const name = room.name.trim();
+    if (!name || !Number.isFinite(room.area) || room.area <= 0) return [];
+    const parsed = decodeRoom(name);
+    if (parsed.kind === "other") {
+      const custom = parsed.custom.trim();
+      if (!custom) return [];
+      return [{ name: encodeRoom("other", 1, custom).slice(0, 80), area: room.area }];
+    }
+    return [{ name, area: room.area }];
+  });
 }
 
 /** Sum of room areas, two decimals, or null when there is nothing to add. */

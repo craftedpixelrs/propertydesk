@@ -1,4 +1,5 @@
 import type { TranslateFn } from "@/lib/i18n";
+import { roomLabel, type RoomKind } from "@/lib/units/room-catalog";
 
 export function UnitRoomsList({
   rooms,
@@ -10,6 +11,7 @@ export function UnitRoomsList({
   t: TranslateFn;
 }) {
   const total = Number(totalArea);
+  const labelOf = (kind: RoomKind) => t(`inventory.units.roomKinds.${kind}`);
   const meters = (value: { toString(): string } | string) => {
     const amount = Number(value.toString());
     return Number.isFinite(amount) ? amount.toFixed(2) : value.toString();
@@ -30,7 +32,7 @@ export function UnitRoomsList({
             const share = total > 0 ? (area / total) * 100 : 0;
             return (
               <tr key={room.id}>
-                <td className="py-2 pr-3 font-medium">{room.name}</td>
+                <td className="py-2 pr-3 font-medium">{roomLabel(room.name, labelOf)}</td>
                 <td className="py-2 pr-3 text-right tabular-nums">{meters(room.area)}</td>
                 <td className="py-2 text-right text-[var(--color-foreground-muted)] tabular-nums">
                   {share.toFixed(1)}%

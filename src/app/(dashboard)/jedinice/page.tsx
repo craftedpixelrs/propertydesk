@@ -80,6 +80,9 @@ export default async function UnitsPage({ searchParams }: PageProps) {
   const type = csvArray(first(sp.type)) as UnitType[] | undefined;
   const page = Number(first(sp.page) ?? "1") || 1;
   const pageSize = 20;
+  const bedrooms = first(sp.bedrooms);
+  const bathrooms = Number(first(sp.bathrooms) ?? "");
+  const bedroomCount = bedrooms && bedrooms !== "4+" ? Number(bedrooms) : undefined;
 
   const [{ items, total }, projectsList, buildings] = await Promise.all([
     listUnits({
@@ -91,6 +94,11 @@ export default async function UnitsPage({ searchParams }: PageProps) {
       buildingId,
       status,
       type,
+      bedroomsMin: bedrooms === "4+" ? 4 : bedroomCount,
+      bedroomsMax: bedroomCount,
+      bathrooms: Number.isFinite(bathrooms) && bathrooms > 0 ? bathrooms : undefined,
+      hasTerrace: first(sp.terrace) === "yes" ? true : undefined,
+      hasGarden: first(sp.garden) === "yes" ? true : undefined,
       activeOnly: true,
     }),
     listProjects({
@@ -158,6 +166,10 @@ export default async function UnitsPage({ searchParams }: PageProps) {
               buildingId: buildingId ?? "",
               status: first(sp.status) ?? "",
               type: first(sp.type) ?? "",
+              bedrooms: bedrooms ?? "",
+              bathrooms: first(sp.bathrooms) ?? "",
+              terrace: first(sp.terrace) ?? "",
+              garden: first(sp.garden) ?? "",
             }}
             projects={projectsList.items.map((p) => ({ id: p.id, name: p.name }))}
             buildings={buildings.map((building) => ({

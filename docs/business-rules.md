@@ -239,9 +239,10 @@
 - Investor opts in per project via `publicMicrositeEnabled = true`.
   Route: `/p/projekat/[slug]` where slug is
   `publicMicrositeSlug ?? project.slug`.
-- Only `AVAILABLE` and `RESERVED` (soft) units render, and only when
-  `Unit.isVisibleToAgencies = true` (reuses the same visibility flag
-  agencies see, avoiding a new toggle). See
+- Units on the page are `AVAILABLE`, `ON_HOLD`, `RESERVED`, or
+  `DEPOSIT_PAID`, and not archived. There is no separate
+  public-catalogue flag. The visitor can filter bedrooms, bathrooms,
+  terrace, garden, orientation, area, and price in the browser. See
   [`docs/microsite.md`](./microsite.md).
 
 ## Money

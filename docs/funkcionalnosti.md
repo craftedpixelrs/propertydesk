@@ -25,6 +25,20 @@ Verzija: **v1** · Datum lansiranja: **15.10.2026.**
   površini × ceni po m² (dve decimale). Ručni unos konačne cene nije
   moguć. Promena površine ili cene po m² traži razlog i ostavlja
   istoriju cena sa aktorem.
+- **Prostorije stana i kuće.** Svaka stavka bira se jednom sa spiska.
+  Druga ista postaje „Spavaća soba 2“ i ta oznaka se ne nudi ponovo
+  dok se red ne obriše. **Drugo** je kratak naziv van spiska, na
+  primer sauna. Konačna kvadratura je zbir i zaključana je. Terasa,
+  lođa, balkon i krovna terasa sabiraju terasu. Bašta je bašta. Broj
+  kupatila je broj redova „Kupatilo“; toalet se ne broji. Dečija soba
+  se ne broji kao spavaća. Ta tri podatka nisu posebna polja na formi.
+  Brisanje svih prostorija ne nulira kvadraturu, terasu, baštu ni broj
+  kupatila. Garaža, parking, ostava, lokal i ostalo ostaju jedna
+  površina. Duplikat projekta kopira i prostorije.
+- Lista `/jedinice` filtrira pretragu, projekat, objekat, status, tip,
+  spavaće sobe (1, 2, 3, 4+), kupatila (1, 2, 3), terasu i baštu.
+  Javni sajt projekta ima iste filtere za sobe, kupatila, terasu i
+  baštu, plus orijentaciju, raspon kvadrature i raspon cene.
 - **CSV/XLSX uvoz** — 3-korak wizard (šablon → upload → preview).
 - **Duplikat projekta** (Faza 8) — kopira strukturu (Objekat/Ulaz/
   Sprat/Jedinica) sa statusom Slobodna; ne kopira prodaje.
@@ -264,7 +278,7 @@ Verzija: **v1** · Datum lansiranja: **15.10.2026.**
   sakrivanje cena, opciono expiry, opozivanje trenutno. Isti mehanizam
   za prodaju daje `/p/kupac/[token]`.
 - **Javna ponuda jedinice** — brand, foto galerija, floor plan,
-  opciono kapara sa IPS QR-om.
+  spisak prostorija kad postoji, opciono kapara sa IPS QR-om.
 - **Public microsite** projekta (Faza 8).
 
 ## 11. Notifikacije i saradnja

@@ -188,8 +188,11 @@ Dve opcije: ručno i CSV/XLSX uvoz.
 | **Šifra** | Jedinstvena po projektu (npr. `A-3-04`) |
 | **Vrsta** | Stan, Garaža, Parking mesto, Ostava, Poslovni prostor, Kuća, Ostalo |
 | **Objekat / Ulaz / Sprat** | Ako imaš hijerarhiju |
-| **Površina (m²)** | Numerička |
-| **Broj soba** | Numerička (može decimalna, npr. 2.5) |
+| **Struktura** | Slobodan tekst, npr. `2.5` ili `3.0`. Nije deo hijerarhije |
+| **Prostorije** | Samo stan i kuća. Spisak, svaka stavka jednom. Druga spavaća soba postaje „Spavaća soba 2“. **Drugo** je naziv van spiska, npr. sauna. Zbir je konačna kvadratura i zaključan je |
+| **Spavaće sobe** | Ručno, dok na spisku nema spavaće sobe. Onda se zaključava na taj broj. Dečija soba se ne broji |
+| **Terasa, bašta, kupatila** | Nisu posebna polja. Terasa, lođa, balkon i krovna terasa sabiraju terasu. Bašta je bašta. Kupatilo broji kupatila; toalet ne. Čuvaju se kad se prostorije sačuvaju. Brisanje svih prostorija ih ne nulira |
+| **Površina (m²)** | Ručno za garažu, parking, ostavu, lokal i ostalo. Za stan i kuću je zbir prostorija čim postoji bar jedna |
 | **Orijentacija** | Slobodan tekst (`Jug`, `SI`, …) |
 | **Cena po m²** | Konačna cena je zaključana: površina × cena po m². Ručni unos nije moguć |
 | **Status** | Slobodna, Privremeno zadržana, Rezervisana, Kaparisana, Ugovorena, Prodata, Blokirana, Nije u prodaji |
@@ -203,8 +206,7 @@ Dve opcije: ručno i CSV/XLSX uvoz.
 2. **Popuni i uploaduj** — sistem parsuje fajl (podržava `,`, `;`, `\t`, kao i XLSX preko `exceljs`).
 3. **Preview + potvrda** — pokazuje šta će biti kreirano / ažurirano / preskočeno + eventualne greške po redu.
 
-**Kolone u šablonu:**
-`code, type, buildingCode, entranceCode, floor, area, rooms, orientation, pricePerSquareMeter, totalPrice, status, notes`
+**Kolone** su u [`import-format.md`](./import-format.md). Uvoz ne pravi spisak prostorija. Terasa, bašta, spavaće sobe i kupatila ulaze kao brojevi. Na stanu i kući prvo čuvanje prostorija zameni te brojeve zbirom iz spiska.
 
 Postojeće jedinice sa istim `code` se **update-uju** (nikad ne dupliraju).
 
@@ -212,7 +214,7 @@ Postojeće jedinice sa istim `code` se **update-uju** (nikad ne dupliraju).
 
 Iz njega dostupno:
 
-- **"Izmeni jedinicu"** — desni off-canvas preko detalja jedinice, puna forma. Stari `/jedinice/{id}/izmena` vraća na detalj. Šifra jedinice je zaključana, sve ostalo (Objekat/Ulaz/Sprat, površina, sobe, cena, PDV, orijentacija, opisi) može da se menja. **Osnovna cena** — ako je menjaš, forma traži razlog i sve upisuje u `PriceChangeHistory` (istoriju cena).
+- **"Izmeni jedinicu"** — desni off-canvas preko detalja jedinice, puna forma. Stari `/jedinice/{id}/izmena` vraća na detalj. Šifra je zaključana. Stan i kuća ovde dobijaju prostorije. Spisak, kvadratura i udeo stoje na stranici jedinice, u ponudi agencije i na javnom linku jedinice kad prostorije postoje. Terasa, bašta i kupatila se ne unose posebno. **Konačna cena** je površina × cena po m². Promena površine ili cene po m² traži razlog i ostaje u istoriji cena.
 - **"Rezerviši"** — pokreće flow rezervacije (v. tačku 5)
 - **"Promeni status"** — ručna promena (uz razlog, audituje se)
 - **"Prodaj direktno"** — preskače rezervaciju, kreira odmah prodaju
@@ -225,7 +227,7 @@ Postoji i **optimističko zaključavanje** — ako dva korisnika istovremeno men
 
 **Sidebar → Jedinice** (`/jedinice`) — sve jedinice preko svih projekata sa filterima:
 
-- Status, tip, površina (opseg), cena (opseg), broj soba, orijentacija, projekat
+- Pretraga, projekat, objekat, status, tip, spavaće sobe (1, 2, 3, 4+), kupatila (1, 2, 3), terasa i bašta
 
 Filter se čuva u URL-u — možeš da podeliš link sa konkretnim filterom.
 
@@ -1332,6 +1334,7 @@ developera.
 - Sve `Building`, `Entrance`, `Floor` (celi hijerarhijski skelet).
 - Sve jedinice sa **statusom Slobodna** i praznom
   istorijom (`UnitPriceHistory`, `UnitStatusHistory` nisu kopirani).
+  Prostorije stana i kuće se kopiraju.
 
 **Šta se NE kopira:** rezervacije, prodaje, uplate, provizije,
 kupci, dokumenti, share linkovi, komentari.
@@ -1354,10 +1357,12 @@ sa listom dostupnih jedinica.
 
 1. Hero: naziv, grad, cover slika, sales-start datum, expected
    completion, status badge.
-2. Grid dostupnih jedinica: filter `isVisibleToAgencies = true` +
-   `status IN ('AVAILABLE', 'RESERVED')` + `archivedAt IS NULL`.
-   Svaka kartica ima foto, tip, površinu, cenu (ako
-   `publishPrices` nije false), status i dugme *Rezerviši online*.
+2. Grid dostupnih jedinica: status `AVAILABLE`, `ON_HOLD`,
+   `RESERVED` ili `DEPOSIT_PAID`, i `archivedAt IS NULL`. Kartica
+   pokazuje foto, tip, šifru, strukturu, kvadraturu, spavaće sobe,
+   kupatila, orijentaciju i cenu. Posetilac filtrira pretragu, tip,
+   spavaće sobe, kupatila, terasu, baštu, orijentaciju, raspon
+   kvadrature i raspon cene. Link otvara `/p/[token]`.
 3. Mapa (Leaflet) pinovana na `latitude/longitude` projekta ako
    postoje.
 4. Kontakt sekcija: naziv firme + email iz `OrganizationProfile`.

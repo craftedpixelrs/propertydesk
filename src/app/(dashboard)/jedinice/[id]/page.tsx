@@ -228,14 +228,6 @@ export default async function UnitDetail({ params }: Props) {
               label={t("inventory.units.gross")}
               value={unit.internalArea ? `${unit.internalArea.toString()} m²` : "-"}
             />
-            <InfoRow
-              label={t("inventory.units.terrace")}
-              value={unit.terraceArea ? `${unit.terraceArea.toString()} m²` : "-"}
-            />
-            <InfoRow
-              label={t("inventory.units.garden")}
-              value={unit.gardenArea ? `${unit.gardenArea.toString()} m²` : "-"}
-            />
             <InfoRow label={t("units.fields.orientation")} value={unit.orientation ?? "-"} />
             <InfoRow
               label={t("inventory.units.vat")}

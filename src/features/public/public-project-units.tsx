@@ -134,6 +134,28 @@ export function PublicProjectUnitsCatalog({
           </select>
         </label>
         <label className="text-xs text-neutral-500">
+          {t("marketing.public.terrace")}
+          <select
+            className={`${fieldClass} mt-1`}
+            value={filters.terrace}
+            onChange={(e) => patch({ terrace: e.target.value })}
+          >
+            <option value="">{t("common.all")}</option>
+            <option value="yes">{t("marketing.public.filterHas")}</option>
+          </select>
+        </label>
+        <label className="text-xs text-neutral-500">
+          {t("marketing.public.garden")}
+          <select
+            className={`${fieldClass} mt-1`}
+            value={filters.garden}
+            onChange={(e) => patch({ garden: e.target.value })}
+          >
+            <option value="">{t("common.all")}</option>
+            <option value="yes">{t("marketing.public.filterHas")}</option>
+          </select>
+        </label>
+        <label className="text-xs text-neutral-500">
           {t("marketing.public.orientation")}
           <select
             className={`${fieldClass} mt-1`}

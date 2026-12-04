@@ -841,8 +841,8 @@
         <button type="button" class="cat-card" data-jump="#projekti">
           <div class="icon">2</div>
           <strong>Projekti i zalihe</strong>
-          <p>Hijerarhija, uvoz, cene, floor plan, foto, javna ponuda.</p>
-          <span class="count">6 članaka</span>
+          <p>Hijerarhija, uvoz, cene, prostorije, floor plan, foto, javna ponuda.</p>
+          <span class="count">7 članaka</span>
         </button>
         <button type="button" class="cat-card" data-jump="#crm">
           <div class="icon">3</div>
@@ -908,6 +908,7 @@
             <a href="#projekti" data-nav-for="projekti">Projekat i hijerarhija</a>
             <a href="#uvoz" data-nav-for="uvoz">Uvoz Excel/CSV</a>
             <a href="#cene" data-nav-for="cene">Cene i statusi</a>
+            <a href="#prostorije" data-nav-for="prostorije">Prostorije</a>
             <a href="#floorplan" data-nav-for="floorplan">Floor plan</a>
             <a href="#foto" data-nav-for="foto">Foto galerije</a>
             <a href="#javna-ponuda" data-nav-for="javna-ponuda">Javna ponuda</a>
@@ -1448,8 +1449,11 @@
                 <strong>Popunite podatke</strong>
                 Obavezno: <code>code</code>, <code>type</code>, <code>totalArea</code>,
                 <code>listPrice</code>. Opciono: <code>buildingCode</code>,
-                <code>entranceCode</code>, <code>floorLabel</code>/<code>floorNumber</code>, sobe,
-                orijentacija, status, <code>publicDescription</code>, <code>internalNotes</code>.
+                <code>entranceCode</code>, <code>floorLabel</code>/<code>floorNumber</code>,
+                spavaće sobe, kupatila, terasa, bašta, orijentacija, status,
+                <code>publicDescription</code>, <code>internalNotes</code>. Uvoz ne pravi
+                spisak prostorija. Na stanu i kući prvo čuvanje prostorija zameni terasu,
+                baštu i broj kupatila zbirom iz spiska.
               </li>
               <li>
                 <strong>Upload fajla</strong>
@@ -1520,7 +1524,8 @@
               </li>
               <li>
                 <strong>Promena cene</strong>
-                <em>Izmeni jedinicu</em> → površina i cena po m².
+                <em>Izmeni jedinicu</em> → površina i cena po m². Na stanu i kući
+                površina je zbir prostorija čim postoji bar jedna.
                 <strong>Konačna cena je zaključana</strong>: površina × cena po m², na dve decimale.
                 Menja se sama čim se promeni površina ili cena po m² i upiše razlog. Ručni unos
                 konačne cene nije moguć. Razlog, akter i vreme ostaju u istoriji cena.
@@ -1541,6 +1546,74 @@
               <strong>Šta ako agencija ne vidi cenu?</strong>
               Na konekciji / pristupu projekta može biti isključeno
               <em>canViewPrices</em>. To je namerno - ne greška u cenovniku.
+            </div>
+          </article>
+
+          <!-- 7b -->
+          <article
+            class="article"
+            id="prostorije"
+            data-audience="investitor"
+            data-tags="prostorije stan kuca spavaca soba kupatilo terasa basta lodja balkon kvadratura filter"
+          >
+            <div class="meta">
+              <span class="chip brand">Projekti</span>
+              <span class="chip">Investitor</span>
+            </div>
+            <h2>Prostorije stana i kuće</h2>
+            <p class="path">Putanja: <code>/jedinice/{id}</code> → <em>Izmeni jedinicu</em></p>
+            <p>
+              Stan i kuća se mere po prostorijama. Garaža, parking, ostava, poslovni prostor i
+              ostalo ostaju jedna površina, bez ovog spiska. Meni nudi: dnevnu sobu, trpezariju,
+              kuhinju, spavaću, dečiju i radnu sobu, kupatilo, toalet, hodnik, predsoblje,
+              garderober, ostavu, vešernicu, terasu, lođu, balkon, krovnu terasu, baštu, podrum,
+              tavan, kotlarnicu, stepenište, galeriju i Drugo.
+            </p>
+            <ol class="steps">
+              <li>
+                <strong>Dodaj prostoriju</strong>
+                Izaberite naziv iz menija i upišite kvadraturu. Prva spavaća soba je
+                <em>Spavaća soba</em>. Druga automatski postaje <em>Spavaća soba 2</em>, treća
+                <em>Spavaća soba 3</em>. Ta oznaka se ne nudi u drugim redovima dok se red ne
+                obriše. Brisanje ranijeg reda ne preimenuje ostale.
+              </li>
+              <li>
+                <strong>Drugo</strong>
+                Poslednja stavka menija otvara kratko polje. Tu ide naziv kojeg nema na spisku,
+                na primer sauna. Isti slobodan naziv ne može da stoji u dva reda.
+              </li>
+              <li>
+                <strong>Snimite</strong>
+                Konačna kvadratura je zbir i zaključana je. Cena ostaje površina × cena po m².
+                Ako se cena promeni, forma traži razlog.
+              </li>
+            </ol>
+            <h3>Šta više nije posebno polje</h3>
+            <ul>
+              <li>
+                <strong>Terasa</strong> je zbir redova Terasa, Lođa, Balkon i Krovna terasa.
+              </li>
+              <li><strong>Bašta</strong> je zbir redova Bašta.</li>
+              <li>
+                <strong>Kupatila</strong> su broj redova Kupatilo. Toalet se ne broji. Dečija soba
+                se ne broji kao spavaća.
+              </li>
+            </ul>
+            <p>
+              Polje <strong>Spavaće sobe</strong> ostaje. Zaključava se čim na spisku postoji bar
+              jedna spavaća soba. Brisanje svih prostorija ne nulira kvadraturu, terasu, baštu ni
+              broj kupatila. Ostaje poslednja sačuvana vrednost.
+            </p>
+            <p>
+              Spisak, kvadratura i udeo vide se na stranici jedinice, u ponudi agencije i na javnom
+              linku jedinice. Dok prostorija nema, javni link i dalje pokazuje ranije unetu terasu,
+              baštu i broj kupatila.
+            </p>
+            <div class="callout">
+              <strong>Filteri</strong>
+              Na <code>/jedinice</code>: spavaće sobe (1, 2, 3, 4+), kupatila (1, 2, 3), terasa i
+              bašta, uz projekat, objekat, status i tip. Na javnom sajtu projekta isti filteri za
+              sobe, kupatila, terasu i baštu, plus orijentacija, raspon kvadrature i raspon cene.
             </div>
           </article>
 
@@ -1720,7 +1793,8 @@
             <div class="callout">
               <strong>Šta kupac nikad ne vidi</strong>
               Interna napomena (<code>internalNotes</code>), KYC skenove, podatke drugih kupaca -
-              whitelist polja na serveru.
+              whitelist polja na serveru. Kad stan ili kuća imaju prostorije, ova stranica pokazuje
+              spisak umesto posebne terase, bašte i broja kupatila.
             </div>
 
             <h3>Microsite celog projekta</h3>
@@ -1740,9 +1814,10 @@
             </ol>
             <div class="callout warn">
               <strong>Šta ako slug „ne radi“?</strong>
-              Proverite da je microsite uključen i snimljen, da slug nema razmake/ćirilicu u URL-u,
-              i da jedinice imaju
-              <code>isVisibleToAgencies</code> / javnu vidljivost prema pravilima filtera.
+              Proverite da je microsite uključen i snimljen i da slug nema razmake. Na strani su
+              jedinice sa statusom Slobodna, Privremeno zadržana, Rezervisana ili Kaparisana.
+              Posetilac sužava listu po spavaćim sobama, kupatilima, terasi, bašti, orijentaciji,
+              kvadraturi i ceni.
             </div>
             <div class="callout limit">
               <strong>Ograničenje (v1)</strong>

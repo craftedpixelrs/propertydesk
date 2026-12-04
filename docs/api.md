@@ -65,7 +65,15 @@ active organization. The dominant endpoints:
 - `POST /projects/:id/clone` — Faza 8.2 B4. Copies buildings/entrances/
   floors/units (statuses reset to `PLANNED`). Body flags:
   `{ copyPrices?: boolean, copyFloorPlans?: boolean }`.
-- `GET/POST /units`, `GET/PATCH /units/:id`
+- `GET/POST /units`, `GET/PATCH /units/:id`. For `APARTMENT` and
+  `HOUSE`, optional `rooms: [{ name, area }]`. A non-empty list sets
+  `totalArea` to the sum (two decimals) and derives `bathrooms`,
+  `terraceArea`, `gardenArea`, `hasTerrace`, and `hasGarden`. `name`
+  is a catalog code: `bedroom`, `bedroom#2`, or `other#Sauna`. The
+  first of a kind has no number. Clearing `rooms` does not zero the
+  area or those derived values. Other unit types ignore `rooms`.
+  `GET /units` also filters `bathrooms`, `hasTerrace=true|false`, and
+  `hasGarden=true|false`, beside `bedroomsMin` / `bedroomsMax`.
 - `POST /units/:id/status`, `POST /units/:id/archive`
 - `POST /projects/:id/units/import` (CSV/XLSX 3-step wizard) — Faza 8.2 B3
 - `GET /projects/:id/export`

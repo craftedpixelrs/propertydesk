@@ -39,6 +39,10 @@ export interface UnitsFilterValues {
   buildingId: string;
   status: string;
   type: string;
+  bedrooms: string;
+  bathrooms: string;
+  terrace: string;
+  garden: string;
 }
 
 export function UnitsFilterBar({
@@ -67,6 +71,10 @@ export function UnitsFilterBar({
     if (next.buildingId.trim()) params.set("buildingId", next.buildingId.trim());
     if (next.status.trim()) params.set("status", next.status.trim());
     if (next.type.trim()) params.set("type", next.type.trim());
+    if (next.bedrooms.trim()) params.set("bedrooms", next.bedrooms.trim());
+    if (next.bathrooms.trim()) params.set("bathrooms", next.bathrooms.trim());
+    if (next.terrace.trim()) params.set("terrace", next.terrace.trim());
+    if (next.garden.trim()) params.set("garden", next.garden.trim());
     const qs = params.toString();
     startTransition(() => {
       router.replace(qs ? `${PATH}?${qs}` : PATH, { scroll: false });
@@ -81,7 +89,15 @@ export function UnitsFilterBar({
   }, [qLocal]);
 
   const hasFilters = Boolean(
-    values.q || values.projectId || values.buildingId || values.status || values.type,
+    values.q ||
+    values.projectId ||
+    values.buildingId ||
+    values.status ||
+    values.type ||
+    values.bedrooms ||
+    values.bathrooms ||
+    values.terrace ||
+    values.garden,
   );
 
   return (
@@ -146,7 +162,48 @@ export function UnitsFilterBar({
           </option>
         ))}
       </select>
-      <div className="flex items-center gap-3 text-sm text-[var(--color-foreground-muted)] sm:col-span-3">
+      <select
+        value={values.bedrooms}
+        onChange={(e) => apply({ bedrooms: e.target.value })}
+        className={fieldClass}
+        aria-label={t("inventory.units.filterBedrooms")}
+      >
+        <option value="">{t("inventory.units.filterBedrooms")}</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4+">4+</option>
+      </select>
+      <select
+        value={values.bathrooms}
+        onChange={(e) => apply({ bathrooms: e.target.value })}
+        className={fieldClass}
+        aria-label={t("inventory.units.filterBathrooms")}
+      >
+        <option value="">{t("inventory.units.filterBathrooms")}</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+      </select>
+      <select
+        value={values.terrace}
+        onChange={(e) => apply({ terrace: e.target.value })}
+        className={fieldClass}
+        aria-label={t("inventory.units.filterTerrace")}
+      >
+        <option value="">{t("inventory.units.filterTerrace")}</option>
+        <option value="yes">{t("inventory.units.filterHas")}</option>
+      </select>
+      <select
+        value={values.garden}
+        onChange={(e) => apply({ garden: e.target.value })}
+        className={fieldClass}
+        aria-label={t("inventory.units.filterGarden")}
+      >
+        <option value="">{t("inventory.units.filterGarden")}</option>
+        <option value="yes">{t("inventory.units.filterHas")}</option>
+      </select>
+      <div className="flex items-center gap-3 text-sm text-[var(--color-foreground-muted)] sm:col-span-4">
         {pending ? <span>{t("inventory.units.updating")}</span> : null}
         {hasFilters ? (
           <button
@@ -154,7 +211,17 @@ export function UnitsFilterBar({
             className="font-medium text-[var(--color-brand-700)] hover:underline"
             onClick={() => {
               setQLocal("");
-              apply({ q: "", projectId: "", buildingId: "", status: "", type: "" });
+              apply({
+                q: "",
+                projectId: "",
+                buildingId: "",
+                status: "",
+                type: "",
+                bedrooms: "",
+                bathrooms: "",
+                terrace: "",
+                garden: "",
+              });
             }}
           >
             {t("inventory.units.resetFilters")}

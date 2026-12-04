@@ -12,6 +12,7 @@ import {
 } from "@/server/services/sharing/share-links.service";
 import { EmailLink } from "@/features/marketing/email-link";
 import { PublicReservationForm } from "@/features/reservations/public-reservation-form";
+import { UnitRoomsList } from "@/features/units/unit-rooms-list";
 
 export const dynamic = "force-dynamic";
 
@@ -133,6 +134,15 @@ function OfferView({ offer, token, t }: { offer: PublicUnitOffer; token: string;
           />
         ) : null}
 
+        {offer.unit.rooms.length > 0 ? (
+          <section className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+            <h2 className="text-sm font-semibold">{t("inventory.units.roomsTitle")}</h2>
+            <div className="mt-2">
+              <UnitRoomsList rooms={offer.unit.rooms} totalArea={offer.unit.totalArea} t={t} />
+            </div>
+          </section>
+        ) : null}
+
         <div className="grid gap-4 md:grid-cols-2">
           <section className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
             <h2 className="text-sm font-semibold">{t("marketing.public.features")}</h2>
@@ -155,13 +165,13 @@ function OfferView({ offer, token, t }: { offer: PublicUnitOffer; token: string;
                   value={t("marketing.public.areaM2", { value: offer.unit.internalArea })}
                 />
               ) : null}
-              {offer.unit.terraceArea ? (
+              {offer.unit.rooms.length === 0 && offer.unit.terraceArea ? (
                 <InfoRow
                   label={t("marketing.public.terrace")}
                   value={t("marketing.public.areaM2", { value: offer.unit.terraceArea })}
                 />
               ) : null}
-              {offer.unit.gardenArea ? (
+              {offer.unit.rooms.length === 0 && offer.unit.gardenArea ? (
                 <InfoRow
                   label={t("marketing.public.garden")}
                   value={t("marketing.public.areaM2", { value: offer.unit.gardenArea })}
@@ -173,7 +183,7 @@ function OfferView({ offer, token, t }: { offer: PublicUnitOffer; token: string;
                   value={String(offer.unit.bedrooms)}
                 />
               ) : null}
-              {offer.unit.bathrooms != null ? (
+              {offer.unit.rooms.length === 0 && offer.unit.bathrooms != null ? (
                 <InfoRow
                   label={t("marketing.public.bathroomsLabel")}
                   value={String(offer.unit.bathrooms)}

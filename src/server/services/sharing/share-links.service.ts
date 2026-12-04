@@ -251,6 +251,7 @@ export interface PublicUnitOffer {
     price: string | null;
     currency: string;
     status: string;
+    rooms: Array<{ id: string; name: string; area: string }>;
   };
   images: PublicUnitOfferImage[];
 }
@@ -296,6 +297,10 @@ export async function resolvePublicUnitOffer(token: string): Promise<PublicUnitO
         bathrooms: true,
         orientation: true,
         publicDescription: true,
+        rooms: {
+          orderBy: { sortOrder: "asc" },
+          select: { id: true, name: true, area: true },
+        },
         finalPrice: true,
         basePrice: true,
         pricePerSquareMeter: true,
@@ -384,6 +389,11 @@ export async function resolvePublicUnitOffer(token: string): Promise<PublicUnitO
       price,
       currency: unit.currency,
       status: unit.status,
+      rooms: unit.rooms.map((room) => ({
+        id: room.id,
+        name: room.name,
+        area: room.area.toString(),
+      })),
     },
     images: images.map((d) => ({
       documentId: d.id,
@@ -490,6 +500,8 @@ export interface PublicProjectSite {
     internalArea: string | null;
     bedrooms: number | null;
     bathrooms: number | null;
+    hasTerrace: boolean;
+    hasGarden: boolean;
     orientation: string | null;
     price: string | null;
     currency: string;
@@ -575,6 +587,8 @@ export async function resolvePublicProjectSite(
         internalArea: true,
         bedrooms: true,
         bathrooms: true,
+        hasTerrace: true,
+        hasGarden: true,
         orientation: true,
         finalPrice: true,
         basePrice: true,
@@ -655,6 +669,8 @@ export async function resolvePublicProjectSite(
       internalArea: u.internalArea ? u.internalArea.toString() : null,
       bedrooms: u.bedrooms,
       bathrooms: u.bathrooms,
+      hasTerrace: u.hasTerrace,
+      hasGarden: u.hasGarden,
       orientation: u.orientation,
       price: listedUnitTotal(u)?.toString() ?? null,
       currency: u.currency,

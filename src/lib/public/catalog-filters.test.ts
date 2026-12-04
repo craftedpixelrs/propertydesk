@@ -45,6 +45,8 @@ const blank = {
   areaMax: "",
   priceMin: "",
   priceMax: "",
+  terrace: "",
+  garden: "",
 };
 
 describe("filterCatalogUnits", () => {
@@ -65,6 +67,20 @@ describe("filterCatalogUnits", () => {
       bedrooms: "4+",
     });
     expect(out.map((u) => u.code)).toEqual(["P"]);
+  });
+
+  it("keeps a unit with a terrace or a garden", () => {
+    const withOutdoor = units.map((unit, index) => ({
+      ...unit,
+      hasTerrace: index === 0,
+      hasGarden: index === 1,
+    }));
+    expect(
+      filterCatalogUnits(withOutdoor, { ...blank, terrace: "yes" }).map((unit) => unit.code),
+    ).toEqual(["A1-01"]);
+    expect(
+      filterCatalogUnits(withOutdoor, { ...blank, garden: "yes" }).map((unit) => unit.code),
+    ).toEqual(["A1-02"]);
   });
 });
 

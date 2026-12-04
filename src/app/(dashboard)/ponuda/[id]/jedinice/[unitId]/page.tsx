@@ -140,31 +140,37 @@ export default async function OfferUnitDetailPage({ params }: PageProps) {
               label={t("inventory.units.gross")}
               value={unit.internalArea ? `${unit.internalArea} m²` : "-"}
             />
-            <InfoRow
-              label={t("inventory.units.terrace")}
-              value={
-                unit.terraceArea
-                  ? `${unit.terraceArea} m²`
-                  : unit.hasTerrace
-                    ? t("common.yes")
-                    : "-"
-              }
-            />
-            <InfoRow
-              label={t("inventory.units.garden")}
-              value={
-                unit.gardenArea ? `${unit.gardenArea} m²` : unit.hasGarden ? t("common.yes") : "-"
-              }
-            />
+            {unit.rooms.length === 0 ? (
+              <InfoRow
+                label={t("inventory.units.terrace")}
+                value={
+                  unit.terraceArea
+                    ? `${unit.terraceArea} m²`
+                    : unit.hasTerrace
+                      ? t("common.yes")
+                      : "-"
+                }
+              />
+            ) : null}
+            {unit.rooms.length === 0 ? (
+              <InfoRow
+                label={t("inventory.units.garden")}
+                value={
+                  unit.gardenArea ? `${unit.gardenArea} m²` : unit.hasGarden ? t("common.yes") : "-"
+                }
+              />
+            ) : null}
             <InfoRow label={t("units.fields.orientation")} value={unit.orientation ?? "-"} />
             <InfoRow
               label={t("units.fields.bedrooms")}
               value={unit.bedrooms != null ? String(unit.bedrooms) : "-"}
             />
-            <InfoRow
-              label={t("units.fields.bathrooms")}
-              value={unit.bathrooms != null ? String(unit.bathrooms) : "-"}
-            />
+            {unit.rooms.length === 0 ? (
+              <InfoRow
+                label={t("units.fields.bathrooms")}
+                value={unit.bathrooms != null ? String(unit.bathrooms) : "-"}
+              />
+            ) : null}
           </CardContent>
         </Card>
 

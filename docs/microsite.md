@@ -17,9 +17,9 @@ Two nullable columns on `Project`:
   organisation. This keeps a two-tier setup (internal short slug vs
   public marketing slug) simple.
 
-Public units come from the same visibility flag agencies see —
-`Unit.isVisibleToAgencies = true` — so an investor doesn't have to
-manage a separate "public catalogue" toggle.
+Public units are that project's units in status `AVAILABLE`,
+`ON_HOLD`, `RESERVED`, or `DEPOSIT_PAID` that are not archived.
+There is no separate public-catalogue flag.
 
 ## Route
 
@@ -41,11 +41,12 @@ CRM.
    `/api/v1/public/project-cover/:documentId`), sales-start date,
    expected completion, ProjectStatus badge. City / address come from
    the Serbia suggest + geocode fields on the project form.
-2. **Available units** — grid of `Unit`s (see filter below) with
-   photos (cover from Documents), type, area, price (if
-   `publishPricesOnMicrosite = true` — currently derived from
-   `defaultCurrency` presence), status badge, and a "Rezerviši
-   online" button that opens the unit's active `ShareLink`.
+2. **Available units** — grid of units (see filters below) with a
+   cover photo, type, code, structure, area, bedrooms, bathrooms,
+   orientation, the listed price, and a status badge. Each card
+   opens the unit's `/p/[token]` page. When the apartment or house
+   has rooms, that page lists every room instead of a separate
+   terrace, garden, and bathroom count.
 3. **Map** — Leaflet embed pinned at `Project.latitude/longitude`
    when present.
 4. **Contact** — investor legal name + contact email from
@@ -55,16 +56,34 @@ CRM.
    ZOO", "Cene su okvirne dok se ne potpiše ugovor", GDPR privacy
    link).
 
-## Unit filter
+## Which units appear
 
-`Unit.isVisibleToAgencies = true`
-`AND Unit.status IN ('AVAILABLE', 'RESERVED')`
+`Unit.status IN ('AVAILABLE', 'ON_HOLD', 'RESERVED', 'DEPOSIT_PAID')`
 `AND Unit.archivedAt IS NULL`
-`AND Project.organizationId = <owner>`
+`AND Unit.projectId = <project>`
 
-Sold units are hidden — a public microsite that shows "0 dostupnih
-jedinica" is honest and doesn't tempt visitors with unavailable
-stock.
+Sold, contracted, blocked, and not-for-sale units stay off the page.
+A microsite with no free units says so.
+
+## Filters the visitor uses
+
+The grid filters in the browser. Nothing is sent back to the server.
+
+- Search by unit code.
+- Type.
+- Bedrooms: 1, 2, 3, or 4+.
+- Bathrooms: 1, 2, or 3.
+- Terrace: has one.
+- Garden: has one.
+- Orientation, taken from the units on the page.
+- Area range and price range.
+
+Terrace and garden follow `hasTerrace` and `hasGarden`. For an
+apartment or a house those flags are written when rooms are saved:
+terrace, loggia, balcony, and roof terrace set the terrace; a garden
+room sets the garden. Bathroom count is the number of bathroom rooms,
+not toilets. Until rooms are saved, the flags and counts already
+stored on the unit still filter.
 
 ## Sharing individual units
 

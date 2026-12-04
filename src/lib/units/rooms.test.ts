@@ -24,4 +24,17 @@ describe("unit rooms", () => {
     expect(sumRooms([])).toBeNull();
     expect(cleanRooms([{ name: "  ", area: 10 }])).toEqual([]);
   });
+
+  it("drops Drugo without a name and keeps a custom one", () => {
+    expect(
+      cleanRooms([
+        { name: "other#", area: 4 },
+        { name: "other#Sauna", area: 6 },
+        { name: "bedroom#2", area: 12 },
+      ]),
+    ).toEqual([
+      { name: "other#Sauna", area: 6 },
+      { name: "bedroom#2", area: 12 },
+    ]);
+  });
 });

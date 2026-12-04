@@ -5,6 +5,7 @@ import Decimal from "decimal.js";
 import { prisma } from "@/server/db/prisma";
 import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
+import { roomFacts, type RoomFacts } from "@/lib/units/room-catalog";
 import { cleanRooms, sumRooms, unitKeepsRooms, type RoomMeasure } from "@/lib/units/rooms";
 import { totalFromPricePerSquareMeter } from "@/server/services/unit-price";
 import { assertQuota } from "@/server/services/quotas.service";
@@ -44,6 +45,9 @@ export interface ListUnitsInput {
   areaMax?: number;
   bedroomsMin?: number;
   bedroomsMax?: number;
+  bathrooms?: number;
+  hasTerrace?: boolean;
+  hasGarden?: boolean;
   activeOnly?: boolean;
   sort?: { field: string; direction: "asc" | "desc" };
 }
@@ -119,6 +123,17 @@ function toDecimalOrNull(value: number | undefined | null): Decimal | null {
   return new Decimal(value);
 }
 
+function factsFromRooms(facts: RoomFacts) {
+  return {
+    terraceArea: facts.terraceArea != null ? new Decimal(facts.terraceArea) : null,
+    gardenArea: facts.gardenArea != null ? new Decimal(facts.gardenArea) : null,
+    bathrooms: facts.bathrooms,
+    hasTerrace: facts.hasTerrace,
+    hasGarden: facts.hasGarden,
+    ...(facts.bedrooms > 0 ? { bedrooms: facts.bedrooms } : {}),
+  };
+}
+
 function pricePerSquareMeter(
   price: Decimal | null,
   area: Decimal | null | undefined,
@@ -176,6 +191,9 @@ export async function listUnits(input: ListUnitsInput) {
           },
         }
       : {}),
+    ...(input.bathrooms != null ? { bathrooms: input.bathrooms } : {}),
+    ...(input.hasTerrace != null ? { hasTerrace: input.hasTerrace } : {}),
+    ...(input.hasGarden != null ? { hasGarden: input.hasGarden } : {}),
     ...(input.search
       ? {
           OR: [
@@ -285,7 +303,9 @@ export async function createUnit(input: CreateUnitInput) {
     throw DomainErrors.conflict(`Jedinica sa šifrom "${input.code}" već postoji u ovom projektu.`);
   }
 
-  const roomSum = unitKeepsRooms(input.type) ? sumRooms(cleanRooms(input.rooms ?? [])) : null;
+  const keptRooms = unitKeepsRooms(input.type) ? cleanRooms(input.rooms ?? []) : [];
+  const roomSum = keptRooms.length > 0 ? sumRooms(keptRooms) : null;
+  const facts = keptRooms.length > 0 ? roomFacts(keptRooms) : null;
   const totalArea = roomSum != null ? new Decimal(roomSum) : new Decimal(input.totalArea);
   const enteredPerM2 = toDecimalOrNull(input.pricePerSquareMeter);
   const basePrice =
@@ -313,8 +333,8 @@ export async function createUnit(input: CreateUnitInput) {
         roomCount: input.roomCount ?? null,
         totalArea,
         internalArea: toDecimalOrNull(input.internalArea),
-        terraceArea: toDecimalOrNull(input.terraceArea),
-        gardenArea: toDecimalOrNull(input.gardenArea),
+        terraceArea: facts ? factsFromRooms(facts).terraceArea : toDecimalOrNull(input.terraceArea),
+        gardenArea: facts ? factsFromRooms(facts).gardenArea : toDecimalOrNull(input.gardenArea),
         orientation: input.orientation ?? null,
         basePrice,
         finalPrice,
@@ -322,20 +342,19 @@ export async function createUnit(input: CreateUnitInput) {
         currency: input.currency ?? "EUR",
         vatRate: toDecimalOrNull(input.vatRate),
         vatIncluded: input.vatIncluded ?? false,
-        bedrooms: input.bedrooms ?? null,
-        bathrooms: input.bathrooms ?? null,
-        hasTerrace: input.hasTerrace ?? false,
-        hasGarden: input.hasGarden ?? false,
+        bedrooms: facts && facts.bedrooms > 0 ? facts.bedrooms : (input.bedrooms ?? null),
+        bathrooms: facts ? facts.bathrooms : (input.bathrooms ?? null),
+        hasTerrace: facts ? facts.hasTerrace : (input.hasTerrace ?? false),
+        hasGarden: facts ? facts.hasGarden : (input.hasGarden ?? false),
         publicDescription: input.publicDescription ?? null,
         internalNotes: input.internalNotes ?? null,
         externalReference: input.externalReference ?? null,
         isVisibleToAgencies: input.isVisibleToAgencies ?? false,
       },
     });
-    const rooms = unitKeepsRooms(input.type) ? cleanRooms(input.rooms ?? []) : [];
-    if (rooms.length > 0) {
+    if (keptRooms.length > 0) {
       await tx.unitRoom.createMany({
-        data: rooms.map((room, index) => ({
+        data: keptRooms.map((room, index) => ({
           organizationId: input.organizationId,
           unitId: unit.id,
           name: room.name,
@@ -388,6 +407,11 @@ export async function updateUnit(input: UpdateUnitInput) {
   const nextType = input.patch.type ?? existing.type;
   const cleanedRooms = input.rooms ? cleanRooms(input.rooms) : null;
   const roomSum = cleanedRooms && unitKeepsRooms(nextType) ? sumRooms(cleanedRooms) : null;
+  const facts =
+    cleanedRooms && unitKeepsRooms(nextType) && cleanedRooms.length > 0
+      ? roomFacts(cleanedRooms)
+      : null;
+  const fromRooms = facts ? factsFromRooms(facts) : null;
   const newTotalArea =
     roomSum != null
       ? new Decimal(roomSum)
@@ -469,14 +493,16 @@ export async function updateUnit(input: UpdateUnitInput) {
               ? new Decimal(input.patch.internalArea)
               : null
             : undefined,
-        terraceArea:
-          input.patch.terraceArea !== undefined
+        terraceArea: fromRooms
+          ? fromRooms.terraceArea
+          : input.patch.terraceArea !== undefined
             ? input.patch.terraceArea != null
               ? new Decimal(input.patch.terraceArea)
               : null
             : undefined,
-        gardenArea:
-          input.patch.gardenArea !== undefined
+        gardenArea: fromRooms
+          ? fromRooms.gardenArea
+          : input.patch.gardenArea !== undefined
             ? input.patch.gardenArea != null
               ? new Decimal(input.patch.gardenArea)
               : null
@@ -489,10 +515,19 @@ export async function updateUnit(input: UpdateUnitInput) {
         vatRate:
           input.patch.vatRate !== undefined ? toDecimalOrNull(input.patch.vatRate) : undefined,
         vatIncluded: input.patch.vatIncluded ?? undefined,
-        bedrooms: input.patch.bedrooms !== undefined ? input.patch.bedrooms : undefined,
-        bathrooms: input.patch.bathrooms !== undefined ? input.patch.bathrooms : undefined,
-        hasTerrace: input.patch.hasTerrace ?? undefined,
-        hasGarden: input.patch.hasGarden ?? undefined,
+        bedrooms:
+          fromRooms && facts && facts.bedrooms > 0
+            ? facts.bedrooms
+            : input.patch.bedrooms !== undefined
+              ? input.patch.bedrooms
+              : undefined,
+        bathrooms: fromRooms
+          ? fromRooms.bathrooms
+          : input.patch.bathrooms !== undefined
+            ? input.patch.bathrooms
+            : undefined,
+        hasTerrace: fromRooms ? fromRooms.hasTerrace : (input.patch.hasTerrace ?? undefined),
+        hasGarden: fromRooms ? fromRooms.hasGarden : (input.patch.hasGarden ?? undefined),
         publicDescription:
           input.patch.publicDescription !== undefined ? input.patch.publicDescription : undefined,
         internalNotes:

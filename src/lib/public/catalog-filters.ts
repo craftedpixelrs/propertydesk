@@ -9,6 +9,8 @@ export interface CatalogUnitLike {
   bathrooms: number | null;
   orientation: string | null;
   price: string | null;
+  hasTerrace?: boolean;
+  hasGarden?: boolean;
 }
 
 export interface CatalogFilters {
@@ -21,6 +23,8 @@ export interface CatalogFilters {
   areaMax: string;
   priceMin: string;
   priceMax: string;
+  terrace: string;
+  garden: string;
 }
 
 export const EMPTY_CATALOG_FILTERS: CatalogFilters = {
@@ -33,6 +37,8 @@ export const EMPTY_CATALOG_FILTERS: CatalogFilters = {
   areaMax: "",
   priceMin: "",
   priceMax: "",
+  terrace: "",
+  garden: "",
 };
 
 function num(value: string): number | null {
@@ -74,6 +80,8 @@ export function filterCatalogUnits<T extends CatalogUnitLike>(
     if (filters.orientation && unit.orientation !== filters.orientation) {
       return false;
     }
+    if (filters.terrace === "yes" && !unit.hasTerrace) return false;
+    if (filters.garden === "yes" && !unit.hasGarden) return false;
     const area = Number(unit.totalArea);
     if (areaMin != null && !(area >= areaMin)) return false;
     if (areaMax != null && !(area <= areaMax)) return false;

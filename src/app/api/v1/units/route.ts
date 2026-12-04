@@ -96,6 +96,19 @@ export const GET = apiHandler({}, async ({ query, searchParams }) => {
     areaMax: parseNum(searchParams.get("areaMax")),
     bedroomsMin: parseNum(searchParams.get("bedroomsMin")),
     bedroomsMax: parseNum(searchParams.get("bedroomsMax")),
+    bathrooms: parseNum(searchParams.get("bathrooms")),
+    hasTerrace:
+      searchParams.get("hasTerrace") === "true"
+        ? true
+        : searchParams.get("hasTerrace") === "false"
+          ? false
+          : undefined,
+    hasGarden:
+      searchParams.get("hasGarden") === "true"
+        ? true
+        : searchParams.get("hasGarden") === "false"
+          ? false
+          : undefined,
     activeOnly: searchParams.get("activeOnly") === "true",
     sort: query.sort,
   });

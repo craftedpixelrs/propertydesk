@@ -9,6 +9,7 @@ import { FormActions } from "@/components/forms/form-actions";
 import { useT } from "@/components/app/i18n-provider";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 import { unitTypeLabel } from "@/lib/i18n";
+import { decodeRoom, countKind } from "@/lib/units/room-catalog";
 import { cleanRooms, sumRooms, unitKeepsRooms } from "@/lib/units/rooms";
 import { UnitRoomsEditor, type RoomDraft } from "@/features/units/unit-rooms-editor";
 
@@ -125,6 +126,11 @@ export function NewUnitForm({
       next.map((room) => ({ name: room.name, area: Number(room.area.replace(",", ".")) })),
     );
     if (sum != null) setValue("totalArea", sum);
+    const bedrooms = countKind(
+      next.map((room) => room.name),
+      "bedroom",
+    );
+    if (bedrooms > 0) setValue("bedrooms", String(bedrooms));
   }
 
   useEffect(() => {
@@ -189,29 +195,35 @@ export function NewUnitForm({
       const numericKeys = [
         "totalArea",
         "internalArea",
-        "terraceArea",
-        "gardenArea",
         "basePrice",
         "finalPrice",
         "pricePerSquareMeter",
         "vatRate",
         "bedrooms",
-        "bathrooms",
       ];
 
       const roomRows = rooms.map((room) => ({
         name: room.name,
         area: Number(room.area.replace(",", ".")),
       }));
+      const customNames = rooms
+        .map((room) => decodeRoom(room.name))
+        .filter((parsed) => parsed.kind === "other" && parsed.custom.trim());
+      const duplicateCustom =
+        new Set(customNames.map((parsed) => parsed.custom.trim().toLowerCase())).size !==
+        customNames.length;
       const incompleteRoom =
         roomsApply &&
-        rooms.some((room) => {
-          const name = room.name.trim();
-          const raw = room.area.trim();
-          if (!name && !raw) return false;
-          const area = Number(raw.replace(",", "."));
-          return !name || !Number.isFinite(area) || area <= 0;
-        });
+        (duplicateCustom ||
+          rooms.some((room) => {
+            const raw = room.area.trim();
+            const parsed = room.name.trim() ? decodeRoom(room.name) : null;
+            const named =
+              parsed != null && (parsed.kind !== "other" || parsed.custom.trim().length > 0);
+            if (!named && !raw) return false;
+            const area = Number(raw.replace(",", "."));
+            return !named || !Number.isFinite(area) || area <= 0;
+          }));
       if (incompleteRoom) {
         setError(t("inventory.units.roomInvalid"));
         setLoading(false);
@@ -386,20 +398,6 @@ export function NewUnitForm({
         value={values.internalArea ?? ""}
         onChange={(v) => setValue("internalArea", v)}
       />
-      <Field
-        name="terraceArea"
-        label={t("units.fields.terraceArea")}
-        type="number"
-        value={values.terraceArea ?? ""}
-        onChange={(v) => setValue("terraceArea", v)}
-      />
-      <Field
-        name="gardenArea"
-        label={t("units.fields.gardenArea")}
-        type="number"
-        value={values.gardenArea ?? ""}
-        onChange={(v) => setValue("gardenArea", v)}
-      />
 
       <div className="space-y-1">
         <Field
@@ -456,13 +454,22 @@ export function NewUnitForm({
         type="number"
         value={values.bedrooms ?? ""}
         onChange={(v) => setValue("bedrooms", v)}
-      />
-      <Field
-        name="bathrooms"
-        label={t("units.fields.bathrooms")}
-        type="number"
-        value={values.bathrooms ?? ""}
-        onChange={(v) => setValue("bathrooms", v)}
+        disabled={
+          roomsApply &&
+          countKind(
+            rooms.map((room) => room.name),
+            "bedroom",
+          ) > 0
+        }
+        hint={
+          roomsApply &&
+          countKind(
+            rooms.map((room) => room.name),
+            "bedroom",
+          ) > 0
+            ? t("inventory.units.bedroomsFromRooms")
+            : undefined
+        }
       />
 
       <Field

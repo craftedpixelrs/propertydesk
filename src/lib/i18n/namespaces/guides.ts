@@ -70,7 +70,7 @@ export const guidesSr = {
   inventory: page("Jedinice", [
     [
       "Čemu služi",
-      "Lista svih stanova, parkinga i ostava. Filtrirajte po projektu, statusu i ceni. Ovde pratite šta je slobodno.",
+      "Lista stanova, garaža, parkinga i ostava. Filtrirajte po projektu, objektu, statusu, tipu, spavaćim sobama, kupatilima, terasi i bašti. Filter ostaje u linku.",
     ],
     [
       "Statusi",
@@ -82,7 +82,7 @@ export const guidesSr = {
     ],
     [
       "Cene i foto",
-      "Na jedinici menjate cenu (ostaje istorija), galeriju i naslovnu. Agencija vidi cenu samo ako joj date pravo.",
+      "Stan i kuća imaju prostorije sa spiska. Ista stavka ide jednom: druga postaje Spavaća soba 2. Drugo je naziv van spiska, na primer sauna. Kvadratura je zbir. Terasa, bašta i kupatilo nisu posebna polja. Cena je površina × cena po m² i traži razlog kad se promeni.",
     ],
   ]),
   customers: page("Kupci", [
@@ -544,7 +544,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
   inventory: page("Units", [
     [
       "What it is",
-      "All apartments, parking, and storage. Filter by project, status, and price. This is your availability list.",
+      "Apartments, garages, parking, and storage. Filter by project, building, status, type, bedrooms, bathrooms, terrace, and garden. The filter stays in the link.",
     ],
     [
       "Statuses",
@@ -556,7 +556,7 @@ export const guidesEn: Leaves<typeof guidesSr> = {
     ],
     [
       "Prices and photos",
-      "Edit price (history is kept), gallery, and cover. Agencies see price only if you grant it.",
+      "Apartments and houses have rooms from a list. Each item is used once: the next one becomes Bedroom 2. Other is a name that is not on the list, such as a sauna. The area is the sum. Terrace, garden, and bathroom are not separate fields. Price is area × price per m² and asks for a reason when it changes.",
     ],
   ]),
   customers: page("Buyers", [
