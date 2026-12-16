@@ -10,7 +10,9 @@
 # ============================================================================
 # 1) deps — install ALL dependencies (dev + prod) with pnpm, cached
 # ============================================================================
-FROM node:22-alpine AS deps
+# mirror.gcr.io je zvanični mirror Docker Hub library slika. GitHub
+# runneri anonimno često dobiju 429/401 sa auth.docker.io, a ovaj host ne.
+FROM mirror.gcr.io/library/node:22-alpine AS deps
 WORKDIR /app
 
 # Pin every pnpm state to inside /app so `COPY --from=deps /app/node_modules`
@@ -39,7 +41,7 @@ RUN pnpm config set node-linker hoisted && \
 # ============================================================================
 # 2) builder — compile the Next standalone bundle
 # ============================================================================
-FROM node:22-alpine AS builder
+FROM mirror.gcr.io/library/node:22-alpine AS builder
 WORKDIR /app
 
 ENV NEXT_TELEMETRY_DISABLED=1 \
@@ -183,7 +185,7 @@ RUN --mount=type=cache,id=next-cache,target=/app/.next/cache \
 # ============================================================================
 # 3) runner — minimal production image
 # ============================================================================
-FROM node:22-alpine AS runner
+FROM mirror.gcr.io/library/node:22-alpine AS runner
 WORKDIR /app
 
 ARG BUILD_SHA=unknown
