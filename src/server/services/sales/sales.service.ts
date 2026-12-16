@@ -1040,4 +1040,46 @@ export async function updateSaleTaxSettings(input: UpdateSaleTaxInput) {
   return updated;
 }
 
+/**
+ * Setuje/briše ključne datume koji prate tok projekta (faza 4). Vraća
+ * novu vrednost polja. Datumi mogu da se postave ili obrišu nezavisno.
+ */
+export async function updateSaleProcessDates(input: {
+  organizationId: string;
+  actorUserId: string;
+  saleId: string;
+  creditDocsSentAt?: Date | null;
+  clauseIssuedAt?: Date | null;
+}): Promise<{ id: string; creditDocsSentAt: Date | null; clauseIssuedAt: Date | null }> {
+  const sale = await prisma.sale.findFirst({
+    where: { id: input.saleId, organizationId: input.organizationId },
+    select: { id: true, creditDocsSentAt: true, clauseIssuedAt: true },
+  });
+  if (!sale) throw DomainErrors.notFound("Prodaja");
+  const data: Prisma.SaleUpdateInput = {};
+  if (input.creditDocsSentAt !== undefined) data.creditDocsSentAt = input.creditDocsSentAt;
+  if (input.clauseIssuedAt !== undefined) data.clauseIssuedAt = input.clauseIssuedAt;
+  const updated = await prisma.sale.update({
+    where: { id: sale.id },
+    data,
+    select: { id: true, creditDocsSentAt: true, clauseIssuedAt: true },
+  });
+  await recordAudit({
+    action: "sale.process_dates_updated",
+    entityType: "Sale",
+    entityId: sale.id,
+    organizationId: input.organizationId,
+    actorUserId: input.actorUserId,
+    previousValues: {
+      creditDocsSentAt: sale.creditDocsSentAt?.toISOString().slice(0, 10) ?? null,
+      clauseIssuedAt: sale.clauseIssuedAt?.toISOString().slice(0, 10) ?? null,
+    },
+    newValues: {
+      creditDocsSentAt: updated.creditDocsSentAt?.toISOString().slice(0, 10) ?? null,
+      clauseIssuedAt: updated.clauseIssuedAt?.toISOString().slice(0, 10) ?? null,
+    },
+  });
+  return updated;
+}
+
 export { ACTIVE_SALE_STATUSES, ALLOWED_SALE_TRANSITIONS };

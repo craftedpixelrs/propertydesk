@@ -171,6 +171,16 @@ Sve tri operacije se audit-uju (`building.created`, `entrance.created`, `floor.c
 
 **Alternativa: CSV/XLSX uvoz** — sistem prilikom uvoza jedinica automatski kreira Objekat/Ulaz/Sprat ako naiđe na `buildingCode`, `entranceCode`, `floor` vrednosti koje ne postoje.
 
+### 2.6. Tok projekta — 18 koraka od lokacije do klauzula
+
+Na detalju projekta, uz strukturu, postoje tri dodatne kartice za proces:
+
+- **Tok projekta** — spisak od 18 koraka: `land` (kupovina lokacije, 5 podkoraka), `location-conditions`, `pgd`, `building-permit`, `pzi`, `permit-report` (5 podkoraka), `works`, `sales` (4 podkoraka), `address-parcels`, `utilities` (4 podkoraka), `etaziranje`, `credit-docs`, `energy-certificate`, `final-contracts`, `technical-acceptance`, `manager-contract`, `handover-minutes`, `use-permit`, `clauses`. Svaki korak ima spisak dokumenata, polja za broj rešenja / izdavaoca / datum izdavanja / rok važenja, odgovornu osobu iz tima, rok, komentare i okačena dokumenta. Status koraka je Nije započet / U toku / Završeno / Ne primenjuje se. Koraci sa podkoracima nemaju ručni status — računa se iz dece. Dva koraka (`credit-docs`, `clauses`) čitaju status iz polja na prodaji (`Sale.creditDocsSentAt`, `Sale.clauseIssuedAt`) — kada se za sve aktivne prodaje popuni datum, korak je automatski Završeno.
+- **Troškovi** (dozvola `project.costs`) — knjiga troškova sa 8 kategorija, više uplata po računu, EUR i RSD odvojeno. Druge strane (prodavac, izvođač, konsultant, dobavljač, država, banka) se evidentiraju jednom, koriste po projektima. Izveštaj marže (`/izvestaji/prodaje`) prvo čita stavke iz knjige po projektu i kategoriji, pa staro zbirno polje na projektu (npr. `landCost`) samo kao fallback dok neka kategorija nema stavke.
+- **Zemljište** (dozvola `project.costs`) — katastarske parcele sa statusom hipoteke, dogovori sa prodavcima (keš / zamena / kombinovano), vezane jedinice iz projekta uz dogovorenu vrednost i oznaku "predato". Na jedinici se pojavljuje narandžasta oznaka _Obećano prodavcu_ pa tokom prodaje odmah vidite da ta jedinica nije za tržište. Stanje isplate dogovora se automatski izvlači iz kategorije `LAND` iz knjige troškova (isti prodavac, ista valuta).
+
+Napredak projekta (procenat završenosti, trenutni korak, broj koraka u kašnjenju) prikazuje se u listi projekata i na dashboardu. Rokovi i istek dozvola idu u kalendar i u dnevni cron koji pravi HIGH-priority zadatke 7 dana pre roka koraka i 30 dana pre isteka svake dozvole.
+
 ---
 
 ## 3. Unos jedinica (stanovi + garaže + ostave)
@@ -767,12 +777,19 @@ omotača (`chart-card`, `status-donut`, `trend-line`, `funnel-bars`).
 
 ## 11.2. Kalendar
 
-- **Sidebar → Kalendar** (`/kalendar`) — mesečna mreža sa četiri
+- **Sidebar → Kalendar** (`/kalendar`) — mesečna mreža sa šest
   izvora: rokovi rezervacija (`Reservation.expiresAt`), dospele rate
-  (`PaymentInstallment.dueDate`), zadaci (`Task.dueAt`) i planirane
-  primopredaje (`Sale.plannedHandoverDate`).
+  (`PaymentInstallment.dueDate`), zadaci (`Task.dueAt`), planirane
+  primopredaje (`Sale.plannedHandoverDate`), rokovi iz toka projekta
+  (`ProjectStep.dueDate`) i istek dozvola
+  (`ProjectStep.decisionValidUntil`).
 - Filter dugmad na vrhu isključuju pojedinačne tipove događaja. Klik
   na traku vodi na povezan entitet.
+- Dnevni cron `project-deadline-reminders` (07:15) pravi HIGH-priority
+  zadatak za svaki rok koraka u narednih 7 dana i za svaki istek
+  dozvole u narednih 30 dana — idempotentno (jedan zadatak po
+  `stepId`). Vlasnik zadatka je zadužena osoba na koraku ili, ako je
+  prazno, onaj ko je napravio projekat.
 
 ## 11.3. Cmd+K globalna pretraga
 

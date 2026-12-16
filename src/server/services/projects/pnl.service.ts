@@ -10,8 +10,11 @@ import { toDecimal } from "@/lib/formatters/money";
  *
  * Prihod = SUM(sale.finalPrice) filtered
  *   `status IN CONTRACTED, PAYMENT_IN_PROGRESS, PAID, HANDED_OVER`.
- * Trošak = SUM(project.landCost, constructionCost, marketingCost,
- *           otherCost) + SUM(commission.adjustedAmount ?? calculatedAmount).
+ * Trošak = SUM po kategoriji iz knjige troškova (`ProjectExpense`) kada
+ *   postoje stavke u toj kategoriji; za kategorije bez stavki koristi
+ *   se stari skalar na `Project` (landCost, constructionCost,
+ *   marketingCost, otherCost) kao fallback.
+ *   + SUM(commission.adjustedAmount ?? calculatedAmount)
  * Commission has no `paidAmount` column - paid is `status = PAID` /
  * `paidAt`. P&L uses the recognized amount, not a fictional field.
  * Neto  = Prihod − Trošak.
@@ -80,7 +83,7 @@ export async function computeProjectPnl(input: {
 
   const ids = projects.map((p) => p.id);
 
-  const [salesAgg, perProjectCommissions] = await Promise.all([
+  const [salesAgg, perProjectCommissions, expenseRows] = await Promise.all([
     prisma.sale.groupBy({
       by: ["projectId", "currency"],
       where: {
@@ -104,14 +107,31 @@ export async function computeProjectPnl(input: {
       },
       _sum: { calculatedAmount: true, adjustedAmount: true },
     }),
+    // Zbirno po (projectId, category) iz knjige troškova. Stavke su
+    // u tri-pet valuta u ekstremnim slučajevima; zasada sabiramo bez
+    // konverzije, a prikazujemo u `defaultCurrency` projekta. Ako se
+    // pojavi više valuta, bruto suma je indikativna i poziva korisnika
+    // da pogleda tabelu po valutama na ekranu Troškovi.
+    prisma.projectExpense.groupBy({
+      by: ["projectId", "category"],
+      where: {
+        organizationId: input.organizationId,
+        projectId: { in: ids },
+        archivedAt: null,
+      },
+      _sum: { grossAmount: true },
+      _count: { _all: true },
+    }),
   ]);
-  const commissionSalesRel = await prisma.sale.findMany({
-    where: {
-      organizationId: input.organizationId,
-      id: { in: perProjectCommissions.map((r) => r.saleId) },
-    },
-    select: { id: true, projectId: true },
-  });
+  const commissionSalesRel = perProjectCommissions.length
+    ? await prisma.sale.findMany({
+        where: {
+          organizationId: input.organizationId,
+          id: { in: perProjectCommissions.map((r) => r.saleId) },
+        },
+        select: { id: true, projectId: true },
+      })
+    : [];
   const saleToProject = new Map(commissionSalesRel.map((s) => [s.id, s.projectId]));
   const commissionByProject = new Map<string, { amount: import("decimal.js").default }>();
   for (const row of perProjectCommissions) {
@@ -126,6 +146,43 @@ export async function computeProjectPnl(input: {
       projectId,
       existing ? { amount: existing.amount.add(value) } : { amount: value },
     );
+  }
+
+  // Grupiši stavke knjige troškova po projektu i kategoriji. Mapiranje
+  // kategorija iz knjige na stare 4 "basket" vrednosti u PnL tabeli:
+  //   LAND          → landCost
+  //   CONSTRUCTION  → constructionCost
+  //   MARKETING     → marketingCost
+  //   PERMIT / UTILITY / PROFESSIONAL / TAX / OTHER → otherCost
+  // Zbirno polje projekta (npr. landCost) se koristi samo ako za tu
+  // kategoriju nema nijedne stavke — tako korisnik može postepeno da
+  // prelazi sa "jedan broj u polju" na detaljan spisak.
+  type BasketKey = "land" | "construction" | "marketing" | "other";
+  const expensesByProjectBasket = new Map<string, Map<BasketKey, import("decimal.js").default>>();
+  const bucketSeenCategories = new Map<string, Set<string>>();
+  function basketForCategory(category: string): BasketKey {
+    switch (category) {
+      case "LAND":
+        return "land";
+      case "CONSTRUCTION":
+        return "construction";
+      case "MARKETING":
+        return "marketing";
+      default:
+        return "other";
+    }
+  }
+  for (const row of expenseRows) {
+    const projectId = row.projectId;
+    const basket = basketForCategory(row.category);
+    const amount = row._sum.grossAmount ? toDecimal(row._sum.grossAmount) : toDecimal(0);
+    const buckets =
+      expensesByProjectBasket.get(projectId) ?? new Map<BasketKey, import("decimal.js").default>();
+    buckets.set(basket, (buckets.get(basket) ?? toDecimal(0)).add(amount));
+    expensesByProjectBasket.set(projectId, buckets);
+    const seen = bucketSeenCategories.get(projectId) ?? new Set<string>();
+    seen.add(row.category);
+    bucketSeenCategories.set(projectId, seen);
   }
 
   const rows: ProjectPnlRow[] = projects.map((p) => {
@@ -148,15 +205,38 @@ export async function computeProjectPnl(input: {
       );
     const salesCount = projectSales.reduce((acc, s) => acc + Number(s._count._all), 0);
 
-    const land = p.landCost ? toDecimal(p.landCost) : toDecimal(0);
-    const construction = p.constructionCost ? toDecimal(p.constructionCost) : toDecimal(0);
-    const marketing = p.marketingCost ? toDecimal(p.marketingCost) : toDecimal(0);
-    const other = p.otherCost ? toDecimal(p.otherCost) : toDecimal(0);
+    const buckets = expensesByProjectBasket.get(p.id);
+    const seenCategories = bucketSeenCategories.get(p.id) ?? new Set<string>();
+    const hasBucket = (basket: BasketKey): boolean => {
+      if (!buckets) return false;
+      return buckets.has(basket);
+    };
+    const land = hasBucket("land")
+      ? buckets!.get("land")!
+      : p.landCost
+        ? toDecimal(p.landCost)
+        : toDecimal(0);
+    const construction = hasBucket("construction")
+      ? buckets!.get("construction")!
+      : p.constructionCost
+        ? toDecimal(p.constructionCost)
+        : toDecimal(0);
+    const marketing = hasBucket("marketing")
+      ? buckets!.get("marketing")!
+      : p.marketingCost
+        ? toDecimal(p.marketingCost)
+        : toDecimal(0);
+    const other = hasBucket("other")
+      ? buckets!.get("other")!
+      : p.otherCost
+        ? toDecimal(p.otherCost)
+        : toDecimal(0);
     const commission = commissionByProject.get(p.id)?.amount ?? toDecimal(0);
 
     const totalCost = land.add(construction).add(marketing).add(other).add(commission);
     const netMargin = revenue.sub(totalCost);
     const hasCosts =
+      seenCategories.size > 0 ||
       p.landCost != null ||
       p.constructionCost != null ||
       p.marketingCost != null ||

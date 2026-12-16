@@ -6,13 +6,15 @@ import { requirePermission } from "@/server/permissions/require";
 import { createComment, listComments } from "@/server/services/comments/comments.service";
 import type { PermissionString } from "@/server/permissions/access-control";
 
-const entityTypeSchema = z.enum(["Buyer", "Sale"]);
+const entityTypeSchema = z.enum(["Buyer", "Sale", "ProjectStep"]);
 
-function permissionForEntity(entityType: "Buyer" | "Sale"): PermissionString {
+function permissionForEntity(entityType: z.infer<typeof entityTypeSchema>): PermissionString {
   // Buyers are gated by `lead.*` everywhere else (list/get/KYC/tasks).
   // `buyer.read` is not a permission in the matrix - requiring it 403s
   // every role, including INVESTOR_OWNER.
-  return entityType === "Buyer" ? "lead.read" : "sale.read";
+  if (entityType === "Buyer") return "lead.read";
+  if (entityType === "ProjectStep") return "project.read";
+  return "sale.read";
 }
 
 export const GET = apiHandler({}, async ({ req }) => {

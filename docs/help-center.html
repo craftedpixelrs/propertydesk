@@ -844,6 +844,12 @@
           <p>Hijerarhija, uvoz, cene, prostorije, floor plan, foto, javna ponuda.</p>
           <span class="count">7 članaka</span>
         </button>
+        <button type="button" class="cat-card" data-jump="#tok-projekta">
+          <div class="icon">⇥</div>
+          <strong>Tok projekta</strong>
+          <p>18 koraka od lokacije do klauzula, troškovi, parcele i dogovori sa prodavcima.</p>
+          <span class="count">4 članka</span>
+        </button>
         <button type="button" class="cat-card" data-jump="#crm">
           <div class="icon">3</div>
           <strong>Kupci i KYC</strong>
@@ -912,6 +918,14 @@
             <a href="#floorplan" data-nav-for="floorplan">Floor plan</a>
             <a href="#foto" data-nav-for="foto">Foto galerije</a>
             <a href="#javna-ponuda" data-nav-for="javna-ponuda">Javna ponuda</a>
+
+            <h4>Tok projekta</h4>
+            <a href="#tok-projekta" data-nav-for="tok-projekta">18 koraka procesa</a>
+            <a href="#troskovi-projekta" data-nav-for="troskovi-projekta"
+              >Troškovi i druge strane</a
+            >
+            <a href="#zemljiste" data-nav-for="zemljiste">Parcele i dogovori sa prodavcima</a>
+            <a href="#rokovi-dozvole" data-nav-for="rokovi-dozvole">Rokovi i istek dozvola</a>
 
             <h4>Kupci</h4>
             <a href="#crm" data-nav-for="crm">CRM i kontakt</a>
@@ -1255,10 +1269,11 @@
               <span class="chip brand">Početak</span>
               <span class="chip">Zajedničko</span>
             </div>
-            <h2>Kalendar - 4 tipa događaja</h2>
+            <h2>Kalendar - 6 tipova događaja</h2>
             <p class="path">Putanja: <code>/kalendar</code></p>
             <p>
-              Mesečna mreža okuplja rokove iz cele operativa. Filter dugmad na vrhu
+              Mesečna mreža okuplja rokove iz cele operativa - od rezervacija i rata, preko zadataka
+              i primopredaja, do rokova iz Toka projekta i isteka dozvola. Filter dugmad na vrhu
               uključuju/isključuju tipove; klik na traku vodi na entitet.
             </p>
             <ol class="steps">
@@ -1275,7 +1290,7 @@
                 Otvara se rezervacija, rata, zadatak ili prodaja sa planiranim ulaskom u posed.
               </li>
             </ol>
-            <h3>Četiri tipa</h3>
+            <h3>Šest tipova</h3>
             <table>
               <thead>
                 <tr>
@@ -1305,8 +1320,25 @@
                   <td>Očekivani ulazak u posed / handover</td>
                   <td>Polje na prodaji</td>
                 </tr>
+                <tr>
+                  <td>Rokovi iz toka projekta</td>
+                  <td>Planirani rok nekog od 18 koraka (PGD, dozvola, PZI, prijava radova …)</td>
+                  <td><code>ProjectStep.dueDate</code></td>
+                </tr>
+                <tr>
+                  <td>Istek dozvola</td>
+                  <td>Rok važenja rešenja upisanog na korak (npr. građevinska dozvola)</td>
+                  <td><code>ProjectStep.decisionValidUntil</code></td>
+                </tr>
               </tbody>
             </table>
+            <div class="callout tip">
+              <strong>Zadaci se prave automatski.</strong>
+              Dnevni cron pravi po jedan HIGH-priority zadatak za svaki rok koji ističe u narednih 7
+              dana i za svaki istek dozvole u narednih 30 dana. Ne pravi duplikate (vezan je za
+              <code>stepId</code>). Vlasnik zadatka je osoba zadužena na koraku; ako korak nema
+              zaduženog, pada na onoga ko je napravio projekat.
+            </div>
             <div class="callout warn">
               <strong>Šta ako je kalendar prazan?</strong>
               Nema aktivnih rezervacija, rata ni zadataka u tom mesecu - ili filter tipova
@@ -1416,6 +1448,272 @@
             <div class="callout warn">
               <strong>Šta ako ne mogu da obrišem objekat?</strong>
               Čvor koji sadrži jedinice se ne briše. Prvo premestite ili arhivirajte jedinice.
+            </div>
+          </article>
+
+          <!-- Tok projekta: 18 koraka -->
+          <article
+            class="article"
+            id="tok-projekta"
+            data-audience="investitor"
+            data-tags="tok projekta koraci proces pgd dozvola pzi prijava radova etaziranje klauzule"
+          >
+            <div class="meta">
+              <span class="chip brand">Tok projekta</span>
+              <span class="chip">Investitor</span>
+            </div>
+            <h2>Tok projekta - 18 koraka od lokacije do klauzula</h2>
+            <p class="path">Putanja: <code>/projekti/{id}</code> → kartica <em>Tok projekta</em></p>
+            <p>
+              Svaki investitorski projekat ima isti okvir sa 18 koraka - od kupovine lokacije i
+              rušenja objekata, preko lokacijskih uslova, PGD, građevinske dozvole, PZI i prijave
+              radova, izvođenja radova i prodaje, do etažiranja, kreditne dokumentacije, energetskog
+              pasoša, tehničkog prijema, upotrebne dozvole i izdavanja klauzula kupcima. Spisak je
+              fiksan i ne menja se po projektu - time je napredak uporediv između projekata.
+            </p>
+            <ol class="steps">
+              <li>
+                <strong>Pokrenite tok projekta</strong>
+                Na novom projektu kliknite <em>Pokreni tok projekta</em>. Sistem napravi svih 18
+                koraka, njihove podkorake (kupovina lokacije ima 5, prijava radova 5, prodaja 4,
+                priključenje 4) i spisak dokumenata na svakom koraku.
+              </li>
+              <li>
+                <strong>Dodelite odgovornu osobu i rok</strong>
+                Svaki korak može imati <em>Zaduženog</em> iz tima i planirani <em>Rok</em>. Ta dva
+                polja pojavljuju se u kalendaru i u automatskim zadacima pre roka.
+              </li>
+              <li>
+                <strong>Priložite dokumente i papirni trag</strong>
+                Na svakom koraku je spisak očekivanih dokumenata iz šablona (npr. rešenje o
+                građevinskoj dozvoli), plus polja za <em>Broj rešenja</em>, <em>Izdavaoca</em>,
+                <em>Datum izdavanja</em> i <em>Rok važenja</em>. Dokumente kačite direktno na korak
+                ili na pojedinačnu stavku spiska.
+              </li>
+              <li>
+                <strong>Označite status</strong>
+                Status koraka je <em>Nije započet</em>, <em>U toku</em>, <em>Završeno</em> ili
+                <em>Ne primenjuje se</em>. Koraci sa podkoracima
+                <strong>nemaju ručni status</strong> - računa se iz dece (sva deca "Završeno"/"Ne
+                primenjuje se" → korak je "Završeno"; bar jedno u toku → "U toku").
+              </li>
+              <li>
+                <strong>Pratite napredak projekta</strong>
+                Na listi projekata vidi se <em>Trenutni korak</em>, procenat završenosti i broj
+                koraka u kašnjenju. Isti podaci su i na dashboardu.
+              </li>
+            </ol>
+            <h3>Dva koraka se broje iz prodaja</h3>
+            <p>
+              <code>credit-docs</code> (predata kreditna dokumentacija kupcu) i
+              <code>clauses</code> (izdata klauzula kupcu) ne unose se ručno na koraku - čitaju se
+              iz polja na prodaji. Na detalju prodaje (<code>/prodaje/{id}</code>) postoji kartica
+              <em>Tok projekta</em> sa dva datuma: <em>Predata kreditna dokumentacija</em> i
+              <em>Izdata klauzula kupcu</em>. Kada se za sve aktivne prodaje (van <em>Otkazano</em>)
+              upiše datum, korak se automatski označava kao <em>Završeno</em>. Ako korisnik svesno
+              markira korak sa <em>Ne primenjuje se</em>, poštuje se - auto-račun ne menja NA.
+            </p>
+            <div class="callout tip">
+              <strong>Zašto 18 koraka, a ne 14 ili 25?</strong>
+              Spisak je dobijen od investitora koji su svoje procese razlagali pa smo tražili
+              zajednički imenitelj. 18 koraka pokriva ceo put od kupovine lokacije do klauzula, bez
+              ponavljanja. Red je fiksan - šifre su stabilne (<code>land.contracts</code>,
+              <code>pgd</code>, <code>building-permit</code>, <code>pzi</code>…) tako da se
+              izveštaji između projekata porede 1:1.
+            </div>
+            <div class="callout warn">
+              <strong>Ograničenje (v1)</strong>
+              <p>
+                Spisak koraka i podkoraka u šablonu je fiksan. Možete dodati sopstvene korake mimo
+                šablona, ali ne možete obrisati korak iz šablona. Obeležite ga sa
+                <em>Ne primenjuje se</em> ako Vaš projekat nema tu fazu (npr. nema etažiranja).
+              </p>
+            </div>
+          </article>
+
+          <!-- Troškovi projekta -->
+          <article
+            class="article"
+            id="troskovi-projekta"
+            data-audience="investitor"
+            data-tags="troskovi knjiga racuni fakture druge strane izvodjaci dobavljaci marza"
+          >
+            <div class="meta">
+              <span class="chip brand">Tok projekta</span>
+              <span class="chip">Investitor</span>
+            </div>
+            <h2>Troškovi projekta i druge strane</h2>
+            <p class="path">Putanja: <code>/projekti/{id}</code> → kartica <em>Troškovi</em></p>
+            <p>
+              Knjiga troškova prati sve račune na projektu - po kategoriji (zemljište, izvođenje,
+              dozvole, komunalije, marketing, stručne usluge, porezi, ostalo), po drugoj strani
+              (izvođač, dobavljač, konsultant, država, banka, prodavac zemljišta), sa planiranim i
+              stvarno izvršenim uplatama. Valuta može biti EUR ili RSD - zbirovi se vode odvojeno po
+              valuti.
+            </p>
+            <ol class="steps">
+              <li>
+                <strong>Napravite druge strane</strong>
+                U <em>Drugim stranama</em> upišite prodavce lokacije, izvođače, konsultante,
+                dobavljače, državne organe, banke. Jednu drugu stranu možete ponovo koristiti na
+                bilo kom projektu.
+              </li>
+              <li>
+                <strong>Upišite trošak</strong>
+                Na kartici <em>Troškovi</em> → <em>Novi trošak</em>. Izaberite kategoriju i drugu
+                stranu, upišite broj fakture, datum fakture, datum dospeća i bruto iznos. Opciono
+                povežite trošak sa jednim korakom (npr. trošak dozvole → korak
+                <em>Građevinska dozvola</em>).
+              </li>
+              <li>
+                <strong>Evidentirajte uplate</strong>
+                Jedan trošak može imati više uplata (avans + preostalo). Svaka uplata ima datum,
+                iznos, metod (transfer / cash / card / other) i opcioni referentni broj. Prikazuje
+                se <em>Plaćeno / Preostalo</em> i da li je u <em>Kašnjenju</em> (ako je prošao datum
+                dospeća, a nije fully paid).
+              </li>
+              <li>
+                <strong>Vidite zbirno po kategoriji</strong>
+                Zaglavlje kartice prikazuje zbirove po kategoriji i ukupno - po svakoj valuti
+                odvojeno. Tabela <em>Po kategoriji</em> pokazuje bruto, plaćeno i preostalo.
+              </li>
+            </ol>
+            <h3>Marža - knjiga troškova ima prednost</h3>
+            <p>Izveštaj marže (<code>/izvestaji/prodaje</code>) čita troškove ovako:</p>
+            <ul>
+              <li>
+                Za kategorije <strong>LAND</strong>, <strong>CONSTRUCTION</strong> i
+                <strong>MARKETING</strong> - zbir iz knjige troškova.
+              </li>
+              <li>
+                Za sve ostale kategorije (dozvole, komunalije, stručne usluge, porezi, ostalo) -
+                zbirno u korpi <em>ostalo</em>.
+              </li>
+              <li>
+                Ako u nekoj kategoriji još nema stavke u knjizi, koristi se staro zbirno polje na
+                projektu (npr. <code>landCost</code>) kao fallback. Čim upišete prvu stavku u
+                knjigu, zbirno polje se više ne gleda.
+              </li>
+            </ul>
+            <div class="callout warn">
+              <strong>Ne mogu da obrišem drugu stranu?</strong>
+              Ako je neka druga strana vezana za troškove ili za dogovor sa prodavcem zemljišta,
+              brisanje je blokirano. Arhivirajte je - ostaje u istoriji, ali više se ne nudi u
+              dropdown-ima.
+            </div>
+          </article>
+
+          <!-- Zemljište i dogovori -->
+          <article
+            class="article"
+            id="zemljiste"
+            data-audience="investitor"
+            data-tags="zemljiste parcele katastar hipoteka dogovor zamena stanovi prodavac"
+          >
+            <div class="meta">
+              <span class="chip brand">Tok projekta</span>
+              <span class="chip">Investitor</span>
+            </div>
+            <h2>Parcele i dogovori sa prodavcima lokacije</h2>
+            <p class="path">Putanja: <code>/projekti/{id}#zemljiste</code></p>
+            <p>
+              Kupovina lokacije za investitora često nije "plati i uknjiži". U igri su katastarske
+              parcele, aktivna hipoteka na parceli, dogovori sa više prodavaca - često u kombinaciji
+              keš + zamena za stanove iz budućeg objekta. Kartica <em>Zemljište</em>
+              drži sve to na jednom mestu i povezuje sa knjigom troškova i jedinicama.
+            </p>
+            <ol class="steps">
+              <li>
+                <strong>Upišite parcele</strong>
+                Za svaku parcelu: broj parcele, katastarska opština, površina, adresa i status
+                hipoteke (<em>Bez hipoteke</em>, <em>Aktivna</em>, <em>Brisana</em>). Ako je
+                hipoteka aktivna, upisuju se nosilac i iznos sa valutom. Status hipoteke se kasnije
+                menja u <em>Brisana</em> kada dobijete potvrdu o brisanju.
+              </li>
+              <li>
+                <strong>Napravite dogovor sa prodavcem</strong>
+                Za svakog prodavca (iz <em>Drugih strana</em>) upišite dogovor: tip (<em>Keš</em>,
+                <em>Zamena za stanove</em>, <em>Kombinovano</em>), keš deo sa valutom (ako postoji),
+                datum potpisa, parcelu na koju se dogovor odnosi.
+              </li>
+              <li>
+                <strong>Vežite jedinice za zamenu</strong>
+                Na dogovoru tipa <em>Zamena</em> ili <em>Kombinovano</em> upišete koje jedinice iz
+                projekta idu prodavcu umesto keša, sa dogovorenom vrednošću po jedinici. Na jedinici
+                se pojavljuje narandžasta oznaka <em>Obećano prodavcu · {ime}</em>, pa se tokom
+                prodaje odmah vidi da ta jedinica nije za tržište. Posle predaje jedinice prodavcu
+                klikom označite <em>Predato</em>.
+              </li>
+              <li>
+                <strong>Pratite stanje isplate</strong>
+                Keš deo dogovora se automatski upoređuje sa uplatama iz knjige troškova: za istog
+                prodavca, istu valutu, kategoriju <strong>LAND</strong>, zbir uplata se smatra
+                plaćenim delom dogovora. Pored dogovora stoji <em>Plaćeno / Preostalo</em> i oznaka
+                <em>Isplaćeno u celini</em> kad se poklopi.
+              </li>
+            </ol>
+            <div class="callout tip">
+              <strong>Dogovor tipa <em>Zamena</em> nema keš deo.</strong>
+              Čim izaberete <em>Zamena</em>, polje "keš deo" se ignoriše - sistem ga postavi na
+              <code>null</code> da ne ostane nelogično stanje. Ako posle ipak treba i keš, prebacite
+              tip na <em>Kombinovano</em>.
+            </div>
+            <div class="callout warn">
+              <strong>Ne mogu da obrišem parcelu?</strong>
+              Parcele povezane sa dogovorima ne mogu se obrisati. Arhivirajte dogovor pa parcelu ili
+              ostavite istorijski zapis.
+            </div>
+          </article>
+
+          <!-- Rokovi i istek dozvola -->
+          <article
+            class="article"
+            id="rokovi-dozvole"
+            data-audience="investitor"
+            data-tags="rokovi dozvole kalendar podsetnici zadaci gradjevinska dozvola prijava radova"
+          >
+            <div class="meta">
+              <span class="chip brand">Tok projekta</span>
+              <span class="chip">Investitor</span>
+            </div>
+            <h2>Rokovi iz toka projekta i istek dozvola</h2>
+            <p class="path">Putanja: <code>/kalendar</code>, <code>/zadaci</code></p>
+            <p>
+              Dva polja na koraku - <em>Rok</em> (planirani završetak koraka) i <em>Rok važenja</em>
+              (do kada važi izdato rešenje / dozvola) - povezana su sa kalendarom i sa dnevnim
+              podsetnicima tako da ništa ne padne na ćutljivo kašnjenje.
+            </p>
+            <h3>U kalendaru</h3>
+            <p>
+              Mesečna mreža (<code>/kalendar</code>) ima filter dugmad za
+              <em>Rokove iz toka projekta</em> (ljubičasta) i <em>Istek dozvola</em> (crvena).
+              Klikom na traku ide se direktno na projekat. Rokovi završenih i "ne primenjuje se"
+              koraka se ne prikazuju.
+            </p>
+            <h3>Automatski zadaci</h3>
+            <p>Dnevni cron (<code>project-deadline-reminders</code>, svaki dan u 07:15) pravi:</p>
+            <ul>
+              <li>
+                <strong>Rok u toku projekta · {ime koraka}</strong> - za svaki korak sa rokom u
+                narednih 7 dana (koji nije završen ni "ne primenjuje se").
+              </li>
+              <li>
+                <strong>Ističe dozvola · {ime koraka}</strong> - za svaki korak kod kojeg rok
+                važenja rešenja ističe u narednih 30 dana.
+              </li>
+            </ul>
+            <p>
+              Zadaci su HIGH prioriteta i vezani za projekat, pa ih vidite u <em>Moji</em> ili
+              <em>Tim</em> tabu zadataka. Vlasnik zadatka je <em>Zaduženi</em> na koraku; ako nije
+              postavljen, zadatak ide na osobu koja je napravila projekat. Cron je idempotentan - za
+              isti korak se nikad ne pravi drugi zadatak.
+            </p>
+            <div class="callout tip">
+              <strong>Gde upisujem rok važenja dozvole?</strong>
+              Na koraku <em>Građevinska dozvola</em>, <em>Lokacijski uslovi</em>,
+              <em>Upotrebna dozvola</em> i sličnima, kada otvorite korak, postoje polja
+              <em>Broj rešenja</em>, <em>Izdavalac</em>, <em>Datum izdavanja</em> i
+              <em>Rok važenja</em>. Upišite rok važenja i sistem će se brinuti za podsetnik.
             </div>
           </article>
 

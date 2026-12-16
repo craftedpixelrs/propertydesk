@@ -112,7 +112,7 @@ export async function documentLibraryScope(input: {
       select: { id: true },
     });
     if (!project) return none();
-    const [units, related] = await Promise.all([
+    const [units, related, steps] = await Promise.all([
       prisma.unit.findMany({
         where: { organizationId: input.organizationId, projectId: project.id },
         select: { id: true },
@@ -121,7 +121,13 @@ export async function documentLibraryScope(input: {
         { organizationId: input.organizationId, projectId: project.id },
         { organizationId: input.organizationId, projectId: project.id },
       ),
+      prisma.projectStep.findMany({
+        where: { organizationId: input.organizationId, projectId: project.id },
+        select: { id: true, items: { select: { id: true } } },
+      }),
     ]);
+    const stepIds = steps.map((row) => row.id);
+    const stepItemIds = steps.flatMap((row) => row.items.map((item) => item.id));
     place = anyOf([
       { entityType: "Project", entityId: project.id },
       entityIn(
@@ -130,6 +136,8 @@ export async function documentLibraryScope(input: {
       ),
       entityIn("Sale", related.saleIds),
       entityIn("Reservation", related.reservationIds),
+      entityIn("ProjectStep", stepIds),
+      entityIn("ProjectStepItem", stepItemIds),
     ]);
   }
 
@@ -172,8 +180,10 @@ export async function documentSubjects(
   const buyerIds = ids("Buyer");
   const saleIds = ids("Sale");
   const reservationIds = ids("Reservation");
+  const stepIds = ids("ProjectStep");
+  const stepItemIds = ids("ProjectStepItem");
 
-  const [projects, units, buyers, sales, reservations] = await Promise.all([
+  const [projects, units, buyers, sales, reservations, steps, stepItems] = await Promise.all([
     projectIds.length
       ? prisma.project.findMany({
           where: { organizationId, id: { in: projectIds } },
@@ -216,6 +226,29 @@ export async function documentSubjects(
           },
         })
       : [],
+    stepIds.length
+      ? prisma.projectStep.findMany({
+          where: { organizationId, id: { in: stepIds } },
+          select: { id: true, name: true, projectId: true, project: { select: { name: true } } },
+        })
+      : [],
+    stepItemIds.length
+      ? prisma.projectStepItem.findMany({
+          where: { organizationId, id: { in: stepItemIds } },
+          select: {
+            id: true,
+            label: true,
+            step: {
+              select: {
+                id: true,
+                name: true,
+                projectId: true,
+                project: { select: { name: true } },
+              },
+            },
+          },
+        })
+      : [],
   ]);
 
   const projectName = new Map(projects.map((row) => [row.id, row.name]));
@@ -226,6 +259,24 @@ export async function documentSubjects(
   );
   const reservationLabel = new Map(
     reservations.map((row) => [row.id, `${row.unit.code} · ${buyerDisplayName(row.buyer)}`]),
+  );
+  const stepLabel = new Map(
+    steps.map((row) => [
+      row.id,
+      {
+        label: `${row.project.name} · ${row.name}`,
+        href: `/projekti/${row.projectId}` as string | null,
+      },
+    ]),
+  );
+  const stepItemLabel = new Map(
+    stepItems.map((row) => [
+      row.id,
+      {
+        label: `${row.step.project.name} · ${row.step.name} · ${row.label}`,
+        href: `/projekti/${row.step.projectId}` as string | null,
+      },
+    ]),
   );
 
   const subjects: Record<string, DocumentSubject> = {};
@@ -255,6 +306,12 @@ export async function documentSubjects(
       subjects[doc.id] = label
         ? { label, href: `/rezervacije/${doc.entityId}` }
         : { label: "-", href: null };
+    } else if (doc.entityType === "ProjectStep") {
+      const match = stepLabel.get(doc.entityId);
+      subjects[doc.id] = match ?? { label: "-", href: null };
+    } else if (doc.entityType === "ProjectStepItem") {
+      const match = stepItemLabel.get(doc.entityId);
+      subjects[doc.id] = match ?? { label: "-", href: null };
     } else {
       subjects[doc.id] = { label: "-", href: null };
     }

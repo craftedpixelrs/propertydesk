@@ -10,6 +10,9 @@ import { pagesSr } from "./namespaces/pages";
 import { partnersSr } from "./namespaces/partners";
 import { uiSr } from "./namespaces/ui";
 import { guidesSr } from "./namespaces/guides";
+import { processSr } from "./namespaces/process";
+import { costsSr } from "./namespaces/costs";
+import { landSr } from "./namespaces/land";
 
 /**
  * Serbian (Latin script) translations.
@@ -730,6 +733,9 @@ export const srLatn = {
   marketing: marketingSr,
   manager: managerSr,
   guides: guidesSr,
+  process: processSr,
+  costs: costsSr,
+  land: landSr,
 } as const;
 
 type DeepStringify<T> = T extends string ? string : { [K in keyof T]: DeepStringify<T[K]> };

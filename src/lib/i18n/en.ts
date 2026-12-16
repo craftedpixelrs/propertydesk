@@ -11,6 +11,9 @@ import { pagesEn } from "./namespaces/pages";
 import { partnersEn } from "./namespaces/partners";
 import { uiEn } from "./namespaces/ui";
 import { guidesEn } from "./namespaces/guides";
+import { processEn } from "./namespaces/process";
+import { costsEn } from "./namespaces/costs";
+import { landEn } from "./namespaces/land";
 
 /**
  * English UI copy. Must keep the same key tree as `srLatn`.
@@ -724,4 +727,7 @@ export const en: Dictionary = {
   marketing: marketingEn,
   manager: managerEn,
   guides: guidesEn,
+  process: processEn,
+  costs: costsEn,
+  land: landEn,
 };

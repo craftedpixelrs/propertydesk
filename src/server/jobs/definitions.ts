@@ -3,6 +3,7 @@ import { getJob, registerJob } from "@/server/jobs";
 import { expireDueReservations } from "@/server/services/reservations.service";
 import { expireStaleReservationRequests } from "@/server/services/reservations/reservation-requests.service";
 import { runClientFollowUp } from "@/server/services/ops/client-followup";
+import { runProjectDeadlineReminders } from "@/server/services/projects/process-reminders";
 import { expireDueProtections } from "@/server/services/agencies/registrations.service";
 import { notifyBuyerProtectionsExpiringSoon } from "@/server/services/agencies/protection-jobs";
 import {
@@ -101,6 +102,19 @@ ensure("due-soon-notifications", () =>
           followUp,
         },
       };
+    },
+  }),
+);
+
+ensure("project-deadline-reminders", () =>
+  registerJob({
+    name: "project-deadline-reminders",
+    description:
+      "Pravi zadatke za rokove iz toka projekta (do 7 dana unapred) i za istek dozvola (do 30 dana unapred). Idempotentan — isti rok ne pravi drugi zadatak.",
+    suggestedCron: "15 7 * * *",
+    run: async () => {
+      const { processed, errors } = await runProjectDeadlineReminders();
+      return { processed, updated: processed, errors };
     },
   }),
 );

@@ -28,8 +28,8 @@ import { notifyMany } from "@/server/services/notifications.service";
 
 const MENTION_REGEX = /@\[[^\]]+\]\(([a-zA-Z0-9]+)\)/g;
 
-export type CommentEntityType = "Buyer" | "Sale";
-const COMMENT_ENTITY_TYPES: CommentEntityType[] = ["Buyer", "Sale"];
+export type CommentEntityType = "Buyer" | "Sale" | "ProjectStep";
+const COMMENT_ENTITY_TYPES: CommentEntityType[] = ["Buyer", "Sale", "ProjectStep"];
 
 function assertEntityType(type: string): asserts type is CommentEntityType {
   if (!COMMENT_ENTITY_TYPES.includes(type as CommentEntityType)) {
@@ -70,6 +70,17 @@ async function loadEntityForNotification(
     return {
       label: `${buyer.firstName} ${buyer.lastName}`.trim(),
       actionUrl: `/kupci/${entityId}`,
+    };
+  }
+  if (entityType === "ProjectStep") {
+    const step = await prisma.projectStep.findFirst({
+      where: { id: entityId, organizationId },
+      select: { name: true, projectId: true, project: { select: { name: true } } },
+    });
+    if (!step) return null;
+    return {
+      label: `Korak · ${step.project.name} · ${step.name}`,
+      actionUrl: `/projekti/${step.projectId}`,
     };
   }
   const sale = await prisma.sale.findFirst({
@@ -201,7 +212,8 @@ export async function createComment(input: {
       input.entityId,
       input.organizationId,
     );
-    const category = input.entityType === "Buyer" ? "BUYER" : "SALE";
+    const category =
+      input.entityType === "Buyer" ? "BUYER" : input.entityType === "ProjectStep" ? "TASK" : "SALE";
     await notifyMany(verifiedMentions, {
       organizationId: input.organizationId,
       category,

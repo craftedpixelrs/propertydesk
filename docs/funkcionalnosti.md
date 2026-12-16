@@ -50,6 +50,33 @@ Verzija: **v1** · Datum lansiranja: **15.10.2026.**
   redosled, naslovna slika za javnu ponudu i Open Graph.
 - **Public microsite** (Faza 8) — javni sajt projekta na
   `/p/projekat/[slug]` sa listom dostupnih jedinica i mapom.
+- **Tok projekta** — 18 fiksnih koraka od kupovine lokacije do klauzula
+  kupcima (lokacija → lokacijski uslovi → PGD → građevinska dozvola → PZI
+  → prijava radova → izvođenje → prodaja → kućni broj / spajanje parcela
+  → priključenje → etažiranje → kreditna dokumentacija → energetski pasoš
+  → konačni ugovori → tehnički prijem → upravnik → zapisnici / predaja →
+  upotrebna dozvola → klauzule). Svaki korak ima spisak dokumenata,
+  papirni trag (broj rešenja, izdavalac, rok važenja), zaduženu osobu,
+  rok, status, komentare i okačena dokumenta. Dva koraka (predata
+  kreditna dokumentacija, izdata klauzula kupcu) se automatski računaju
+  iz prodaja. Napredak (procenat završenosti) se vidi u listi projekata
+  i na dashboardu.
+- **Troškovi projekta** — knjiga troškova sa 8 kategorija (zemljište,
+  izvođenje, dozvole, komunalije, marketing, stručne usluge, porezi,
+  ostalo), druge strane (prodavac, izvođač, konsultant, dobavljač,
+  država, banka), više uplata po računu, EUR i RSD odvojeno. Izveštaj
+  marže prvo čita stavke iz knjige, pa staro zbirno polje na projektu
+  samo kao fallback dok neka kategorija nema stavke.
+- **Zemljište** — katastarske parcele sa statusom hipoteke (nema /
+  aktivna / brisana), nosiocem i iznosom hipoteke; dogovori sa
+  prodavcima (keš / zamena za stanove / kombinovano) uz vezane jedinice
+  iz projekta; narandžasta oznaka na jedinici kada je obećana
+  prodavcu; stanje isplate dogovora se izvlači iz kategorije LAND iz
+  knjige troškova (isti prodavac, ista valuta).
+- **Rokovi i istek dozvola u kalendaru** — `ProjectStep.dueDate` i
+  `ProjectStep.decisionValidUntil` idu u mesečni kalendar kao dva
+  posebna tipa događaja; dnevni cron pravi HIGH-priority zadatke 7 dana
+  pre roka koraka i 30 dana pre isteka svake dozvole (idempotentno).
 
 ## 2. CRM (kupci)
 
@@ -251,9 +278,11 @@ Verzija: **v1** · Datum lansiranja: **15.10.2026.**
 
 ## 9. Kalendar i pretraga
 
-- **Kalendar** (`/kalendar`) — mesečna mreža sa 4 tipa događaja:
-  rokovi rezervacija, dospele rate, zadaci, planirane primopredaje.
-  Filter dugmad na vrhu, klik na traku vodi na entitet.
+- **Kalendar** (`/kalendar`) — mesečna mreža sa 6 tipova događaja:
+  rokovi rezervacija, dospele rate, zadaci, planirane primopredaje,
+  rokovi iz toka projekta (`ProjectStep.dueDate`) i istek dozvola
+  (`ProjectStep.decisionValidUntil`). Filter dugmad na vrhu, klik na
+  traku vodi na entitet.
 - **Global search (Cmd+K / Ctrl+K)** — pretraga projekata, jedinica,
   kupaca; poštuje RBAC (agent nikad ne vidi kupce drugog investitora).
 - **Sortiranje i filtri** u URL-u — link se može podeliti sa timom.
@@ -375,6 +404,10 @@ Novi tip tenanta za profesionalne upravnike zgrada. Pun runbook:
 - `manager-generate-dues` (1. u mesecu 02:00 UTC, Faza 11) —
   idempotentno pravi mesečna `DuesCharge` zaduženja za svaki aktivan
   MANAGER tenant
+- `project-deadline-reminders` (dnevno 07:15) — pravi HIGH-priority
+  zadatak za svaki rok iz toka projekta u narednih 7 dana i za svaki
+  istek dozvole u narednih 30 dana; idempotentno vezan za `stepId`,
+  vlasnik je zadužena osoba na koraku ili onaj ko je napravio projekat
 - 7 billing cron-ova (invoice generation, sending, reminders,
   overdue transitions, subscription extension, SEF sync, payment
   matching).

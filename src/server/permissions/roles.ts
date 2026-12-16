@@ -16,7 +16,16 @@ import { ac } from "./access-control";
 
 export const INVESTOR_OWNER = ac.newRole({
   organization: ["manage", "members:manage", "suspend", "read", "export", "templates", "viber"],
-  project: ["create", "read", "update", "delete", "archive", "handover_manager"],
+  project: [
+    "create",
+    "read",
+    "update",
+    "delete",
+    "archive",
+    "handover_manager",
+    "process",
+    "costs",
+  ],
   inventory: ["read", "manage", "price", "status", "reopen_sold", "import", "export", "bulk"],
   lead: ["read", "manage"],
   reservation: ["create", "approve", "cancel", "read"],
@@ -37,7 +46,16 @@ export const INVESTOR_OWNER = ac.newRole({
 
 export const INVESTOR_ADMIN = ac.newRole({
   organization: ["manage", "members:manage", "read", "export", "templates"],
-  project: ["create", "read", "update", "delete", "archive", "handover_manager"],
+  project: [
+    "create",
+    "read",
+    "update",
+    "delete",
+    "archive",
+    "handover_manager",
+    "process",
+    "costs",
+  ],
   inventory: ["read", "manage", "price", "status", "reopen_sold", "import", "export", "bulk"],
   lead: ["read", "manage"],
   reservation: ["create", "approve", "cancel", "read"],
@@ -56,7 +74,9 @@ export const INVESTOR_ADMIN = ac.newRole({
 
 export const SALES_MANAGER = ac.newRole({
   organization: ["read"],
-  project: ["read", "update"],
+  // Menadžer prodaje vodi tok projekta, ali ne vidi troškove ni
+  // dogovore sa prodavcima zemljišta.
+  project: ["read", "update", "process"],
   // Sales managers change prices and statuses in normal operation but must
   // not reopen sold units - that's an owner/admin-only escape hatch.
   inventory: ["read", "manage", "price", "status", "export", "bulk"],
@@ -85,7 +105,9 @@ export const SALES_AGENT = ac.newRole({
 
 export const FINANCE = ac.newRole({
   organization: ["read"],
-  project: ["read"],
+  // Finansije ne vode tok projekta, ali knjiže troškove i prate
+  // dogovore sa prodavcima zemljišta.
+  project: ["read", "costs"],
   inventory: ["read", "price", "export"],
   reservation: ["read"],
   sale: ["read", "dossier", "settlement"],

@@ -26,7 +26,7 @@ interface Mentionable {
 }
 
 interface Props {
-  entityType: "Buyer" | "Sale";
+  entityType: "Buyer" | "Sale" | "ProjectStep";
   entityId: string;
   currentUserId: string;
 }

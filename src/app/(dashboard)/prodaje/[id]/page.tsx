@@ -16,6 +16,7 @@ import { RecordPaymentForm } from "@/features/sales/record-payment-form";
 import { PaymentRowActions } from "@/features/sales/payment-row-actions";
 import { ContractSection } from "@/features/sales/contract-section";
 import { SaleTaxSection } from "@/features/sales/sale-tax-section";
+import { SaleProcessDatesSection } from "@/features/sales/sale-process-dates-section";
 import { FinalSettlement } from "@/features/sales/final-settlement";
 import { HandoverPanel } from "@/features/sales/handover-panel";
 import { BuyerLinkButton } from "@/features/sales/buyer-link-button";
@@ -553,6 +554,20 @@ export default async function ProdajaDetaljPage({ params }: PageProps) {
                   name: tmpl.name,
                   kind: tmpl.kind,
                 }))}
+                canManage={canManage}
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-sm">{t("deals.sales.processDates")}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <SaleProcessDatesSection
+                saleId={sale.id}
+                creditDocsSentAt={sale.creditDocsSentAt?.toISOString().slice(0, 10) ?? null}
+                clauseIssuedAt={sale.clauseIssuedAt?.toISOString().slice(0, 10) ?? null}
                 canManage={canManage}
               />
             </CardContent>

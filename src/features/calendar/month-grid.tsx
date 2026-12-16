@@ -32,6 +32,8 @@ const TYPE_TONE: Record<CalendarEventType, string> = {
   "payment-due": "bg-sky-100 text-sky-800",
   task: "bg-emerald-100 text-emerald-800",
   "sale-handover": "bg-indigo-100 text-indigo-800",
+  "project-step-due": "bg-violet-100 text-violet-800",
+  "permit-expiry": "bg-rose-100 text-rose-800",
 };
 
 const EVENT_TYPES: CalendarEventType[] = [
@@ -39,6 +41,8 @@ const EVENT_TYPES: CalendarEventType[] = [
   "payment-due",
   "task",
   "sale-handover",
+  "project-step-due",
+  "permit-expiry",
 ];
 
 function typeLabel(type: CalendarEventType, t: TranslateFn): string {
@@ -51,6 +55,10 @@ function typeLabel(type: CalendarEventType, t: TranslateFn): string {
       return t("nav.tasks");
     case "sale-handover":
       return t("deals.calendar.handovers");
+    case "project-step-due":
+      return t("deals.calendar.projectSteps");
+    case "permit-expiry":
+      return t("deals.calendar.permitExpiries");
   }
 }
 
@@ -226,6 +234,10 @@ function eventTitle(event: CalendarEvent, t: TranslateFn): string {
       return t("deals.calendar.handover", {
         code: String(event.meta?.unitCode ?? event.title),
       });
+    case "project-step-due":
+      return t("deals.calendar.projectStepDue", { name: event.title });
+    case "permit-expiry":
+      return t("deals.calendar.permitExpiry", { name: event.title });
     default:
       return event.title;
   }

@@ -73,6 +73,19 @@ const INVESTOR_CAPABILITIES: CapabilityRowDef[] = [
     read: ["project.read"],
   },
   {
+    id: "projects-process",
+    section: "Projekti i jedinice",
+    label: "Tok projekta (koraci, rokovi, odgovorne osobe)",
+    yes: ["project.process"],
+    read: ["project.read"],
+  },
+  {
+    id: "projects-costs",
+    section: "Projekti i jedinice",
+    label: "Troškovi projekta i dogovori sa prodavcima zemljišta",
+    yes: ["project.costs"],
+  },
+  {
     id: "inventory-price",
     section: "Projekti i jedinice",
     label: "Jedinice - cene i statusi",

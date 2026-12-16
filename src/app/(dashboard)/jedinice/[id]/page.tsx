@@ -18,6 +18,7 @@ import { UnitSharePanel } from "@/features/sharing/unit-share-panel";
 import { EditUnitDrawer } from "@/features/units/edit-unit-drawer";
 import { UnitRoomsList } from "@/features/units/unit-rooms-list";
 import { unitKeepsRooms } from "@/lib/units/rooms";
+import { loadUnitLandDealFlags } from "@/server/services/projects/land.service";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -58,7 +59,7 @@ export default async function UnitDetail({ params }: Props) {
       })),
     })) ?? [];
 
-  const [photosResult, shareLinks] = await Promise.all([
+  const [photosResult, shareLinks, landDealFlags] = await Promise.all([
     listDocuments({
       organizationId: ctx.activeOrganization.id,
       entityType: "Unit",
@@ -72,7 +73,12 @@ export default async function UnitDetail({ params }: Props) {
       entityType: "Unit",
       entityId: unit.id,
     }),
+    loadUnitLandDealFlags({
+      organizationId: ctx.activeOrganization.id,
+      unitIds: [unit.id],
+    }),
   ]);
+  const landDealFlag = landDealFlags.get(unit.id) ?? null;
   const photos: PhotoItem[] = photosResult.items.map((d) => ({
     id: d.id,
     fileName: d.fileName,
@@ -120,6 +126,16 @@ export default async function UnitDetail({ params }: Props) {
           </div>
         </div>
         <div className="flex flex-col items-end gap-2">
+          {landDealFlag ? (
+            <Link
+              href={`/projekti/${unit.project.id}#zemljiste`}
+              className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs text-amber-800 hover:bg-amber-100"
+            >
+              {landDealFlag.handedOver
+                ? t("land.unitBadge", { seller: landDealFlag.sellerName })
+                : t("land.unitBadgePending", { seller: landDealFlag.sellerName })}
+            </Link>
+          ) : null}
           <div className="text-right">
             <div className="text-xs tracking-wide text-[var(--color-foreground-muted)] uppercase">
               {t("units.detail.pricing")}

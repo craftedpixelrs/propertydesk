@@ -25,7 +25,22 @@ export const permissionStatement = {
     // Investor owner turns Viber payment notices on or off.
     "viber",
   ],
-  project: ["create", "read", "update", "delete", "archive", "handover_manager"],
+  project: [
+    "create",
+    "read",
+    "update",
+    "delete",
+    "archive",
+    "handover_manager",
+    // Vođenje toka projekta: 18 koraka od kupovine lokacije do klauzula
+    // kupcima. Koraci su čitljivi svakome ko ima `project.read`; menja
+    // ih samo nosilac ove dozvole.
+    "process",
+    // Pregled i izmena troškova i dogovora sa prodavcima zemljišta.
+    // Interno samo — agencija, kupac i javna stranica nikad ne vide
+    // ništa pod ovom dozvolom.
+    "costs",
+  ],
   // `inventory.price` and `inventory.status` split the manage right so that
   // a finance-focused role can update prices without moving units through
   // the sales pipeline (and vice versa). `inventory.manage` remains as an

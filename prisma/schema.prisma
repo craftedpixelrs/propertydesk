@@ -100,8 +100,8 @@ model User {
   paymentsCreated  Payment[] @relation("PaymentCreator")
   paymentsReversed Payment[] @relation("PaymentReverser")
 
-  documentsUploaded Document[]  @relation("DocumentUploader")
-  shareLinksCreated ShareLink[] @relation("ShareLinkCreator")
+  documentsUploaded      Document[]      @relation("DocumentUploader")
+  shareLinksCreated      ShareLink[]     @relation("ShareLinkCreator")
   documentSharesReceived DocumentShare[] @relation("DocumentShareRecipient")
   documentSharesCreated  DocumentShare[] @relation("DocumentShareCreator")
 
@@ -128,6 +128,13 @@ model User {
 
   // Faza 11 — kad stanar (ne-tenant korisnik) prihvati magic link.
   residentAccessRecords ResidentAccess[] @relation("ResidentAccessUser")
+
+  // Tok projekta — odgovorna osoba na koraku.
+  projectStepsAssigned ProjectStep[] @relation("ProjectStepAssignee")
+
+  // Knjiga troškova — kreator stavke i uplate.
+  projectExpensesCreated        ProjectExpense[]        @relation("ProjectExpenseCreator")
+  projectExpensePaymentsCreated ProjectExpensePayment[] @relation("ProjectExpensePaymentCreator")
 
   @@index([email])
   @@index([loginLockLevel])
@@ -302,6 +309,20 @@ model Organization {
   residentAccessRecords    ResidentAccess[]
   handoverRequestsAsSource BuildingHandoverRequest[] @relation("HandoverSourceOrg")
   handoverRequestsAsTarget BuildingHandoverRequest[] @relation("HandoverTargetOrg")
+
+  // Tok projekta.
+  projectSteps     ProjectStep[]
+  projectStepItems ProjectStepItem[]
+
+  // Knjiga troškova projekta.
+  projectParties         ProjectParty[]
+  projectExpenses        ProjectExpense[]
+  projectExpensePayments ProjectExpensePayment[]
+
+  // Zemljište.
+  projectParcels    ProjectParcel[]
+  landSellerDeals   LandSellerDeal[]
+  landDealUnitSwaps LandDealUnitSwap[]
 
   @@map("organization")
 }
@@ -516,6 +537,15 @@ enum ProjectStatus {
   CONSTRUCTION
   COMPLETED
   ARCHIVED
+}
+
+/// Status pojedinačnog koraka u "Toku projekta". Koraci sa podkoracima
+/// nemaju ručni status — računa se iz podkoraka.
+enum ProjectStepStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  NOT_APPLICABLE
 }
 
 enum UnitType {
@@ -1169,11 +1199,316 @@ model Project {
   handedToManagerBuildings ManagedBuilding[]         @relation("ProjectHandedToManager")
   handoverRequests         BuildingHandoverRequest[] @relation("HandoverSourceProject")
 
+  // Tok projekta (18 koraka od kupovine lokacije do klauzula kupcima).
+  // Prazno dok neko ne klikne "Pokreni tok projekta".
+  processSteps ProjectStep[]
+
+  // Knjiga troškova projekta.
+  expenses ProjectExpense[]
+
+  // Zemljište: parcele i dogovori sa prodavcima.
+  parcels     ProjectParcel[]
+  landDeals   LandSellerDeal[]
+
   @@unique([organizationId, code])
   @@unique([organizationId, slug])
   @@index([organizationId, projectStatus])
   @@index([organizationId, isActive])
   @@map("project")
+}
+
+/// Jedan korak "Toka projekta". Korak koji ima `parentId != null` je
+/// podkorak — nasleđuje vidljivost od roditelja. Koraci iz standardnog
+/// šablona nose stabilnu `templateKey` (npr. `land`, `pzi`). Sopstveni
+/// korak ima `templateKey = null` i koristi `name` kao naziv.
+///
+/// Status koraka sa podkoracima se ne čuva ovde — računa se iz
+/// podkoraka (svi završeni/preskočeni → `COMPLETED`, bar jedan
+/// započet → `IN_PROGRESS`). Čuva se samo kada korak nema decu.
+model ProjectStep {
+  id                 String            @id @default(cuid())
+  organizationId     String
+  projectId          String
+  parentId           String?
+  /// Stabilna šifra iz šablona (npr. `land.contracts`, `pzi`). `null`
+  /// znači da je korak dodat ručno. Jedinstvena po projektu ako nije null.
+  templateKey        String?
+  /// Tekstualni naziv za sopstvene korake. Za korake iz šablona ovo je
+  /// prevod šifre u trenutku prvog kreiranja — koristi se samo kao
+  /// fallback, i18n sloj se nalazi po `templateKey`.
+  name               String
+  description        String?
+  sortOrder          Int               @default(0)
+  status             ProjectStepStatus @default(NOT_STARTED)
+  /// Ako je korak vezan za jednu zgradu u projektu.
+  buildingId         String?
+  /// Odgovorna osoba u organizaciji.
+  assignedUserId     String?
+  /// Planirani rok za završetak koraka.
+  dueDate            DateTime?         @db.Date
+  /// Datum kada je korak faktički krenuo / kada je završen.
+  startedAt          DateTime?
+  completedAt        DateTime?
+  /// Papirni trag — broj rešenja/ugovora, izdavalac, datum izdavanja i
+  /// rok važenja. Sva polja su opciona i koriste se samo za korake
+  /// koji proizvode dokument.
+  decisionNumber     String?
+  decisionIssuer     String?
+  decisionDate       DateTime?         @db.Date
+  decisionValidUntil DateTime?         @db.Date
+  notes              String?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  version            Int               @default(0)
+
+  organization Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project      Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  parent       ProjectStep?  @relation("ProjectStepChildren", fields: [parentId], references: [id], onDelete: Cascade)
+  children     ProjectStep[] @relation("ProjectStepChildren")
+  building     Building?     @relation(fields: [buildingId], references: [id], onDelete: SetNull)
+  assignedUser User?         @relation("ProjectStepAssignee", fields: [assignedUserId], references: [id], onDelete: SetNull)
+
+  items    ProjectStepItem[]
+  expenses ProjectExpense[]
+
+  @@unique([projectId, templateKey])
+  @@index([projectId, parentId, sortOrder])
+  @@index([organizationId, status, dueDate])
+  @@map("project_step")
+}
+
+/// Jedna stavka na spisku potrebnih dokumenata unutar koraka. Rešava
+/// se tako što se okači dokument ili se označi da fajl nije potreban
+/// (`notRequired = true`). Sam fajl ide u `Document` tabelu preko
+/// `entityType = "ProjectStep"`.
+model ProjectStepItem {
+  id             String   @id @default(cuid())
+  organizationId String
+  stepId         String
+  label          String
+  /// Stabilna šifra ako stavka dolazi iz šablona (npr. `permit.decision`).
+  /// Sopstvena stavka ima `null`.
+  templateKey    String?
+  sortOrder      Int      @default(0)
+  notRequired    Boolean  @default(false)
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  step         ProjectStep  @relation(fields: [stepId], references: [id], onDelete: Cascade)
+
+  @@index([stepId, sortOrder])
+  @@map("project_step_item")
+}
+
+/// Parcela (katastarska) koja pripada projektu. Jedan projekat obično
+/// ima više parcela koje se kasnije spajaju u jedinstvenu parcelu
+/// pre izdavanja građevinske dozvole. Ovde čuvamo i stanje hipoteke
+/// kako bi ekran Zemljište odmah pokazivao da li su parcele čiste.
+model ProjectParcel {
+  id                    String                 @id @default(cuid())
+  organizationId        String
+  projectId             String
+  cadastreNumber        String
+  cadastralMunicipality String?
+  area                  Decimal?               @db.Decimal(14, 2)
+  address               String?
+  mortgageStatus        ParcelMortgageStatus   @default(NONE)
+  mortgageHolder        String?
+  mortgageAmount        Decimal?               @db.Decimal(16, 2)
+  mortgageCurrency      String                 @default("EUR")
+  notes                 String?
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  archivedAt            DateTime?
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project      Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  deals        LandSellerDeal[]
+
+  @@index([organizationId, projectId])
+  @@index([projectId, mortgageStatus])
+  @@map("project_parcel")
+}
+
+enum ParcelMortgageStatus {
+  NONE
+  ACTIVE
+  RELEASED
+}
+
+/// Dogovor sa prodavcem zemljišta: kupoprodaja parcele, plaćanje u
+/// gotovini, zamena za stanove ili kombinacija. Jedan prodavac može
+/// da ima više dogovora u istom projektu. Uplate koje pripadaju
+/// dogovoru se vode preko knjige troškova (`ProjectExpense` sa
+/// `partyId = sellerPartyId` i `category = LAND`); ovde čuvamo samo
+/// ugovoreni iznos/datume i spisak stanova koji idu u zamenu.
+model LandSellerDeal {
+  id             String             @id @default(cuid())
+  organizationId String
+  projectId      String
+  parcelId       String?
+  sellerPartyId  String
+  dealType       LandDealType       @default(CASH)
+  cashAmount     Decimal?           @db.Decimal(16, 2)
+  cashCurrency   String             @default("EUR")
+  signedAt       DateTime?          @db.Date
+  notes          String?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  archivedAt     DateTime?
+
+  organization Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project      Project             @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  parcel       ProjectParcel?      @relation(fields: [parcelId], references: [id], onDelete: SetNull)
+  sellerParty  ProjectParty        @relation("LandDealSeller", fields: [sellerPartyId], references: [id], onDelete: Restrict)
+  swaps        LandDealUnitSwap[]
+
+  @@index([organizationId, projectId])
+  @@index([sellerPartyId])
+  @@map("land_seller_deal")
+}
+
+enum LandDealType {
+  CASH
+  SWAP
+  MIXED
+}
+
+/// Jedan stan koji je ustupljen prodavcu zemljišta kao deo dogovora.
+/// `handedOverAt` označava kada je stan predat (tada je ta komponenta
+/// dogovora smatrana isplaćenom).
+model LandDealUnitSwap {
+  id             String   @id @default(cuid())
+  organizationId String
+  dealId         String
+  unitId         String
+  agreedValue    Decimal  @db.Decimal(16, 2)
+  currency       String   @default("EUR")
+  handedOverAt   DateTime? @db.Date
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  deal         LandSellerDeal @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  unit         Unit           @relation("UnitLandDealSwap", fields: [unitId], references: [id], onDelete: Cascade)
+
+  @@unique([dealId, unitId])
+  @@index([organizationId, unitId])
+  @@map("land_deal_unit_swap")
+}
+
+/// Druga strana u projektnim troškovima — prodavac zemljišta, izvođač,
+/// konsultant, dobavljač, nadležni organ, itd. Održava se jedan spisak
+/// po organizaciji; ista druga strana može da se pojavi na više
+/// projekata i više stavki troška.
+model ProjectParty {
+  id             String             @id @default(cuid())
+  organizationId String
+  name           String
+  kind           ProjectPartyKind   @default(OTHER)
+  taxId          String?
+  address        String?
+  email          String?
+  phone          String?
+  iban           String?
+  notes          String?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  archivedAt     DateTime?
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  expenses     ProjectExpense[]
+  landDeals    LandSellerDeal[] @relation("LandDealSeller")
+
+  @@index([organizationId, name])
+  @@index([organizationId, kind])
+  @@map("project_party")
+}
+
+enum ProjectPartyKind {
+  SELLER
+  CONTRACTOR
+  CONSULTANT
+  VENDOR
+  GOVERNMENT
+  BANK
+  OTHER
+}
+
+/// Jedna stavka u knjizi troškova projekta. Može da bude vezana za
+/// korak (`stepId`) i/ili za drugu stranu (`partyId`). Plaćanja se
+/// kače na `ProjectExpensePayment`, tako da jedna stavka može da ima
+/// avans + konačnu uplatu, ili više rata.
+model ProjectExpense {
+  id             String                 @id @default(cuid())
+  organizationId String
+  projectId      String
+  stepId         String?
+  partyId        String?
+  category       ProjectExpenseCategory @default(OTHER)
+  description    String
+  invoiceNumber  String?
+  invoiceDate    DateTime?              @db.Date
+  dueDate        DateTime?              @db.Date
+  grossAmount    Decimal                @db.Decimal(16, 2)
+  currency       String                 @default("EUR")
+  notes          String?
+  createdByUserId String?
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+  archivedAt     DateTime?
+
+  organization  Organization           @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project       Project                @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  step          ProjectStep?           @relation(fields: [stepId], references: [id], onDelete: SetNull)
+  party         ProjectParty?          @relation(fields: [partyId], references: [id], onDelete: SetNull)
+  createdByUser User?                  @relation("ProjectExpenseCreator", fields: [createdByUserId], references: [id], onDelete: SetNull)
+  payments      ProjectExpensePayment[]
+
+  @@index([organizationId, projectId, category])
+  @@index([organizationId, projectId, invoiceDate])
+  @@index([stepId])
+  @@map("project_expense")
+}
+
+enum ProjectExpenseCategory {
+  LAND
+  CONSTRUCTION
+  PERMIT
+  UTILITY
+  MARKETING
+  PROFESSIONAL
+  TAX
+  OTHER
+}
+
+/// Jedna uplata prema stavci troška. Suma plaćanja ne mora da bude
+/// jednaka iznosu stavke — prikazujemo i stanje (plaćeno / ostatak).
+/// `method` je slobodan tekst: CASH, BANK, UNIT_SWAP, OTHER i sl., da
+/// bismo ostavili prostora za razne načine plaćanja (zamena za stan).
+model ProjectExpensePayment {
+  id             String   @id @default(cuid())
+  organizationId String
+  expenseId      String
+  paidAt         DateTime @db.Date
+  amount         Decimal  @db.Decimal(16, 2)
+  currency       String   @default("EUR")
+  method         String?
+  reference      String?
+  notes          String?
+  createdByUserId String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization  Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  expense       ProjectExpense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  createdByUser User?          @relation("ProjectExpensePaymentCreator", fields: [createdByUserId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, expenseId, paidAt])
+  @@map("project_expense_payment")
 }
 
 model Building {
@@ -1189,6 +1524,9 @@ model Building {
   project   Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
   entrances Entrance[]
   units     Unit[]
+
+  // Tok projekta — korak koji je vezan za jednu zgradu.
+  processSteps ProjectStep[]
 
   @@unique([projectId, code])
   @@index([projectId, sortOrder])
@@ -1312,6 +1650,11 @@ model Unit {
 
   // Faza 11 — ako je jedinica postala posebni deo kod upravnika, čuvamo link.
   handedToManagedUnits ManagedUnit[] @relation("UnitHandedToManager")
+
+  // Zemljište: stan ustupljen prodavcu zemljišta kao deo dogovora o
+  // zameni. U praksi je 1 stan u 0 ili 1 dogovoru, ali ostavljamo
+  // listu za slučaj podele vlasništva.
+  landDealSwaps LandDealUnitSwap[] @relation("UnitLandDealSwap")
 
   @@unique([projectId, code])
   @@index([organizationId, status])
@@ -1815,6 +2158,13 @@ model Sale {
   taxAmount Decimal?     @db.Decimal(14, 2)
   taxPayer  SaleTaxPayer @default(BUYER)
 
+  // Tok projekta (faza 4) — ključni datumi koji okidaju prelazak koraka
+  // u statuse "u toku" / "završen". `creditDocsSentAt` je datum kada
+  // je kupcu predata kreditna dokumentacija; `clauseIssuedAt` je datum
+  // kada je kupcu izdata klauzula posle isplate i ugovora.
+  creditDocsSentAt DateTime? @db.Date
+  clauseIssuedAt   DateTime? @db.Date
+
   organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   project         Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
   unit            Unit         @relation(fields: [unitId], references: [id], onDelete: Cascade)
@@ -2209,37 +2559,37 @@ model Comment {
 }
 
 model Document {
-  id               String             @id @default(cuid())
-  organizationId   String
-  category         DocumentCategory
-  entityType       String
-  entityId         String
-  fileName         String
-  originalFileName String
-  mimeType         String
-  size             Int
-  storageKey       String
+  id                 String             @id @default(cuid())
+  organizationId     String
+  category           DocumentCategory
+  entityType         String
+  entityId           String
+  fileName           String
+  originalFileName   String
+  mimeType           String
+  size               Int
+  storageKey         String
   /// Nullable because residents (not Better Auth `User` rows) can upload
   /// photos through the stanar portal. In that case we store the resident
   /// link on `uploadedByPersonId` instead and the audit log records the
   /// identity for traceability.
   uploadedByUserId   String?
   uploadedByPersonId String?
-  visibility       DocumentVisibility @default(INTERNAL)
-  sortOrder        Int                @default(0)
-  isCover          Boolean            @default(false)
-  expiresAt        DateTime?
-  createdAt        DateTime           @default(now())
-  deletedAt        DateTime?
+  visibility         DocumentVisibility @default(INTERNAL)
+  sortOrder          Int                @default(0)
+  isCover            Boolean            @default(false)
+  expiresAt          DateTime?
+  createdAt          DateTime           @default(now())
+  deletedAt          DateTime?
   /// Set by `purge-deleted-documents` after the object is removed from
   /// storage (45 days after `deletedAt`). Null means the file is still
   /// in the bucket / local dir.
-  storagePurgedAt  DateTime?
+  storagePurgedAt    DateTime?
 
-  organization       Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  uploadedByUser     User?           @relation("DocumentUploader", fields: [uploadedByUserId], references: [id], onDelete: SetNull)
-  uploadedByPerson   BuildingPerson? @relation("DocumentPersonUploader", fields: [uploadedByPersonId], references: [id], onDelete: SetNull)
-  shares             DocumentShare[]
+  organization     Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  uploadedByUser   User?           @relation("DocumentUploader", fields: [uploadedByUserId], references: [id], onDelete: SetNull)
+  uploadedByPerson BuildingPerson? @relation("DocumentPersonUploader", fields: [uploadedByPersonId], references: [id], onDelete: SetNull)
+  shares           DocumentShare[]
 
   @@index([organizationId, category])
   @@index([entityType, entityId])
@@ -3214,16 +3564,16 @@ model ManagedUnit {
   createdAt          DateTime        @default(now())
   updatedAt          DateTime        @updatedAt
 
-  organization   Organization             @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  building       ManagedBuilding          @relation(fields: [buildingId], references: [id], onDelete: Cascade)
-  entrance       BuildingEntranceSection? @relation(fields: [entranceId], references: [id], onDelete: SetNull)
-  sourceUnit     Unit?                    @relation("UnitHandedToManager", fields: [sourceUnitId], references: [id], onDelete: SetNull)
-  ownerships     UnitOwnership[]
-  charges        DuesCharge[]
-  tickets        MaintenanceTicket[]
-  votes          AssemblyVote[]
+  organization       Organization             @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  building           ManagedBuilding          @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+  entrance           BuildingEntranceSection? @relation(fields: [entranceId], references: [id], onDelete: SetNull)
+  sourceUnit         Unit?                    @relation("UnitHandedToManager", fields: [sourceUnitId], references: [id], onDelete: SetNull)
+  ownerships         UnitOwnership[]
+  charges            DuesCharge[]
+  tickets            MaintenanceTicket[]
+  votes              AssemblyVote[]
   assemblyAttendance AssemblyAttendance[]
-  residentAccess ResidentAccess[]
+  residentAccess     ResidentAccess[]
 
   @@unique([buildingId, code])
   @@index([organizationId, archivedAt])
@@ -3660,9 +4010,9 @@ model BuildingNotice {
   updatedAt           DateTime               @updatedAt
 
   organization Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  building     ManagedBuilding     @relation(fields: [buildingId], references: [id], onDelete: Cascade)
-  assembly     Assembly?           @relation(fields: [assemblyId], references: [id], onDelete: SetNull)
-  ticket       MaintenanceTicket?  @relation(fields: [ticketId], references: [id], onDelete: SetNull)
+  building     ManagedBuilding    @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+  assembly     Assembly?          @relation(fields: [assemblyId], references: [id], onDelete: SetNull)
+  ticket       MaintenanceTicket? @relation(fields: [ticketId], references: [id], onDelete: SetNull)
 
   @@unique([organizationId, originKey])
   @@index([buildingId, publishedAt])

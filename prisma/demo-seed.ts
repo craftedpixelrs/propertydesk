@@ -40,6 +40,8 @@ import { Prisma, PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { createId } from "@paralleldrive/cuid2";
 
+import { flattenTemplate } from "../src/lib/projects/process-template";
+
 const connectionString = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
 if (!connectionString) {
   throw new Error("Neither DIRECT_URL nor DATABASE_URL is defined");
@@ -1858,6 +1860,386 @@ async function seedSales(
   }
 }
 
+/**
+ * Tok projekta — bootstraps the 18-step process on the first investor
+ * project (NBG-01). Creates:
+ *
+ *   - all template steps + their items (via `flattenTemplate`);
+ *   - a mix of statuses (early steps COMPLETED/IN_PROGRESS, mid-pipeline
+ *     NOT_STARTED, final steps untouched) and realistic dueDate /
+ *     decisionValidUntil values so the calendar and the deadline-reminder
+ *     cron have something to render / schedule;
+ *   - parties (prodavac zemljišta, izvođač, država, konsultant);
+ *   - two parcels with mortgage data;
+ *   - expenses + payments across LAND, CONSTRUCTION, PERMIT, PROFESSIONAL;
+ *   - one land deal of type MIXED with a cash part and one unit swap.
+ */
+async function seedProjectProcess(
+  orgIds: OrgIds,
+  users: Users,
+  unitLookup: Map<string, { projectId: string; unitId: string }>,
+): Promise<void> {
+  const seed = unitLookup.get("A1-01A");
+  if (!seed) return;
+  const projectId = seed.projectId;
+
+  // ── Steps from template ────────────────────────────────────────────────
+  const flat = flattenTemplate();
+  const stepIdByKey = new Map<string, string>();
+
+  for (const [index, row] of flat.entries()) {
+    const stepId = createId();
+    stepIdByKey.set(row.key, stepId);
+    const parentId = row.parentKey ? (stepIdByKey.get(row.parentKey) ?? null) : null;
+
+    await prisma.projectStep.create({
+      data: {
+        id: stepId,
+        organizationId: orgIds.investorId,
+        projectId,
+        parentId,
+        templateKey: row.key,
+        name: row.key,
+        sortOrder: index,
+      },
+    });
+
+    for (const [itemIndex, itemKey] of row.items.entries()) {
+      await prisma.projectStepItem.create({
+        data: {
+          id: createId(),
+          organizationId: orgIds.investorId,
+          stepId,
+          label: itemKey,
+          templateKey: itemKey,
+          sortOrder: itemIndex,
+        },
+      });
+    }
+  }
+
+  // Early pipeline — COMPLETED.
+  const completedKeys = [
+    "land",
+    "land.contracts",
+    "land.payments",
+    "land.mortgages",
+    "land.taxes",
+    "land.utilities-off",
+    "location-conditions",
+    "pgd",
+    "building-permit",
+    "pzi",
+  ];
+  await prisma.projectStep.updateMany({
+    where: { projectId, templateKey: { in: completedKeys } },
+    data: { status: "COMPLETED", completedAt: daysAgo(90) },
+  });
+
+  // In-progress — prijava radova, radovi, prodaja.
+  await prisma.projectStep.updateMany({
+    where: {
+      projectId,
+      templateKey: {
+        in: [
+          "permit-report",
+          "permit-report.insurance",
+          "permit-report.contractors",
+          "permit-report.site-utilities",
+          "works",
+          "sales",
+          "sales.commercial-plans",
+          "sales.website",
+          "sales.marketing",
+          "sales.pre-contracts",
+        ],
+      },
+    },
+    data: { status: "IN_PROGRESS", startedAt: daysAgo(60) },
+  });
+
+  // Paperwork on key steps.
+  await prisma.projectStep.update({
+    where: { projectId_templateKey: { projectId, templateKey: "location-conditions" } },
+    data: {
+      decisionNumber: "350-01-00123/2025",
+      decisionIssuer: "Sekretarijat za urbanizam - Novi Beograd",
+      decisionDate: daysAgo(380),
+      decisionValidUntil: daysFromNow(345),
+    },
+  });
+  await prisma.projectStep.update({
+    where: { projectId_templateKey: { projectId, templateKey: "building-permit" } },
+    data: {
+      decisionNumber: "351-123/2024",
+      decisionIssuer: "Sekretarijat za urbanizam - Novi Beograd",
+      decisionDate: daysAgo(300),
+      // Expires in ~20 days so the deadline cron creates a real reminder.
+      decisionValidUntil: daysFromNow(20),
+      assignedUserId: users.owner,
+    },
+  });
+
+  // Upcoming step deadlines — surfaces in the calendar and the cron.
+  await prisma.projectStep.update({
+    where: { projectId_templateKey: { projectId, templateKey: "permit-report" } },
+    data: {
+      dueDate: daysFromNow(5),
+      assignedUserId: users.manager,
+    },
+  });
+  await prisma.projectStep.update({
+    where: { projectId_templateKey: { projectId, templateKey: "etaziranje" } },
+    data: {
+      dueDate: daysFromNow(90),
+      assignedUserId: users.finance,
+    },
+  });
+  await prisma.projectStep.update({
+    where: { projectId_templateKey: { projectId, templateKey: "use-permit" } },
+    data: {
+      dueDate: daysFromNow(220),
+      assignedUserId: users.owner,
+    },
+  });
+
+  // ── Parties ───────────────────────────────────────────────────────────
+  const sellerParty = await prisma.projectParty.create({
+    data: {
+      id: createId(),
+      organizationId: orgIds.investorId,
+      name: "Branko Simić (prodavac lokacije)",
+      kind: "SELLER",
+      taxId: "0101970710123",
+      address: "Bulevar Zorana Đinđića 143, Novi Beograd",
+      phone: "+381 60 111 2233",
+    },
+  });
+  const contractorParty = await prisma.projectParty.create({
+    data: {
+      id: createId(),
+      organizationId: orgIds.investorId,
+      name: "Gradnja Soko d.o.o.",
+      kind: "CONTRACTOR",
+      taxId: "107654321",
+      address: "Omladinskih brigada 15, Novi Beograd",
+      email: "ugovori@gradnjasoko.rs",
+    },
+  });
+  const consultantParty = await prisma.projectParty.create({
+    data: {
+      id: createId(),
+      organizationId: orgIds.investorId,
+      name: "Arhiplan Studio",
+      kind: "CONSULTANT",
+      taxId: "109111222",
+    },
+  });
+  const govParty = await prisma.projectParty.create({
+    data: {
+      id: createId(),
+      organizationId: orgIds.investorId,
+      name: "Sekretarijat za urbanizam Beograd",
+      kind: "GOVERNMENT",
+    },
+  });
+
+  // ── Parcels + land deal ───────────────────────────────────────────────
+  const parcel1 = await prisma.projectParcel.create({
+    data: {
+      id: createId(),
+      organizationId: orgIds.investorId,
+      projectId,
+      cadastreNumber: "123/4",
+      cadastralMunicipality: "Novi Beograd",
+      area: new Prisma.Decimal("1240.00"),
+      address: "Bulevar Zorana Đinđića 145",
+      mortgageStatus: "RELEASED",
+      mortgageHolder: "Raiffeisen banka a.d.",
+      mortgageAmount: new Prisma.Decimal("180000.00"),
+      mortgageCurrency: "EUR",
+    },
+  });
+  await prisma.projectParcel.create({
+    data: {
+      id: createId(),
+      organizationId: orgIds.investorId,
+      projectId,
+      cadastreNumber: "123/5",
+      cadastralMunicipality: "Novi Beograd",
+      area: new Prisma.Decimal("360.00"),
+      address: "Bulevar Zorana Đinđića 145a",
+      mortgageStatus: "NONE",
+    },
+  });
+
+  const landDeal = await prisma.landSellerDeal.create({
+    data: {
+      id: createId(),
+      organizationId: orgIds.investorId,
+      projectId,
+      parcelId: parcel1.id,
+      sellerPartyId: sellerParty.id,
+      dealType: "MIXED",
+      cashAmount: new Prisma.Decimal("260000.00"),
+      cashCurrency: "EUR",
+      signedAt: daysAgo(400),
+      notes: "Keš + 1 dvosobni stan nakon tehničkog prijema.",
+    },
+  });
+
+  // Swap one unit on project 1 for the seller.
+  const swapUnit = unitLookup.get("A1-02A");
+  if (swapUnit) {
+    await prisma.landDealUnitSwap.create({
+      data: {
+        id: createId(),
+        organizationId: orgIds.investorId,
+        dealId: landDeal.id,
+        unitId: swapUnit.unitId,
+        agreedValue: new Prisma.Decimal("95000.00"),
+        currency: "EUR",
+      },
+    });
+  }
+
+  // ── Expenses + payments ───────────────────────────────────────────────
+  type ExpenseSeed = {
+    category:
+      | "LAND"
+      | "CONSTRUCTION"
+      | "PERMIT"
+      | "UTILITY"
+      | "MARKETING"
+      | "PROFESSIONAL"
+      | "TAX"
+      | "OTHER";
+    partyId: string;
+    description: string;
+    invoiceNumber?: string;
+    invoiceDate: Date;
+    dueDate: Date;
+    gross: string;
+    currency: "EUR" | "RSD";
+    stepKey?: string;
+    payments?: Array<{ paidAt: Date; amount: string; currency?: "EUR" | "RSD"; method?: string }>;
+  };
+
+  const expenses: ExpenseSeed[] = [
+    {
+      category: "LAND",
+      partyId: sellerParty.id,
+      description: "Kupovina lokacije — keš deo po ugovoru",
+      invoiceNumber: "UG-2024-001",
+      invoiceDate: daysAgo(395),
+      dueDate: daysAgo(380),
+      gross: "260000.00",
+      currency: "EUR",
+      stepKey: "land.contracts",
+      payments: [
+        { paidAt: daysAgo(390), amount: "60000.00", method: "TRANSFER" },
+        { paidAt: daysAgo(200), amount: "200000.00", method: "TRANSFER" },
+      ],
+    },
+    {
+      category: "PERMIT",
+      partyId: govParty.id,
+      description: "Taksa za izdavanje građevinske dozvole",
+      invoiceDate: daysAgo(310),
+      dueDate: daysAgo(295),
+      gross: "480000.00",
+      currency: "RSD",
+      stepKey: "building-permit",
+      payments: [{ paidAt: daysAgo(300), amount: "480000.00", method: "TRANSFER" }],
+    },
+    {
+      category: "PROFESSIONAL",
+      partyId: consultantParty.id,
+      description: "Izrada PZI projekta",
+      invoiceNumber: "A-2024-17",
+      invoiceDate: daysAgo(250),
+      dueDate: daysAgo(220),
+      gross: "18500.00",
+      currency: "EUR",
+      stepKey: "pzi",
+      payments: [{ paidAt: daysAgo(240), amount: "18500.00", method: "TRANSFER" }],
+    },
+    {
+      category: "CONSTRUCTION",
+      partyId: contractorParty.id,
+      description: "Grubi radovi — I privremena situacija",
+      invoiceNumber: "GS-2026-003",
+      invoiceDate: daysAgo(90),
+      dueDate: daysAgo(60),
+      gross: "420000.00",
+      currency: "EUR",
+      stepKey: "works",
+      payments: [
+        { paidAt: daysAgo(80), amount: "200000.00", method: "TRANSFER" },
+        { paidAt: daysAgo(30), amount: "150000.00", method: "TRANSFER" },
+      ],
+    },
+    {
+      category: "CONSTRUCTION",
+      partyId: contractorParty.id,
+      description: "Grubi radovi — II privremena situacija (u toku)",
+      invoiceNumber: "GS-2026-007",
+      invoiceDate: daysAgo(14),
+      dueDate: daysFromNow(16),
+      gross: "320000.00",
+      currency: "EUR",
+      stepKey: "works",
+      // No payments yet — shows up as pending on the costs panel.
+    },
+    {
+      category: "MARKETING",
+      partyId: contractorParty.id, // reuse as "vendor"; real seed would make a VENDOR
+      description: "Vizualizacije i 3D render",
+      invoiceDate: daysAgo(60),
+      dueDate: daysAgo(30),
+      gross: "4500.00",
+      currency: "EUR",
+      stepKey: "sales.marketing",
+      payments: [{ paidAt: daysAgo(45), amount: "4500.00", method: "TRANSFER" }],
+    },
+  ];
+
+  for (const spec of expenses) {
+    const stepId = spec.stepKey ? (stepIdByKey.get(spec.stepKey) ?? null) : null;
+    const expense = await prisma.projectExpense.create({
+      data: {
+        id: createId(),
+        organizationId: orgIds.investorId,
+        projectId,
+        stepId,
+        partyId: spec.partyId,
+        category: spec.category,
+        description: spec.description,
+        invoiceNumber: spec.invoiceNumber ?? null,
+        invoiceDate: spec.invoiceDate,
+        dueDate: spec.dueDate,
+        grossAmount: new Prisma.Decimal(spec.gross),
+        currency: spec.currency,
+        createdByUserId: users.finance,
+      },
+    });
+    for (const p of spec.payments ?? []) {
+      await prisma.projectExpensePayment.create({
+        data: {
+          id: createId(),
+          organizationId: orgIds.investorId,
+          expenseId: expense.id,
+          paidAt: p.paidAt,
+          amount: new Prisma.Decimal(p.amount),
+          currency: p.currency ?? spec.currency,
+          method: p.method ?? "TRANSFER",
+          createdByUserId: users.finance,
+        },
+      });
+    }
+  }
+}
+
 async function seedNotifications(orgIds: OrgIds, users: Users): Promise<void> {
   const notes: Array<{
     userId: string;
@@ -2024,6 +2406,9 @@ async function main(): Promise<void> {
 
   console.log("PropertyDesk demo seed: prodaje + planovi otplate + uplate + provizije");
   await seedSales(orgIds, users, buyerIds, unitLookup);
+
+  console.log("PropertyDesk demo seed: tok projekta (koraci, troškovi, zemljište)");
+  await seedProjectProcess(orgIds, users, unitLookup);
 
   console.log("PropertyDesk demo seed: notifikacije");
   await seedNotifications(orgIds, users);

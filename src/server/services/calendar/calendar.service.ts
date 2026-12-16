@@ -3,20 +3,30 @@ import "server-only";
 import { prisma } from "@/server/db/prisma";
 
 /**
- * Calendar service - joins four time-stamped sources into a single
+ * Calendar service - joins six time-stamped sources into a single
  * event stream:
  *
- *   1. `Reservation.expiresAt` - reservation hold deadline.
- *   2. `PaymentInstallment.dueDate` - planned installment due dates.
- *   3. `Task.dueAt`               - CRM follow-up deadlines.
- *   4. `Sale.plannedHandoverDate` - planned unit hand-over.
+ *   1. `Reservation.expiresAt`         - reservation hold deadline.
+ *   2. `PaymentInstallment.dueDate`    - planned installment due dates.
+ *   3. `Task.dueAt`                    - CRM follow-up deadlines.
+ *   4. `Sale.plannedHandoverDate`      - planned unit hand-over.
+ *   5. `ProjectStep.dueDate`           - deadline for a step in the
+ *      project process (skips completed/not-applicable steps).
+ *   6. `ProjectStep.decisionValidUntil` - expiry of a permit / decision
+ *      attached to a step (e.g. građevinska dozvola, prijava radova).
  *
  * Each source is queried independently with a narrow `where` clause so
  * the caller can drop entire types (e.g. hide tasks) without paying
  * their query cost.
  */
 
-export type CalendarEventType = "reservation-expiry" | "payment-due" | "task" | "sale-handover";
+export type CalendarEventType =
+  | "reservation-expiry"
+  | "payment-due"
+  | "task"
+  | "sale-handover"
+  | "project-step-due"
+  | "permit-expiry";
 
 export interface CalendarEvent {
   id: string;
@@ -41,7 +51,7 @@ export async function loadCalendarEvents(input: LoadCalendarEventsInput): Promis
   const { organizationId, from, to } = input;
   const enabled = (t: CalendarEventType) => !input.types || input.types.includes(t);
 
-  const [reservations, installments, tasks, sales] = await Promise.all([
+  const [reservations, installments, tasks, sales, stepDues, permitExpiries] = await Promise.all([
     enabled("reservation-expiry")
       ? prisma.reservation.findMany({
           where: {
@@ -116,6 +126,41 @@ export async function loadCalendarEvents(input: LoadCalendarEventsInput): Promis
           },
         })
       : Promise.resolve([]),
+    enabled("project-step-due")
+      ? prisma.projectStep.findMany({
+          where: {
+            organizationId,
+            dueDate: { gte: from, lte: to },
+            status: { notIn: ["COMPLETED", "NOT_APPLICABLE"] },
+          },
+          select: {
+            id: true,
+            projectId: true,
+            name: true,
+            templateKey: true,
+            dueDate: true,
+            project: { select: { name: true } },
+            assignedUser: { select: { name: true } },
+          },
+        })
+      : Promise.resolve([]),
+    enabled("permit-expiry")
+      ? prisma.projectStep.findMany({
+          where: {
+            organizationId,
+            decisionValidUntil: { gte: from, lte: to },
+          },
+          select: {
+            id: true,
+            projectId: true,
+            name: true,
+            templateKey: true,
+            decisionValidUntil: true,
+            decisionNumber: true,
+            project: { select: { name: true } },
+          },
+        })
+      : Promise.resolve([]),
   ]);
 
   const events: CalendarEvent[] = [];
@@ -181,6 +226,40 @@ export async function loadCalendarEvents(input: LoadCalendarEventsInput): Promis
       subtitle: sale.buyer ? `${sale.buyer.firstName} ${sale.buyer.lastName}` : undefined,
       href: `/prodaje/${sale.id}`,
       meta: { unitCode: sale.unit?.code ?? "-", buyerEmail: sale.buyer?.email ?? null },
+    });
+  }
+
+  for (const step of stepDues) {
+    if (!step.dueDate) continue;
+    events.push({
+      id: `step-due:${step.id}`,
+      type: "project-step-due",
+      date: step.dueDate.toISOString(),
+      title: step.name,
+      subtitle: step.project?.name ?? undefined,
+      href: `/projekti/${step.projectId}`,
+      meta: {
+        projectName: step.project?.name ?? null,
+        templateKey: step.templateKey ?? null,
+        assignee: step.assignedUser?.name ?? null,
+      },
+    });
+  }
+
+  for (const step of permitExpiries) {
+    if (!step.decisionValidUntil) continue;
+    events.push({
+      id: `permit-expiry:${step.id}`,
+      type: "permit-expiry",
+      date: step.decisionValidUntil.toISOString(),
+      title: step.name,
+      subtitle: step.project?.name ?? undefined,
+      href: `/projekti/${step.projectId}`,
+      meta: {
+        projectName: step.project?.name ?? null,
+        templateKey: step.templateKey ?? null,
+        decisionNumber: step.decisionNumber ?? null,
+      },
     });
   }
 

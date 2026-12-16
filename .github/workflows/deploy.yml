@@ -164,6 +164,10 @@ jobs:
           # deploya čak i ako je tag naizgled nepromenjen (Docker po difoltu ne
           # bi ponovo povukao "latest" ako lokalni image ima isti tag).
           IMAGE_REF: ghcr.io/${{ env.IMAGE_NAME }}@${{ needs.build-and-push.outputs.image-digest }}
+          # Commit poruka sa [skip-prod-app]: produkcijska baza i dalje
+          # dobija `prisma migrate deploy`, ali kontejner `app` se ne
+          # menja. Demo i staging se podižu normalno.
+          SKIP_PROD_APP: ${{ contains(github.event.head_commit.message || '', '[skip-prod-app]') && 'true' || 'false' }}
         run: |
           ssh -T -i ~/.ssh/id_deploy \
               -o UserKnownHostsFile=~/.ssh/known_hosts \
@@ -281,11 +285,18 @@ jobs:
           # `docker compose up` ide bez eksplicitnih servisa, pa compose
           # pokušava da podigne i app-demo/app-staging čak i kad njihov
           # env fajl ne postoji na ovom hostu — tiha regresija.
-          # Produkcijski `app` dobija novi image. Baza je već migrirana
-          # iznad. Seed produkcije i dalje ne postoji.
-          UP_SERVICES="app caddy"
+          # Produkcijski `app` dobija novi image, osim kad je commit
+          # označen sa [skip-prod-app]: tada ostaje stara slika, a baza
+          # je već migrirana iznad. Seed produkcije i dalje ne postoji.
+          if [ "$SKIP_PROD_APP" = "true" ]; then
+            echo "==> [skip-prod-app] produkcijski app se ne menja"
+            UP_SERVICES=""
+          else
+            UP_SERVICES="app caddy"
+          fi
           if [ -f .env.demo ]; then UP_SERVICES="\$UP_SERVICES app-demo"; fi
           if [ -f .env.staging ]; then UP_SERVICES="\$UP_SERVICES app-staging"; fi
+          UP_SERVICES=\$(echo \$UP_SERVICES)
           echo "==> UP_SERVICES=\$UP_SERVICES"
           # --force-recreate je NUŽAN: ako je prethodni (padnuti) run već
           # upisao IMAGE=... u .env.deploy, compose vidi config kao "no
@@ -342,7 +353,19 @@ jobs:
             docker image ls | head -20
             exit 1
           fi
-          if [ "\$running_image" != "\$expected_image" ] || [ "\$demo_image" != "\$expected_image" ]; then
+          if [ "$SKIP_PROD_APP" = "true" ]; then
+            staging_image=\$(docker inspect propertydesk-app-staging --format '{{.Image}}' 2>/dev/null || echo "unknown-staging")
+            echo "    staging    = \$staging_image"
+            if [ "\$demo_image" != "\$expected_image" ] || [ "\$staging_image" != "\$expected_image" ]; then
+              echo "::error::demo (\$demo_image) ili staging (\$staging_image) nisu \$expected_image"
+              echo "==> docker ps -a"
+              docker ps -a --filter name=propertydesk-app
+              echo "==> docker image ls (last 10)"
+              docker image ls | head -10
+              exit 1
+            fi
+            echo "==> Production container left on previous image; schema already migrated"
+          elif [ "\$running_image" != "\$expected_image" ] || [ "\$demo_image" != "\$expected_image" ]; then
             echo "::error::production (\$running_image) ili demo (\$demo_image) nisu \$expected_image"
             echo "==> docker ps -a"
             docker ps -a --filter name=propertydesk-app

@@ -7,6 +7,11 @@ import { PermissionGuard } from "@/components/app/permission-guard";
 import { loadUserContext } from "@/server/auth/context";
 import { getProjectById } from "@/server/services/projects.service";
 import { listDocuments } from "@/server/services/documents.service";
+import {
+  listProjectSteps,
+  loadProjectProcessSummary,
+} from "@/server/services/projects/process.service";
+import { prisma } from "@/server/db/prisma";
 import { isDomainError } from "@/lib/errors";
 import { formatDate } from "@/lib/formatters";
 import { createT, projectStatusLabel } from "@/lib/i18n";
@@ -16,6 +21,16 @@ import { ProjectMap } from "@/features/projects/project-map-loader";
 import { CloneProjectDialog } from "@/features/projects/clone-project-dialog";
 import { EditProjectDrawer } from "@/features/projects/edit-project-drawer";
 import { RequestHandoverDialog } from "@/features/manager/request-handover-dialog";
+import {
+  ProjectProcessView,
+  type ProcessViewModel,
+  type StepViewModel,
+  type StepItemViewModel,
+} from "@/features/projects/process/project-process-view";
+import { stepLabel as resolveStepLabel } from "@/features/projects/process/labels";
+import { ProjectCostsView } from "@/features/projects/costs/project-costs-view";
+import { listProjectParties } from "@/server/services/projects/parties.service";
+import { ProjectLandView } from "@/features/projects/land/project-land-view";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -55,6 +70,70 @@ export default async function ProjectDetail({ params }: Props) {
     sortOrder: d.sortOrder,
     createdAt: d.createdAt.toISOString(),
   }));
+
+  const canManageProcess = ctx.permissions.includes("project.process");
+  const canReadCosts = ctx.permissions.includes("project.costs");
+  const canManageCosts = ctx.permissions.includes("project.costs");
+  const processResult = await listProjectSteps({
+    organizationId: ctx.activeOrganization.id,
+    projectId: project.id,
+  });
+  const processSummary = await loadProjectProcessSummary({
+    organizationId: ctx.activeOrganization.id,
+    projectId: project.id,
+  });
+  const members = await prisma.member.findMany({
+    where: { organizationId: ctx.activeOrganization.id },
+    include: { user: { select: { id: true, name: true, email: true } } },
+  });
+  const memberOptions = members
+    .map((m) => ({ id: m.user.id, name: m.user.name || m.user.email }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const buildingOptions = project.buildings.map((b) => ({
+    id: b.id,
+    label: `${b.code} · ${b.name}`,
+  }));
+  const processViewModel: ProcessViewModel = {
+    started: processResult.started,
+    progress: processResult.progress,
+    totalSteps: processResult.totalSteps,
+    completedSteps: processResult.completedSteps,
+    steps: processResult.steps.map(toStepViewModel),
+  };
+  const costParties = canReadCosts
+    ? await listProjectParties({ organizationId: ctx.activeOrganization.id })
+    : [];
+  const projectUnitOptions = canReadCosts
+    ? (
+        await prisma.unit.findMany({
+          where: { organizationId: ctx.activeOrganization.id, projectId: project.id },
+          select: {
+            id: true,
+            code: true,
+            building: { select: { name: true } },
+          },
+          orderBy: [{ code: "asc" }],
+        })
+      ).map((u) => ({
+        id: u.id,
+        label: u.building ? `${u.code} · ${u.building.name}` : u.code,
+      }))
+    : [];
+  const costStepOptions = processResult.steps.flatMap((step) => {
+    const topLabel = resolveStepLabel(step, t);
+    const self = { id: step.id, label: topLabel };
+    const children = step.children.map((child) => ({
+      id: child.id,
+      label: `${topLabel} · ${resolveStepLabel(child, t)}`,
+    }));
+    return [self, ...children];
+  });
+  const currentStepLabel = processSummary.currentStepKey
+    ? resolveStepLabel(
+        { templateKey: processSummary.currentStepKey, name: processSummary.currentStepName ?? "" },
+        t,
+      )
+    : processSummary.currentStepName;
 
   return (
     <div className="space-y-6">
@@ -143,6 +222,45 @@ export default async function ProjectDetail({ params }: Props) {
           value={projectStatusLabel(project.projectStatus, t)}
         />
       </div>
+
+      {processSummary.started ? (
+        <Card>
+          <CardContent className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
+            <div className="flex flex-wrap items-center gap-6">
+              <div>
+                <div className="text-xs tracking-wide text-[var(--color-foreground-muted)] uppercase">
+                  {t("process.title")}
+                </div>
+                <div className="mt-0.5 font-medium">
+                  {t("process.progress", {
+                    done: processSummary.completedSteps,
+                    total: processSummary.totalSteps,
+                    percent: Math.round(processSummary.progress * 100),
+                  })}
+                </div>
+              </div>
+              {currentStepLabel ? (
+                <div>
+                  <div className="text-xs tracking-wide text-[var(--color-foreground-muted)] uppercase">
+                    {t("process.currentStepLabel")}
+                  </div>
+                  <div className="mt-0.5 font-medium">{currentStepLabel}</div>
+                </div>
+              ) : null}
+              {processSummary.overdueCount > 0 ? (
+                <div>
+                  <div className="text-xs tracking-wide text-[var(--color-foreground-muted)] uppercase">
+                    {t("process.overdueLabel")}
+                  </div>
+                  <div className="mt-0.5 font-medium text-red-700">
+                    {processSummary.overdueCount}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          </CardContent>
+        </Card>
+      ) : null}
 
       <Card>
         <CardHeader>
@@ -258,6 +376,35 @@ export default async function ProjectDetail({ params }: Props) {
         </CardContent>
       </Card>
 
+      <ProjectProcessView
+        projectId={project.id}
+        canManage={canManageProcess}
+        initial={processViewModel}
+        members={memberOptions}
+        buildings={buildingOptions}
+        currentUserId={ctx.user.id}
+      />
+
+      {canReadCosts ? (
+        <ProjectCostsView
+          projectId={project.id}
+          canManage={canManageCosts}
+          defaultCurrency={project.defaultCurrency}
+          steps={costStepOptions}
+          parties={costParties}
+        />
+      ) : null}
+
+      {canReadCosts ? (
+        <ProjectLandView
+          projectId={project.id}
+          canManage={canManageCosts}
+          defaultCurrency={project.defaultCurrency}
+          parties={costParties}
+          units={projectUnitOptions}
+        />
+      ) : null}
+
       <div className="flex items-center gap-2">
         <Button asChild variant="outline">
           <Link href={`/jedinice?projectId=${project.id}`}>
@@ -267,6 +414,47 @@ export default async function ProjectDetail({ params }: Props) {
       </div>
     </div>
   );
+}
+
+function toStepViewModel(
+  step: Awaited<ReturnType<typeof listProjectSteps>>["steps"][number],
+): StepViewModel {
+  return {
+    id: step.id,
+    templateKey: step.templateKey,
+    name: step.name,
+    description: step.description,
+    sortOrder: step.sortOrder,
+    status: step.status,
+    effectiveStatus: step.effectiveStatus,
+    dueDate: step.dueDate ? step.dueDate.toISOString().slice(0, 10) : null,
+    startedAt: step.startedAt ? step.startedAt.toISOString() : null,
+    completedAt: step.completedAt ? step.completedAt.toISOString() : null,
+    assignedUserId: step.assignedUserId,
+    assignedUserName: step.assignedUserName,
+    buildingId: step.buildingId,
+    buildingName: step.buildingName,
+    decisionNumber: step.decisionNumber,
+    decisionIssuer: step.decisionIssuer,
+    decisionDate: step.decisionDate ? step.decisionDate.toISOString().slice(0, 10) : null,
+    decisionValidUntil: step.decisionValidUntil
+      ? step.decisionValidUntil.toISOString().slice(0, 10)
+      : null,
+    notes: step.notes,
+    version: step.version,
+    items: step.items.map((item): StepItemViewModel => ({
+      id: item.id,
+      label: item.label,
+      templateKey: item.templateKey,
+      sortOrder: item.sortOrder,
+      notRequired: item.notRequired,
+      notes: item.notes,
+      documentCount: item.documentCount,
+    })),
+    itemsDone: step.itemsDone,
+    children: step.children.map(toStepViewModel),
+    hasChildren: step.hasChildren,
+  };
 }
 
 function InfoRow({ label, value }: { label: string; value: string }) {
