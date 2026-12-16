@@ -82,8 +82,15 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
             type=sha,format=short
 
+      # `docker-container` driver vuce `moby/buildkit` sa Docker Hub-a.
+      # Anonimni pull sa GitHub runnera cesto dobije 429 i obori ceo
+      # deploy pre nego sto Dockerfile uopste krene. Ugradjeni `docker`
+      # driver ne vuce tu sliku. GHA layer cache (`type=gha`) taj driver
+      # ne ume da izveze, pa ga ovde nema.
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
+        with:
+          driver: docker
 
       - name: Build and push image
         id: build
@@ -94,8 +101,6 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
           # NEXT_PUBLIC_* se pekuju u client bundle - moraju se proslediti kao
           # build-args. Vrednosti su javno dostupne (idu u client JS) pa su OK
           # kao neweb-hardcoded defaults; tajne se ne prosleđuju ovde.
