@@ -6,6 +6,21 @@ import { prisma } from "@/server/db/prisma";
 import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 import { toDecimal } from "@/lib/formatters/money";
+import {
+  PROJECT_EXPENSE_CATEGORIES,
+  type ExpenseCategorySummary,
+  type ExpenseDto,
+  type ExpensePaymentDto,
+  type ProjectExpensesSummary,
+} from "@/lib/projects/ledger";
+
+export {
+  PROJECT_EXPENSE_CATEGORIES,
+  type ExpenseCategorySummary,
+  type ExpenseDto,
+  type ExpensePaymentDto,
+  type ProjectExpensesSummary,
+} from "@/lib/projects/ledger";
 
 /**
  * Knjiga troškova projekta. Jedna stavka = jedna faktura ili jedan
@@ -15,20 +30,9 @@ import { toDecimal } from "@/lib/formatters/money";
  * stavke po kategoriji (vidi `pnl.service.ts`).
  */
 
-export const PROJECT_EXPENSE_CATEGORIES: ProjectExpenseCategory[] = [
-  "LAND",
-  "CONSTRUCTION",
-  "PERMIT",
-  "UTILITY",
-  "MARKETING",
-  "PROFESSIONAL",
-  "TAX",
-  "OTHER",
-];
-
 function parseCategory(value: string | null | undefined): ProjectExpenseCategory {
   if (!value) return "OTHER";
-  if ((PROJECT_EXPENSE_CATEGORIES as string[]).includes(value)) {
+  if ((PROJECT_EXPENSE_CATEGORIES as readonly string[]).includes(value)) {
     return value as ProjectExpenseCategory;
   }
   throw DomainErrors.badRequest(`Nepoznata kategorija troška: ${value}`);
@@ -68,40 +72,6 @@ function trimOrNull(value: string | null | undefined, max: number): string | nul
   const trimmed = value.trim();
   if (!trimmed) return null;
   return trimmed.slice(0, max);
-}
-
-export interface ExpensePaymentDto {
-  id: string;
-  paidAt: string; // ISO date (YYYY-MM-DD)
-  amount: string;
-  currency: string;
-  method: string | null;
-  reference: string | null;
-  notes: string | null;
-  createdByUserId: string | null;
-  createdAt: Date;
-}
-
-export interface ExpenseDto {
-  id: string;
-  projectId: string;
-  stepId: string | null;
-  partyId: string | null;
-  partyName: string | null;
-  category: ProjectExpenseCategory;
-  description: string;
-  invoiceNumber: string | null;
-  invoiceDate: string | null; // YYYY-MM-DD
-  dueDate: string | null; // YYYY-MM-DD
-  grossAmount: string;
-  currency: string;
-  paidAmount: string;
-  remaining: string;
-  isFullyPaid: boolean;
-  isOverdue: boolean;
-  notes: string | null;
-  payments: ExpensePaymentDto[];
-  createdAt: Date;
 }
 
 function toIsoDate(value: Date | null): string | null {
@@ -240,25 +210,6 @@ export async function listProjectExpenses(input: {
     orderBy: [{ invoiceDate: "desc" }, { createdAt: "desc" }],
   });
   return rows.map(toExpenseDto);
-}
-
-export interface ExpenseCategorySummary {
-  category: ProjectExpenseCategory;
-  currency: string;
-  grossTotal: string;
-  paidTotal: string;
-  remainingTotal: string;
-  count: number;
-}
-
-export interface ProjectExpensesSummary {
-  byCategory: ExpenseCategorySummary[];
-  grandTotals: Array<{
-    currency: string;
-    grossTotal: string;
-    paidTotal: string;
-    remainingTotal: string;
-  }>;
 }
 
 /**

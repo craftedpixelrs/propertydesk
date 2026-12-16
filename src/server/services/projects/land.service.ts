@@ -6,6 +6,21 @@ import { prisma } from "@/server/db/prisma";
 import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 import { toDecimal } from "@/lib/formatters/money";
+import {
+  LAND_DEAL_TYPES,
+  PARCEL_MORTGAGE_STATUSES,
+  type LandDealDto,
+  type LandDealSwapDto,
+  type ParcelDto,
+} from "@/lib/projects/ledger";
+
+export {
+  LAND_DEAL_TYPES,
+  PARCEL_MORTGAGE_STATUSES,
+  type LandDealDto,
+  type LandDealSwapDto,
+  type ParcelDto,
+} from "@/lib/projects/ledger";
 
 /**
  * Zemljište: parcele, dogovori sa prodavcima zemljišta i zamena za
@@ -14,9 +29,6 @@ import { toDecimal } from "@/lib/formatters/money";
  * ovde samo sumiramo za prikaz stanja (ugovoreno vs. plaćeno vs.
  * predato preko zamene).
  */
-
-export const PARCEL_MORTGAGE_STATUSES: ParcelMortgageStatus[] = ["NONE", "ACTIVE", "RELEASED"];
-export const LAND_DEAL_TYPES: LandDealType[] = ["CASH", "SWAP", "MIXED"];
 
 function trimOrNull(value: string | null | undefined, max: number): string | null {
   if (value == null) return null;
@@ -60,7 +72,7 @@ function normalizeCurrency(value: string | null | undefined, fallback = "EUR"): 
 
 function parseMortgageStatus(value: string | null | undefined): ParcelMortgageStatus {
   if (!value) return "NONE";
-  if ((PARCEL_MORTGAGE_STATUSES as string[]).includes(value)) {
+  if ((PARCEL_MORTGAGE_STATUSES as readonly string[]).includes(value)) {
     return value as ParcelMortgageStatus;
   }
   throw DomainErrors.badRequest(`Nepoznat status hipoteke: ${value}`);
@@ -68,7 +80,7 @@ function parseMortgageStatus(value: string | null | undefined): ParcelMortgageSt
 
 function parseDealType(value: string | null | undefined): LandDealType {
   if (!value) return "CASH";
-  if ((LAND_DEAL_TYPES as string[]).includes(value)) {
+  if ((LAND_DEAL_TYPES as readonly string[]).includes(value)) {
     return value as LandDealType;
   }
   throw DomainErrors.badRequest(`Nepoznat tip dogovora: ${value}`);
@@ -114,21 +126,6 @@ async function assertPartyExists(organizationId: string, partyId: string): Promi
   if (!party) throw DomainErrors.notFound("Druga strana");
 }
 
-export interface ParcelDto {
-  id: string;
-  cadastreNumber: string;
-  cadastralMunicipality: string | null;
-  area: string | null;
-  address: string | null;
-  mortgageStatus: ParcelMortgageStatus;
-  mortgageHolder: string | null;
-  mortgageAmount: string | null;
-  mortgageCurrency: string;
-  notes: string | null;
-  archivedAt: Date | null;
-  createdAt: Date;
-}
-
 function toParcelDto(row: {
   id: string;
   cadastreNumber: string;
@@ -157,38 +154,6 @@ function toParcelDto(row: {
     archivedAt: row.archivedAt,
     createdAt: row.createdAt,
   };
-}
-
-export interface LandDealSwapDto {
-  id: string;
-  unitId: string;
-  unitCode: string;
-  agreedValue: string;
-  currency: string;
-  handedOverAt: string | null;
-  notes: string | null;
-}
-
-export interface LandDealDto {
-  id: string;
-  projectId: string;
-  parcelId: string | null;
-  parcelLabel: string | null;
-  sellerPartyId: string;
-  sellerPartyName: string;
-  dealType: LandDealType;
-  cashAmount: string | null;
-  cashCurrency: string;
-  signedAt: string | null;
-  notes: string | null;
-  swaps: LandDealSwapDto[];
-  swapTotal: string; // suma dogovorenih vrednosti stanova
-  handedOverCount: number;
-  cashPaid: string;
-  cashRemaining: string;
-  // "Plaćeno" = (cashPaid + sum(handedOver swap values))
-  fullyPaidCashPart: boolean;
-  fullyHandedOverSwapPart: boolean;
 }
 
 function toIsoDate(value: Date | null): string | null {

@@ -15,8 +15,8 @@ import {
   PARCEL_MORTGAGE_STATUSES,
   type LandDealDto,
   type ParcelDto,
-} from "@/server/services/projects/land.service";
-import type { ProjectPartyDto } from "@/server/services/projects/parties.service";
+  type ProjectPartyDto,
+} from "@/lib/projects/ledger";
 
 export interface UnitOption {
   id: string;

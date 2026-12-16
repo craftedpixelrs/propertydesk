@@ -5,6 +5,9 @@ import type { Prisma, ProjectPartyKind } from "@prisma/client";
 import { prisma } from "@/server/db/prisma";
 import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
+import { PROJECT_PARTY_KINDS, type ProjectPartyDto } from "@/lib/projects/ledger";
+
+export { PROJECT_PARTY_KINDS, type ProjectPartyDto } from "@/lib/projects/ledger";
 
 /**
  * "Druge strane" u knjizi troškova projekta — prodavci zemljišta,
@@ -12,30 +15,6 @@ import { recordAudit } from "@/server/audit/audit";
  * organizaciji (ne po projektu) kako bi isti izvođač mogao da se
  * ponovo koristi.
  */
-
-export const PROJECT_PARTY_KINDS: ProjectPartyKind[] = [
-  "SELLER",
-  "CONTRACTOR",
-  "CONSULTANT",
-  "VENDOR",
-  "GOVERNMENT",
-  "BANK",
-  "OTHER",
-];
-
-export interface ProjectPartyDto {
-  id: string;
-  name: string;
-  kind: ProjectPartyKind;
-  taxId: string | null;
-  address: string | null;
-  email: string | null;
-  phone: string | null;
-  iban: string | null;
-  notes: string | null;
-  archivedAt: Date | null;
-  createdAt: Date;
-}
 
 function toDto(row: {
   id: string;
@@ -74,7 +53,7 @@ function trimOrNull(value: string | null | undefined, max = 500): string | null 
 
 function parseKind(value: string | null | undefined): ProjectPartyKind {
   if (!value) return "OTHER";
-  if ((PROJECT_PARTY_KINDS as string[]).includes(value)) {
+  if ((PROJECT_PARTY_KINDS as readonly string[]).includes(value)) {
     return value as ProjectPartyKind;
   }
   throw DomainErrors.badRequest(`Nepoznat tip druge strane: ${value}`);

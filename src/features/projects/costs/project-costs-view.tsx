@@ -12,14 +12,12 @@ import type { SupportedCurrency } from "@/lib/constants/app";
 import { SUPPORTED_CURRENCIES } from "@/lib/constants/app";
 import {
   PROJECT_EXPENSE_CATEGORIES,
+  PROJECT_PARTY_KINDS,
   type ExpenseDto,
   type ExpensePaymentDto,
   type ProjectExpensesSummary,
-} from "@/server/services/projects/expenses.service";
-import {
-  PROJECT_PARTY_KINDS,
   type ProjectPartyDto,
-} from "@/server/services/projects/parties.service";
+} from "@/lib/projects/ledger";
 
 /**
  * Ekran Troškovi za jedan projekat. Vuče spisak stavki + agregate
