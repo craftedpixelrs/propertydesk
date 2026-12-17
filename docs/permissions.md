@@ -36,8 +36,10 @@ check a session: the token is the permission for that one file.
 | Role | Scope | Notes |
 |------|-------|-------|
 | `SUPER_ADMIN` | Platform (layer A) and every layer | Bypasses org-scoped checks in `requirePermission` (org still resolved for auditing). Defaults include the new evidence actions. |
-| `INVESTOR_OWNER` | Investor org | Full manage, including the new evidence actions and `buyer.anonymize`. |
-| `INVESTOR_ADMIN` | Investor org | Same evidence set as owner, without `organization.suspend`. |
+| `INVESTOR_OWNER` | Investor org | Full manage, including the new evidence actions, `buyer.anonymize` and project `phase_submit`/`phase_approve`. |
+| `INVESTOR_ADMIN` | Investor org | Same evidence set as owner, without `organization.suspend`. Also carries `phase_submit`/`phase_approve`. |
+| `PROJECT_MANAGER` | Investor org | Project read, process, costs and `phase_submit`. Documents manage. No `phase_approve`, no sales/billing. |
+| `PROJECT_ASSOCIATE` | Investor org | Project read and process. Documents manage. No costs, no `phase_submit`, no `phase_approve`, no project update. |
 | `SALES_MANAGER` | Investor org | Sales manage, handover, buyer link, settlement, dossier, commission statement. No anonymise, no email-template edit. |
 | `SALES_AGENT` | Investor org | CRM, reservation create, sale read, dossier PDF/ZIP, commission statement. |
 | `FINANCE` | Investor org | Payments, commissions, dossier, settlement lines, commission statement. No handover and no buyer link. |

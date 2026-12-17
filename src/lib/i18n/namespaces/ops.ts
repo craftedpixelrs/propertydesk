@@ -438,6 +438,8 @@ export const opsSr = {
   roles: {
     INVESTOR_OWNER: "Vlasnik",
     INVESTOR_ADMIN: "Administrator",
+    PROJECT_MANAGER: "Rukovodilac projekta",
+    PROJECT_ASSOCIATE: "Saradnik na projektu",
     SALES_MANAGER: "Menadžer prodaje",
     SALES_AGENT: "Agent prodaje",
     FINANCE: "Finansije",
@@ -988,6 +990,8 @@ export const opsEn: Leaves<typeof opsSr> = {
   roles: {
     INVESTOR_OWNER: "Owner",
     INVESTOR_ADMIN: "Administrator",
+    PROJECT_MANAGER: "Project manager",
+    PROJECT_ASSOCIATE: "Project associate",
     SALES_MANAGER: "Sales manager",
     SALES_AGENT: "Sales agent",
     FINANCE: "Finance",

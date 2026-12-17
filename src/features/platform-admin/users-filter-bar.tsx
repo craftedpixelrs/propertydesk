@@ -27,6 +27,8 @@ const PD_ROLE_KEY: Record<string, TranslationKey> = {
 const ORG_ROLE_KEY: Record<string, TranslationKey> = {
   INVESTOR_OWNER: "admin.orgRoles.INVESTOR_OWNER",
   INVESTOR_ADMIN: "admin.orgRoles.INVESTOR_ADMIN",
+  PROJECT_MANAGER: "admin.orgRoles.PROJECT_MANAGER",
+  PROJECT_ASSOCIATE: "admin.orgRoles.PROJECT_ASSOCIATE",
   SALES_MANAGER: "admin.orgRoles.SALES_MANAGER",
   SALES_AGENT: "admin.orgRoles.SALES_AGENT",
   FINANCE: "admin.orgRoles.FINANCE",

@@ -50,17 +50,24 @@ Verzija: **v1** · Datum lansiranja: **15.10.2026.**
   redosled, naslovna slika za javnu ponudu i Open Graph.
 - **Public microsite** (Faza 8) — javni sajt projekta na
   `/p/projekat/[slug]` sa listom dostupnih jedinica i mapom.
-- **Tok projekta** — 18 fiksnih koraka od kupovine lokacije do klauzula
-  kupcima (lokacija → lokacijski uslovi → PGD → građevinska dozvola → PZI
-  → prijava radova → izvođenje → prodaja → kućni broj / spajanje parcela
-  → priključenje → etažiranje → kreditna dokumentacija → energetski pasoš
-  → konačni ugovori → tehnički prijem → upravnik → zapisnici / predaja →
-  upotrebna dozvola → klauzule). Svaki korak ima spisak dokumenata,
+- **Tok projekta** — 19 fiksnih koraka organizovanih u **5 faza**
+  (Lokacija, Projekti i dozvole, Gradnja i prodaja, Završetak i predaja,
+  Upotrebna dozvola i klauzule). Svaki korak ima spisak dokumenata,
   papirni trag (broj rešenja, izdavalac, rok važenja), zaduženu osobu,
-  rok, status, komentare i okačena dokumenta. Dva koraka (predata
-  kreditna dokumentacija, izdata klauzula kupcu) se automatski računaju
-  iz prodaja. Napredak (procenat završenosti) se vidi u listi projekata
-  i na dashboardu.
+  rok, status, komentare i okačena dokumenta. **Sledeća faza se otvara
+  tek kada vlasnik potvrdi trenutnu**: rukovodilac klikom „Pošalji na
+  potvrdu“ zamrzava fazu, vlasnik (ili administrator) potvrđuje ili
+  vraća uz obavezan razlog, a može i naknadno da ponovo otvori već
+  potvrđenu fazu (kasnije SUBMITTED faze se tada vraćaju u OPEN). Dva
+  koraka (predata kreditna dokumentacija, izdata klauzula kupcu) se
+  automatski računaju iz prodaja. Napredak i trenutna faza vide se u
+  listi projekata i na dashboardu; pun ekran je na
+  `/projekti/{id}/tok`.
+- **Role za vođenje toka** — **Rukovodilac projekta**
+  (`PROJECT_MANAGER`) vodi korake, kači dokumenta, šalje fazu na potvrdu
+  i vidi troškove, ali ne potvrđuje fazu. **Saradnik na projektu**
+  (`PROJECT_ASSOCIATE`) unosi podatke i dokumenta u otvorenoj fazi;
+  ne šalje, ne potvrđuje, ne vidi troškove.
 - **Troškovi projekta** — knjiga troškova sa 8 kategorija (zemljište,
   izvođenje, dozvole, komunalije, marketing, stručne usluge, porezi,
   ostalo), druge strane (prodavac, izvođač, konsultant, dobavljač,

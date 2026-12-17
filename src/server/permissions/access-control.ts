@@ -32,14 +32,22 @@ export const permissionStatement = {
     "delete",
     "archive",
     "handover_manager",
-    // Vođenje toka projekta: 18 koraka od kupovine lokacije do klauzula
-    // kupcima. Koraci su čitljivi svakome ko ima `project.read`; menja
-    // ih samo nosilac ove dozvole.
+    // Vođenje toka projekta: 19 koraka u 5 faza od kupovine lokacije do
+    // klauzula kupcima. Koraci su čitljivi svakome ko ima `project.read`;
+    // menja ih samo nosilac ove dozvole.
     "process",
     // Pregled i izmena troškova i dogovora sa prodavcima zemljišta.
     // Interno samo — agencija, kupac i javna stranica nikad ne vide
     // ništa pod ovom dozvolom.
     "costs",
+    // Slanje faze toka projekta na potvrdu vlasniku. Rukovodilac projekta
+    // dobija ovu dozvolu; vlasnik i administrator takođe (oni mogu i da
+    // potvrde, pa fazu pokreću i završavaju sami).
+    "phase_submit",
+    // Potvrda, vraćanje i ponovno otvaranje faze. Samo vlasnik i
+    // administrator u standardnoj postavci; sopstvene tenante
+    // SUPER_ADMIN može da proširi override-om.
+    "phase_approve",
   ],
   // `inventory.price` and `inventory.status` split the manage right so that
   // a finance-focused role can update prices without moving units through

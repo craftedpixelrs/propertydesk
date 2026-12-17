@@ -529,6 +529,16 @@ async function main() {
         name: "Ana Finansije",
         role: "FINANCE",
       },
+      {
+        email: "rukovodilac@gradnjaplus.test",
+        name: "Vladimir Rukovodilac",
+        role: "PROJECT_MANAGER",
+      },
+      {
+        email: "saradnik@gradnjaplus.test",
+        name: "Jovana Saradnik",
+        role: "PROJECT_ASSOCIATE",
+      },
     ],
   });
 
@@ -628,6 +638,8 @@ async function main() {
   console.log(`  SUPER_ADMIN: ${SUPER_ADMIN_EMAIL}`);
   console.log("  Investor Owner: vlasnik@gradnjaplus.test");
   console.log("  Investor Sales Manager: prodaja@gradnjaplus.test");
+  console.log("  Investor Project Manager: rukovodilac@gradnjaplus.test");
+  console.log("  Investor Project Associate: saradnik@gradnjaplus.test");
   console.log("  Agency Owner: vlasnik@topnekretnine.test");
   console.log("  Agency Agent: agent@topnekretnine.test");
   console.log("  Manager Owner: vlasnik@upravnikplus.test");

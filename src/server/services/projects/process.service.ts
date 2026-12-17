@@ -5,11 +5,17 @@ import { prisma } from "@/server/db/prisma";
 import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 import {
+  FALLBACK_PHASE_KEY,
+  PROJECT_PHASE_TEMPLATE,
   PROJECT_STEP_TEMPLATE,
   computeProjectProgress,
   computeStepStatus,
   flattenTemplate,
+  isPhaseEditable,
   isTemplateStepKey,
+  phaseKeyForStepTemplateKey,
+  type ProjectPhaseKey,
+  type ProjectPhaseState,
   type ProjectStepStatus,
 } from "@/lib/projects/process-template";
 
@@ -42,6 +48,8 @@ export type ProjectStepId = string;
 export interface ProjectStepSummary {
   id: ProjectStepId;
   templateKey: string | null;
+  /** Oznaka faze top-level koraka. Podkorak ima istu fazu kao roditelj. */
+  phaseKey: ProjectPhaseKey;
   name: string;
   description: string | null;
   sortOrder: number;
@@ -79,9 +87,29 @@ export interface ProjectStepItemSummary {
   documentCount: number;
 }
 
+export interface ProjectPhaseSummary {
+  key: ProjectPhaseKey;
+  order: number;
+  state: ProjectPhaseState;
+  locked: boolean;
+  submittedAt: Date | null;
+  submittedByUserId: string | null;
+  submittedByUserName: string | null;
+  decidedAt: Date | null;
+  decidedByUserId: string | null;
+  decidedByUserName: string | null;
+  returnReason: string | null;
+  totalSteps: number;
+  completedSteps: number;
+  activeSteps: number;
+  version: number;
+}
+
 export interface ProjectProcessResult {
   started: boolean;
   steps: ProjectStepSummary[];
+  phases: ProjectPhaseSummary[];
+  currentPhaseKey: ProjectPhaseKey;
   progress: number;
   totalSteps: number;
   completedSteps: number;
@@ -94,6 +122,98 @@ type PrismaStepRow = Prisma.ProjectStepGetPayload<{
     items: true;
   };
 }>;
+
+/**
+ * Učitava stanja svih pet faza projekta kao mapu
+ * `phaseKey → state`. Faze koje još nisu kreirane u bazi tretiraju se
+ * kao `OPEN`, što znači da aplikacija vidi novi projekat kao
+ * „otvoren od prve faze“.
+ */
+export async function loadProjectPhaseStates(
+  organizationId: string,
+  projectId: string,
+): Promise<Map<ProjectPhaseKey, ProjectPhaseState>> {
+  const rows = await prisma.projectPhase.findMany({
+    where: { organizationId, projectId },
+    select: { phaseKey: true, state: true },
+  });
+  const map = new Map<ProjectPhaseKey, ProjectPhaseState>();
+  for (const row of rows) {
+    map.set(row.phaseKey as ProjectPhaseKey, row.state as ProjectPhaseState);
+  }
+  return map;
+}
+
+/**
+ * Faza datog koraka. Podkorak pozajmljuje fazu od roditelja; ručno
+ * dodat korak bez `templateKey` pada u `FALLBACK_PHASE_KEY` osim ako
+ * je njegov `phaseKey` ručno postavljen u bazi.
+ */
+async function loadStepPhaseKey(
+  organizationId: string,
+  stepId: string,
+): Promise<ProjectPhaseKey> {
+  const row = await prisma.projectStep.findFirst({
+    where: { id: stepId, organizationId },
+    select: {
+      phaseKey: true,
+      templateKey: true,
+      parentId: true,
+      parent: { select: { phaseKey: true, templateKey: true } },
+    },
+  });
+  if (!row) throw DomainErrors.notFound("Korak");
+  if (row.parentId && row.parent) {
+    if (row.parent.phaseKey) return row.parent.phaseKey as ProjectPhaseKey;
+    return phaseKeyForStepTemplateKey(row.parent.templateKey);
+  }
+  if (row.phaseKey) return row.phaseKey as ProjectPhaseKey;
+  return phaseKeyForStepTemplateKey(row.templateKey);
+}
+
+/**
+ * Baca `FORBIDDEN` ako je faza datog koraka zaključana (prethodna nije
+ * potvrđena ili je ova trenutno `SUBMITTED`/`APPROVED`). Zove se iz
+ * svake mutacije koraka, stavke i dokumenta.
+ */
+export async function assertStepPhaseEditable(input: {
+  organizationId: string;
+  projectId: string;
+  stepId: string;
+}): Promise<void> {
+  const [phaseKey, states] = await Promise.all([
+    loadStepPhaseKey(input.organizationId, input.stepId),
+    loadProjectPhaseStates(input.organizationId, input.projectId),
+  ]);
+  if (!isPhaseEditable(phaseKey, states)) {
+    throw DomainErrors.forbidden(
+      "Korak je u zaključanoj fazi. Unos nije moguć dok se faza ne otključa.",
+    );
+  }
+}
+
+/** Lenjo kreira red `ProjectPhase` za svih 5 faza ako već ne postoje. */
+export async function ensureProjectPhases(input: {
+  organizationId: string;
+  projectId: string;
+}): Promise<void> {
+  const existing = await prisma.projectPhase.findMany({
+    where: { organizationId: input.organizationId, projectId: input.projectId },
+    select: { phaseKey: true },
+  });
+  const have = new Set(existing.map((r) => r.phaseKey));
+  const missing = PROJECT_PHASE_TEMPLATE.filter((p) => !have.has(p.key));
+  if (missing.length === 0) return;
+  await prisma.projectPhase.createMany({
+    data: missing.map((p) => ({
+      organizationId: input.organizationId,
+      projectId: input.projectId,
+      phaseKey: p.key,
+      state: "OPEN" as const,
+    })),
+    skipDuplicates: true,
+  });
+}
 
 async function assertProjectOwned(organizationId: string, projectId: string): Promise<void> {
   const project = await prisma.project.findFirst({
@@ -131,10 +251,17 @@ function toStepSummary(
   childrenByParent: Map<string, PrismaStepRow[]>,
   documentCountByItemId: Map<string, number>,
   derivedStatusByKey: Map<string, ProjectStepStatus> = new Map(),
+  parentPhaseKey: ProjectPhaseKey | null = null,
 ): ProjectStepSummary {
+  const ownPhaseKey = parentPhaseKey
+    ? parentPhaseKey
+    : ((row.phaseKey as ProjectPhaseKey | null) ??
+      phaseKeyForStepTemplateKey(row.templateKey));
   const kids = childrenByParent.get(row.id) ?? [];
   const children = kids
-    .map((kid) => toStepSummary(kid, childrenByParent, documentCountByItemId, derivedStatusByKey))
+    .map((kid) =>
+      toStepSummary(kid, childrenByParent, documentCountByItemId, derivedStatusByKey, ownPhaseKey),
+    )
     .sort((a, b) => a.sortOrder - b.sortOrder);
   // Pravilo za `templateKey` koji ima auto-derivaciju (npr. credit-docs,
   // clauses): ako korisnik nije markirao NOT_APPLICABLE, koristi
@@ -155,6 +282,7 @@ function toStepSummary(
   return {
     id: row.id,
     templateKey: row.templateKey,
+    phaseKey: ownPhaseKey,
     name: row.name,
     description: row.description,
     sortOrder: row.sortOrder,
@@ -272,9 +400,63 @@ export async function listProjectSteps(input: {
   const progress = computeProjectProgress(topLevel.map((s) => ({ status: s.effectiveStatus })));
   const activeSteps = topLevel.filter((s) => s.effectiveStatus !== "NOT_APPLICABLE");
   const completedSteps = activeSteps.filter((s) => s.effectiveStatus === "COMPLETED").length;
+
+  // Učitaj faze i izračunaj stanje svake.
+  const phaseRows = await prisma.projectPhase.findMany({
+    where: { organizationId: input.organizationId, projectId: input.projectId },
+    include: {
+      submittedByUser: { select: { id: true, name: true, email: true } },
+      decidedByUser: { select: { id: true, name: true, email: true } },
+    },
+  });
+  const states = new Map<ProjectPhaseKey, ProjectPhaseState>();
+  for (const row of phaseRows) {
+    states.set(row.phaseKey as ProjectPhaseKey, row.state as ProjectPhaseState);
+  }
+  const phaseRowByKey = new Map<ProjectPhaseKey, (typeof phaseRows)[number]>();
+  for (const row of phaseRows) {
+    phaseRowByKey.set(row.phaseKey as ProjectPhaseKey, row);
+  }
+  const phases: ProjectPhaseSummary[] = PROJECT_PHASE_TEMPLATE.map((tpl) => {
+    const row = phaseRowByKey.get(tpl.key);
+    const stepsInPhase = topLevel.filter((s) => s.phaseKey === tpl.key);
+    const active = stepsInPhase.filter((s) => s.effectiveStatus !== "NOT_APPLICABLE");
+    const done = active.filter((s) => s.effectiveStatus === "COMPLETED").length;
+    const state = (row?.state as ProjectPhaseState | undefined) ?? "OPEN";
+    return {
+      key: tpl.key,
+      order: tpl.order,
+      state,
+      locked: !isPhaseEditable(tpl.key, states) && state === "OPEN",
+      submittedAt: row?.submittedAt ?? null,
+      submittedByUserId: row?.submittedByUserId ?? null,
+      submittedByUserName:
+        row?.submittedByUser?.name ?? row?.submittedByUser?.email ?? null,
+      decidedAt: row?.decidedAt ?? null,
+      decidedByUserId: row?.decidedByUserId ?? null,
+      decidedByUserName: row?.decidedByUser?.name ?? row?.decidedByUser?.email ?? null,
+      returnReason: row?.returnReason ?? null,
+      totalSteps: stepsInPhase.length,
+      completedSteps: done,
+      activeSteps: active.length,
+      version: row?.version ?? 0,
+    };
+  });
+
+  const currentKey = (() => {
+    for (const phase of PROJECT_PHASE_TEMPLATE) {
+      const state = states.get(phase.key) ?? "OPEN";
+      if (state !== "APPROVED") return phase.key;
+    }
+    const last = PROJECT_PHASE_TEMPLATE[PROJECT_PHASE_TEMPLATE.length - 1];
+    return last?.key ?? FALLBACK_PHASE_KEY;
+  })();
+
   return {
     started: rows.length > 0,
     steps: topLevel,
+    phases,
+    currentPhaseKey: currentKey,
     progress,
     totalSteps: activeSteps.length,
     completedSteps,
@@ -312,6 +494,7 @@ export async function startProjectProcess(input: {
           organizationId: input.organizationId,
           projectId: input.projectId,
           templateKey: row.key,
+          phaseKey: phaseKeyForStepTemplateKey(row.key),
           name: row.key,
           sortOrder: index,
           status: "NOT_STARTED",
@@ -339,6 +522,7 @@ export async function startProjectProcess(input: {
       const children = parent.children ?? [];
       const parentId = existingByKey.get(parent.key);
       if (!parentId || children.length === 0) continue;
+      const parentPhaseKey = phaseKeyForStepTemplateKey(parent.key);
       for (const [index, child] of children.entries()) {
         if (existingByKey.has(child.key)) continue;
         const step = await tx.projectStep.create({
@@ -347,6 +531,7 @@ export async function startProjectProcess(input: {
             projectId: input.projectId,
             parentId,
             templateKey: child.key,
+            phaseKey: parentPhaseKey,
             name: child.key,
             sortOrder: index,
             status: "NOT_STARTED",
@@ -367,6 +552,12 @@ export async function startProjectProcess(input: {
         }
       }
     }
+  });
+
+  // Kreiraj 5 faza u `OPEN` stanju ako ne postoje.
+  await ensureProjectPhases({
+    organizationId: input.organizationId,
+    projectId: input.projectId,
   });
 
   await recordAudit({
@@ -416,17 +607,36 @@ export async function createProjectStep(
     });
   }
 
-  let parent: { id: string } | null = null;
+  let parent: { id: string; phaseKey: ProjectPhaseKey } | null = null;
   if (input.parentId) {
     const row = await prisma.projectStep.findFirst({
       where: { id: input.parentId, projectId: input.projectId },
-      select: { id: true, parentId: true },
+      select: { id: true, parentId: true, phaseKey: true, templateKey: true },
     });
     if (!row) throw DomainErrors.notFound("Korak");
     if (row.parentId) {
       throw DomainErrors.badRequest("Podkorak ne može imati svoje podkorake.");
     }
-    parent = { id: row.id };
+    const parentPhaseKey = row.phaseKey
+      ? (row.phaseKey as ProjectPhaseKey)
+      : phaseKeyForStepTemplateKey(row.templateKey);
+    parent = { id: row.id, phaseKey: parentPhaseKey };
+    // Kreiranje podkoraka je unos u fazu roditelja — mora biti otvorena.
+    const states = await loadProjectPhaseStates(input.organizationId, input.projectId);
+    if (!isPhaseEditable(parentPhaseKey, states)) {
+      throw DomainErrors.forbidden(
+        "Korak je u zaključanoj fazi. Unos nije moguć dok se faza ne otključa.",
+      );
+    }
+  } else {
+    // Nov top-level korak — pada u Fazu 3 (Gradnja i prodaja) po default-u.
+    // Mora i tamo faza biti otvorena.
+    const states = await loadProjectPhaseStates(input.organizationId, input.projectId);
+    if (!isPhaseEditable(FALLBACK_PHASE_KEY, states)) {
+      throw DomainErrors.forbidden(
+        "Faza u koju pokušavate da dodate korak je zaključana.",
+      );
+    }
   }
 
   if (input.buildingId) {
@@ -450,6 +660,7 @@ export async function createProjectStep(
       organizationId: input.organizationId,
       projectId: input.projectId,
       parentId: parent?.id ?? null,
+      phaseKey: parent ? parent.phaseKey : FALLBACK_PHASE_KEY,
       name,
       description: input.description?.trim() || null,
       buildingId: input.buildingId ?? null,
@@ -508,6 +719,12 @@ export async function updateProjectStep(
   if (row.version !== input.version) {
     throw DomainErrors.optimisticLock();
   }
+
+  await assertStepPhaseEditable({
+    organizationId: input.organizationId,
+    projectId: row.projectId,
+    stepId: row.id,
+  });
 
   const hasChildren = row.children.length > 0;
 
@@ -604,6 +821,11 @@ export async function deleteProjectStep(input: {
     select: { id: true, templateKey: true, projectId: true },
   });
   if (!row) throw DomainErrors.notFound("Korak");
+  await assertStepPhaseEditable({
+    organizationId: input.organizationId,
+    projectId: row.projectId,
+    stepId: row.id,
+  });
   await prisma.projectStep.delete({ where: { id: input.stepId } });
   await recordAudit({
     action: "project.step_deleted",
@@ -641,6 +863,11 @@ export async function addProjectStepItem(input: {
     select: { id: true, projectId: true },
   });
   if (!step) throw DomainErrors.notFound("Korak");
+  await assertStepPhaseEditable({
+    organizationId: input.organizationId,
+    projectId: step.projectId,
+    stepId: step.id,
+  });
 
   const last = await prisma.projectStepItem.aggregate({
     where: { stepId: input.stepId },
@@ -686,9 +913,14 @@ export async function updateProjectStepItem(input: {
 }): Promise<ProjectStepItemSummary> {
   const row = await prisma.projectStepItem.findFirst({
     where: { id: input.itemId, organizationId: input.organizationId },
-    select: { id: true, stepId: true },
+    select: { id: true, stepId: true, step: { select: { projectId: true } } },
   });
   if (!row) throw DomainErrors.notFound("Stavka");
+  await assertStepPhaseEditable({
+    organizationId: input.organizationId,
+    projectId: row.step.projectId,
+    stepId: row.stepId,
+  });
   const updated = await prisma.projectStepItem.update({
     where: { id: input.itemId },
     data: {
@@ -724,9 +956,19 @@ export async function deleteProjectStepItem(input: {
 }): Promise<void> {
   const row = await prisma.projectStepItem.findFirst({
     where: { id: input.itemId, organizationId: input.organizationId },
-    select: { id: true, stepId: true, label: true },
+    select: {
+      id: true,
+      stepId: true,
+      label: true,
+      step: { select: { projectId: true } },
+    },
   });
   if (!row) throw DomainErrors.notFound("Stavka");
+  await assertStepPhaseEditable({
+    organizationId: input.organizationId,
+    projectId: row.step.projectId,
+    stepId: row.stepId,
+  });
   await prisma.projectStepItem.delete({ where: { id: input.itemId } });
   await recordAudit({
     action: "project.step_item_deleted",
@@ -753,6 +995,10 @@ export async function loadProjectProcessSummary(input: {
   currentStepName: string | null;
   currentStepKey: string | null;
   overdueCount: number;
+  currentPhaseKey: ProjectPhaseKey;
+  currentPhaseOrder: number;
+  currentPhaseState: ProjectPhaseState;
+  totalPhases: number;
 }> {
   const rows = await prisma.projectStep.findMany({
     where: {
@@ -763,6 +1009,7 @@ export async function loadProjectProcessSummary(input: {
     select: {
       id: true,
       templateKey: true,
+      phaseKey: true,
       name: true,
       sortOrder: true,
       status: true,
@@ -771,6 +1018,16 @@ export async function loadProjectProcessSummary(input: {
     },
     orderBy: { sortOrder: "asc" },
   });
+  const phaseStates = await loadProjectPhaseStates(input.organizationId, input.projectId);
+  const totalPhases = PROJECT_PHASE_TEMPLATE.length;
+  const currentPhase = (() => {
+    for (const phase of PROJECT_PHASE_TEMPLATE) {
+      const state = phaseStates.get(phase.key) ?? "OPEN";
+      if (state !== "APPROVED") return { key: phase.key, order: phase.order, state };
+    }
+    const last = PROJECT_PHASE_TEMPLATE[PROJECT_PHASE_TEMPLATE.length - 1]!;
+    return { key: last.key, order: last.order, state: "APPROVED" as ProjectPhaseState };
+  })();
   if (rows.length === 0) {
     return {
       started: false,
@@ -780,6 +1037,10 @@ export async function loadProjectProcessSummary(input: {
       currentStepName: null,
       currentStepKey: null,
       overdueCount: 0,
+      currentPhaseKey: currentPhase.key,
+      currentPhaseOrder: currentPhase.order,
+      currentPhaseState: currentPhase.state,
+      totalPhases,
     };
   }
   const derivedStatuses = await loadSalesDerivedStatuses(input.organizationId, input.projectId);
@@ -812,6 +1073,10 @@ export async function loadProjectProcessSummary(input: {
     currentStepName: current?.name ?? null,
     currentStepKey: current?.templateKey ?? null,
     overdueCount,
+    currentPhaseKey: currentPhase.key,
+    currentPhaseOrder: currentPhase.order,
+    currentPhaseState: currentPhase.state,
+    totalPhases,
   };
 }
 

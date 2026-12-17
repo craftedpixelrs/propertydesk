@@ -64,6 +64,8 @@ pnpm dev                   # startuje na http://localhost:3000
 | Investor — prodaja | `prodaja@gradnjaplus.test` | `PropertyDesk!2026` |
 | Investor — agent | `agent@gradnjaplus.test` | `PropertyDesk!2026` |
 | Investor — finansije | `finansije@gradnjaplus.test` | `PropertyDesk!2026` |
+| Investor — rukovodilac projekta | `rukovodilac@gradnjaplus.test` | `PropertyDesk!2026` |
+| Investor — saradnik na projektu | `saradnik@gradnjaplus.test` | `PropertyDesk!2026` |
 | Agencija — vlasnik | `vlasnik@topnekretnine.test` | `PropertyDesk!2026` |
 | Agencija — agent | `agent@topnekretnine.test` | `PropertyDesk!2026` |
 | Upravnik — vlasnik | `vlasnik@upravnikplus.test` | `PropertyDesk!2026` |
@@ -171,11 +173,13 @@ Sve tri operacije se audit-uju (`building.created`, `entrance.created`, `floor.c
 
 **Alternativa: CSV/XLSX uvoz** — sistem prilikom uvoza jedinica automatski kreira Objekat/Ulaz/Sprat ako naiđe na `buildingCode`, `entranceCode`, `floor` vrednosti koje ne postoje.
 
-### 2.6. Tok projekta — 18 koraka od lokacije do klauzula
+### 2.6. Tok projekta — 19 koraka u 5 faza
 
 Na detalju projekta, uz strukturu, postoje tri dodatne kartice za proces:
 
-- **Tok projekta** — spisak od 18 koraka: `land` (kupovina lokacije, 5 podkoraka), `location-conditions`, `pgd`, `building-permit`, `pzi`, `permit-report` (5 podkoraka), `works`, `sales` (4 podkoraka), `address-parcels`, `utilities` (4 podkoraka), `etaziranje`, `credit-docs`, `energy-certificate`, `final-contracts`, `technical-acceptance`, `manager-contract`, `handover-minutes`, `use-permit`, `clauses`. Svaki korak ima spisak dokumenata, polja za broj rešenja / izdavaoca / datum izdavanja / rok važenja, odgovornu osobu iz tima, rok, komentare i okačena dokumenta. Status koraka je Nije započet / U toku / Završeno / Ne primenjuje se. Koraci sa podkoracima nemaju ručni status — računa se iz dece. Dva koraka (`credit-docs`, `clauses`) čitaju status iz polja na prodaji (`Sale.creditDocsSentAt`, `Sale.clauseIssuedAt`) — kada se za sve aktivne prodaje popuni datum, korak je automatski Završeno.
+- **Tok projekta** — spisak od 19 koraka organizovan u pet faza (Lokacija, Projekti i dozvole, Gradnja i prodaja, Završetak i predaja, Upotrebna dozvola i klauzule). Koraci: `land` (kupovina lokacije, 5 podkoraka), `location-conditions`, `pgd`, `building-permit`, `pzi`, `permit-report` (5 podkoraka), `works`, `sales` (4 podkoraka), `address-parcels`, `utilities` (4 podkoraka), `etaziranje`, `credit-docs`, `energy-certificate`, `final-contracts`, `technical-acceptance`, `manager-contract`, `handover-minutes`, `use-permit`, `clauses`. Svaki korak ima spisak dokumenata, polja za broj rešenja / izdavaoca / datum izdavanja / rok važenja, odgovornu osobu iz tima, rok, komentare i okačena dokumenta. Status koraka je Nije započet / U toku / Završeno / Ne primenjuje se. Koraci sa podkoracima nemaju ručni status — računa se iz dece. Dva koraka (`credit-docs`, `clauses`) čitaju status iz polja na prodaji (`Sale.creditDocsSentAt`, `Sale.clauseIssuedAt`) — kada se za sve aktivne prodaje popuni datum, korak je automatski Završeno.
+
+  **Faze i potvrda**: Sledeća faza se otvara tek kada vlasnik potvrdi trenutnu. **Rukovodilac projekta** (ili vlasnik / administrator) kliknom na „Pošalji na potvrdu“ zamrzava fazu — koraci se tad ne menjaju. **Vlasnik** ili **administrator** potvrđuju fazu ili je vraćaju uz obavezan razlog, a mogu i naknadno da ponovo otvore potvrđenu fazu (kasnije SUBMITTED faze se tada automatski spuštaju u OPEN). Pun ekran „Tok projekta“ (dugme na kartici ili ruta `/projekti/{id}/tok`) prikazuje traku pet faza, akciju za svaku i spisak koraka filtriran po izabranoj fazi. Novi demo nalozi `rukovodilac@gradnjaplus.test` i `saradnik@gradnjaplus.test` koriste role **Rukovodilac projekta** (unosi korake, kači dokumenta, šalje fazu, vidi troškove) i **Saradnik na projektu** (samo unosi korake i dokumenta u otvorenoj fazi). Na demou je Faza 1 „Lokacija“ već potvrđena, pa je Faza 2 otvorena za unos.
 - **Troškovi** (dozvola `project.costs`) — knjiga troškova sa 8 kategorija, više uplata po računu, EUR i RSD odvojeno. Druge strane (prodavac, izvođač, konsultant, dobavljač, država, banka) se evidentiraju jednom, koriste po projektima. Izveštaj marže (`/izvestaji/prodaje`) prvo čita stavke iz knjige po projektu i kategoriji, pa staro zbirno polje na projektu (npr. `landCost`) samo kao fallback dok neka kategorija nema stavke.
 - **Zemljište** (dozvola `project.costs`) — katastarske parcele sa statusom hipoteke, dogovori sa prodavcima (keš / zamena / kombinovano), vezane jedinice iz projekta uz dogovorenu vrednost i oznaku "predato". Na jedinici se pojavljuje narandžasta oznaka _Obećano prodavcu_ pa tokom prodaje odmah vidite da ta jedinica nije za tržište. Stanje isplate dogovora se automatski izvlači iz kategorije `LAND` iz knjige troškova (isti prodavac, ista valuta).
 
@@ -1040,8 +1044,10 @@ Osnovne stranice su cached preko service worker-a. Bez interneta:
 
 | Uloga | Šta vidi | Šta može |
 | --- | --- | --- |
-| `INVESTOR_OWNER` | Sve | Sve, uključujući brisanje projekta i naplata |
-| `INVESTOR_ADMIN` | Sve | Sve osim brisanja tenant-a i finansijskih akcija |
+| `INVESTOR_OWNER` | Sve | Sve, uključujući brisanje projekta, potvrdu faza i naplatu |
+| `INVESTOR_ADMIN` | Sve | Sve osim brisanja tenant-a i finansijskih akcija; potvrđuje faze |
+| `PROJECT_MANAGER` | Projekti, tok, troškovi | Vodi korake, kači dokumenta, **šalje fazu na potvrdu**, vidi troškove; ne potvrđuje fazu |
+| `PROJECT_ASSOCIATE` | Projekti, tok | Unosi podatke i dokumenta u otvorenoj fazi; ne šalje, ne potvrđuje, ne vidi troškove |
 | `SALES_MANAGER` | Sve prodaje + zalihe | Kreira rezervacije, prodaje, upravlja timom |
 | `SALES_AGENT` | Sopstvene prodaje | Kreira rezervacije, unosi kupce, prati svoje ugovore |
 | `FINANCE` | Sve uplate, plan otplate | Zabeležava uplate, generiše fakture, izveštaji |

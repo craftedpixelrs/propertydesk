@@ -5,6 +5,8 @@ import { apiHandler } from "@/lib/api/handler";
 import { paginate } from "@/lib/api/query";
 import { requirePermission } from "@/server/permissions/require";
 import { listDocuments, uploadDocument } from "@/server/services/documents.service";
+import { prisma } from "@/server/db/prisma";
+import { assertStepPhaseEditable } from "@/server/services/projects/process.service";
 import { DomainErrors } from "@/lib/errors";
 import { resolveUploadMime } from "@/lib/uploads/mime";
 
@@ -84,6 +86,33 @@ export const POST = apiHandler({}, async ({ req }) => {
   }
   if (!entityType || !entityId) {
     throw DomainErrors.badRequest("entityType i entityId su obavezni.");
+  }
+
+  // Dokument na koraku / stavki koraka može da se okači samo dok je
+  // faza otvorena. Zatvorena (SUBMITTED / APPROVED / zaključana) faza
+  // odbija upload sa FORBIDDEN porukom.
+  if (entityType === "ProjectStep") {
+    const step = await prisma.projectStep.findFirst({
+      where: { id: entityId, organizationId: ctx.organization.organizationId },
+      select: { id: true, projectId: true },
+    });
+    if (!step) throw DomainErrors.notFound("Korak");
+    await assertStepPhaseEditable({
+      organizationId: ctx.organization.organizationId,
+      projectId: step.projectId,
+      stepId: step.id,
+    });
+  } else if (entityType === "ProjectStepItem") {
+    const item = await prisma.projectStepItem.findFirst({
+      where: { id: entityId, organizationId: ctx.organization.organizationId },
+      select: { id: true, stepId: true, step: { select: { projectId: true } } },
+    });
+    if (!item) throw DomainErrors.notFound("Stavka");
+    await assertStepPhaseEditable({
+      organizationId: ctx.organization.organizationId,
+      projectId: item.step.projectId,
+      stepId: item.stepId,
+    });
   }
   let visibility: DocumentVisibility = "INTERNAL";
   if (visibilityRaw === "RESIDENT_SHARED") {

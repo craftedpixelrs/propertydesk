@@ -4,6 +4,7 @@ import { Prisma } from "@prisma/client";
 
 import { prisma } from "@/server/db/prisma";
 import { logger } from "@/server/logger";
+import { notify } from "@/server/services/notifications.service";
 
 /**
  * Project-process reminders — once-a-day pass that materialises CRM tasks for
@@ -86,7 +87,21 @@ export async function runProjectDeadlineReminders(): Promise<{
         dueAt: step.dueDate,
         priority: "HIGH",
       });
-      if (created) processed++;
+      if (created) {
+        processed++;
+        // Nove uloge (Rukovodilac, Saradnik) nemaju ekran Zadaci pa im
+        // in-app obaveštenje nosi podsećanje.
+        await notify({
+          organizationId: step.organizationId,
+          userId: assignedUserId,
+          category: "TASK",
+          title: `Rok u toku projekta · ${step.name}`,
+          message: step.project.name,
+          entityType: "Project",
+          entityId: step.projectId,
+          actionUrl: `/projekti/${step.projectId}/tok`,
+        });
+      }
     } catch (err) {
       errors++;
       logger.error("process_reminders.step_due_failed", {
@@ -133,7 +148,19 @@ export async function runProjectDeadlineReminders(): Promise<{
         dueAt: step.decisionValidUntil,
         priority: "HIGH",
       });
-      if (created) processed++;
+      if (created) {
+        processed++;
+        await notify({
+          organizationId: step.organizationId,
+          userId: assignedUserId,
+          category: "TASK",
+          title: `Ističe dozvola · ${step.name}`,
+          message: descriptionParts.join(" · "),
+          entityType: "Project",
+          entityId: step.projectId,
+          actionUrl: `/projekti/${step.projectId}/tok`,
+        });
+      }
     } catch (err) {
       errors++;
       logger.error("process_reminders.permit_expiry_failed", {

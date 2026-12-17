@@ -40,3 +40,13 @@ export function itemLabel(
   const value = t(key);
   return value === key ? item.label : value;
 }
+
+/**
+ * Naziv faze projekta (`phase-1`..`phase-5`). Ključevi u i18n fajlu
+ * zadržavaju crticu — ulaze kao string-ključevi u nested mapu.
+ */
+export function phaseLabel(phaseKey: string, t: TranslateFn): string {
+  const key = `process.phases.name_.${phaseKey}` as TranslationKey;
+  const value = t(key);
+  return value === key ? phaseKey : value;
+}

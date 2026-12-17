@@ -21,6 +21,11 @@ const prismaMock = vi.hoisted(() => ({
   building: { findFirst: vi.fn() },
   user: { findFirst: vi.fn() },
   sale: { findMany: vi.fn() },
+  projectPhase: {
+    findMany: vi.fn(),
+    findFirst: vi.fn(),
+    createMany: vi.fn(),
+  },
   $transaction: vi.fn(async (fn: (tx: unknown) => Promise<unknown>) => fn(txMock)),
 }));
 
@@ -44,6 +49,9 @@ beforeEach(() => {
   prismaMock.project.findFirst.mockResolvedValue({ id: "p1" });
   prismaMock.document.groupBy.mockResolvedValue([]);
   prismaMock.sale.findMany.mockResolvedValue([]);
+  prismaMock.projectPhase.findMany.mockResolvedValue([]);
+  prismaMock.projectPhase.findFirst.mockResolvedValue(null);
+  prismaMock.projectPhase.createMany.mockResolvedValue({ count: 5 });
   txMock.projectStep.create.mockImplementation(async ({ data }) => ({
     id: `step-${data.templateKey ?? Math.random().toString(36).slice(2, 7)}`,
     ...data,
@@ -228,6 +236,12 @@ describe("updateProjectStep", () => {
       projectId: "p1",
       parentId: null,
       version: 0,
+      // `templateKey: "land"` svrstava korak u `phase-1`, koja je po
+      // podrazumevanom stanju otvorena; tako se blokada testira stvarno
+      // na proveri „korak sa podkoracima“, a ne na fazi.
+      templateKey: "land",
+      phaseKey: "phase-1",
+      parent: null,
       children: [{ id: "c1" }],
     });
     await expect(
@@ -247,6 +261,9 @@ describe("updateProjectStep", () => {
       projectId: "p1",
       parentId: null,
       version: 2,
+      templateKey: "land",
+      phaseKey: "phase-1",
+      parent: null,
       children: [],
     });
     await expect(

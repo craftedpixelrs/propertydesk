@@ -207,7 +207,7 @@ export type AuditAction =
   | "reservation_request.expired"
   | "project.costs_updated"
   | "project.cloned"
-  // Tok projekta (18 koraka od kupovine lokacije do klauzula kupcima).
+  // Tok projekta (19 koraka u 5 faza od kupovine lokacije do klauzula kupcima).
   | "project.process_started"
   | "project.step_created"
   | "project.step_updated"
@@ -215,6 +215,10 @@ export type AuditAction =
   | "project.step_item_added"
   | "project.step_item_updated"
   | "project.step_item_deleted"
+  | "project.phase_submitted"
+  | "project.phase_approved"
+  | "project.phase_returned"
+  | "project.phase_reopened"
   | "project.party_created"
   | "project.party_updated"
   | "project.party_deleted"

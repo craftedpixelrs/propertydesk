@@ -25,6 +25,8 @@ export const INVESTOR_OWNER = ac.newRole({
     "handover_manager",
     "process",
     "costs",
+    "phase_submit",
+    "phase_approve",
   ],
   inventory: ["read", "manage", "price", "status", "reopen_sold", "import", "export", "bulk"],
   lead: ["read", "manage"],
@@ -55,6 +57,8 @@ export const INVESTOR_ADMIN = ac.newRole({
     "handover_manager",
     "process",
     "costs",
+    "phase_submit",
+    "phase_approve",
   ],
   inventory: ["read", "manage", "price", "status", "reopen_sold", "import", "export", "bulk"],
   lead: ["read", "manage"],
@@ -75,7 +79,8 @@ export const INVESTOR_ADMIN = ac.newRole({
 export const SALES_MANAGER = ac.newRole({
   organization: ["read"],
   // Menadžer prodaje vodi tok projekta, ali ne vidi troškove ni
-  // dogovore sa prodavcima zemljišta.
+  // dogovore sa prodavcima zemljišta. Fazu ne šalje na potvrdu niti
+  // potvrđuje — to je uloga rukovodioca projekta i vlasnika.
   project: ["read", "update", "process"],
   // Sales managers change prices and statuses in normal operation but must
   // not reopen sold units - that's an owner/admin-only escape hatch.
@@ -101,6 +106,34 @@ export const SALES_AGENT = ac.newRole({
   agency: ["read"],
   commission: ["read", "statement"],
   document: ["read"],
+});
+
+// -----------------------------------------------------------------------------
+// Rukovodilac projekta — vodi ceo tok, kači dokumenta, šalje faze na
+// potvrdu. Vidi troškove i zemljište. Fazu ne potvrđuje sam.
+// -----------------------------------------------------------------------------
+
+export const PROJECT_MANAGER = ac.newRole({
+  organization: ["read"],
+  project: ["read", "update", "process", "costs", "phase_submit"],
+  inventory: ["read"],
+  reservation: ["read"],
+  document: ["read", "manage"],
+  report: ["read"],
+});
+
+// -----------------------------------------------------------------------------
+// Saradnik na projektu — unosi podatke i kači dokumenta u otvorenoj
+// fazi. Ne šalje fazu na potvrdu, ne vidi troškove ni zemljište, ne
+// vodi prodaje, kupce ni uplate.
+// -----------------------------------------------------------------------------
+
+export const PROJECT_ASSOCIATE = ac.newRole({
+  organization: ["read"],
+  project: ["read", "process"],
+  inventory: ["read"],
+  reservation: ["read"],
+  document: ["read", "manage"],
 });
 
 export const FINANCE = ac.newRole({
@@ -305,7 +338,18 @@ export const MANAGER_VIEWER = ac.newRole({
 
 export const SUPER_ADMIN = ac.newRole({
   organization: ["manage", "members:manage", "suspend", "read", "export", "templates", "viber"],
-  project: ["create", "read", "update", "delete", "archive", "handover_manager"],
+  project: [
+    "create",
+    "read",
+    "update",
+    "delete",
+    "archive",
+    "handover_manager",
+    "process",
+    "costs",
+    "phase_submit",
+    "phase_approve",
+  ],
   inventory: ["read", "manage", "price", "status", "reopen_sold", "import", "export", "bulk"],
   lead: ["read", "manage"],
   reservation: ["create", "approve", "cancel", "read"],
@@ -469,6 +513,8 @@ export const MANAGER = ac.newRole({
 export const investorRoles = {
   INVESTOR_OWNER,
   INVESTOR_ADMIN,
+  PROJECT_MANAGER,
+  PROJECT_ASSOCIATE,
   SALES_MANAGER,
   SALES_AGENT,
   FINANCE,

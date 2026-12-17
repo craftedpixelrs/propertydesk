@@ -142,12 +142,47 @@ describe("permission matrix", () => {
       [
         "INVESTOR_OWNER",
         "INVESTOR_ADMIN",
+        "PROJECT_MANAGER",
+        "PROJECT_ASSOCIATE",
         "SALES_MANAGER",
         "SALES_AGENT",
         "FINANCE",
         "INVESTOR_VIEWER",
       ].sort(),
     );
+  });
+
+  it("PROJECT_MANAGER može da pošalje fazu na potvrdu, ali ne potvrđuje", () => {
+    const pm = (organizationRoles as Record<string, unknown>).PROJECT_MANAGER as {
+      authorize: (req: Record<string, string[]>) => { success: boolean };
+    };
+    expect(pm.authorize({ project: ["phase_submit"] }).success).toBe(true);
+    expect(pm.authorize({ project: ["process"] }).success).toBe(true);
+    expect(pm.authorize({ project: ["costs"] }).success).toBe(true);
+    expect(pm.authorize({ project: ["phase_approve"] }).success).toBe(false);
+    expect(pm.authorize({ sale: ["create"] }).success).toBe(false);
+  });
+
+  it("PROJECT_ASSOCIATE samo unosi korake, bez troškova i slanja faze", () => {
+    const pa = (organizationRoles as Record<string, unknown>).PROJECT_ASSOCIATE as {
+      authorize: (req: Record<string, string[]>) => { success: boolean };
+    };
+    expect(pa.authorize({ project: ["process"] }).success).toBe(true);
+    expect(pa.authorize({ document: ["manage"] }).success).toBe(true);
+    expect(pa.authorize({ project: ["phase_submit"] }).success).toBe(false);
+    expect(pa.authorize({ project: ["phase_approve"] }).success).toBe(false);
+    expect(pa.authorize({ project: ["costs"] }).success).toBe(false);
+    expect(pa.authorize({ project: ["update"] }).success).toBe(false);
+  });
+
+  it("INVESTOR_OWNER i INVESTOR_ADMIN potvrđuju i šalju faze", () => {
+    for (const key of ["INVESTOR_OWNER", "INVESTOR_ADMIN"] as const) {
+      const role = (organizationRoles as Record<string, unknown>)[key] as {
+        authorize: (req: Record<string, string[]>) => { success: boolean };
+      };
+      expect(role.authorize({ project: ["phase_approve"] }).success).toBe(true);
+      expect(role.authorize({ project: ["phase_submit"] }).success).toBe(true);
+    }
   });
 
   it("all agency roles are exported", () => {

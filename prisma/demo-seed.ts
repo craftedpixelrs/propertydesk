@@ -1892,6 +1892,41 @@ async function seedProjectProcess(
     stepIdByKey.set(row.key, stepId);
     const parentId = row.parentKey ? (stepIdByKey.get(row.parentKey) ?? null) : null;
 
+    // Šifra faze pratimo po top-level ključu; podkorake sinhronizujemo
+    // sa fazom svog roditelja ispod.
+    const topKey = row.parentKey ?? row.key;
+    const phaseKeyForStep = (() => {
+      // Mapiranje je kratko pa lokalizovano — bez uvoza `phaseKeyForStepTemplateKey`
+      // (demo seed ne učitava server-only module).
+      if (topKey === "land") return "phase-1";
+      if (
+        topKey === "location-conditions" ||
+        topKey === "pgd" ||
+        topKey === "building-permit" ||
+        topKey === "pzi" ||
+        topKey === "permit-report"
+      )
+        return "phase-2";
+      if (
+        topKey === "works" ||
+        topKey === "sales" ||
+        topKey === "address-parcels" ||
+        topKey === "utilities" ||
+        topKey === "etaziranje" ||
+        topKey === "credit-docs"
+      )
+        return "phase-3";
+      if (
+        topKey === "energy-certificate" ||
+        topKey === "final-contracts" ||
+        topKey === "technical-acceptance" ||
+        topKey === "manager-contract" ||
+        topKey === "handover-minutes"
+      )
+        return "phase-4";
+      return "phase-5";
+    })();
+
     await prisma.projectStep.create({
       data: {
         id: stepId,
@@ -1900,6 +1935,7 @@ async function seedProjectProcess(
         parentId,
         templateKey: row.key,
         name: row.key,
+        phaseKey: phaseKeyForStep,
         sortOrder: index,
       },
     });
@@ -2237,6 +2273,85 @@ async function seedProjectProcess(
         },
       });
     }
+  }
+
+  // ── Faze projekta — Faza 1 "Lokacija" potvrđena, Faza 2 otvorena ───────
+  // Vlasnik demo projekta je potvrdio prvu fazu pre 85 dana da bi nove
+  // demo uloge (rukovodilac / saradnik) odmah videle realno stanje toka
+  // i mogle da probaju slanje druge faze na potvrdu.
+  const phaseRows: Array<{
+    phaseKey: "phase-1" | "phase-2" | "phase-3" | "phase-4" | "phase-5";
+    state: "OPEN" | "SUBMITTED" | "APPROVED";
+    submittedByUserId: string | null;
+    submittedAt: Date | null;
+    decidedByUserId: string | null;
+    decidedAt: Date | null;
+  }> = [
+    {
+      phaseKey: "phase-1",
+      state: "APPROVED",
+      submittedByUserId: users.manager,
+      submittedAt: daysAgo(90),
+      decidedByUserId: users.owner,
+      decidedAt: daysAgo(85),
+    },
+    {
+      phaseKey: "phase-2",
+      state: "OPEN",
+      submittedByUserId: null,
+      submittedAt: null,
+      decidedByUserId: null,
+      decidedAt: null,
+    },
+    {
+      phaseKey: "phase-3",
+      state: "OPEN",
+      submittedByUserId: null,
+      submittedAt: null,
+      decidedByUserId: null,
+      decidedAt: null,
+    },
+    {
+      phaseKey: "phase-4",
+      state: "OPEN",
+      submittedByUserId: null,
+      submittedAt: null,
+      decidedByUserId: null,
+      decidedAt: null,
+    },
+    {
+      phaseKey: "phase-5",
+      state: "OPEN",
+      submittedByUserId: null,
+      submittedAt: null,
+      decidedByUserId: null,
+      decidedAt: null,
+    },
+  ];
+  for (const ph of phaseRows) {
+    await prisma.projectPhase.upsert({
+      where: {
+        projectId_phaseKey: { projectId, phaseKey: ph.phaseKey },
+      },
+      create: {
+        id: createId(),
+        organizationId: orgIds.investorId,
+        projectId,
+        phaseKey: ph.phaseKey,
+        state: ph.state,
+        submittedByUserId: ph.submittedByUserId,
+        submittedAt: ph.submittedAt,
+        decidedByUserId: ph.decidedByUserId,
+        decidedAt: ph.decidedAt,
+      },
+      update: {
+        state: ph.state,
+        submittedByUserId: ph.submittedByUserId,
+        submittedAt: ph.submittedAt,
+        decidedByUserId: ph.decidedByUserId,
+        decidedAt: ph.decidedAt,
+      },
+    });
   }
 }
 

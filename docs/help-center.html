@@ -847,7 +847,7 @@
         <button type="button" class="cat-card" data-jump="#tok-projekta">
           <div class="icon">⇥</div>
           <strong>Tok projekta</strong>
-          <p>18 koraka od lokacije do klauzula, troškovi, parcele i dogovori sa prodavcima.</p>
+          <p>19 koraka u 5 faza od lokacije do klauzula, troškovi, parcele i dogovori sa prodavcima.</p>
           <span class="count">4 članka</span>
         </button>
         <button type="button" class="cat-card" data-jump="#crm">
@@ -920,7 +920,7 @@
             <a href="#javna-ponuda" data-nav-for="javna-ponuda">Javna ponuda</a>
 
             <h4>Tok projekta</h4>
-            <a href="#tok-projekta" data-nav-for="tok-projekta">18 koraka procesa</a>
+            <a href="#tok-projekta" data-nav-for="tok-projekta">19 koraka u 5 faza</a>
             <a href="#troskovi-projekta" data-nav-for="troskovi-projekta"
               >Troškovi i druge strane</a
             >
@@ -1462,7 +1462,7 @@
               <span class="chip brand">Tok projekta</span>
               <span class="chip">Investitor</span>
             </div>
-            <h2>Tok projekta - 18 koraka od lokacije do klauzula</h2>
+            <h2>Tok projekta - 19 koraka u 5 faza od lokacije do klauzula</h2>
             <p class="path">Putanja: <code>/projekti/{id}</code> → kartica <em>Tok projekta</em></p>
             <p>
               Svaki investitorski projekat ima isti okvir sa 18 koraka - od kupovine lokacije i
@@ -1529,6 +1529,29 @@
                 <em>Ne primenjuje se</em> ako Vaš projekat nema tu fazu (npr. nema etažiranja).
               </p>
             </div>
+
+            <h3>Pet faza projekta i potvrda vlasnika</h3>
+            <p>
+              19 koraka su grupisani u <strong>pet faza</strong>: <em>Lokacija</em>,
+              <em>Projekti i dozvole</em>, <em>Gradnja i prodaja</em>, <em>Završetak i predaja</em> i
+              <em>Upotrebna dozvola i klauzule</em>. <strong>Sledeća faza se otvara tek kada
+              vlasnik potvrdi trenutnu.</strong> Dok je faza otvorena, koraci unutar nje idu uporedo;
+              čim rukovodilac projekta klikne <em>Pošalji na potvrdu</em>, faza se zamrzava i vlasnik
+              (ili administrator) je potvrđuje ili vraća uz obavezan razlog. Vlasnik može i naknadno
+              da ponovo otvori već potvrđenu fazu — tada se kasnije faze u statusu „čeka potvrdu“
+              automatski spuštaju u „otvoreno“ kako bi stanje bilo konzistentno. Pun ekran je na
+              <code>/projekti/{id}/tok</code>.
+            </p>
+
+            <h3>Role: Rukovodilac projekta i Saradnik na projektu</h3>
+            <p>
+              <strong>Rukovodilac projekta</strong> (<code>PROJECT_MANAGER</code>) vodi korake, kači
+              dokumenta, <strong>šalje fazu na potvrdu</strong>, vidi troškove i zemljište, menja
+              podatke projekta. Ne potvrđuje fazu. <strong>Saradnik na projektu</strong>
+              (<code>PROJECT_ASSOCIATE</code>) unosi podatke i dokumenta u otvorenoj fazi. Ne šalje,
+              ne potvrđuje, ne vidi troškove. Obe role vide samo one ekrane koji su im potrebni za
+              tok projekta i dobijaju in-app obaveštenja pred rok koraka ili istek dozvole.
+            </p>
           </article>
 
           <!-- Troškovi projekta -->

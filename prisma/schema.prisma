@@ -132,6 +132,10 @@ model User {
   // Tok projekta — odgovorna osoba na koraku.
   projectStepsAssigned ProjectStep[] @relation("ProjectStepAssignee")
 
+  // Tok projekta — poslao / potvrdio fazu.
+  projectPhasesSubmitted ProjectPhase[] @relation("ProjectPhaseSubmitter")
+  projectPhasesDecided   ProjectPhase[] @relation("ProjectPhaseDecider")
+
   // Knjiga troškova — kreator stavke i uplate.
   projectExpensesCreated        ProjectExpense[]        @relation("ProjectExpenseCreator")
   projectExpensePaymentsCreated ProjectExpensePayment[] @relation("ProjectExpensePaymentCreator")
@@ -313,6 +317,7 @@ model Organization {
   // Tok projekta.
   projectSteps     ProjectStep[]
   projectStepItems ProjectStepItem[]
+  projectPhases    ProjectPhase[]
 
   // Knjiga troškova projekta.
   projectParties         ProjectParty[]
@@ -546,6 +551,25 @@ enum ProjectStepStatus {
   IN_PROGRESS
   COMPLETED
   NOT_APPLICABLE
+}
+
+/// Stanje faze toka projekta:
+/// - `OPEN`      — faza je otvorena za rad; koraci se menjaju, stavke i
+///                 dokumenti se dodaju. Prva neotpočeta faza projekta
+///                 uvek je OPEN; ostale su zaključane dok prethodna ne
+///                 bude potvrđena.
+/// - `SUBMITTED` — rukovodilac projekta je poslao fazu na potvrdu. Dok
+///                 traje SUBMITTED, faza se više ne menja (ni unos ni
+///                 brisanje); vlasnik ili administrator potvrđuju ili
+///                 vraćaju fazu.
+/// - `APPROVED`  — vlasnik je potvrdio fazu. Otključava se sledeća
+///                 faza. Ponovno otvaranje je dozvoljeno samo vlasniku
+///                 i administratoru (uz obavezan razlog) i vraća fazu
+///                 u OPEN, uz zaključavanje svih kasnijih faza.
+enum ProjectPhaseState {
+  OPEN
+  SUBMITTED
+  APPROVED
 }
 
 enum UnitType {
@@ -1199,9 +1223,10 @@ model Project {
   handedToManagerBuildings ManagedBuilding[]         @relation("ProjectHandedToManager")
   handoverRequests         BuildingHandoverRequest[] @relation("HandoverSourceProject")
 
-  // Tok projekta (18 koraka od kupovine lokacije do klauzula kupcima).
+  // Tok projekta (19 koraka u 5 faza od kupovine lokacije do klauzula kupcima).
   // Prazno dok neko ne klikne "Pokreni tok projekta".
-  processSteps ProjectStep[]
+  processSteps  ProjectStep[]
+  processPhases ProjectPhase[]
 
   // Knjiga troškova projekta.
   expenses ProjectExpense[]
@@ -1233,6 +1258,10 @@ model ProjectStep {
   /// Stabilna šifra iz šablona (npr. `land.contracts`, `pzi`). `null`
   /// znači da je korak dodat ručno. Jedinstvena po projektu ako nije null.
   templateKey        String?
+  /// Oznaka faze toka (`phase-1` .. `phase-5`). Nosi je samo top-level
+  /// korak; podkoraci nasleđuju fazu od roditelja. Ručno dodati korak
+  /// najčešće pada u `phase-3` (Gradnja i prodaja) i može se premestiti.
+  phaseKey           String?
   /// Tekstualni naziv za sopstvene korake. Za korake iz šablona ovo je
   /// prevod šifre u trenutku prvog kreiranja — koristi se samo kao
   /// fallback, i18n sloj se nalazi po `templateKey`.
@@ -1300,6 +1329,42 @@ model ProjectStepItem {
 
   @@index([stepId, sortOrder])
   @@map("project_step_item")
+}
+
+/// Jedna faza "Toka projekta". Projekat ima tačno 5 faza, svaka
+/// sa stabilnom šifrom (`phase-1` .. `phase-5`). Red se pravi lenjo:
+/// kad god se prva faza zatraži ili pokrene tok, kreiraju se sve
+/// faze u stanju `OPEN`. Sledeća faza se **ne** otključava
+/// automatski — vlasnik potvrđuje prethodnu pa računanje u aplikaciji
+/// zaključuje koja je faza trenutno aktivna.
+///
+/// Zaključanost nije polje — računa se iz stanja prethodnih faza:
+/// faza je zaključana dok sve prethodne nisu `APPROVED`.
+model ProjectPhase {
+  id                String            @id @default(cuid())
+  organizationId    String
+  projectId         String
+  /// Stabilna šifra iz šablona (`phase-1` .. `phase-5`). Jedinstvena po projektu.
+  phaseKey          String
+  state             ProjectPhaseState @default(OPEN)
+  submittedByUserId String?
+  submittedAt       DateTime?
+  decidedByUserId   String?
+  decidedAt         DateTime?
+  /// Razlog vraćanja (SUBMITTED → OPEN) ili ponovnog otvaranja (APPROVED → OPEN).
+  returnReason      String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  version           Int               @default(0)
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project         Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  submittedByUser User?        @relation("ProjectPhaseSubmitter", fields: [submittedByUserId], references: [id], onDelete: SetNull)
+  decidedByUser   User?        @relation("ProjectPhaseDecider", fields: [decidedByUserId], references: [id], onDelete: SetNull)
+
+  @@unique([projectId, phaseKey])
+  @@index([organizationId, state])
+  @@map("project_phase")
 }
 
 /// Parcela (katastarska) koja pripada projektu. Jedan projekat obično

@@ -4,6 +4,8 @@ import { rolesForOrgType, type OrganizationRole } from "@/server/permissions/rol
 export const ORG_ROLE_LABEL: Record<string, string> = {
   INVESTOR_OWNER: "Vlasnik",
   INVESTOR_ADMIN: "Administrator",
+  PROJECT_MANAGER: "Rukovodilac projekta",
+  PROJECT_ASSOCIATE: "Saradnik na projektu",
   SALES_MANAGER: "Menadžer prodaje",
   SALES_AGENT: "Agent prodaje",
   FINANCE: "Finansije",
@@ -78,6 +80,18 @@ const INVESTOR_CAPABILITIES: CapabilityRowDef[] = [
     label: "Tok projekta (koraci, rokovi, odgovorne osobe)",
     yes: ["project.process"],
     read: ["project.read"],
+  },
+  {
+    id: "projects-phase-submit",
+    section: "Projekti i jedinice",
+    label: "Slanje faze projekta na potvrdu vlasniku",
+    yes: ["project.phase_submit"],
+  },
+  {
+    id: "projects-phase-approve",
+    section: "Projekti i jedinice",
+    label: "Potvrda i vraćanje faze projekta",
+    yes: ["project.phase_approve"],
   },
   {
     id: "projects-costs",

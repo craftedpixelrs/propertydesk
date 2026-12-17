@@ -11,7 +11,7 @@ import { formatDate } from "@/lib/formatters";
 import { createT, projectStatusLabel, type TranslateFn } from "@/lib/i18n";
 import type { ProjectStatus } from "@prisma/client";
 import { loadProjectProcessSummary } from "@/server/services/projects/process.service";
-import { stepLabel as resolveStepLabel } from "@/features/projects/process/labels";
+import { stepLabel as resolveStepLabel, phaseLabel } from "@/features/projects/process/labels";
 
 const PROJECT_STATUS_TONE: Record<ProjectStatus, string> = {
   DRAFT: "bg-slate-100 text-slate-700",
@@ -76,6 +76,14 @@ export default async function ProjektiPage({ searchParams }: PageProps) {
       : sum.currentStepName;
     return label ?? null;
   }
+  function currentPhaseFor(projectId: string): string | null {
+    const sum = processById.get(projectId);
+    if (!sum || !sum.started) return null;
+    const state = sum.currentPhaseState;
+    const stateKey =
+      state === "APPROVED" ? "approved" : state === "SUBMITTED" ? "submitted" : "open";
+    return `${phaseLabel(sum.currentPhaseKey, t)} · ${t(`process.phases.${stateKey}` as const)}`;
+  }
 
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
@@ -134,6 +142,7 @@ export default async function ProjektiPage({ searchParams }: PageProps) {
                   <th className="px-4 py-3">{t("projects.fields.name")}</th>
                   <th className="px-4 py-3">{t("projects.fields.city")}</th>
                   <th className="px-4 py-3">{t("common.statusLabel")}</th>
+                  <th className="px-4 py-3">{t("process.phases.heading")}</th>
                   <th className="px-4 py-3">{t("process.currentStepLabel")}</th>
                   <th className="px-4 py-3 text-right">{t("units.title")}</th>
                   <th className="px-4 py-3 text-right">{t("inventory.columns.created")}</th>
@@ -158,6 +167,9 @@ export default async function ProjektiPage({ searchParams }: PageProps) {
                       >
                         {projectStatusLabel(p.projectStatus, t)}
                       </span>
+                    </td>
+                    <td className="px-4 py-3 text-xs text-[var(--color-foreground-muted)]">
+                      {currentPhaseFor(p.id) ?? "-"}
                     </td>
                     <td className="px-4 py-3 text-xs text-[var(--color-foreground-muted)]">
                       {currentStepFor(p.id) ?? "-"}
@@ -208,6 +220,14 @@ export default async function ProjektiPage({ searchParams }: PageProps) {
                       sold: p.unitCounts.sold,
                     })}
                   </div>
+                  {currentPhaseFor(p.id) ? (
+                    <div className="text-xs text-[var(--color-foreground-muted)]">
+                      <span className="tracking-wide uppercase">
+                        {t("process.phases.heading")}:
+                      </span>{" "}
+                      {currentPhaseFor(p.id)}
+                    </div>
+                  ) : null}
                   {currentStepFor(p.id) ? (
                     <div className="text-xs text-[var(--color-foreground-muted)]">
                       <span className="tracking-wide uppercase">

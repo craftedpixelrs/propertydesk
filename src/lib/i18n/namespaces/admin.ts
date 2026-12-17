@@ -113,6 +113,8 @@ export const adminSr = {
   orgRoles: {
     INVESTOR_OWNER: "Vlasnik",
     INVESTOR_ADMIN: "Administrator",
+    PROJECT_MANAGER: "Rukovodilac projekta",
+    PROJECT_ASSOCIATE: "Saradnik na projektu",
     SALES_MANAGER: "Menadžer prodaje",
     SALES_AGENT: "Agent prodaje",
     FINANCE: "Finansije",
@@ -131,6 +133,8 @@ export const adminSr = {
   matrixRoles: {
     INVESTOR_OWNER: "Investor · Vlasnik",
     INVESTOR_ADMIN: "Investor · Admin",
+    PROJECT_MANAGER: "Investor · Rukovodilac projekta",
+    PROJECT_ASSOCIATE: "Investor · Saradnik na projektu",
     SALES_MANAGER: "Investor · Menadžer prodaje",
     SALES_AGENT: "Investor · Agent prodaje",
     FINANCE: "Investor · Finansije",
@@ -1624,6 +1628,8 @@ export const adminEn: Leaves<typeof adminSr> = {
   orgRoles: {
     INVESTOR_OWNER: "Owner",
     INVESTOR_ADMIN: "Administrator",
+    PROJECT_MANAGER: "Project manager",
+    PROJECT_ASSOCIATE: "Project associate",
     SALES_MANAGER: "Sales manager",
     SALES_AGENT: "Sales agent",
     FINANCE: "Finance",
@@ -1642,6 +1648,8 @@ export const adminEn: Leaves<typeof adminSr> = {
   matrixRoles: {
     INVESTOR_OWNER: "Investor · Owner",
     INVESTOR_ADMIN: "Investor · Admin",
+    PROJECT_MANAGER: "Investor · Project manager",
+    PROJECT_ASSOCIATE: "Investor · Project associate",
     SALES_MANAGER: "Investor · Sales manager",
     SALES_AGENT: "Investor · Sales agent",
     FINANCE: "Investor · Finance",

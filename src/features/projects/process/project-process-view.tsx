@@ -7,10 +7,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useT } from "@/components/app/i18n-provider";
 import { apiClient, ApiClientError } from "@/lib/api-client";
-import { type ProjectStepStatus } from "@/lib/projects/process-template";
-import { stepLabel, itemLabel, stepDescription } from "@/features/projects/process/labels";
+import {
+  PROJECT_PHASE_TEMPLATE,
+  type ProjectPhaseKey,
+  type ProjectPhaseState,
+  type ProjectStepStatus,
+} from "@/lib/projects/process-template";
+import { stepLabel, itemLabel, stepDescription, phaseLabel } from "@/features/projects/process/labels";
 import { StepAttachments } from "@/features/projects/process/step-attachments";
 import { CommentThread } from "@/features/comments/comment-thread";
+import { formatDate } from "@/lib/formatters";
 
 const STEP_STATUSES: ProjectStepStatus[] = [
   "NOT_STARTED",
@@ -42,6 +48,7 @@ export interface StepItemViewModel {
 export interface StepViewModel {
   id: string;
   templateKey: string | null;
+  phaseKey: ProjectPhaseKey;
   name: string;
   description: string | null;
   sortOrder: number;
@@ -66,9 +73,27 @@ export interface StepViewModel {
   hasChildren: boolean;
 }
 
+export interface PhaseViewModel {
+  key: ProjectPhaseKey;
+  order: number;
+  state: ProjectPhaseState;
+  locked: boolean;
+  submittedAt: string | null;
+  submittedByUserName: string | null;
+  decidedAt: string | null;
+  decidedByUserName: string | null;
+  returnReason: string | null;
+  totalSteps: number;
+  completedSteps: number;
+  activeSteps: number;
+  version: number;
+}
+
 export interface ProcessViewModel {
   started: boolean;
   steps: StepViewModel[];
+  phases: PhaseViewModel[];
+  currentPhaseKey: ProjectPhaseKey;
   progress: number;
   totalSteps: number;
   completedSteps: number;
@@ -77,10 +102,14 @@ export interface ProcessViewModel {
 interface Props {
   projectId: string;
   canManage: boolean;
+  canSubmitPhase: boolean;
+  canApprovePhase: boolean;
   initial: ProcessViewModel;
   members: MemberOption[];
   buildings: BuildingOption[];
   currentUserId: string;
+  /** Kad je `true`, prikazuje se pun ekran sa trakom faza i akcijama. */
+  fullView?: boolean;
 }
 
 function STATUS_TONE(status: ProjectStepStatus): string {
@@ -99,10 +128,13 @@ function STATUS_TONE(status: ProjectStepStatus): string {
 export function ProjectProcessView({
   projectId,
   canManage,
+  canSubmitPhase,
+  canApprovePhase,
   initial,
   members,
   buildings,
   currentUserId,
+  fullView = false,
 }: Props) {
   const router = useRouter();
   const t = useT();
@@ -116,10 +148,19 @@ export function ProjectProcessView({
   const [addSaving, setAddSaving] = useState(false);
   const [addError, setAddError] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [selectedPhase, setSelectedPhase] = useState<ProjectPhaseKey>(initial.currentPhaseKey);
 
   const parentOptions = useMemo(
     () => initial.steps.map((step) => ({ id: step.id, label: stepLabel(step, t) })),
     [initial.steps, t],
+  );
+  const stepsInSelectedPhase = useMemo(
+    () => initial.steps.filter((s) => s.phaseKey === selectedPhase),
+    [initial.steps, selectedPhase],
+  );
+  const selectedPhaseData = useMemo(
+    () => initial.phases.find((p) => p.key === selectedPhase) ?? null,
+    [initial.phases, selectedPhase],
   );
 
   function toggleExpanded(id: string) {
@@ -190,6 +231,52 @@ export function ProjectProcessView({
 
   const percent = Math.round(initial.progress * 100);
 
+  // Kompaktni prikaz na strani projekta: kratka kartica + dugme „Otvori
+  // tok projekta“. Nema spiska koraka ni trake faza.
+  if (!fullView) {
+    const current = initial.phases.find((p) => p.key === initial.currentPhaseKey);
+    return (
+      <Card>
+        <CardHeader className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <CardTitle>{t("process.title")}</CardTitle>
+            <p className="mt-1 text-sm text-[var(--color-foreground-muted)]">
+              {t("process.phases.counter", {
+                order: current?.order ?? 1,
+                total: initial.phases.length,
+              })}{" "}
+              · {t("process.progress", {
+                done: initial.completedSteps,
+                total: initial.totalSteps,
+                percent,
+              })}
+            </p>
+          </div>
+          <Button asChild type="button">
+            <a href={`/projekti/${projectId}/tok`}>{t("process.openFull")}</a>
+          </Button>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="h-2 w-full rounded-full bg-slate-100">
+            <div
+              className="h-2 rounded-full bg-emerald-500"
+              style={{ width: `${percent}%` }}
+              aria-label={`${percent}%`}
+            />
+          </div>
+          {current ? (
+            <p className="text-sm">
+              {phaseLabel(current.key, t)} ·{" "}
+              <span className="text-[var(--color-foreground-muted)]">
+                {t(`process.phases.${phaseStateKey(current.state)}` as const)}
+              </span>
+            </p>
+          ) : null}
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
     <div className="space-y-4">
       <Card>
@@ -204,7 +291,8 @@ export function ProjectProcessView({
               })}
             </p>
           </div>
-          {canManage ? (
+          {canManage && selectedPhaseData && !selectedPhaseData.locked &&
+          selectedPhaseData.state === "OPEN" ? (
             <Button type="button" variant="outline" onClick={() => setAddOpen((v) => !v)}>
               {t("process.addStep")}
             </Button>
@@ -220,6 +308,22 @@ export function ProjectProcessView({
           </div>
         </CardContent>
       </Card>
+
+      <PhaseBar
+        phases={initial.phases}
+        selectedPhase={selectedPhase}
+        onSelect={setSelectedPhase}
+      />
+
+      {selectedPhaseData ? (
+        <PhaseActionsCard
+          projectId={projectId}
+          phase={selectedPhaseData}
+          canSubmit={canSubmitPhase}
+          canApprove={canApprovePhase}
+          stepsInPhase={stepsInSelectedPhase}
+        />
+      ) : null}
 
       {addOpen && canManage ? (
         <Card>
@@ -307,14 +411,14 @@ export function ProjectProcessView({
       ) : null}
 
       <ol className="space-y-2">
-        {initial.steps.map((step, index) => (
+        {stepsInSelectedPhase.map((step, index) => (
           <StepCard
             key={step.id}
             projectId={projectId}
             step={step}
             index={index + 1}
             parentId={null}
-            canManage={canManage}
+            canManage={canManage && !!selectedPhaseData && selectedPhaseData.state === "OPEN" && !selectedPhaseData.locked}
             members={members}
             buildings={buildings}
             expanded={expanded}
@@ -322,8 +426,278 @@ export function ProjectProcessView({
             currentUserId={currentUserId}
           />
         ))}
+        {stepsInSelectedPhase.length === 0 ? (
+          <li className="rounded-lg border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-6 text-center text-sm text-[var(--color-foreground-muted)]">
+            {t("process.empty")}
+          </li>
+        ) : null}
       </ol>
     </div>
+  );
+}
+
+function phaseStateKey(state: ProjectPhaseState): "locked" | "open" | "submitted" | "approved" {
+  switch (state) {
+    case "SUBMITTED":
+      return "submitted";
+    case "APPROVED":
+      return "approved";
+    default:
+      return "open";
+  }
+}
+
+function PhaseBar({
+  phases,
+  selectedPhase,
+  onSelect,
+}: {
+  phases: PhaseViewModel[];
+  selectedPhase: ProjectPhaseKey;
+  onSelect: (key: ProjectPhaseKey) => void;
+}) {
+  const t = useT();
+  return (
+    <Card>
+      <CardContent className="py-3">
+        <ol className="flex flex-wrap items-stretch gap-2">
+          {phases.map((phase) => {
+            const active = phase.key === selectedPhase;
+            const tone =
+              phase.state === "APPROVED"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+                : phase.state === "SUBMITTED"
+                  ? "border-amber-200 bg-amber-50 text-amber-900"
+                  : phase.locked
+                    ? "border-neutral-200 bg-neutral-50 text-neutral-500"
+                    : "border-sky-200 bg-sky-50 text-sky-900";
+            return (
+              <li key={phase.key} className="min-w-[180px] flex-1">
+                <button
+                  type="button"
+                  onClick={() => onSelect(phase.key)}
+                  className={`block w-full rounded-lg border px-3 py-2 text-left transition hover:brightness-95 ${tone} ${active ? "ring-2 ring-[var(--color-ring)]" : ""}`}
+                  aria-current={active ? "step" : undefined}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs opacity-70">
+                      {t("process.phases.counter", {
+                        order: phase.order,
+                        total: phases.length,
+                      })}
+                    </span>
+                    <span className="rounded-full border border-current px-2 py-0.5 text-[10px] uppercase tracking-wide">
+                      {t(
+                        `process.phases.${phase.locked && phase.state === "OPEN" ? "locked" : phaseStateKey(phase.state)}` as const,
+                      )}
+                    </span>
+                  </div>
+                  <div className="mt-1 truncate text-sm font-medium">
+                    {phaseLabel(phase.key, t)}
+                  </div>
+                  <div className="mt-0.5 text-xs opacity-80">
+                    {t("process.progress", {
+                      done: phase.completedSteps,
+                      total: phase.totalSteps,
+                      percent: phase.totalSteps
+                        ? Math.round((phase.completedSteps / phase.totalSteps) * 100)
+                        : 0,
+                    })}
+                  </div>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </CardContent>
+    </Card>
+  );
+}
+
+function PhaseActionsCard({
+  projectId,
+  phase,
+  canSubmit,
+  canApprove,
+  stepsInPhase,
+}: {
+  projectId: string;
+  phase: PhaseViewModel;
+  canSubmit: boolean;
+  canApprove: boolean;
+  stepsInPhase: StepViewModel[];
+}) {
+  const t = useT();
+  const router = useRouter();
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [reason, setReason] = useState("");
+  const [reasonOpen, setReasonOpen] = useState<"return" | "reopen" | null>(null);
+
+  const blockingCount = useMemo(() => {
+    const flat = (arr: StepViewModel[]): StepViewModel[] =>
+      arr.flatMap((s) => [s, ...flat(s.children ?? [])]);
+    return flat(stepsInPhase).filter(
+      (s) => s.effectiveStatus !== "COMPLETED" && s.effectiveStatus !== "NOT_APPLICABLE",
+    ).length;
+  }, [stepsInPhase]);
+
+  async function run(action: "submit" | "approve" | "return" | "reopen") {
+    setError(null);
+    setSaving(true);
+    try {
+      await apiClient.post(`/projects/${projectId}/phases/${phase.key}`, {
+        action,
+        reason: action === "return" || action === "reopen" ? reason.trim() : undefined,
+      });
+      setReason("");
+      setReasonOpen(null);
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof ApiClientError ? err.message : t("common.unexpectedError"));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const bannerKey: "lockedBanner" | "submittedBanner" | "approvedBanner" | "openBanner" =
+    phase.locked && phase.state === "OPEN"
+      ? "lockedBanner"
+      : phase.state === "SUBMITTED"
+        ? "submittedBanner"
+        : phase.state === "APPROVED"
+          ? "approvedBanner"
+          : "openBanner";
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base">
+          {phaseLabel(phase.key, t)} ·{" "}
+          <span className="text-sm font-normal text-[var(--color-foreground-muted)]">
+            {t(`process.phases.${phaseStateKey(phase.state)}` as const)}
+          </span>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-3 text-sm">
+        <p className="text-[var(--color-foreground-muted)]">
+          {t(`process.phases.${bannerKey}` as const)}
+        </p>
+        {phase.state === "APPROVED" && phase.decidedAt ? (
+          <p>
+            {t("process.phases.approvedBy", {
+              name: phase.decidedByUserName ?? "",
+              date: formatDate(phase.decidedAt),
+            })}
+          </p>
+        ) : null}
+        {phase.state === "SUBMITTED" && phase.submittedAt ? (
+          <p>
+            {t("process.phases.submittedBy", {
+              name: phase.submittedByUserName ?? "",
+              date: formatDate(phase.submittedAt),
+            })}
+          </p>
+        ) : null}
+        {phase.returnReason ? (
+          <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-amber-900">
+            {phase.returnReason}
+          </p>
+        ) : null}
+
+        {error ? <p className="text-red-700">{error}</p> : null}
+
+        <div className="flex flex-wrap items-center gap-2">
+          {phase.state === "OPEN" && !phase.locked && canSubmit ? (
+            <>
+              <Button
+                type="button"
+                onClick={() => run("submit")}
+                disabled={saving || blockingCount > 0}
+              >
+                {saving ? t("common.saving") : t("process.phases.submitButton")}
+              </Button>
+              <span className="text-xs text-[var(--color-foreground-muted)]">
+                {blockingCount > 0
+                  ? t("process.phases.submitBlockedActive")
+                  : t("process.phases.submitHelp")}
+              </span>
+            </>
+          ) : null}
+
+          {phase.state === "SUBMITTED" && canApprove ? (
+            <>
+              <Button type="button" onClick={() => run("approve")} disabled={saving}>
+                {saving ? t("common.saving") : t("process.phases.approveButton")}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setReasonOpen("return")}
+                disabled={saving}
+              >
+                {t("process.phases.returnButton")}
+              </Button>
+            </>
+          ) : null}
+
+          {phase.state === "APPROVED" && canApprove ? (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setReasonOpen("reopen")}
+              disabled={saving}
+            >
+              {t("process.phases.reopenButton")}
+            </Button>
+          ) : null}
+        </div>
+
+        {reasonOpen ? (
+          <div className="space-y-2 rounded-md border border-[var(--color-border)] bg-white p-3">
+            <label className="text-xs tracking-wide text-[var(--color-foreground-muted)] uppercase">
+              {t(
+                reasonOpen === "return"
+                  ? "process.phases.returnReasonLabel"
+                  : "process.phases.reopenReasonLabel",
+              )}
+            </label>
+            <textarea
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+              rows={3}
+              maxLength={2000}
+              placeholder={t(
+                reasonOpen === "return"
+                  ? "process.phases.returnReasonPlaceholder"
+                  : "process.phases.reopenReasonPlaceholder",
+              )}
+              className="w-full rounded-md border border-[var(--color-border)] bg-white px-3 py-2 text-sm"
+            />
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                onClick={() => run(reasonOpen)}
+                disabled={saving || !reason.trim()}
+              >
+                {saving ? t("common.saving") : t("common.save")}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  setReasonOpen(null);
+                  setReason("");
+                }}
+                disabled={saving}
+              >
+                {t("common.cancel")}
+              </Button>
+            </div>
+          </div>
+        ) : null}
+      </CardContent>
+    </Card>
   );
 }
 

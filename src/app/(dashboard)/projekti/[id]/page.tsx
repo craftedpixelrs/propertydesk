@@ -23,6 +23,7 @@ import { EditProjectDrawer } from "@/features/projects/edit-project-drawer";
 import { RequestHandoverDialog } from "@/features/manager/request-handover-dialog";
 import {
   ProjectProcessView,
+  type PhaseViewModel,
   type ProcessViewModel,
   type StepViewModel,
   type StepItemViewModel,
@@ -72,6 +73,8 @@ export default async function ProjectDetail({ params }: Props) {
   }));
 
   const canManageProcess = ctx.permissions.includes("project.process");
+  const canSubmitPhase = ctx.permissions.includes("project.phase_submit");
+  const canApprovePhase = ctx.permissions.includes("project.phase_approve");
   const canReadCosts = ctx.permissions.includes("project.costs");
   const canManageCosts = ctx.permissions.includes("project.costs");
   const processResult = await listProjectSteps({
@@ -98,7 +101,25 @@ export default async function ProjectDetail({ params }: Props) {
     progress: processResult.progress,
     totalSteps: processResult.totalSteps,
     completedSteps: processResult.completedSteps,
+    currentPhaseKey: processResult.currentPhaseKey,
     steps: processResult.steps.map(toStepViewModel),
+    phases: processResult.phases.map(
+      (p): PhaseViewModel => ({
+        key: p.key,
+        order: p.order,
+        state: p.state,
+        locked: p.locked,
+        submittedAt: p.submittedAt ? p.submittedAt.toISOString() : null,
+        submittedByUserName: p.submittedByUserName,
+        decidedAt: p.decidedAt ? p.decidedAt.toISOString() : null,
+        decidedByUserName: p.decidedByUserName,
+        returnReason: p.returnReason,
+        totalSteps: p.totalSteps,
+        completedSteps: p.completedSteps,
+        activeSteps: p.activeSteps,
+        version: p.version,
+      }),
+    ),
   };
   const costParties = canReadCosts
     ? await listProjectParties({ organizationId: ctx.activeOrganization.id })
@@ -379,10 +400,13 @@ export default async function ProjectDetail({ params }: Props) {
       <ProjectProcessView
         projectId={project.id}
         canManage={canManageProcess}
+        canSubmitPhase={canSubmitPhase}
+        canApprovePhase={canApprovePhase}
         initial={processViewModel}
         members={memberOptions}
         buildings={buildingOptions}
         currentUserId={ctx.user.id}
+        fullView={false}
       />
 
       {canReadCosts ? (
@@ -422,6 +446,7 @@ function toStepViewModel(
   return {
     id: step.id,
     templateKey: step.templateKey,
+    phaseKey: step.phaseKey,
     name: step.name,
     description: step.description,
     sortOrder: step.sortOrder,
