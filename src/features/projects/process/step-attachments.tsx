@@ -42,10 +42,15 @@ export function StepAttachments({ entityType, entityId, canManage, onChange }: P
     setLoading(true);
     setError(null);
     try {
-      const data = await apiClient.get<{ items: DocumentSummary[] }>(`/documents`, {
-        query: { entityType, entityId, pageSize: 100 },
-      });
-      setItems(data.items);
+      // GET /documents vraća niz u `data`, ne `{ items }`. Ako oblik
+      // ipak stigne umotan, uzmi `items`. Nikad ne ostavljaj `undefined`,
+      // jer `.length` na sledećem renderu ruši celu stranicu projekta.
+      const data = await apiClient.get<DocumentSummary[] | { items?: DocumentSummary[] }>(
+        `/documents`,
+        { query: { entityType, entityId, pageSize: 100 } },
+      );
+      const list = Array.isArray(data) ? data : Array.isArray(data?.items) ? data.items : [];
+      setItems(list);
     } catch (err) {
       setError(err instanceof ApiClientError ? err.message : t("common.unexpectedError"));
     } finally {

@@ -43,11 +43,12 @@ export function CommentThread({ entityType, entityId, currentUserId }: Props) {
     async function load() {
       setLoading(true);
       try {
-        const data = await apiClient.get<{ items: CommentDto[] }>("/comments", {
+        const data = await apiClient.get<{ items?: CommentDto[] } | CommentDto[]>("/comments", {
           query: { entityType, entityId },
         });
         if (!alive) return;
-        setItems(data.items);
+        const list = Array.isArray(data) ? data : Array.isArray(data?.items) ? data.items : [];
+        setItems(list);
         setError(null);
       } catch (err) {
         if (!alive) return;
@@ -65,9 +66,11 @@ export function CommentThread({ entityType, entityId, currentUserId }: Props) {
   useEffect(() => {
     let alive = true;
     apiClient
-      .get<{ items: Mentionable[] }>("/comments/mentionables")
+      .get<{ items?: Mentionable[] } | Mentionable[]>("/comments/mentionables")
       .then((data) => {
-        if (alive) setMentionables(data.items);
+        if (!alive) return;
+        const list = Array.isArray(data) ? data : Array.isArray(data?.items) ? data.items : [];
+        setMentionables(list);
       })
       .catch(() => {
         // Autocomplete is a nice-to-have; failure just falls back to plain text.
