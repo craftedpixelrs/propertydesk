@@ -710,6 +710,34 @@ function PhaseActionsCard({
   );
 }
 
+/**
+ * Boja i ikona statusa u krugu-badge-u. Mapiramo sve statuse na par
+ * (tačka ili ✓ ili —), sa jasnim tonovima koje korisnik prepoznaje i
+ * kad ne čita naslov.
+ */
+function statusCircleTone(status: ProjectStepStatus): {
+  bg: string;
+  text: string;
+  icon: string;
+} {
+  switch (status) {
+    case "COMPLETED":
+      return { bg: "bg-emerald-500", text: "text-white", icon: "✓" };
+    case "IN_PROGRESS":
+      return { bg: "bg-sky-500", text: "text-white", icon: "•" };
+    case "NOT_APPLICABLE":
+      return { bg: "bg-neutral-300", text: "text-neutral-700", icon: "—" };
+    default:
+      return {
+        bg: "bg-white border border-[var(--color-border-strong)]",
+        text: "text-slate-500",
+        icon: "",
+      };
+  }
+}
+
+type StepTab = "overview" | "documents" | "comments";
+
 function StepCard({
   projectId,
   step,
@@ -735,6 +763,7 @@ function StepCard({
 }) {
   const t = useT();
   const open = expanded[step.id] ?? false;
+  const [tab, setTab] = useState<StepTab>("overview");
   const isOverdue =
     step.dueDate &&
     step.effectiveStatus !== "COMPLETED" &&
@@ -745,97 +774,160 @@ function StepCard({
   const items = step.items;
   const itemsTotal = items.length;
   const itemsDone = step.itemsDone;
+  const assignee =
+    step.assignedUserName ?? members.find((m) => m.id === step.assignedUserId)?.name ?? null;
+
+  const circle = statusCircleTone(effective);
 
   return (
     <li
-      className={`rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] ${parentId ? "ml-6" : ""}`}
+      className={`overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-sm ${parentId ? "ml-6" : ""}`}
     >
-      <div
-        className="flex flex-wrap items-center justify-between gap-2 px-4 py-3"
+      {/* ── Header ────────────────────────────────────────────────── */}
+      <button
+        type="button"
         onClick={() => onToggle(step.id)}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onToggle(step.id);
-          }
-        }}
+        aria-expanded={open}
+        aria-label={open ? t("process.stepClose") : t("process.stepOpen")}
+        className="flex w-full flex-wrap items-start justify-between gap-3 px-4 py-3 text-left hover:bg-[var(--color-surface-inset)]"
       >
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="font-mono text-xs text-[var(--color-foreground-muted)]">
-            {parentId ? `${index}` : `${index}.`}
+        <div className="flex min-w-0 flex-1 items-start gap-3">
+          <span
+            className={`mt-0.5 inline-flex h-8 w-8 flex-none items-center justify-center rounded-full text-sm font-semibold tabular-nums ${circle.bg} ${circle.text}`}
+            aria-hidden
+          >
+            {circle.icon || (parentId ? `${index}` : `${index}`)}
           </span>
           <div className="min-w-0">
-            <div className="truncate text-sm font-medium">{stepLabel(step, t)}</div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-semibold text-[var(--color-foreground)]">
+                {parentId ? `${index}. ` : `${index}. `}
+                {stepLabel(step, t)}
+              </span>
+              <span
+                className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${STATUS_TONE(effective)}`}
+              >
+                {t(`process.statuses.${effective}` as const)}
+              </span>
+              {isOverdue ? (
+                <span className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">
+                  <span aria-hidden>⏰</span> {t("process.overdueLabel")}
+                </span>
+              ) : null}
+            </div>
             {stepDescription(step, t) ? (
-              <div className="truncate text-xs text-[var(--color-foreground-muted)]">
+              <div className="mt-0.5 line-clamp-2 text-xs text-[var(--color-foreground-muted)]">
                 {stepDescription(step, t)}
               </div>
             ) : null}
+            {/* Meta chip red — ispod naslova, uvek vidljiv i kada nije otvoreno */}
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--color-foreground-muted)]">
+              <span className="inline-flex items-center gap-1">
+                <span aria-hidden>📅</span>
+                {step.dueDate ? formatDate(step.dueDate) : t("process.metaDueNone")}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span aria-hidden>👤</span>
+                {assignee ?? t("process.metaAssigneeNone")}
+              </span>
+              {step.buildingName ? (
+                <span className="inline-flex items-center gap-1">
+                  <span aria-hidden>🏢</span>
+                  {step.buildingName}
+                </span>
+              ) : null}
+              {!step.hasChildren ? (
+                <span className="inline-flex items-center gap-1">
+                  <span aria-hidden>📎</span>
+                  {itemsTotal > 0
+                    ? t("process.metaDocsSummary", { done: itemsDone, total: itemsTotal })
+                    : t("process.metaDocsNone")}
+                </span>
+              ) : null}
+            </div>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {step.buildingName ? (
-            <span className="rounded-full border border-[var(--color-border)] px-2 py-0.5 text-xs text-[var(--color-foreground-muted)]">
-              {step.buildingName}
-            </span>
-          ) : null}
-          {itemsTotal > 0 ? (
-            <span className="rounded-full border border-[var(--color-border)] px-2 py-0.5 text-xs text-[var(--color-foreground-muted)]">
-              {t("process.itemsCount", { done: itemsDone, total: itemsTotal })}
-            </span>
-          ) : null}
-          {isOverdue ? (
-            <span className="rounded-full border border-red-200 bg-red-50 px-2 py-0.5 text-xs text-red-700">
-              {t("process.overdueLabel")}
-            </span>
-          ) : null}
-          <span
-            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${STATUS_TONE(effective)}`}
-          >
-            {t(`process.statuses.${effective}` as const)}
-          </span>
-        </div>
-      </div>
+        <span
+          className="mt-1 flex h-7 w-7 flex-none items-center justify-center rounded-full border border-[var(--color-border)] bg-white text-xs text-[var(--color-foreground-muted)]"
+          aria-hidden
+        >
+          {open ? "▴" : "▾"}
+        </span>
+      </button>
 
+      {/* ── Otvoreni deo: tabs + sadržaj ─────────────────────────── */}
       {open ? (
-        <div className="space-y-5 border-t border-[var(--color-border)] px-4 py-4">
-          <section className="space-y-3">
-            <SectionIntro
-              title={t("process.statusSection")}
-              hint={t("process.statusSectionHint")}
+        <div className="border-t border-[var(--color-border)] bg-[var(--color-surface-inset)]">
+          {/* Tab bar */}
+          <div className="flex gap-1 border-b border-[var(--color-border)] bg-white px-2 pt-2">
+            <StepTabButton
+              active={tab === "overview"}
+              onClick={() => setTab("overview")}
+              label={t("process.tabOverview")}
             />
-            <StepEditor
-              projectId={projectId}
-              step={step}
-              canManage={canManage}
-              members={members}
-              buildings={buildings}
+            <StepTabButton
+              active={tab === "documents"}
+              onClick={() => setTab("documents")}
+              label={
+                itemsTotal > 0
+                  ? t("process.docsTabWithCount", { done: itemsDone, total: itemsTotal })
+                  : t("process.tabDocuments")
+              }
             />
-          </section>
-          {!step.hasChildren ? (
-            <StepItemsList projectId={projectId} step={step} canManage={canManage} />
-          ) : null}
-          <StepAttachments
-            entityType="ProjectStep"
-            entityId={step.id}
-            canManage={canManage}
-            place="step"
-          />
-          <section className="space-y-3 rounded-lg border border-[var(--color-border)] p-4">
-            <SectionIntro title={t("process.commentsHeading")} hint={t("process.commentsHint")} />
-            <CommentThread
-              entityType="ProjectStep"
-              entityId={step.id}
-              currentUserId={currentUserId}
+            <StepTabButton
+              active={tab === "comments"}
+              onClick={() => setTab("comments")}
+              label={t("process.tabComments")}
             />
-          </section>
+          </div>
+
+          <div className="space-y-4 px-4 py-4">
+            {tab === "overview" ? (
+              <StepEditor
+                projectId={projectId}
+                step={step}
+                canManage={canManage}
+                members={members}
+                buildings={buildings}
+              />
+            ) : null}
+
+            {tab === "documents" ? (
+              <div className="space-y-4">
+                {!step.hasChildren ? (
+                  <StepItemsList projectId={projectId} step={step} canManage={canManage} />
+                ) : null}
+                <StepAttachments
+                  entityType="ProjectStep"
+                  entityId={step.id}
+                  canManage={canManage}
+                  place="step"
+                />
+              </div>
+            ) : null}
+
+            {tab === "comments" ? (
+              <section className="rounded-lg border border-[var(--color-border)] bg-white p-4">
+                <SectionIntro
+                  title={t("process.commentsHeading")}
+                  hint={t("process.commentsHint")}
+                />
+                <div className="mt-3">
+                  <CommentThread
+                    entityType="ProjectStep"
+                    entityId={step.id}
+                    currentUserId={currentUserId}
+                  />
+                </div>
+              </section>
+            ) : null}
+          </div>
         </div>
       ) : null}
 
+      {/* ── Podkoraci ────────────────────────────────────────────── */}
       {step.children.length > 0 ? (
-        <ol className="space-y-2 px-4 pb-4">
+        <ol className="space-y-2 border-t border-[var(--color-border)] bg-[var(--color-surface-inset)] px-4 py-4">
           {step.children.map((child, i) => (
             <StepCard
               key={child.id}
@@ -854,6 +946,32 @@ function StepCard({
         </ol>
       ) : null}
     </li>
+  );
+}
+
+function StepTabButton({
+  active,
+  onClick,
+  label,
+}: {
+  active: boolean;
+  onClick: () => void;
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-selected={active}
+      role="tab"
+      className={`-mb-px rounded-t-md border border-b-0 px-3 py-2 text-sm transition ${
+        active
+          ? "border-[var(--color-border)] bg-[var(--color-surface-inset)] font-semibold text-[var(--color-foreground)]"
+          : "border-transparent text-[var(--color-foreground-muted)] hover:text-[var(--color-foreground)]"
+      }`}
+    >
+      {label}
+    </button>
   );
 }
 
@@ -924,79 +1042,97 @@ function StepEditor({
     }
   }
 
+  const inputCls =
+    "h-10 w-full rounded-md border border-[var(--color-border)] bg-white px-3 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-ring)] disabled:bg-slate-50 disabled:text-slate-500";
+
   return (
-    <div className="space-y-3">
-      <div className="grid gap-3 sm:grid-cols-2">
-        {!step.hasChildren ? (
-          <Field label={t("process.status")}>
-            <select
-              value={status}
-              onChange={(e) => setStatus(e.target.value as ProjectStepStatus)}
-              disabled={!canManage}
-              className="h-10 w-full rounded-md border border-[var(--color-border)] bg-white px-3 text-sm disabled:bg-slate-50"
-            >
-              {STEP_STATUSES.map((s) => (
-                <option key={s} value={s}>
-                  {t(`process.statuses.${s}` as const)}
-                </option>
-              ))}
-            </select>
-          </Field>
-        ) : null}
-        <Field label={t("process.due")}>
-          <input
-            type="date"
-            value={dueDate ?? ""}
-            onChange={(e) => setDueDate(e.target.value)}
-            disabled={!canManage}
-            className="h-10 w-full rounded-md border border-[var(--color-border)] bg-white px-3 text-sm disabled:bg-slate-50"
-          />
-        </Field>
-        <Field label={t("process.assigned")}>
-          <select
-            value={assignedUserId}
-            onChange={(e) => setAssignedUserId(e.target.value)}
-            disabled={!canManage}
-            className="h-10 w-full rounded-md border border-[var(--color-border)] bg-white px-3 text-sm disabled:bg-slate-50"
-          >
-            <option value="">—</option>
-            {members.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.name}
-              </option>
-            ))}
-          </select>
-        </Field>
-        {buildings.length > 0 ? (
-          <Field label={t("process.building")}>
-            <select
-              value={buildingId}
-              onChange={(e) => setBuildingId(e.target.value)}
-              disabled={!canManage}
-              className="h-10 w-full rounded-md border border-[var(--color-border)] bg-white px-3 text-sm disabled:bg-slate-50"
-            >
-              <option value="">{t("process.allBuildings")}</option>
-              {buildings.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.label}
-                </option>
-              ))}
-            </select>
-          </Field>
-        ) : null}
-      </div>
-      <details className="rounded-md border border-[var(--color-border)] bg-slate-50 px-3 py-2">
-        <summary className="cursor-pointer text-sm font-medium">
-          {t("process.decisionGroup")}
-        </summary>
+    <div className="space-y-4">
+      {/* ── Stanje koraka ───────────────────────────────────────── */}
+      <section className="rounded-lg border border-[var(--color-border)] bg-white p-4 shadow-sm">
+        <SectionIntro title={t("process.statusSection")} hint={t("process.statusSectionHint")} />
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {!step.hasChildren ? (
+            <Field label={t("process.status")}>
+              <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value as ProjectStepStatus)}
+                disabled={!canManage}
+                className={inputCls}
+              >
+                {STEP_STATUSES.map((s) => (
+                  <option key={s} value={s}>
+                    {t(`process.statuses.${s}` as const)}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          ) : null}
+          <Field label={t("process.due")}>
+            <input
+              type="date"
+              value={dueDate ?? ""}
+              onChange={(e) => setDueDate(e.target.value)}
+              disabled={!canManage}
+              className={inputCls}
+            />
+          </Field>
+          <Field label={t("process.assigned")}>
+            <select
+              value={assignedUserId}
+              onChange={(e) => setAssignedUserId(e.target.value)}
+              disabled={!canManage}
+              className={inputCls}
+            >
+              <option value="">—</option>
+              {members.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name}
+                </option>
+              ))}
+            </select>
+          </Field>
+          {buildings.length > 0 ? (
+            <Field label={t("process.building")}>
+              <select
+                value={buildingId}
+                onChange={(e) => setBuildingId(e.target.value)}
+                disabled={!canManage}
+                className={inputCls}
+              >
+                <option value="">{t("process.allBuildings")}</option>
+                {buildings.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.label}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          ) : null}
+        </div>
+      </section>
+
+      {/* ── Rešenje / ugovor (collapsible) ─────────────────────── */}
+      <details className="group rounded-lg border border-[var(--color-border)] bg-white shadow-sm">
+        <summary className="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-4 py-3 text-sm font-medium hover:bg-[var(--color-surface-inset)]">
+          <span className="inline-flex items-center gap-2">
+            <span aria-hidden>📄</span>
+            {t("process.decisionGroup")}
+          </span>
+          <span
+            className="text-xs text-[var(--color-foreground-muted)] group-open:rotate-180"
+            aria-hidden
+          >
+            ▾
+          </span>
+        </summary>
+        <div className="grid gap-3 border-t border-[var(--color-border)] px-4 py-4 sm:grid-cols-2">
           <Field label={t("process.decisionNumber")}>
             <input
               value={decisionNumber}
               onChange={(e) => setDecisionNumber(e.target.value)}
               maxLength={80}
               disabled={!canManage}
-              className="h-10 w-full rounded-md border border-[var(--color-border)] bg-white px-3 text-sm disabled:bg-slate-50"
+              className={inputCls}
             />
           </Field>
           <Field label={t("process.decisionIssuer")}>
@@ -1005,7 +1141,7 @@ function StepEditor({
               onChange={(e) => setDecisionIssuer(e.target.value)}
               maxLength={160}
               disabled={!canManage}
-              className="h-10 w-full rounded-md border border-[var(--color-border)] bg-white px-3 text-sm disabled:bg-slate-50"
+              className={inputCls}
             />
           </Field>
           <Field label={t("process.decisionDate")}>
@@ -1014,7 +1150,7 @@ function StepEditor({
               value={decisionDate ?? ""}
               onChange={(e) => setDecisionDate(e.target.value)}
               disabled={!canManage}
-              className="h-10 w-full rounded-md border border-[var(--color-border)] bg-white px-3 text-sm disabled:bg-slate-50"
+              className={inputCls}
             />
           </Field>
           <Field label={t("process.decisionValidUntil")}>
@@ -1023,21 +1159,28 @@ function StepEditor({
               value={decisionValidUntil ?? ""}
               onChange={(e) => setDecisionValidUntil(e.target.value)}
               disabled={!canManage}
-              className="h-10 w-full rounded-md border border-[var(--color-border)] bg-white px-3 text-sm disabled:bg-slate-50"
+              className={inputCls}
             />
           </Field>
         </div>
       </details>
-      <Field label={t("common.notes")}>
-        <textarea
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-          rows={3}
-          maxLength={2000}
-          disabled={!canManage}
-          className="w-full rounded-md border border-[var(--color-border)] bg-white px-3 py-2 text-sm disabled:bg-slate-50"
-        />
-      </Field>
+
+      {/* ── Napomene ─────────────────────────────────────────────── */}
+      <section className="rounded-lg border border-[var(--color-border)] bg-white p-4 shadow-sm">
+        <Field label={t("common.notes")}>
+          <textarea
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            rows={3}
+            maxLength={2000}
+            disabled={!canManage}
+            placeholder={canManage ? "—" : undefined}
+            className="w-full rounded-md border border-[var(--color-border)] bg-white px-3 py-2 text-sm shadow-sm focus:ring-2 focus:ring-[var(--color-ring)] focus:outline-none disabled:bg-slate-50"
+          />
+        </Field>
+      </section>
+
+      {/* ── Akcije ─────────────────────────────────────────────── */}
       {canManage ? (
         <div className="flex flex-wrap items-center gap-2">
           <Button type="button" onClick={onSave} disabled={saving}>
@@ -1111,74 +1254,88 @@ function StepItemsList({
   }
 
   return (
-    <section className="space-y-3 rounded-lg border border-[var(--color-border)] p-4">
-      <SectionIntro title={t("process.itemsHeading")} hint={t("process.itemsSectionHint")} />
+    <section className="rounded-lg border border-[var(--color-border)] bg-white p-4 shadow-sm">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <SectionIntro
+          title={t("process.requiredItemsHeading")}
+          hint={t("process.requiredItemsHint")}
+        />
+        {step.items.length > 0 ? (
+          <span className="shrink-0 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-inset)] px-2 py-0.5 text-xs text-[var(--color-foreground-muted)]">
+            {t("process.itemsCount", {
+              done: step.itemsDone,
+              total: step.items.length,
+            })}
+          </span>
+        ) : null}
+      </div>
       {step.items.length === 0 ? (
-        <p className="text-sm text-[var(--color-foreground-muted)]">{t("process.itemsEmpty")}</p>
+        <p className="mt-3 rounded-md border border-dashed border-[var(--color-border)] bg-[var(--color-surface-inset)] px-3 py-4 text-center text-sm text-[var(--color-foreground-muted)]">
+          {t("process.itemsEmpty")}
+        </p>
       ) : (
-        <ul className="space-y-1">
+        <ul className="mt-3 divide-y divide-[var(--color-border)] rounded-md border border-[var(--color-border)]">
           {step.items.map((item) => {
             const isOpen = openItem === item.id;
+            const hasFile = item.documentCount > 0;
             return (
-              <li
-                key={item.id}
-                className="rounded-md border border-[var(--color-border)] px-3 py-2 text-sm"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="truncate">
-                      {itemLabel(item, t)}{" "}
+              <li key={item.id} className="bg-white text-sm first:rounded-t-md last:rounded-b-md">
+                <div className="flex flex-wrap items-center gap-3 px-3 py-2.5">
+                  {/* Statusni krug levo — ✓ ako ima fajl, ○ inače */}
+                  <span
+                    className={`inline-flex h-6 w-6 flex-none items-center justify-center rounded-full text-xs font-semibold ${
+                      item.notRequired
+                        ? "bg-neutral-200 text-neutral-500"
+                        : hasFile
+                          ? "bg-emerald-500 text-white"
+                          : "border border-[var(--color-border-strong)] bg-white text-slate-400"
+                    }`}
+                    aria-hidden
+                    title={hasFile ? t("process.itemHasFile") : t("process.itemNoFile")}
+                  >
+                    {item.notRequired ? "—" : hasFile ? "✓" : "○"}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div
+                      className={`truncate ${item.notRequired ? "text-[var(--color-foreground-muted)] line-through" : ""}`}
+                    >
+                      {itemLabel(item, t)}
                       {item.notRequired ? (
-                        <span className="text-xs text-[var(--color-foreground-muted)]">
-                          ({t("process.itemNotRequired")})
+                        <span className="ml-2 rounded-full border border-neutral-200 bg-neutral-50 px-1.5 py-0.5 text-[10px] tracking-wide text-neutral-600 uppercase">
+                          {t("process.itemNotRequired")}
                         </span>
                       ) : null}
                     </div>
                     <div className="text-xs text-[var(--color-foreground-muted)]">
-                      {item.documentCount > 0
+                      {hasFile
                         ? t("process.itemSavedCount", { count: item.documentCount })
                         : t("process.itemAttachHint")}
                     </div>
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <Button
                       type="button"
-                      variant="outline"
+                      variant={hasFile ? "outline" : "primary"}
                       size="sm"
                       onClick={() => setOpenItem(isOpen ? null : item.id)}
                     >
                       {isOpen
                         ? t("common.close")
-                        : item.documentCount > 0
+                        : hasFile
                           ? t("process.itemFilesCount", { count: item.documentCount })
                           : t("process.itemOpenFiles")}
                     </Button>
                     {canManage ? (
-                      <>
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={() => onToggleRequired(item.id, !item.notRequired)}
-                        >
-                          {item.notRequired
-                            ? t("process.itemRequired")
-                            : t("process.itemNotRequired")}
-                        </Button>
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={() => onDelete(item.id)}
-                        >
-                          {t("common.remove")}
-                        </Button>
-                      </>
+                      <StepItemMenu
+                        notRequired={item.notRequired}
+                        onToggleRequired={() => onToggleRequired(item.id, !item.notRequired)}
+                        onDelete={() => onDelete(item.id)}
+                      />
                     ) : null}
                   </div>
                 </div>
                 {isOpen ? (
-                  <div className="mt-3 border-t border-[var(--color-border)] pt-3">
+                  <div className="border-t border-[var(--color-border)] bg-[var(--color-surface-inset)] px-3 py-3">
                     <StepAttachments
                       entityType="ProjectStepItem"
                       entityId={item.id}
@@ -1195,13 +1352,13 @@ function StepItemsList({
         </ul>
       )}
       {canManage ? (
-        <div className="flex items-center gap-2">
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <input
             value={newLabel}
             onChange={(e) => setNewLabel(e.target.value)}
             placeholder={t("process.itemLabel")}
             maxLength={160}
-            className="h-10 flex-1 rounded-md border border-[var(--color-border)] bg-white px-3 text-sm"
+            className="h-10 flex-1 rounded-md border border-[var(--color-border)] bg-white px-3 text-sm shadow-sm focus:ring-2 focus:ring-[var(--color-ring)] focus:outline-none"
           />
           <Button
             type="button"
@@ -1209,12 +1366,79 @@ function StepItemsList({
             onClick={onAdd}
             disabled={saving || !newLabel.trim()}
           >
-            {t("process.itemAdd")}
+            + {t("process.itemAdd")}
           </Button>
         </div>
       ) : null}
-      {error ? <div className="text-sm text-red-700">{error}</div> : null}
+      {error ? <div className="mt-2 text-sm text-red-700">{error}</div> : null}
     </section>
+  );
+}
+
+/** Mali dropdown: „Nije potrebno / Potrebno" + „Obriši" za stavku. */
+function StepItemMenu({
+  notRequired,
+  onToggleRequired,
+  onDelete,
+}: {
+  notRequired: boolean;
+  onToggleRequired: () => void;
+  onDelete: () => void;
+}) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={t("process.stepHeaderMoreActions")}
+        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--color-border)] bg-white text-[var(--color-foreground-muted)] hover:bg-[var(--color-surface-inset)]"
+      >
+        ⋮
+      </button>
+      {open ? (
+        <>
+          {/* backdrop za klik van menija */}
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-hidden
+            className="fixed inset-0 z-10 cursor-default"
+            onClick={() => setOpen(false)}
+          />
+          <div
+            role="menu"
+            className="absolute right-0 z-20 mt-1 w-44 overflow-hidden rounded-md border border-[var(--color-border)] bg-white shadow-lg"
+          >
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                onToggleRequired();
+              }}
+              className="block w-full px-3 py-2 text-left text-sm hover:bg-[var(--color-surface-inset)]"
+            >
+              {notRequired ? t("process.itemRequired") : t("process.itemNotRequired")}
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                onDelete();
+              }}
+              className="block w-full border-t border-[var(--color-border)] px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50"
+            >
+              {t("common.remove")}
+            </button>
+          </div>
+        </>
+      ) : null}
+    </div>
   );
 }
 

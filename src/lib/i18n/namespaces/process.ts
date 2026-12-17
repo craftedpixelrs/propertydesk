@@ -130,6 +130,31 @@ export const processSr = {
   itemFilesCount: "Fajlovi ({{count}})",
   itemSavedCount: "Na ovoj stavci: {{count}}",
   commentsHint: "Beleška za kolege na ovom koraku. Ovo nije mesto za dokument.",
+
+  // UI pregled koraka — tabovi i meta-chipovi iznad detalja koraka
+  tabOverview: "Pregled",
+  tabDocuments: "Dokumenta",
+  tabComments: "Komentari",
+  docsTabWithCount: "Dokumenta ({{done}}/{{total}})",
+  docsTabAny: "Dokumenta ({{count}})",
+  metaDueNone: "Bez roka",
+  metaAssigneeNone: "Bez odgovorne osobe",
+  metaBuildingAll: "Sve zgrade",
+  metaDocsSummary: "Dokumenta: {{done}} od {{total}}",
+  metaDocsAny: "Dokumenta: {{count}}",
+  metaDocsNone: "Bez dokumenata",
+  requiredItemsHeading: "Spisak potrebnih dokumenata",
+  requiredItemsHint:
+    "Svaka stavka ima svoje mesto za fajl. Dokument koji pripada celom koraku ide u okvir „Dodatna dokumenta“ ispod.",
+  extraDocsHeading: "Dodatna dokumenta",
+  extraDocsHint:
+    "Ugovori, rešenja, skice ili fotografije koje pripadaju celom koraku, a ne pojedinačnoj stavci.",
+  itemHasFile: "Ima fajl",
+  itemNoFile: "Bez fajla",
+  itemOpenEditor: "Izmeni",
+  stepHeaderMoreActions: "Još akcija",
+  stepOpen: "Otvori korak",
+  stepClose: "Zatvori korak",
   statuses: {
     NOT_STARTED: "Nije započet",
     IN_PROGRESS: "U toku",
@@ -330,6 +355,31 @@ export const processEn = {
   itemFilesCount: "Files ({{count}})",
   itemSavedCount: "On this item: {{count}}",
   commentsHint: "A note for colleagues on this step. This is not a place for a document.",
+
+  // Step detail UI — tabs and header chips
+  tabOverview: "Overview",
+  tabDocuments: "Documents",
+  tabComments: "Comments",
+  docsTabWithCount: "Documents ({{done}}/{{total}})",
+  docsTabAny: "Documents ({{count}})",
+  metaDueNone: "No due date",
+  metaAssigneeNone: "Unassigned",
+  metaBuildingAll: "All buildings",
+  metaDocsSummary: "Documents: {{done}} of {{total}}",
+  metaDocsAny: "Documents: {{count}}",
+  metaDocsNone: "No documents",
+  requiredItemsHeading: "Required document checklist",
+  requiredItemsHint:
+    "Each item has its own file slot. A document that belongs to the whole step goes in “Extra documents” below.",
+  extraDocsHeading: "Extra documents",
+  extraDocsHint:
+    "Contracts, decisions, drawings or photos that belong to the whole step, not to a single checklist item.",
+  itemHasFile: "Has a file",
+  itemNoFile: "No file",
+  itemOpenEditor: "Edit",
+  stepHeaderMoreActions: "More actions",
+  stepOpen: "Open step",
+  stepClose: "Close step",
   statuses: {
     NOT_STARTED: "Not started",
     IN_PROGRESS: "In progress",

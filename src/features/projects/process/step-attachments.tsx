@@ -7,6 +7,33 @@ import { useT } from "@/components/app/i18n-provider";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 import { formatDateTime } from "@/lib/formatters";
 
+/** Čitljivo formatirana veličina u KB/MB/GB za prikaz pored imena. */
+function formatBytes(bytes: number): string {
+  if (!bytes || bytes < 0) return "—";
+  const units = ["B", "KB", "MB", "GB"];
+  let i = 0;
+  let value = bytes;
+  while (value >= 1024 && i < units.length - 1) {
+    value /= 1024;
+    i++;
+  }
+  return `${value.toFixed(value >= 10 || i === 0 ? 0 : 1)} ${units[i]}`;
+}
+
+/** Jedna ikona po familiji tipa fajla — dovoljno da korisnik vidi o čemu se radi. */
+function fileIcon(mime: string, name: string): string {
+  const m = (mime || "").toLowerCase();
+  const n = name.toLowerCase();
+  if (m.startsWith("image/")) return "🖼️";
+  if (m === "application/pdf" || n.endsWith(".pdf")) return "📕";
+  if (m.includes("spreadsheet") || n.endsWith(".xlsx") || n.endsWith(".xls") || n.endsWith(".csv"))
+    return "📊";
+  if (m.includes("word") || n.endsWith(".doc") || n.endsWith(".docx")) return "📝";
+  if (m.includes("zip") || n.endsWith(".zip") || n.endsWith(".7z") || n.endsWith(".rar"))
+    return "🗜️";
+  return "📄";
+}
+
 /**
  * Prikaz i dodavanje fajlova zakačenih za korak ili stavku spiska na
  * koraku. Namerno se ne oslanja na `router.refresh()` — lista se čita
@@ -116,53 +143,83 @@ export function StepAttachments({
     }
   }
 
-  const heading = place === "item" ? t("process.documentsForItem") : t("process.documentsForStep");
+  // Naslov i opis: stavka ima svoj podnaslov; za ceo korak idemo pod
+  // „Dodatna dokumenta“ unutar tab-a Dokumenta, pa se zamenjuju
+  // nestandardnim preglednim naslovima.
+  const heading = place === "item" ? t("process.documentsForItem") : t("process.extraDocsHeading");
   const hint =
     place === "item"
       ? t("process.documentsForItemHint", { name: subject?.trim() || t("process.itemLabel") })
-      : t("process.documentsForStepHint");
+      : t("process.extraDocsHint");
+
+  const containerCls =
+    place === "item"
+      ? "rounded-md bg-white p-3"
+      : "rounded-lg border border-[var(--color-border)] bg-white p-4 shadow-sm";
 
   return (
-    <section className="space-y-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-inset)] p-4">
-      <div>
-        <h3 className="text-sm font-semibold text-[var(--color-foreground)]">{heading}</h3>
-        <p className="mt-1 text-sm text-[var(--color-foreground-muted)]">{hint}</p>
-      </div>
+    <section className={containerCls}>
+      {place === "item" ? null : (
+        <div>
+          <h3 className="text-sm font-semibold text-[var(--color-foreground)]">{heading}</h3>
+          <p className="mt-1 text-sm text-[var(--color-foreground-muted)]">{hint}</p>
+        </div>
+      )}
+
+      {/* Spisak fajlova */}
       {loading ? (
-        <p className="text-sm text-[var(--color-foreground-muted)]">{t("common.loading")}</p>
+        <p className="mt-3 text-sm text-[var(--color-foreground-muted)]">{t("common.loading")}</p>
       ) : items.length === 0 ? (
-        <p className="text-sm text-[var(--color-foreground-muted)]">
+        <p className="mt-3 rounded-md border border-dashed border-[var(--color-border)] bg-[var(--color-surface-inset)] px-3 py-4 text-center text-sm text-[var(--color-foreground-muted)]">
           {t("process.documentsEmpty")}
         </p>
       ) : (
-        <ul className="space-y-1">
+        <ul className="mt-3 divide-y divide-[var(--color-border)] overflow-hidden rounded-md border border-[var(--color-border)]">
           {items.map((doc) => (
             <li
               key={doc.id}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[var(--color-border)] bg-white px-3 py-2 text-sm"
+              className="flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-2 text-sm hover:bg-[var(--color-surface-inset)]"
             >
-              <div className="min-w-0">
-                <a
-                  href={`/api/v1/documents/${doc.id}/download`}
-                  className="truncate font-medium text-[var(--color-brand-700)] hover:underline"
-                >
-                  {doc.originalFileName}
-                </a>
-                <div className="text-xs text-[var(--color-foreground-muted)]">
-                  {doc.uploadedByUser?.name ?? "—"} · {formatDateTime(doc.createdAt)}
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <span className="text-lg" aria-hidden>
+                  {fileIcon(doc.mimeType, doc.originalFileName)}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <a
+                    href={`/api/v1/documents/${doc.id}/download`}
+                    className="block truncate font-medium text-[var(--color-brand-700)] hover:underline"
+                  >
+                    {doc.originalFileName}
+                  </a>
+                  <div className="text-xs text-[var(--color-foreground-muted)]">
+                    {formatBytes(doc.size)} · {doc.uploadedByUser?.name ?? "—"} ·{" "}
+                    {formatDateTime(doc.createdAt)}
+                  </div>
                 </div>
               </div>
-              {canManage ? (
-                <Button type="button" variant="outline" size="sm" onClick={() => onDelete(doc.id)}>
-                  {t("common.delete")}
+              <div className="flex items-center gap-1.5">
+                <Button asChild type="button" variant="outline" size="sm">
+                  <a href={`/api/v1/documents/${doc.id}/download`}>{t("process.downloadFile")}</a>
                 </Button>
-              ) : null}
+                {canManage ? (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => onDelete(doc.id)}
+                  >
+                    {t("common.delete")}
+                  </Button>
+                ) : null}
+              </div>
             </li>
           ))}
         </ul>
       )}
+
+      {/* Uploader — jasan drop target */}
       {canManage ? (
-        <div className="flex flex-wrap items-center gap-3 rounded-md border border-dashed border-[var(--color-border-strong)] bg-white px-3 py-3">
+        <div className="mt-3 rounded-lg border-2 border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface-inset)] p-4 text-center transition hover:border-[var(--color-brand-700)] hover:bg-sky-50">
           <input
             ref={inputRef}
             id={`upload-${entityType}-${entityId}`}
@@ -174,21 +231,19 @@ export function StepAttachments({
             }}
             disabled={uploading}
           />
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            loading={uploading}
-            onClick={() => inputRef.current?.click()}
-          >
+          <div className="mb-2 text-2xl" aria-hidden>
+            📤
+          </div>
+          <Button type="button" loading={uploading} onClick={() => inputRef.current?.click()}>
             {uploading ? t("process.uploadingFile") : t("process.pickFile")}
           </Button>
-          <span className="text-sm text-[var(--color-foreground-muted)]">
+          <p className="mt-2 text-xs text-[var(--color-foreground-muted)]">
             {t("process.uploadZoneHint")}
-          </span>
+          </p>
         </div>
       ) : null}
-      {error ? <div className="text-sm text-red-700">{error}</div> : null}
+
+      {error ? <div className="mt-2 text-sm text-red-700">{error}</div> : null}
     </section>
   );
 }
