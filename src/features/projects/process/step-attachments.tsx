@@ -27,10 +27,21 @@ interface Props {
   entityType: "ProjectStep" | "ProjectStepItem";
   entityId: string;
   canManage: boolean;
+  /** step = fajlovi celog koraka, item = fajlovi jedne stavke spiska. */
+  place: "step" | "item";
+  /** Naziv stavke, da se na okviru vidi tačno šta se kači. */
+  subject?: string;
   onChange?: () => void;
 }
 
-export function StepAttachments({ entityType, entityId, canManage, onChange }: Props) {
+export function StepAttachments({
+  entityType,
+  entityId,
+  canManage,
+  place,
+  subject,
+  onChange,
+}: Props) {
   const t = useT();
   const inputRef = useRef<HTMLInputElement>(null);
   const [items, setItems] = useState<DocumentSummary[]>([]);
@@ -105,10 +116,17 @@ export function StepAttachments({ entityType, entityId, canManage, onChange }: P
     }
   }
 
+  const heading = place === "item" ? t("process.documentsForItem") : t("process.documentsForStep");
+  const hint =
+    place === "item"
+      ? t("process.documentsForItemHint", { name: subject?.trim() || t("process.itemLabel") })
+      : t("process.documentsForStepHint");
+
   return (
-    <div className="space-y-2">
-      <div className="text-xs tracking-wide text-[var(--color-foreground-muted)] uppercase">
-        {t("process.documentsHeading")}
+    <section className="space-y-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-inset)] p-4">
+      <div>
+        <h3 className="text-sm font-semibold text-[var(--color-foreground)]">{heading}</h3>
+        <p className="mt-1 text-sm text-[var(--color-foreground-muted)]">{hint}</p>
       </div>
       {loading ? (
         <p className="text-sm text-[var(--color-foreground-muted)]">{t("common.loading")}</p>
@@ -144,25 +162,33 @@ export function StepAttachments({ entityType, entityId, canManage, onChange }: P
         </ul>
       )}
       {canManage ? (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3 rounded-md border border-dashed border-[var(--color-border-strong)] bg-white px-3 py-3">
           <input
             ref={inputRef}
+            id={`upload-${entityType}-${entityId}`}
             type="file"
+            className="sr-only"
             onChange={(e) => {
               const file = e.currentTarget.files?.[0];
               if (file) void onUpload(file);
             }}
             disabled={uploading}
-            className="text-sm"
           />
-          {uploading ? (
-            <span className="text-xs text-[var(--color-foreground-muted)]">
-              {t("process.uploadingFile")}
-            </span>
-          ) : null}
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            loading={uploading}
+            onClick={() => inputRef.current?.click()}
+          >
+            {uploading ? t("process.uploadingFile") : t("process.pickFile")}
+          </Button>
+          <span className="text-sm text-[var(--color-foreground-muted)]">
+            {t("process.uploadZoneHint")}
+          </span>
         </div>
       ) : null}
       {error ? <div className="text-sm text-red-700">{error}</div> : null}
-    </div>
+    </section>
   );
 }

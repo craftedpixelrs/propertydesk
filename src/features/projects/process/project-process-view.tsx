@@ -417,28 +417,37 @@ function StepCard({
       </div>
 
       {open ? (
-        <div className="space-y-4 border-t border-[var(--color-border)] px-4 py-4">
-          <StepEditor
-            projectId={projectId}
-            step={step}
-            canManage={canManage}
-            members={members}
-            buildings={buildings}
-          />
+        <div className="space-y-5 border-t border-[var(--color-border)] px-4 py-4">
+          <section className="space-y-3">
+            <SectionIntro
+              title={t("process.statusSection")}
+              hint={t("process.statusSectionHint")}
+            />
+            <StepEditor
+              projectId={projectId}
+              step={step}
+              canManage={canManage}
+              members={members}
+              buildings={buildings}
+            />
+          </section>
           {!step.hasChildren ? (
             <StepItemsList projectId={projectId} step={step} canManage={canManage} />
           ) : null}
-          <StepAttachments entityType="ProjectStep" entityId={step.id} canManage={canManage} />
-          <div>
-            <div className="mb-2 text-xs tracking-wide text-[var(--color-foreground-muted)] uppercase">
-              {t("process.commentsHeading")}
-            </div>
+          <StepAttachments
+            entityType="ProjectStep"
+            entityId={step.id}
+            canManage={canManage}
+            place="step"
+          />
+          <section className="space-y-3 rounded-lg border border-[var(--color-border)] p-4">
+            <SectionIntro title={t("process.commentsHeading")} hint={t("process.commentsHint")} />
             <CommentThread
               entityType="ProjectStep"
               entityId={step.id}
               currentUserId={currentUserId}
             />
-          </div>
+          </section>
         </div>
       ) : null}
 
@@ -719,10 +728,8 @@ function StepItemsList({
   }
 
   return (
-    <div className="space-y-2">
-      <div className="text-xs tracking-wide text-[var(--color-foreground-muted)] uppercase">
-        {t("process.itemsHeading")}
-      </div>
+    <section className="space-y-3 rounded-lg border border-[var(--color-border)] p-4">
+      <SectionIntro title={t("process.itemsHeading")} hint={t("process.itemsSectionHint")} />
       {step.items.length === 0 ? (
         <p className="text-sm text-[var(--color-foreground-muted)]">{t("process.itemsEmpty")}</p>
       ) : (
@@ -746,7 +753,7 @@ function StepItemsList({
                     </div>
                     <div className="text-xs text-[var(--color-foreground-muted)]">
                       {item.documentCount > 0
-                        ? `${item.documentCount} ${t("nav.documents").toLowerCase()}`
+                        ? t("process.itemSavedCount", { count: item.documentCount })
                         : t("process.itemAttachHint")}
                     </div>
                   </div>
@@ -757,7 +764,11 @@ function StepItemsList({
                       size="sm"
                       onClick={() => setOpenItem(isOpen ? null : item.id)}
                     >
-                      {t("process.documentsHeading")}
+                      {isOpen
+                        ? t("common.close")
+                        : item.documentCount > 0
+                          ? t("process.itemFilesCount", { count: item.documentCount })
+                          : t("process.itemOpenFiles")}
                     </Button>
                     {canManage ? (
                       <>
@@ -789,6 +800,8 @@ function StepItemsList({
                       entityType="ProjectStepItem"
                       entityId={item.id}
                       canManage={canManage}
+                      place="item"
+                      subject={itemLabel(item, t)}
                       onChange={() => router.refresh()}
                     />
                   </div>
@@ -818,6 +831,15 @@ function StepItemsList({
         </div>
       ) : null}
       {error ? <div className="text-sm text-red-700">{error}</div> : null}
+    </section>
+  );
+}
+
+function SectionIntro({ title, hint }: { title: string; hint: string }) {
+  return (
+    <div>
+      <h3 className="text-sm font-semibold text-[var(--color-foreground)]">{title}</h3>
+      <p className="mt-1 text-sm text-[var(--color-foreground-muted)]">{hint}</p>
     </div>
   );
 }
