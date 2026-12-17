@@ -626,6 +626,150 @@ html[data-theme="dark"] .marketing-site .bg-white {
   }
 }
 
+/* ============================================================
+ * Mikro-interakcije: dugmad, tabovi, meniji, akordeoni.
+ * Svi interaktivni elementi dobijaju kratku, prijatnu
+ * tranziciju boje/granice/senke/transformacije. Ako Tailwind
+ * utility postavi eksplicitnu `transition-*`, ona pobedjuje
+ * jer dolazi iz `@layer utilities`.
+ * ============================================================ */
+@layer base {
+  button,
+  summary,
+  a[href],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="button"] {
+    transition:
+      background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Mikro-potez na klik: suptilan "press". */
+  button:not(:disabled):active,
+  [role="tab"]:not([aria-disabled="true"]):active,
+  [role="menuitem"]:active,
+  [role="option"]:active,
+  [role="button"]:active {
+    transform: translateY(0.5px);
+  }
+
+  /* Prirodno gladak razvoj/sakrivanje <details> sadrzaja.
+   * Radi u modernim Chromium/Safari preko ::details-content
+   * i interpolate-size; stariji pretrazivaci dobijaju trenutno
+   * otvaranje bez animacije — graceful fallback. */
+  @supports (interpolate-size: allow-keywords) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        content-visibility 220ms allow-discrete,
+        block-size 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    details[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  /* Blagi hover za stavke u menijima/popoverima. */
+  [role="menuitem"]:hover,
+  [role="option"]:hover {
+    background-color: color-mix(in oklab, var(--color-surface-inset) 70%, transparent);
+  }
+}
+
+/* ============================================================
+ * Blago markiranje "stanja" bojom na aplikativnim povrsinama.
+ * Iskljucujemo marketing jer on ima svoju paletu i animacije.
+ * ============================================================ */
+body:not(.marketing-site) [role="tab"][aria-selected="true"],
+body:not(.marketing-site) [aria-current="page"],
+body:not(.marketing-site) [aria-current="step"] {
+  background-color: color-mix(in oklab, var(--color-brand-50) 85%, transparent);
+  color: var(--color-brand-800);
+}
+
+body:not(.marketing-site) [aria-expanded="true"]:not([role="combobox"]):not(input):not(textarea) {
+  background-color: color-mix(in oklab, var(--color-brand-50) 70%, transparent);
+}
+
+/* ============================================================
+ * Reveal animacija za panele (tab content, akordeon telo,
+ * dropdowni). Koristi se preko `.pd-reveal` klase;
+ * kada se "key" na parent-u promeni, React remontira
+ * sadrzaj i animacija se ponavlja.
+ * ============================================================ */
+@keyframes pd-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pd-reveal {
+  animation: pd-reveal 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Rotacija chevron ikona kada je kontrola otvorena. */
+[aria-expanded="true"] > .pd-chevron,
+details[open] > summary .pd-chevron,
+.pd-chevron[data-open="true"] {
+  transform: rotate(180deg);
+}
+
+.pd-chevron {
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Prijatan ulaz tostova/panela odverha. */
+@keyframes pd-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pd-pop {
+  animation: pd-pop 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top right;
+}
+
+/* Reduced-motion override (postojeca `@media (prefers-reduced-motion: reduce)`
+ * blok vec prekida transition-duration i animation-duration). Ovde cemo
+ * jos eksplicitno iskljuciti transform bump na :active za slabije sisteme. */
+@media (prefers-reduced-motion: reduce) {
+  button:active,
+  [role="tab"]:active,
+  [role="menuitem"]:active,
+  [role="option"]:active,
+  [role="button"]:active {
+    transform: none !important;
+  }
+  .pd-reveal,
+  .pd-pop,
+  .pd-chevron,
+  details::details-content {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 @utility container-app {
   width: 100%;
   margin-inline: auto;

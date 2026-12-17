@@ -848,16 +848,17 @@ function StepCard({
           </div>
         </div>
         <span
-          className="mt-1 flex h-7 w-7 flex-none items-center justify-center rounded-full border border-[var(--color-border)] bg-white text-xs text-[var(--color-foreground-muted)]"
+          className="pd-chevron mt-1 flex h-7 w-7 flex-none items-center justify-center rounded-full border border-[var(--color-border)] bg-white text-xs text-[var(--color-foreground-muted)]"
+          data-open={open ? "true" : "false"}
           aria-hidden
         >
-          {open ? "▴" : "▾"}
+          ▾
         </span>
       </button>
 
       {/* ── Otvoreni deo: tabs + sadržaj ─────────────────────────── */}
       {open ? (
-        <div className="border-t border-[var(--color-border)] bg-[var(--color-surface-inset)]">
+        <div className="pd-reveal border-t border-[var(--color-border)] bg-[var(--color-surface-inset)]">
           {/* Tab bar */}
           <div className="flex gap-1 border-b border-[var(--color-border)] bg-white px-2 pt-2">
             <StepTabButton
@@ -881,7 +882,7 @@ function StepCard({
             />
           </div>
 
-          <div className="space-y-4 px-4 py-4">
+          <div key={tab} className="pd-reveal space-y-4 px-4 py-4" role="tabpanel">
             {tab === "overview" ? (
               <StepEditor
                 projectId={projectId}
@@ -964,10 +965,10 @@ function StepTabButton({
       onClick={onClick}
       aria-selected={active}
       role="tab"
-      className={`-mb-px rounded-t-md border border-b-0 px-3 py-2 text-sm transition ${
+      className={`-mb-px rounded-t-md border border-b-0 px-3 py-2 text-sm font-medium ${
         active
-          ? "border-[var(--color-border)] bg-[var(--color-surface-inset)] font-semibold text-[var(--color-foreground)]"
-          : "border-transparent text-[var(--color-foreground-muted)] hover:text-[var(--color-foreground)]"
+          ? "border-[var(--color-border)] bg-white font-semibold text-[var(--color-brand-800)] shadow-[inset_0_-2px_0_var(--color-brand-600)]"
+          : "border-transparent text-[var(--color-foreground-muted)] hover:bg-white/60 hover:text-[var(--color-foreground)]"
       }`}
     >
       {label}
@@ -1118,10 +1119,7 @@ function StepEditor({
             <span aria-hidden>📄</span>
             {t("process.decisionGroup")}
           </span>
-          <span
-            className="text-xs text-[var(--color-foreground-muted)] group-open:rotate-180"
-            aria-hidden
-          >
+          <span className="pd-chevron text-xs text-[var(--color-foreground-muted)]" aria-hidden>
             ▾
           </span>
         </summary>

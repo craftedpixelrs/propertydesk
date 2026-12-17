@@ -264,21 +264,20 @@ function ExpenseRow({
   onReload: () => Promise<void>;
 }) {
   const t = useT();
+  const tone = row.isFullyPaid
+    ? "border-emerald-200 hover:border-emerald-300"
+    : row.isOverdue
+      ? "border-red-200 hover:border-red-300"
+      : "border-[var(--color-border)] hover:border-[var(--color-border-strong)]";
   return (
-    <li className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]">
-      <div
-        className="flex flex-wrap items-center justify-between gap-2 px-4 py-3"
-        role="button"
-        tabIndex={0}
+    <li className={`overflow-hidden rounded-lg border bg-[var(--color-surface)] shadow-sm ${tone}`}>
+      <button
+        type="button"
         onClick={onToggle}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onToggle();
-          }
-        }}
+        aria-expanded={open}
+        className="flex w-full flex-wrap items-center justify-between gap-2 px-4 py-3 text-left hover:bg-[var(--color-surface-inset)]"
       >
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <span className="rounded-full border border-[var(--color-border)] px-2 py-0.5 text-xs text-[var(--color-foreground-muted)]">
               {t(`costs.categories.${row.category}` as const)}
@@ -328,10 +327,17 @@ function ExpenseRow({
               {t("costs.overdueLabel")}
             </span>
           ) : null}
+          <span
+            className="pd-chevron ml-1 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[var(--color-border)] bg-white text-xs text-[var(--color-foreground-muted)]"
+            data-open={open ? "true" : "false"}
+            aria-hidden
+          >
+            ▾
+          </span>
         </div>
-      </div>
+      </button>
       {open ? (
-        <div className="space-y-3 border-t border-[var(--color-border)] px-4 py-3">
+        <div className="pd-reveal space-y-3 border-t border-[var(--color-border)] bg-[var(--color-surface-inset)] px-4 py-3">
           <PaymentsList
             payments={row.payments}
             currency={row.currency}

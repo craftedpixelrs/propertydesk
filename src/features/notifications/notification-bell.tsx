@@ -150,7 +150,7 @@ export function NotificationBell({ align = "end" }: NotificationBellProps) {
           role="dialog"
           aria-label={t("ui.notifications.title")}
           className={cn(
-            "absolute z-40 mt-2 w-[24rem] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-xl",
+            "pd-pop absolute z-40 mt-2 w-[24rem] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-xl",
             align === "start" ? "top-0 left-full mt-0 ml-2" : "right-0",
           )}
         >
