@@ -137,9 +137,25 @@ echo "  prisma: $PRISMA_VERSION"
 echo "  @prisma/config: $CONFIG_VERSION"
 
 echo '{"name":"prisma-cli-runtime","private":true,"version":"1.0.0"}' > package.json
+BETTER_AUTH_VERSION=$(node -e '
+  const pj = require("/app/package.json");
+  const v = (pj.dependencies && pj.dependencies["better-auth"])
+    || (pj.devDependencies && pj.devDependencies["better-auth"])
+    || "*";
+  console.log(v);
+')
+echo "  better-auth: $BETTER_AUTH_VERSION"
+
+# `better-auth` je u paketu zato što demo seed (`prisma/seed.ts`)
+# koristi `better-auth/crypto` da hash-uje početne lozinke; bez njega
+# `tsx prisma/seed.ts` pada sa `ERR_MODULE_NOT_FOUND` na demou/stagingu.
+# Next standalone output ga tree-shake-uje jer app runtime ne uvozi
+# `better-auth/crypto` direktno, pa ga ovde dovlačimo zajedno sa
+# prisma CLI alatkama.
 npm install --no-audit --no-fund --no-package-lock \
   "prisma@${PRISMA_VERSION}" \
   "@prisma/config@${CONFIG_VERSION}" \
+  "better-auth@${BETTER_AUTH_VERSION}" \
   dotenv \
   tsx
 
