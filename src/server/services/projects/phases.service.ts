@@ -83,8 +83,7 @@ export async function findBlockingStepsForPhase(input: {
   const blocking: { id: string; name: string; templateKey: string | null }[] = [];
   for (const step of steps) {
     const stepPhaseKey =
-      (step.phaseKey as ProjectPhaseKey | null) ??
-      phaseKeyForStepTemplateKey(step.templateKey);
+      (step.phaseKey as ProjectPhaseKey | null) ?? phaseKeyForStepTemplateKey(step.templateKey);
     if (stepPhaseKey !== input.phaseKey) continue;
     if (step.children.length > 0) {
       const statuses = step.children.map((c) => c.status);
@@ -101,11 +100,7 @@ export async function findBlockingStepsForPhase(input: {
   return blocking;
 }
 
-async function loadPhaseRow(
-  organizationId: string,
-  projectId: string,
-  phaseKey: ProjectPhaseKey,
-) {
+async function loadPhaseRow(organizationId: string, projectId: string, phaseKey: ProjectPhaseKey) {
   // Lenjo kreiranje faza: čim neko dodirne potvrdu, red postoji.
   await ensureProjectPhases({ organizationId, projectId });
   const row = await prisma.projectPhase.findFirst({
@@ -289,9 +284,7 @@ export async function approveProjectPhase(input: ActionInput): Promise<void> {
  * Vraća fazu rukovodiocu uz obavezan razlog. Dozvola:
  * `project.phase_approve`. Faza mora biti `SUBMITTED`.
  */
-export async function returnProjectPhase(
-  input: ActionInput & { reason: string },
-): Promise<void> {
+export async function returnProjectPhase(input: ActionInput & { reason: string }): Promise<void> {
   assertKnownPhase(input.phaseKey);
   await assertProjectOwned(input.organizationId, input.projectId);
   const reason = input.reason.trim();
@@ -350,9 +343,7 @@ export async function returnProjectPhase(
  * su `APPROVED` ostaju tako (vlasnik svaku mora ručno ponovo otvoriti),
  * a `SUBMITTED` se vraća u `OPEN` da se usklade sa novim stanjem.
  */
-export async function reopenProjectPhase(
-  input: ActionInput & { reason: string },
-): Promise<void> {
+export async function reopenProjectPhase(input: ActionInput & { reason: string }): Promise<void> {
   assertKnownPhase(input.phaseKey);
   await assertProjectOwned(input.organizationId, input.projectId);
   const reason = input.reason.trim();

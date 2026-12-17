@@ -149,10 +149,7 @@ export async function loadProjectPhaseStates(
  * dodat korak bez `templateKey` pada u `FALLBACK_PHASE_KEY` osim ako
  * je njegov `phaseKey` ručno postavljen u bazi.
  */
-async function loadStepPhaseKey(
-  organizationId: string,
-  stepId: string,
-): Promise<ProjectPhaseKey> {
+async function loadStepPhaseKey(organizationId: string, stepId: string): Promise<ProjectPhaseKey> {
   const row = await prisma.projectStep.findFirst({
     where: { id: stepId, organizationId },
     select: {
@@ -255,8 +252,7 @@ function toStepSummary(
 ): ProjectStepSummary {
   const ownPhaseKey = parentPhaseKey
     ? parentPhaseKey
-    : ((row.phaseKey as ProjectPhaseKey | null) ??
-      phaseKeyForStepTemplateKey(row.templateKey));
+    : ((row.phaseKey as ProjectPhaseKey | null) ?? phaseKeyForStepTemplateKey(row.templateKey));
   const kids = childrenByParent.get(row.id) ?? [];
   const children = kids
     .map((kid) =>
@@ -430,8 +426,7 @@ export async function listProjectSteps(input: {
       locked: !isPhaseEditable(tpl.key, states) && state === "OPEN",
       submittedAt: row?.submittedAt ?? null,
       submittedByUserId: row?.submittedByUserId ?? null,
-      submittedByUserName:
-        row?.submittedByUser?.name ?? row?.submittedByUser?.email ?? null,
+      submittedByUserName: row?.submittedByUser?.name ?? row?.submittedByUser?.email ?? null,
       decidedAt: row?.decidedAt ?? null,
       decidedByUserId: row?.decidedByUserId ?? null,
       decidedByUserName: row?.decidedByUser?.name ?? row?.decidedByUser?.email ?? null,
@@ -633,9 +628,7 @@ export async function createProjectStep(
     // Mora i tamo faza biti otvorena.
     const states = await loadProjectPhaseStates(input.organizationId, input.projectId);
     if (!isPhaseEditable(FALLBACK_PHASE_KEY, states)) {
-      throw DomainErrors.forbidden(
-        "Faza u koju pokušavate da dodate korak je zaključana.",
-      );
+      throw DomainErrors.forbidden("Faza u koju pokušavate da dodate korak je zaključana.");
     }
   }
 

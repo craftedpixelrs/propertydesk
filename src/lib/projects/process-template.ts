@@ -167,12 +167,7 @@ export function computeProjectProgress(topLevel: readonly { status: ProjectStepS
 /**
  * Stabilna šifra faze. Red ide od "phase-1" do "phase-5". Ne menjati.
  */
-export type ProjectPhaseKey =
-  | "phase-1"
-  | "phase-2"
-  | "phase-3"
-  | "phase-4"
-  | "phase-5";
+export type ProjectPhaseKey = "phase-1" | "phase-2" | "phase-3" | "phase-4" | "phase-5";
 
 export const PROJECT_PHASE_KEYS: readonly ProjectPhaseKey[] = [
   "phase-1",
@@ -185,11 +180,7 @@ export const PROJECT_PHASE_KEYS: readonly ProjectPhaseKey[] = [
 /** Stanje faze. Mora da ostane sinhronizovano sa Prisma enum-om. */
 export type ProjectPhaseState = "OPEN" | "SUBMITTED" | "APPROVED";
 
-export const PROJECT_PHASE_STATES: readonly ProjectPhaseState[] = [
-  "OPEN",
-  "SUBMITTED",
-  "APPROVED",
-];
+export const PROJECT_PHASE_STATES: readonly ProjectPhaseState[] = ["OPEN", "SUBMITTED", "APPROVED"];
 
 /**
  * Jedan unos u šablonu faza. `order` je broj koji se korisniku prikazuje

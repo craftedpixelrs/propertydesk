@@ -27,55 +27,36 @@ const bodySchema = z.object({
  *   - `submit`: `project.phase_submit` (rukovodilac projekta)
  *   - `approve`, `return`, `reopen`: `project.phase_approve` (vlasnik / admin)
  */
-export const POST = apiHandler(
-  { paramsSchema, bodySchema },
-  async ({ params, body }) => {
-    if (body.action === "submit") {
-      const ctx = await requirePermission("project.phase_submit");
-      const result = await submitProjectPhase({
-        organizationId: ctx.organization.organizationId,
-        projectId: params.id,
-        phaseKey: params.phaseKey,
-        actorUserId: ctx.session.user.id,
-      });
-      return { data: result };
-    }
-    if (body.action === "approve") {
-      const ctx = await requirePermission("project.phase_approve");
-      await approveProjectPhase({
-        organizationId: ctx.organization.organizationId,
-        projectId: params.id,
-        phaseKey: params.phaseKey,
-        actorUserId: ctx.session.user.id,
-      });
-      return { data: { ok: true } };
-    }
-    if (body.action === "return") {
-      const ctx = await requirePermission("project.phase_approve");
-      const reason = body.reason?.trim();
-      if (!reason) {
-        throw DomainErrors.validation("Razlog vraćanja je obavezan.", {
-          reason: ["Razlog je obavezan."],
-        });
-      }
-      await returnProjectPhase({
-        organizationId: ctx.organization.organizationId,
-        projectId: params.id,
-        phaseKey: params.phaseKey,
-        actorUserId: ctx.session.user.id,
-        reason,
-      });
-      return { data: { ok: true } };
-    }
-    // body.action === "reopen"
+export const POST = apiHandler({ paramsSchema, bodySchema }, async ({ params, body }) => {
+  if (body.action === "submit") {
+    const ctx = await requirePermission("project.phase_submit");
+    const result = await submitProjectPhase({
+      organizationId: ctx.organization.organizationId,
+      projectId: params.id,
+      phaseKey: params.phaseKey,
+      actorUserId: ctx.session.user.id,
+    });
+    return { data: result };
+  }
+  if (body.action === "approve") {
+    const ctx = await requirePermission("project.phase_approve");
+    await approveProjectPhase({
+      organizationId: ctx.organization.organizationId,
+      projectId: params.id,
+      phaseKey: params.phaseKey,
+      actorUserId: ctx.session.user.id,
+    });
+    return { data: { ok: true } };
+  }
+  if (body.action === "return") {
     const ctx = await requirePermission("project.phase_approve");
     const reason = body.reason?.trim();
     if (!reason) {
-      throw DomainErrors.validation("Razlog ponovnog otvaranja je obavezan.", {
+      throw DomainErrors.validation("Razlog vraćanja je obavezan.", {
         reason: ["Razlog je obavezan."],
       });
     }
-    await reopenProjectPhase({
+    await returnProjectPhase({
       organizationId: ctx.organization.organizationId,
       projectId: params.id,
       phaseKey: params.phaseKey,
@@ -83,8 +64,24 @@ export const POST = apiHandler(
       reason,
     });
     return { data: { ok: true } };
-  },
-);
+  }
+  // body.action === "reopen"
+  const ctx = await requirePermission("project.phase_approve");
+  const reason = body.reason?.trim();
+  if (!reason) {
+    throw DomainErrors.validation("Razlog ponovnog otvaranja je obavezan.", {
+      reason: ["Razlog je obavezan."],
+    });
+  }
+  await reopenProjectPhase({
+    organizationId: ctx.organization.organizationId,
+    projectId: params.id,
+    phaseKey: params.phaseKey,
+    actorUserId: ctx.session.user.id,
+    reason,
+  });
+  return { data: { ok: true } };
+});
 
 /**
  * @swagger

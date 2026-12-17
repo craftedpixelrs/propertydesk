@@ -103,23 +103,21 @@ export default async function ProjectDetail({ params }: Props) {
     completedSteps: processResult.completedSteps,
     currentPhaseKey: processResult.currentPhaseKey,
     steps: processResult.steps.map(toStepViewModel),
-    phases: processResult.phases.map(
-      (p): PhaseViewModel => ({
-        key: p.key,
-        order: p.order,
-        state: p.state,
-        locked: p.locked,
-        submittedAt: p.submittedAt ? p.submittedAt.toISOString() : null,
-        submittedByUserName: p.submittedByUserName,
-        decidedAt: p.decidedAt ? p.decidedAt.toISOString() : null,
-        decidedByUserName: p.decidedByUserName,
-        returnReason: p.returnReason,
-        totalSteps: p.totalSteps,
-        completedSteps: p.completedSteps,
-        activeSteps: p.activeSteps,
-        version: p.version,
-      }),
-    ),
+    phases: processResult.phases.map((p): PhaseViewModel => ({
+      key: p.key,
+      order: p.order,
+      state: p.state,
+      locked: p.locked,
+      submittedAt: p.submittedAt ? p.submittedAt.toISOString() : null,
+      submittedByUserName: p.submittedByUserName,
+      decidedAt: p.decidedAt ? p.decidedAt.toISOString() : null,
+      decidedByUserName: p.decidedByUserName,
+      returnReason: p.returnReason,
+      totalSteps: p.totalSteps,
+      completedSteps: p.completedSteps,
+      activeSteps: p.activeSteps,
+      version: p.version,
+    })),
   };
   const costParties = canReadCosts
     ? await listProjectParties({ organizationId: ctx.activeOrganization.id })

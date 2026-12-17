@@ -34,11 +34,7 @@ vi.mock("@/server/services/notifications.service", () => ({
 vi.mock("@/server/services/permissions/role-overrides.service", () => ({
   ALL_ROLE_NAMES: ["INVESTOR_OWNER", "PROJECT_MANAGER"] as const,
   computeAllowedPermissionsForRole: vi.fn(async (role: string) => {
-    if (role === "INVESTOR_OWNER")
-      return [
-        "project.phase_approve",
-        "project.phase_submit",
-      ];
+    if (role === "INVESTOR_OWNER") return ["project.phase_approve", "project.phase_submit"];
     if (role === "PROJECT_MANAGER") return ["project.phase_submit"];
     return [];
   }),
@@ -258,9 +254,7 @@ describe("reopenProjectPhase", () => {
       state: "APPROVED",
       submittedByUserId: "u-manager",
     });
-    prismaMock.projectPhase.findMany.mockResolvedValue([
-      { id: "ph2", phaseKey: "phase-2" },
-    ]);
+    prismaMock.projectPhase.findMany.mockResolvedValue([{ id: "ph2", phaseKey: "phase-2" }]);
     const updateCalls: unknown[] = [];
     prismaMock.projectPhase.update.mockImplementation((args: unknown) => {
       updateCalls.push(args);

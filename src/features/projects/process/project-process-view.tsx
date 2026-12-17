@@ -13,7 +13,12 @@ import {
   type ProjectPhaseState,
   type ProjectStepStatus,
 } from "@/lib/projects/process-template";
-import { stepLabel, itemLabel, stepDescription, phaseLabel } from "@/features/projects/process/labels";
+import {
+  stepLabel,
+  itemLabel,
+  stepDescription,
+  phaseLabel,
+} from "@/features/projects/process/labels";
 import { StepAttachments } from "@/features/projects/process/step-attachments";
 import { CommentThread } from "@/features/comments/comment-thread";
 import { formatDate } from "@/lib/formatters";
@@ -245,7 +250,8 @@ export function ProjectProcessView({
                 order: current?.order ?? 1,
                 total: initial.phases.length,
               })}{" "}
-              · {t("process.progress", {
+              ·{" "}
+              {t("process.progress", {
                 done: initial.completedSteps,
                 total: initial.totalSteps,
                 percent,
@@ -291,7 +297,9 @@ export function ProjectProcessView({
               })}
             </p>
           </div>
-          {canManage && selectedPhaseData && !selectedPhaseData.locked &&
+          {canManage &&
+          selectedPhaseData &&
+          !selectedPhaseData.locked &&
           selectedPhaseData.state === "OPEN" ? (
             <Button type="button" variant="outline" onClick={() => setAddOpen((v) => !v)}>
               {t("process.addStep")}
@@ -309,11 +317,7 @@ export function ProjectProcessView({
         </CardContent>
       </Card>
 
-      <PhaseBar
-        phases={initial.phases}
-        selectedPhase={selectedPhase}
-        onSelect={setSelectedPhase}
-      />
+      <PhaseBar phases={initial.phases} selectedPhase={selectedPhase} onSelect={setSelectedPhase} />
 
       {selectedPhaseData ? (
         <PhaseActionsCard
@@ -418,7 +422,12 @@ export function ProjectProcessView({
             step={step}
             index={index + 1}
             parentId={null}
-            canManage={canManage && !!selectedPhaseData && selectedPhaseData.state === "OPEN" && !selectedPhaseData.locked}
+            canManage={
+              canManage &&
+              !!selectedPhaseData &&
+              selectedPhaseData.state === "OPEN" &&
+              !selectedPhaseData.locked
+            }
             members={members}
             buildings={buildings}
             expanded={expanded}
@@ -486,7 +495,7 @@ function PhaseBar({
                         total: phases.length,
                       })}
                     </span>
-                    <span className="rounded-full border border-current px-2 py-0.5 text-[10px] uppercase tracking-wide">
+                    <span className="rounded-full border border-current px-2 py-0.5 text-[10px] tracking-wide uppercase">
                       {t(
                         `process.phases.${phase.locked && phase.state === "OPEN" ? "locked" : phaseStateKey(phase.state)}` as const,
                       )}

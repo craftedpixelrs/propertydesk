@@ -40,10 +40,8 @@ export const processSr = {
     returnReasonMissing: "Razlog je obavezan.",
     reopenReasonLabel: "Razlog ponovnog otvaranja",
     reopenReasonPlaceholder: "npr. ispravka datuma u rešenju",
-    reopenWarning:
-      "Ponovno otvaranje zaključava sledeće faze dok se ova ne potvrdi iznova.",
-    lockedBanner:
-      "Faza je zaključana. Potvrdite prethodnu fazu pa se ova otvara za unos.",
+    reopenWarning: "Ponovno otvaranje zaključava sledeće faze dok se ova ne potvrdi iznova.",
+    lockedBanner: "Faza je zaključana. Potvrdite prethodnu fazu pa se ova otvara za unos.",
     submittedBanner:
       "Faza čeka potvrdu. Dok traje, niko ne menja korake. Vlasnik ili administrator potvrđuju ili vraćaju.",
     approvedBanner: "Faza je potvrđena. Koraci su zaključani.",
@@ -66,8 +64,7 @@ export const processSr = {
       "phase-4": "Energetski pasoš, konačni ugovori, tehnički prijem, upravnik i zapisnici.",
       "phase-5": "Upotrebna dozvola i klauzule za kupce.",
     },
-    missingItems:
-      "Pre slanja na potvrdu završite ili označite kao „Ne primenjuje se“: {{names}}.",
+    missingItems: "Pre slanja na potvrdu završite ili označite kao „Ne primenjuje se“: {{names}}.",
     allDone: "Svi koraci su završeni ili označeni kao „Ne primenjuje se“.",
   },
   stepNumberLabel: "Korak {{number}}",
@@ -229,8 +226,7 @@ export const processEn = {
     submitButton: "Submit for approval",
     submitHelp:
       "Owner or administrator approves the phase. While it waits, phase steps cannot change.",
-    submitBlockedActive:
-      "Finish or mark as \"Not applicable\" every step in this phase first.",
+    submitBlockedActive: 'Finish or mark as "Not applicable" every step in this phase first.',
     submitBlockedLocked: "This phase is locked until the previous one is approved.",
     submitBlockedSubmitted: "The phase is already waiting for approval.",
     submitBlockedApproved: "The phase is already approved.",
@@ -243,8 +239,7 @@ export const processEn = {
     reopenReasonLabel: "Reopen reason",
     reopenReasonPlaceholder: "e.g. correcting a date in the decision",
     reopenWarning: "Reopening locks later phases until this one is approved again.",
-    lockedBanner:
-      "This phase is locked. Approve the previous phase for it to open for input.",
+    lockedBanner: "This phase is locked. Approve the previous phase for it to open for input.",
     submittedBanner:
       "The phase is waiting for approval. Steps are frozen. Owner or administrator approves or sends it back.",
     approvedBanner: "The phase is approved. Steps are locked.",
@@ -268,8 +263,8 @@ export const processEn = {
         "Energy certificate, final contracts, technical acceptance, building manager and minutes.",
       "phase-5": "Use permit and clauses for buyers.",
     },
-    missingItems: "Finish or mark as \"Not applicable\" before submitting: {{names}}.",
-    allDone: "All steps are done or marked as \"Not applicable\".",
+    missingItems: 'Finish or mark as "Not applicable" before submitting: {{names}}.',
+    allDone: 'All steps are done or marked as "Not applicable".',
   },
   stepNumberLabel: "Step {{number}}",
   stepNumberShort: "{{number}}",
@@ -277,7 +272,8 @@ export const processEn = {
   stepNextButton: "Next",
   stepBackToList: "Back to list",
   stepPhaseLabel: "Phase {{order}} · {{name}}",
-  lockedStepMessage: "This step is in a locked phase. Input is disabled until the phase is unlocked.",
+  lockedStepMessage:
+    "This step is in a locked phase. Input is disabled until the phase is unlocked.",
   nothingToShow: "No steps planned.",
   steps: "Steps",
   substeps: "Substeps",
