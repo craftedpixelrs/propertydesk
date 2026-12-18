@@ -1484,10 +1484,10 @@ model ProjectParty {
   updatedAt      DateTime           @updatedAt
   archivedAt     DateTime?
   /// Ciphertext i fingerprint osetljivih polja (PIB, IBAN).
-  taxIdEnc  String? @map("tax_id_enc")
-  taxIdHash String? @map("tax_id_hash")
-  ibanEnc   String? @map("iban_enc")
-  ibanHash  String? @map("iban_hash")
+  taxIdEnc  String?
+  taxIdHash String?
+  ibanEnc   String?
+  ibanHash  String?
 
   organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   expenses     ProjectExpense[]
@@ -1840,12 +1840,12 @@ model Buyer {
   /// pretrage idu po `*Hash` fingerprint koloni. Vidi
   /// `src/server/security/field-encryption.ts` i
   /// `docs/security/data-encryption.md`.
-  jmbgEnc            String? @map("jmbg_enc")
-  jmbgHash           String? @map("jmbg_hash")
-  identityNumberEnc  String? @map("identity_number_enc")
-  identityNumberHash String? @map("identity_number_hash")
-  taxIdEnc           String? @map("tax_id_enc")
-  taxIdHash          String? @map("tax_id_hash")
+  jmbgEnc            String?
+  jmbgHash           String?
+  identityNumberEnc  String?
+  identityNumberHash String?
+  taxIdEnc           String?
+  taxIdHash          String?
   entityType     BuyerEntityType @default(NATURAL)
   legalName      String?
   addressLine1   String?
@@ -2674,7 +2674,7 @@ model Document {
   /// Kada je != null, fajl u storage-u je ciphertext i mora se citati
   /// kroz `envelopeDecrypt`. Legacy (neenkriptovani) fajlovi imaju
   /// `encryptedDek = null` i citaju se direktno kao do sada.
-  encryptedDek       String?            @map("encrypted_dek")
+  encryptedDek       String?
 
   organization     Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   uploadedByUser   User?           @relation("DocumentUploader", fields: [uploadedByUserId], references: [id], onDelete: SetNull)
@@ -2906,10 +2906,10 @@ model BillingBankAccount {
   /// Ciphertext finansijskih polja (AES-256-GCM, `v1.iv.tag.ct`).
   /// Pratimo dual-write periodom; posle backfill-a plaintext kolone
   /// se rotiraju na `null` i citanja idu iskljucivo iz `*Enc`.
-  accountNumberEnc String? @map("account_number_enc")
-  ibanEnc          String? @map("iban_enc")
-  ibanHash         String? @map("iban_hash")
-  swiftBicEnc      String? @map("swift_bic_enc")
+  accountNumberEnc String?
+  ibanEnc          String?
+  ibanHash         String?
+  swiftBicEnc      String?
 
   invoices Invoice[]
 
