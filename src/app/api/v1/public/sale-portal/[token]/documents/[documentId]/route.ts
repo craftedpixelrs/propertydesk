@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import { apiHandler } from "@/lib/api/handler";
 import { enforceRateLimit } from "@/server/rate-limit/enforce";
 import { prisma } from "@/server/db/prisma";
-import { storage } from "@/server/storage";
+import { readDocumentBytes } from "@/server/documents/body-io";
 
 const paramsSchema = z.object({
   token: z.string().min(8).max(80),
@@ -39,7 +39,7 @@ export const GET = apiHandler({ paramsSchema }, async ({ req, params }) => {
   });
   if (!doc) return new NextResponse("Not Found", { status: 404 });
 
-  const buffer = await storage().read(doc.storageKey);
+  const buffer = await readDocumentBytes(doc);
   return new NextResponse(new Uint8Array(buffer), {
     headers: {
       "content-type": doc.mimeType,

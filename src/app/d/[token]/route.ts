@@ -4,7 +4,7 @@ import {
   contentDisposition,
   openDocumentShare,
 } from "@/server/services/documents/document-share.service";
-import { storage } from "@/server/storage";
+import { isEncryptedDocument, readDocumentBytes } from "@/server/documents/body-io";
 
 export const dynamic = "force-dynamic";
 
@@ -42,8 +42,8 @@ export async function GET(_request: Request, context: { params: Promise<{ token:
     return closedPage("Link nije pronađen.", 404);
   }
 
-  if (opened.url.startsWith("local:")) {
-    const buffer = await storage().read(opened.document.storageKey);
+  if (opened.url.startsWith("local:") || isEncryptedDocument(opened.document)) {
+    const buffer = await readDocumentBytes(opened.document);
     return new NextResponse(new Uint8Array(buffer), {
       status: 200,
       headers: {

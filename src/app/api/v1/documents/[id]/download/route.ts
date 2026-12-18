@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import { apiHandler } from "@/lib/api/handler";
 import { requirePermission } from "@/server/permissions/require";
 import { getSignedDownloadUrl } from "@/server/services/documents.service";
-import { storage } from "@/server/storage";
+import { readDocumentBytes, isEncryptedDocument } from "@/server/documents/body-io";
 
 const paramsSchema = z.object({ id: z.string().min(1) });
 
@@ -20,9 +20,11 @@ export const GET = apiHandler({ paramsSchema }, async ({ params }) => {
     documentId: params.id,
   });
 
-  // Local storage has no signed URL - stream the file through this route.
-  if (url.startsWith("local:")) {
-    const buffer = await storage().read(doc.storageKey);
+  // Lokalna storage nema signed URL, i enkriptovani dokumenti ne mogu
+  // da se posluze preko direct-S3 redirekta (browser bi dobio ciphertext).
+  // U oba slucaja stream-amo kroz ovu rutu i, ako je potrebno, dekriptujemo.
+  if (url.startsWith("local:") || isEncryptedDocument(doc)) {
+    const buffer = await readDocumentBytes(doc);
     return new NextResponse(new Uint8Array(buffer), {
       status: 200,
       headers: {

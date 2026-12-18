@@ -4,6 +4,7 @@ import { DomainErrors } from "@/lib/errors";
 import { requireResidentSession } from "@/server/auth/resident-guard";
 import { listResidentUnitsForSession } from "@/server/auth/resident-session";
 import { assertResidentCanReadDocument } from "@/server/services/documents.service";
+import { isEncryptedDocument, readDocumentBytes } from "@/server/documents/body-io";
 import { storage } from "@/server/storage";
 
 /**
@@ -32,13 +33,14 @@ export async function GET(
       documentId: id,
     });
 
-    // Try remote signed URL first; local provider returns a `local:`
-    // sentinel and we stream the bytes through this route.
+    // Enkriptovani dokumenti ne mogu da idu preko signed URL redirekta
+    // jer bi browser dobio ciphertext. Lokalni storage nema signed URL.
+    // U oba slucaja stream-amo kroz ovu rutu i, ako treba, dekriptujemo.
     const url = await storage().getSignedUrl(doc.storageKey);
-    if (!url.startsWith("local:")) {
+    if (!url.startsWith("local:") && !isEncryptedDocument(doc)) {
       return NextResponse.redirect(url, 302);
     }
-    const buffer = await storage().read(doc.storageKey);
+    const buffer = await readDocumentBytes(doc);
     return new NextResponse(new Uint8Array(buffer), {
       status: 200,
       headers: {

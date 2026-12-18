@@ -5,6 +5,7 @@ import { prisma } from "@/server/db/prisma";
 import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 import { storage, assertAllowedMimeType, MAX_UPLOAD_BYTES } from "@/server/storage";
+import { prepareDocumentUploadBody } from "@/server/documents/body-io";
 import { residentMayReadDocument } from "@/server/services/resident-document-access";
 
 const MANAGER_DOCUMENT_ENTITIES = [
@@ -93,12 +94,17 @@ export async function uploadDocument(input: UploadDocumentInput) {
     await assertManagerDocumentTarget(input.organizationId, input.entityType, input.entityId);
   }
 
+  // Envelope enkripcija za osetljive kategorije: pre `storage().put()`,
+  // generišemo per-fajl DEK i u storage pišemo ciphertext. DEK (wrap-ovan
+  // master ključem) ide u DB uz `Document.encryptedDek`. Za ne-osetljive
+  // kategorije (PROJECT / UNIT / galerije), body prolazi netaknut.
+  const prepared = prepareDocumentUploadBody(input.category, input.buffer);
   const put = await storage().put({
     organizationId: input.organizationId,
     category: input.category,
     fileName: input.fileName,
     contentType: input.mimeType,
-    body: input.buffer,
+    body: prepared.bodyForStorage,
   });
 
   const doc = await prisma.document.create({
@@ -110,8 +116,11 @@ export async function uploadDocument(input: UploadDocumentInput) {
       fileName: input.fileName,
       originalFileName: input.fileName,
       mimeType: input.mimeType,
-      size: put.size,
+      // Stvarna (plaintext) velicina originalnog fajla ide u `size` —
+      // UI i download headeri koriste tu vrednost, ne velicinu ciphertext-a.
+      size: prepared.plaintextSize,
       storageKey: put.storageKey,
+      encryptedDek: prepared.encryptedDek,
       uploadedByUserId: input.actorUserId,
       uploadedByPersonId: input.actorPersonId ?? null,
       visibility: input.visibility ?? "INTERNAL",

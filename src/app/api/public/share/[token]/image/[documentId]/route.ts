@@ -4,6 +4,7 @@ import { z } from "zod";
 import { apiHandler } from "@/lib/api/handler";
 import { enforceRateLimit } from "@/server/rate-limit/enforce";
 import { resolveShareImage } from "@/server/services/sharing/share-links.service";
+import { isEncryptedDocument, readDocumentBytes } from "@/server/documents/body-io";
 import { storage } from "@/server/storage";
 
 const paramsSchema = z.object({
@@ -36,8 +37,11 @@ export const GET = apiHandler({ paramsSchema }, async ({ req, params }) => {
   }
 
   const url = await storage().getSignedUrl(resolved.storageKey, 300);
-  if (url.startsWith("local:")) {
-    const buffer = await storage().read(resolved.storageKey);
+  // Lokalni storage nema signed URL, i enkriptovane slike (teoretski
+  // moguce ako je KYC slika deljena kroz share-link) ne mogu da
+  // idu kroz S3 redirekt — stream-amo i dekriptujemo ovde.
+  if (url.startsWith("local:") || isEncryptedDocument(resolved)) {
+    const buffer = await readDocumentBytes(resolved);
     return new NextResponse(new Uint8Array(buffer), {
       status: 200,
       headers: {

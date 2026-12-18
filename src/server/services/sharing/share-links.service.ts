@@ -433,10 +433,12 @@ export async function recordShareView(token: string): Promise<void> {
  * This is the ONLY function through which unauthenticated callers may
  * reach the storage layer, so all guards must live here.
  */
-export async function resolveShareImage(input: {
-  token: string;
-  documentId: string;
-}): Promise<{ storageKey: string; mimeType: string; fileName: string } | null> {
+export async function resolveShareImage(input: { token: string; documentId: string }): Promise<{
+  storageKey: string;
+  mimeType: string;
+  fileName: string;
+  encryptedDek: string | null;
+} | null> {
   if (!input.token || !input.documentId) return null;
   const link = await prisma.shareLink.findUnique({
     where: { token: input.token },
@@ -458,6 +460,7 @@ export async function resolveShareImage(input: {
       storageKey: true,
       mimeType: true,
       originalFileName: true,
+      encryptedDek: true,
     },
   });
   if (!doc) return null;
@@ -465,6 +468,7 @@ export async function resolveShareImage(input: {
     storageKey: doc.storageKey,
     mimeType: doc.mimeType,
     fileName: doc.originalFileName,
+    encryptedDek: doc.encryptedDek,
   };
 }
 

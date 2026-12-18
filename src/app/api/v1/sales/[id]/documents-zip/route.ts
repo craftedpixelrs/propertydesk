@@ -5,7 +5,7 @@ import { apiHandler } from "@/lib/api/handler";
 import { requirePermission } from "@/server/permissions/require";
 import { DomainErrors } from "@/lib/errors";
 import { prisma } from "@/server/db/prisma";
-import { storage } from "@/server/storage";
+import { readDocumentBytes } from "@/server/documents/body-io";
 import { zipStore } from "@/lib/zip-store";
 
 const paramsSchema = z.object({ id: z.string().min(1) });
@@ -25,14 +25,14 @@ export const GET = apiHandler({ paramsSchema }, async ({ params }) => {
       entityId: sale.id,
       deletedAt: null,
     },
-    select: { originalFileName: true, storageKey: true },
+    select: { originalFileName: true, storageKey: true, encryptedDek: true },
     orderBy: { createdAt: "asc" },
   });
 
   const used = new Map<string, number>();
   const entries = [];
   for (const doc of docs) {
-    const data = await storage().read(doc.storageKey);
+    const data = await readDocumentBytes(doc);
     entries.push({ name: uniqueName(doc.originalFileName, used), data });
   }
 
