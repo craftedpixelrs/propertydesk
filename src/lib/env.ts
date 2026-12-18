@@ -78,6 +78,26 @@ const serverSchema = z.object({
   // back to a deterministic dev key derived from `BETTER_AUTH_SECRET`.
   BILLING_SECRET_KEY: optionalString,
 
+  // Base64-encoded 32-byte master key for application-level field + file
+  // encryption (AES-256-GCM). Wraps per-record / per-file DEKs. Required in
+  // production; dev/test derive a deterministic key from `BETTER_AUTH_SECRET`
+  // so local setup works without extra config.
+  //
+  // Generate with:
+  //   node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+  //
+  // See docs/security/data-encryption.md for key management, rotation, and
+  // the roadmap toward AWS KMS-managed keys.
+  DATA_ENCRYPTION_KEY: optionalString,
+
+  // Base64-encoded 32-byte HMAC key used to build deterministic fingerprints
+  // for searchable encrypted fields (e.g. finding a Buyer by JMBG without
+  // decrypting the whole table). Kept SEPARATE from DATA_ENCRYPTION_KEY so
+  // leaking the fingerprint key does not weaken the ciphertext itself —
+  // attacker gets only "yes / no" membership checks, never plaintext.
+  // Required in production; dev/test derive from `BETTER_AUTH_SECRET`.
+  SEARCH_FINGERPRINT_KEY: optionalString,
+
   SEED_SUPER_ADMIN_EMAIL: z.string().email().default("admin@propertydesk.test"),
   SEED_SUPER_ADMIN_PASSWORD: z.string().min(10).default("PropertyDesk!2026"),
 

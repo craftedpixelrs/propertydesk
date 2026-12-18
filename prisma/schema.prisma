@@ -1483,6 +1483,11 @@ model ProjectParty {
   createdAt      DateTime           @default(now())
   updatedAt      DateTime           @updatedAt
   archivedAt     DateTime?
+  /// Ciphertext i fingerprint osetljivih polja (PIB, IBAN).
+  taxIdEnc  String? @map("tax_id_enc")
+  taxIdHash String? @map("tax_id_hash")
+  ibanEnc   String? @map("iban_enc")
+  ibanHash  String? @map("iban_hash")
 
   organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   expenses     ProjectExpense[]
@@ -1490,6 +1495,7 @@ model ProjectParty {
 
   @@index([organizationId, name])
   @@index([organizationId, kind])
+  @@index([organizationId, taxIdHash], map: "project_party_org_tax_id_hash_idx")
   @@map("project_party")
 }
 
@@ -1829,6 +1835,17 @@ model Buyer {
   jmbg           String?
   identityNumber String?
   taxId          String?
+  /// AES-256-GCM ciphertext (format `v1.iv.tag.ct`) osetljivih identifikatora.
+  /// Popunjava se u paru sa plaintext kolonom tokom `dual-write` perioda;
+  /// pretrage idu po `*Hash` fingerprint koloni. Vidi
+  /// `src/server/security/field-encryption.ts` i
+  /// `docs/security/data-encryption.md`.
+  jmbgEnc            String? @map("jmbg_enc")
+  jmbgHash           String? @map("jmbg_hash")
+  identityNumberEnc  String? @map("identity_number_enc")
+  identityNumberHash String? @map("identity_number_hash")
+  taxIdEnc           String? @map("tax_id_enc")
+  taxIdHash          String? @map("tax_id_hash")
   entityType     BuyerEntityType @default(NATURAL)
   legalName      String?
   addressLine1   String?
@@ -1853,6 +1870,9 @@ model Buyer {
   @@index([organizationId, normalizedPhone])
   @@index([organizationId, normalizedEmail])
   @@index([organizationId, assignedUserId])
+  @@index([organizationId, jmbgHash], map: "buyer_org_jmbg_hash_idx")
+  @@index([organizationId, identityNumberHash], map: "buyer_org_identity_number_hash_idx")
+  @@index([organizationId, taxIdHash], map: "buyer_org_tax_id_hash_idx")
   @@map("buyer")
 }
 
@@ -2650,6 +2670,11 @@ model Document {
   /// storage (45 days after `deletedAt`). Null means the file is still
   /// in the bucket / local dir.
   storagePurgedAt    DateTime?
+  /// Envelope enkripcija: wrap-ovan DEK (AES-256-GCM, `v1.iv.tag.ct`).
+  /// Kada je != null, fajl u storage-u je ciphertext i mora se citati
+  /// kroz `envelopeDecrypt`. Legacy (neenkriptovani) fajlovi imaju
+  /// `encryptedDek = null` i citaju se direktno kao do sada.
+  encryptedDek       String?            @map("encrypted_dek")
 
   organization     Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   uploadedByUser   User?           @relation("DocumentUploader", fields: [uploadedByUserId], references: [id], onDelete: SetNull)
@@ -2878,10 +2903,18 @@ model BillingBankAccount {
   sortOrder     Int      @default(0)
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
+  /// Ciphertext finansijskih polja (AES-256-GCM, `v1.iv.tag.ct`).
+  /// Pratimo dual-write periodom; posle backfill-a plaintext kolone
+  /// se rotiraju na `null` i citanja idu iskljucivo iz `*Enc`.
+  accountNumberEnc String? @map("account_number_enc")
+  ibanEnc          String? @map("iban_enc")
+  ibanHash         String? @map("iban_hash")
+  swiftBicEnc      String? @map("swift_bic_enc")
 
   invoices Invoice[]
 
   @@index([currency, isActive])
+  @@index([ibanHash], map: "billing_bank_account_iban_hash_idx")
   @@map("billing_bank_account")
 }
 
