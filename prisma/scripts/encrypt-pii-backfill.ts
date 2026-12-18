@@ -27,14 +27,128 @@
  */
 
 import "dotenv/config";
+import { createCipheriv, createHash, createHmac, randomBytes } from "node:crypto";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
-import {
-  bankAccountPiiPatch,
-  buyerPiiPatch,
-  projectPartyPiiPatch,
-} from "../../src/server/security/pii-dual-write";
+// -------- Inline kopija enkripcionih primitiva ---------------------------
+// `src/server/security/field-encryption.ts` importuje `server-only` koji
+// se brani pri pokretanju van Next runtime-a. Backfill skripta se
+// izvrsava iz cistog Node procesa (tsx), pa reimplementiramo samo one
+// delove koji su nam potrebni i proveravamo shodno istoj specifikaciji.
+// Format `v1.iv.tag.ct` mora da bude bit-za-bit kompatibilan sa
+// `encryptField` / `searchHash` u aplikaciji — pokriveno unit testovima
+// u `field-encryption.test.ts`.
+
+const ALGO = "aes-256-gcm";
+const IV_LEN = 12;
+const KEY_LEN = 32;
+const CT_PREFIX = "v1";
+const FP_PREFIX = "fp1";
+
+function loadBase64Key(raw: string | undefined, name: string): Buffer {
+  if (!raw || raw.trim().length === 0) {
+    // Dev fallback: izvedeno iz BETTER_AUTH_SECRET (isto kao u app-u).
+    const source = process.env.BETTER_AUTH_SECRET;
+    if (!source) {
+      throw new Error(
+        `${name} nije postavljen i BETTER_AUTH_SECRET nedostaje — nemoguce izvesti dev kljuc.`,
+      );
+    }
+    return createHash("sha256")
+      .update(
+        `${name === "DATA_ENCRYPTION_KEY" ? "field-data-key" : "field-fingerprint-key"}/${source}`,
+        "utf8",
+      )
+      .digest();
+  }
+  const buf = Buffer.from(raw, "base64");
+  if (buf.length !== KEY_LEN) {
+    throw new Error(`${name} mora biti base64-encoded 32B kljuc, dobijeno ${buf.length}B.`);
+  }
+  return buf;
+}
+
+let dataKey: Buffer | null = null;
+let fpKey: Buffer | null = null;
+function getDataKey(): Buffer {
+  if (!dataKey) dataKey = loadBase64Key(process.env.DATA_ENCRYPTION_KEY, "DATA_ENCRYPTION_KEY");
+  return dataKey;
+}
+function getFpKey(): Buffer {
+  if (!fpKey) fpKey = loadBase64Key(process.env.SEARCH_FINGERPRINT_KEY, "SEARCH_FINGERPRINT_KEY");
+  return fpKey;
+}
+
+function encryptField(plaintext: string | null | undefined): string | null {
+  if (plaintext == null) return null;
+  const value = String(plaintext);
+  if (value.length === 0) return null;
+  const iv = randomBytes(IV_LEN);
+  const cipher = createCipheriv(ALGO, getDataKey(), iv);
+  const enc = Buffer.concat([cipher.update(value, "utf8"), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return `${CT_PREFIX}.${iv.toString("base64")}.${tag.toString("base64")}.${enc.toString("base64")}`;
+}
+
+function searchHash(value: string | null | undefined): string | null {
+  if (value == null) return null;
+  const norm = String(value).trim().toLowerCase();
+  if (norm.length === 0) return null;
+  const h = createHmac("sha256", getFpKey()).update(norm, "utf8").digest();
+  const b64 = h.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return `${FP_PREFIX}.${b64}`;
+}
+
+type MaybeField = string | null | undefined;
+
+function paired(
+  key: string,
+  encKey: string,
+  hashKey: string | null,
+  value: MaybeField,
+): Record<string, string | null | undefined> {
+  if (value === undefined) return {};
+  if (value === null || value === "") {
+    const out: Record<string, string | null> = { [key]: null, [encKey]: null };
+    if (hashKey) out[hashKey] = null;
+    return out;
+  }
+  const out: Record<string, string | null> = { [key]: value, [encKey]: encryptField(value) };
+  if (hashKey) out[hashKey] = searchHash(value);
+  return out;
+}
+
+function buyerPiiPatch(input: {
+  jmbg?: MaybeField;
+  identityNumber?: MaybeField;
+  taxId?: MaybeField;
+}) {
+  return {
+    ...paired("jmbg", "jmbgEnc", "jmbgHash", input.jmbg),
+    ...paired("identityNumber", "identityNumberEnc", "identityNumberHash", input.identityNumber),
+    ...paired("taxId", "taxIdEnc", "taxIdHash", input.taxId),
+  };
+}
+
+function bankAccountPiiPatch(input: {
+  accountNumber?: MaybeField;
+  iban?: MaybeField;
+  swiftBic?: MaybeField;
+}) {
+  return {
+    ...paired("accountNumber", "accountNumberEnc", null, input.accountNumber),
+    ...paired("iban", "ibanEnc", "ibanHash", input.iban),
+    ...paired("swiftBic", "swiftBicEnc", null, input.swiftBic),
+  };
+}
+
+function projectPartyPiiPatch(input: { taxId?: MaybeField; iban?: MaybeField }) {
+  return {
+    ...paired("taxId", "taxIdEnc", "taxIdHash", input.taxId),
+    ...paired("iban", "ibanEnc", "ibanHash", input.iban),
+  };
+}
 
 type OnlyFilter = "buyers" | "bank-accounts" | "project-parties" | null;
 
