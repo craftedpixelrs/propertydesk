@@ -6,6 +6,7 @@ import { prisma } from "@/server/db/prisma";
 import { recordAudit } from "@/server/audit/audit";
 import { DomainErrors } from "@/lib/errors";
 import { SUPPORTED_CURRENCIES } from "@/lib/constants/app";
+import { bankAccountPiiPatch } from "@/server/security/pii-dual-write";
 
 /**
  * Bank accounts owned by the SaaS operator. Each currency (RSD, EUR) has
@@ -68,13 +69,21 @@ export async function createBankAccount(
         data: { isDefault: false },
       });
     }
+    const normalizedAccount = normalizeAccountNumber(input.accountNumber);
     return tx.billingBankAccount.create({
       data: {
         id: createId(),
         bankName: input.bankName,
-        accountNumber: normalizeAccountNumber(input.accountNumber),
+        accountNumber: normalizedAccount,
         iban: input.iban ?? null,
         swiftBic: input.swiftBic ?? null,
+        // Dual-write ciphertext + ibanHash (plaintext kolone zadrzavamo gore
+        // zbog ne-nullable `accountNumber`; helper se razlaze u `data` preko spread-a).
+        ...bankAccountPiiPatch({
+          accountNumber: normalizedAccount,
+          iban: input.iban ?? null,
+          swiftBic: input.swiftBic ?? null,
+        }),
         currency: input.currency,
         holderName: input.holderName ?? null,
         isDefault: shouldBeDefault,
@@ -124,12 +133,15 @@ export async function updateBankAccount(
       where: { id },
       data: {
         bankName: input.bankName ?? undefined,
-        accountNumber:
-          input.accountNumber !== undefined
-            ? normalizeAccountNumber(input.accountNumber)
-            : undefined,
-        iban: input.iban === undefined ? undefined : input.iban,
-        swiftBic: input.swiftBic === undefined ? undefined : input.swiftBic,
+        // Dual-write za sva tri osetljiva polja odjednom.
+        ...bankAccountPiiPatch({
+          accountNumber:
+            input.accountNumber !== undefined
+              ? normalizeAccountNumber(input.accountNumber)
+              : undefined,
+          iban: input.iban,
+          swiftBic: input.swiftBic,
+        }),
         currency: input.currency ?? undefined,
         holderName: input.holderName === undefined ? undefined : input.holderName,
         isDefault: input.isDefault ?? undefined,

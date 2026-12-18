@@ -6,6 +6,7 @@ import { prisma } from "@/server/db/prisma";
 import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 import { PROJECT_PARTY_KINDS, type ProjectPartyDto } from "@/lib/projects/ledger";
+import { projectPartyPiiPatch } from "@/server/security/pii-dual-write";
 
 export { PROJECT_PARTY_KINDS, type ProjectPartyDto } from "@/lib/projects/ledger";
 
@@ -93,16 +94,18 @@ export async function createProjectParty(input: {
   if (name.length > 200) {
     throw DomainErrors.validation("Naziv druge strane je predugačak (max 200 znakova).");
   }
+  const taxIdClean = trimOrNull(input.taxId, 60);
+  const ibanClean = trimOrNull(input.iban, 60);
   const created = await prisma.projectParty.create({
     data: {
       organizationId: input.organizationId,
       name,
       kind: parseKind(input.kind),
-      taxId: trimOrNull(input.taxId, 60),
+      // Dual-write: plaintext + `*Enc` + `*Hash` za pretragu.
+      ...projectPartyPiiPatch({ taxId: taxIdClean, iban: ibanClean }),
       address: trimOrNull(input.address, 500),
       email: trimOrNull(input.email, 200),
       phone: trimOrNull(input.phone, 60),
-      iban: trimOrNull(input.iban, 60),
       notes: trimOrNull(input.notes, 2000),
     } satisfies Prisma.ProjectPartyUncheckedCreateInput,
   });
@@ -148,12 +151,16 @@ export async function updateProjectParty(input: {
     data.name = name;
   }
   if (input.patch.kind !== undefined) data.kind = parseKind(input.patch.kind);
-  if (input.patch.taxId !== undefined) data.taxId = trimOrNull(input.patch.taxId, 60);
   if (input.patch.address !== undefined) data.address = trimOrNull(input.patch.address, 500);
   if (input.patch.email !== undefined) data.email = trimOrNull(input.patch.email, 200);
   if (input.patch.phone !== undefined) data.phone = trimOrNull(input.patch.phone, 60);
-  if (input.patch.iban !== undefined) data.iban = trimOrNull(input.patch.iban, 60);
   if (input.patch.notes !== undefined) data.notes = trimOrNull(input.patch.notes, 2000);
+  // Dual-write osetljivih polja (PIB, IBAN).
+  const piiPatch = projectPartyPiiPatch({
+    taxId: input.patch.taxId === undefined ? undefined : trimOrNull(input.patch.taxId, 60),
+    iban: input.patch.iban === undefined ? undefined : trimOrNull(input.patch.iban, 60),
+  });
+  Object.assign(data, piiPatch);
   if (input.patch.archived !== undefined) {
     data.archivedAt = input.patch.archived ? new Date() : null;
   }

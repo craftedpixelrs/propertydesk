@@ -6,6 +6,7 @@ import { prisma } from "@/server/db/prisma";
 import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 import { normalizeEmail, normalizePhone } from "@/lib/normalize";
+import { buyerPiiPatch } from "@/server/security/pii-dual-write";
 
 /**
  * Buyers (CRM) service.
@@ -282,9 +283,13 @@ export async function createBuyer(input: BuyerContactInput) {
       assignedUserId: input.assignedUserId ?? input.actorUserId,
       entityType: input.entityType ?? "NATURAL",
       legalName: input.legalName ?? null,
-      jmbg: input.jmbg ?? null,
-      identityNumber: input.identityNumber ?? null,
-      taxId: input.taxId ?? null,
+      // Dual-write: plaintext kolone + `*Enc` ciphertext + `*Hash` fingerprint.
+      // Vidi `src/server/security/pii-dual-write.ts`.
+      ...buyerPiiPatch({
+        jmbg: input.jmbg ?? null,
+        identityNumber: input.identityNumber ?? null,
+        taxId: input.taxId ?? null,
+      }),
       addressLine1: input.addressLine1 ?? null,
       city: input.city ?? null,
       postalCode: input.postalCode ?? null,
@@ -352,9 +357,14 @@ export async function updateBuyer(input: UpdateBuyerInput) {
       assignedUserId: patch.assignedUserId !== undefined ? patch.assignedUserId : undefined,
       entityType: patch.entityType ?? undefined,
       legalName: patch.legalName !== undefined ? patch.legalName : undefined,
-      jmbg: patch.jmbg !== undefined ? patch.jmbg : undefined,
-      identityNumber: patch.identityNumber !== undefined ? patch.identityNumber : undefined,
-      taxId: patch.taxId !== undefined ? patch.taxId : undefined,
+      // Dual-write: emituje `jmbg` + `jmbgEnc` + `jmbgHash` kad patch
+      // ima vrednost, čisti sva tri kad je `null`, i preskače kad je
+      // `undefined`. Čitanja i dalje idu iz plaintext kolone.
+      ...buyerPiiPatch({
+        jmbg: patch.jmbg,
+        identityNumber: patch.identityNumber,
+        taxId: patch.taxId,
+      }),
       addressLine1: patch.addressLine1 !== undefined ? patch.addressLine1 : undefined,
       city: patch.city !== undefined ? patch.city : undefined,
       postalCode: patch.postalCode !== undefined ? patch.postalCode : undefined,
@@ -461,9 +471,8 @@ export async function anonymizeBuyer(input: {
         secondaryPhone: null,
         notes: null,
         source: null,
-        jmbg: null,
-        identityNumber: null,
-        taxId: null,
+        // Dual-write ciscenje: obri\u0161i plaintext + ciphertext + hash.
+        ...buyerPiiPatch({ jmbg: null, identityNumber: null, taxId: null }),
         legalName: null,
         addressLine1: null,
         city: null,
