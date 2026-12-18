@@ -439,11 +439,23 @@ Novi tip tenanta za profesionalne upravnike zgrada. Pun runbook:
   (`/administracija/korisnici` ili SQL na `user.login*`).
 - CSRF preko Better Auth + `SameSite=Lax` cookies.
 - Passwordless magic link (dozvoljeno je i lozinkama).
-- Encrypted at rest (Postgres AES) + TLS in transit.
+- **Enkripcija podataka** (Nivo 1, dec 2026):
+  - *Column-level AES-256-GCM* za osetljiva polja: JMBG, broj lične
+    karte, PIB, broj računa, IBAN, SWIFT/BIC. Baza drži ciphertext;
+    master ključ živi u GitHub Actions secrets + VPS `.env`, ne u DB.
+  - *Envelope enkripcija osetljivih dokumenata* (KYC, kupoprodajni
+    ugovori, uplate, fakture, ticket priloge): svaki fajl u S3-u ima
+    svoj 32B DEK ključ, wrap-ovan master ključem. Direct pristup S3
+    bucket-u daje binarni šum.
+  - *HMAC-SHA256 fingerprint* kolone (`*Hash`) omogućavaju equality
+    lookup bez dekripcije celog zapisa.
+  - Detalji: [`docs/security/data-encryption.md`](./security/data-encryption.md).
+- Encrypted at rest (Postgres AES, dodatno na column-level) + TLS in transit.
 - `.env` validacija sa Zod na startu — mismatch krešuje proces
   odmah da ne rade sa polovinom secreta.
 - Audit trail immutable — kritične akcije uvek zapisane.
-- Signed URLs za dokumente (5 min).
+- Signed URLs za dokumente (5 min) za non-osetljive kategorije;
+  envelope-enkriptovani dokumenti idu kroz authenticated Node stream.
 - KYC dokumenti nikad ne izlaze u agencijske DTO.
 
 ## 17. UX i mobilna upotreba

@@ -20,6 +20,7 @@ import { prisma } from "@/server/db/prisma";
 import { recordAudit } from "@/server/audit/audit";
 import { DomainErrors } from "@/lib/errors";
 import { toDecimal, sumMoney } from "@/lib/formatters/money";
+import { readBankAccountPii } from "@/server/security/read-encrypted";
 import { getDefaultBankAccount } from "../bank-accounts.service";
 import { getRawCompanyBillingProfile } from "../company-profile.service";
 import { resolveBillingSettings } from "../settings/resolved.service";
@@ -151,11 +152,18 @@ export function buildCustomerSnapshot(
 }
 
 export function buildBankAccountSnapshot(account: BillingBankAccount): BankAccountSnapshot {
+  // Nivo 1 flip-reads: `*Enc` je primarni izvor, plaintext samo fallback.
+  // Snapshot se trajno upisuje u Invoice, pa mora da bude dekriptovan OVDE
+  // (invoice JSON ne sadrzi ciphertext).
+  const pii = readBankAccountPii(account);
   return {
     bankName: account.bankName,
-    accountNumber: account.accountNumber,
-    iban: account.iban,
-    swiftBic: account.swiftBic,
+    // `accountNumber` je NOT NULL u semi; fallback na plaintext ako
+    // dekripcija vrati null (sto bi se desilo samo ako bi Enc bilo
+    // iskvareno — cuvamo plaintext da ne razbijemo postojece fakture).
+    accountNumber: pii.accountNumber ?? account.accountNumber,
+    iban: pii.iban,
+    swiftBic: pii.swiftBic,
     currency: account.currency,
     holderName: account.holderName,
   };

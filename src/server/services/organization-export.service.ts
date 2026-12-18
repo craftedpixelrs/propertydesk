@@ -3,6 +3,7 @@ import "server-only";
 import { prisma } from "@/server/db/prisma";
 import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
+import { readBuyerPii } from "@/server/security/read-encrypted";
 
 const CAP = 5000;
 
@@ -116,9 +117,14 @@ export async function exportOrganizationData(input: {
         secondaryPhone: true,
         entityType: true,
         legalName: true,
+        // Plaintext kolone (legacy) + ciphertext (post PR A) — export
+        // koristi `readBuyerPii` da vrati jedinstven resolved view.
         jmbg: true,
+        jmbgEnc: true,
         identityNumber: true,
+        identityNumberEnc: true,
         taxId: true,
+        taxIdEnc: true,
         addressLine1: true,
         city: true,
         postalCode: true,
@@ -278,11 +284,24 @@ export async function exportOrganizationData(input: {
       finalPrice: dec(u.finalPrice),
       archivedAt: iso(u.archivedAt),
     })),
-    buyers: buyers.map((b) => ({
-      ...b,
-      anonymizedAt: iso(b.anonymizedAt),
-      createdAt: iso(b.createdAt),
-    })),
+    buyers: buyers.map((b) => {
+      // Dekriptuj PII polja preko ciphertext-a sa fallback-om na plaintext,
+      // i ukloni ciphertext kolone iz izvoza (korisniku isporucujemo
+      // dekriptovane vrednosti, ne base64 sum).
+      const pii = readBuyerPii(b);
+      const { jmbgEnc: _je, identityNumberEnc: _ie, taxIdEnc: _te, ...rest } = b;
+      void _je;
+      void _ie;
+      void _te;
+      return {
+        ...rest,
+        jmbg: pii.jmbg,
+        identityNumber: pii.identityNumber,
+        taxId: pii.taxId,
+        anonymizedAt: iso(b.anonymizedAt),
+        createdAt: iso(b.createdAt),
+      };
+    }),
     reservations: reservations.map((r) => ({
       ...r,
       reservationAmount: dec(r.reservationAmount),

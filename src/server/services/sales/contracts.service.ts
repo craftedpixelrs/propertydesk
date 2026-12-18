@@ -7,6 +7,7 @@ import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 import { safeSubstitute } from "@/server/services/billing/emails/templates";
 import { toDecimal } from "@/lib/formatters/money";
+import { readBuyerPii } from "@/server/security/read-encrypted";
 
 /**
  * SaleContractsService - Faza 8.1 (A1).
@@ -298,17 +299,21 @@ async function buildPlaceholders(input: {
   if (!sale) throw DomainErrors.notFound("Prodaja");
   if (!org) throw DomainErrors.notFound("Organizacija");
 
+  // Nivo 1 flip-reads: ciphertext kolone su primarne, plaintext samo
+  // fallback za legacy. Posle PR D (drop plaintext), `buyerPii` ostaje
+  // jedini izvor jmbg/identityNumber/taxId.
+  const buyerPii = readBuyerPii(sale.buyer);
   const buyerFullName =
     sale.buyer.entityType === "LEGAL"
       ? sale.buyer.legalName || `${sale.buyer.firstName} ${sale.buyer.lastName}`
       : `${sale.buyer.firstName} ${sale.buyer.lastName}`;
   const buyerIdentity =
     sale.buyer.entityType === "LEGAL"
-      ? sale.buyer.taxId
-        ? `PIB ${sale.buyer.taxId}`
+      ? buyerPii.taxId
+        ? `PIB ${buyerPii.taxId}`
         : ""
-      : sale.buyer.jmbg
-        ? `JMBG ${sale.buyer.jmbg}`
+      : buyerPii.jmbg
+        ? `JMBG ${buyerPii.jmbg}`
         : "";
   const buyerAddress = [
     sale.buyer.addressLine1,
@@ -328,9 +333,9 @@ async function buildPlaceholders(input: {
     "buyer.fullName": buyerFullName,
     "buyer.firstName": sale.buyer.firstName,
     "buyer.lastName": sale.buyer.lastName,
-    "buyer.jmbg": sale.buyer.jmbg ?? "",
-    "buyer.identityNumber": sale.buyer.identityNumber ?? "",
-    "buyer.taxId": sale.buyer.taxId ?? "",
+    "buyer.jmbg": buyerPii.jmbg ?? "",
+    "buyer.identityNumber": buyerPii.identityNumber ?? "",
+    "buyer.taxId": buyerPii.taxId ?? "",
     "buyer.legalName": sale.buyer.legalName ?? "",
     "buyer.identity": buyerIdentity,
     "buyer.email": sale.buyer.email ?? "",

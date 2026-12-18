@@ -10,7 +10,12 @@ audit trail is the checklist itself.
 
 - `Buyer.entityType` — `NATURAL` (default) or `LEGAL`.
 - `Buyer.jmbg`, `Buyer.identityNumber` — natural-person fields.
+  **Column-level AES-256-GCM** (od PR A). Baza istovremeno drži plaintext
+  (legacy, briše se u PR D), `jmbgEnc`/`identityNumberEnc` (ciphertext) i
+  `jmbgHash`/`identityNumberHash` (HMAC-SHA256 fingerprint za equality
+  lookup bez dekripcije). Service layer transparentno dekriptuje.
 - `Buyer.taxId` (PIB), `Buyer.legalName` — legal-entity fields.
+  `taxId` je takođe column-level enkriptovan (`taxIdEnc`/`taxIdHash`).
 - `Buyer.addressLine1`, `Buyer.city`, `Buyer.postalCode`,
   `Buyer.country` — feed contract placeholders.
 - `BuyerKycChecklist` (one row per Buyer):
@@ -86,6 +91,11 @@ KYC uploads use `DocumentCategory.KYC` and are:
   leaking a buyer's ID scan to the wrong tenant.
 - MIME allowlist unchanged (PDF, JPEG, PNG). Files > 10 MB are
   rejected in the multipart handler.
+- **Envelope-enkriptovani** u S3-u (od PR B): svaki KYC fajl ima
+  per-file 32B DEK ključ (AES-256-GCM), wrap-ovan master ključem
+  `DATA_ENCRYPTION_KEY`. Download rute stream-uju bajtove kroz Node
+  i dekriptuju ih — direct `aws s3 cp` daje binarni šum. Detalji:
+  [`docs/security/data-encryption.md`](./security/data-encryption.md).
 
 ## Anonymisation
 

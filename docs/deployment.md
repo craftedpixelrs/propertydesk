@@ -67,6 +67,9 @@ The critical vars (see [`src/lib/env.ts`](../src/lib/env.ts)):
 | `SENTRY_DSN` | Optional. Enables monitoring facade forwarding. |
 | `IMPERSONATION_SECRET` | ≥ 32 chars. Guards platform admin impersonation. |
 | `RATE_LIMIT_ENABLED` | Leave `true` in prod. |
+| `DATA_ENCRYPTION_KEY` | Base64, 32B. Master AES ključ za column-level enkripciju i envelope DEK-ove. **Obavezan u prod** — fali li, server pukne pri startu. Generiši: `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Dev fallback: deterministički iz `BETTER_AUTH_SECRET`. |
+| `SEARCH_FINGERPRINT_KEY` | Base64, 32B. HMAC-SHA256 ključ za fingerprint-e (equality lookup bez dekripcije). Obavezan u prod. Dev fallback: deterministički. |
+| `BILLING_SECRET_KEY` | Base64, 32B. AES-256-GCM ključ za SEF/eInvoice API ključ. Odvojen od `DATA_ENCRYPTION_KEY` namerno (billing ima drugi životni ciklus rotacije). |
 
 ## HTTPS & headers
 

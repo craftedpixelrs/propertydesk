@@ -7,6 +7,7 @@ import { recordAudit } from "@/server/audit/audit";
 import { DomainErrors } from "@/lib/errors";
 import { SUPPORTED_CURRENCIES } from "@/lib/constants/app";
 import { bankAccountPiiPatch } from "@/server/security/pii-dual-write";
+import { withBankAccountPii } from "@/server/security/read-encrypted";
 
 /**
  * Bank accounts owned by the SaaS operator. Each currency (RSD, EUR) has
@@ -38,7 +39,7 @@ function normalizeAccountNumber(v: string): string {
 }
 
 export async function listBankAccounts(activeOnly = true): Promise<BillingBankAccount[]> {
-  return prisma.billingBankAccount.findMany({
+  const rows = await prisma.billingBankAccount.findMany({
     where: activeOnly ? { isActive: true } : undefined,
     orderBy: [
       { isDefault: "desc" },
@@ -47,12 +48,14 @@ export async function listBankAccounts(activeOnly = true): Promise<BillingBankAc
       { createdAt: "asc" },
     ],
   });
+  return rows.map(withBankAccountPii);
 }
 
 export async function getDefaultBankAccount(currency: string): Promise<BillingBankAccount | null> {
-  return prisma.billingBankAccount.findFirst({
+  const row = await prisma.billingBankAccount.findFirst({
     where: { currency, isDefault: true, isActive: true },
   });
+  return row ? withBankAccountPii(row) : null;
 }
 
 export async function createBankAccount(
@@ -101,7 +104,7 @@ export async function createBankAccount(
     newValues: created,
   });
 
-  return created;
+  return withBankAccountPii(created);
 }
 
 export async function updateBankAccount(
@@ -159,7 +162,7 @@ export async function updateBankAccount(
     newValues: updated,
   });
 
-  return updated;
+  return withBankAccountPii(updated);
 }
 
 /**
@@ -172,7 +175,7 @@ export async function deactivateBankAccount(
 ): Promise<BillingBankAccount> {
   const previous = await prisma.billingBankAccount.findUnique({ where: { id } });
   if (!previous) throw DomainErrors.notFound("Račun banke");
-  if (!previous.isActive) return previous;
+  if (!previous.isActive) return withBankAccountPii(previous);
 
   const updated = await prisma.billingBankAccount.update({
     where: { id },
@@ -188,5 +191,5 @@ export async function deactivateBankAccount(
     newValues: updated,
   });
 
-  return updated;
+  return withBankAccountPii(updated);
 }

@@ -78,6 +78,26 @@ Platform admin can impersonate any tenant via
 end are logged into the immutable audit log with the source admin id
 + target org/user id + timestamp.
 
+## Enkripcija podataka u bazi i fajlovima
+
+Detaljno: [`docs/security/data-encryption.md`](./security/data-encryption.md).
+
+- **Osetljiva polja** (JMBG, broj lične karte, PIB, broj računa, IBAN,
+  SWIFT/BIC) se upisuju paralelno kao `plaintext + Enc (AES-256-GCM) +
+  Hash (HMAC-SHA256)` — dual-write pattern. Čitanja preferiraju
+  ciphertext sa fallback-om na plaintext dok se plaintext kolone ne
+  dropuju (PR D).
+- **Osetljivi dokumenti** (kategorije `KYC`, `BUYER`, `SALE`,
+  `RESERVATION`, `PAYMENT`, `AGENCY`, `COMMISSION`, `INVOICE`, `DUES`,
+  `TICKET`) se u storage upisuju envelope-enkriptovani: per-fajl 32B
+  DEK wrap-ovan master ključem `DATA_ENCRYPTION_KEY`. Download rute
+  stream-uju bajtove kroz Node i dekriptuju ih umesto da redirektuju
+  na S3. Non-osetljive kategorije (`PROJECT`, `UNIT` galerije, `OTHER`)
+  ostaju plaintext u S3 jer se serviraju preko signed URL-a.
+- Master ključevi (`DATA_ENCRYPTION_KEY`, `SEARCH_FINGERPRINT_KEY`)
+  žive u GitHub Actions secrets + `/opt/propertydesk/.env` na VPS-u,
+  nikad u DB.
+
 ## Storage
 
 Uploaded documents are stored via `StorageProvider`. The local provider
@@ -87,8 +107,10 @@ writes to `./storage/`. In production use S3 with a private bucket
 empty for real AWS S3):
 
 - Bucket policy denies `s3:GetObject` for anyone but the app's IAM role.
-- Reads go through `/api/v1/documents/:id/download`: local storage
-  streams bytes; S3 302-redirects to a short-lived signed URL.
+- Reads go through `/api/v1/documents/:id/download`: local storage i
+  envelope-enkriptovani dokumenti stream-uju bajtove kroz Node (dekripcija
+  u `readDocumentBytes`); S3 non-encrypted 302-redirect na kratko-trajući
+  signed URL.
 - A teammate link (`GET /d/:token`) is the one unauthenticated read.
   `document.manage` sends it to an active member of the same
   organization. The token is 192 bits. It expires after 24 hours

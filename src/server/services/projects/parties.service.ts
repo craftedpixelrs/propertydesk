@@ -7,6 +7,7 @@ import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 import { PROJECT_PARTY_KINDS, type ProjectPartyDto } from "@/lib/projects/ledger";
 import { projectPartyPiiPatch } from "@/server/security/pii-dual-write";
+import { readProjectPartyPii } from "@/server/security/read-encrypted";
 
 export { PROJECT_PARTY_KINDS, type ProjectPartyDto } from "@/lib/projects/ledger";
 
@@ -22,23 +23,29 @@ function toDto(row: {
   name: string;
   kind: ProjectPartyKind;
   taxId: string | null;
+  taxIdEnc?: string | null;
   address: string | null;
   email: string | null;
   phone: string | null;
   iban: string | null;
+  ibanEnc?: string | null;
   notes: string | null;
   archivedAt: Date | null;
   createdAt: Date;
 }): ProjectPartyDto {
+  // Nivo 1 flip-reads: ako postoji ciphertext kolona, dekriptujemo je
+  // i vracamo kao primarnu vrednost. Plaintext sluzi samo kao fallback
+  // za legacy zapise i nestaje potpuno u PR D (drop plaintext).
+  const pii = readProjectPartyPii(row);
   return {
     id: row.id,
     name: row.name,
     kind: row.kind,
-    taxId: row.taxId,
+    taxId: pii.taxId,
     address: row.address,
     email: row.email,
     phone: row.phone,
-    iban: row.iban,
+    iban: pii.iban,
     notes: row.notes,
     archivedAt: row.archivedAt,
     createdAt: row.createdAt,

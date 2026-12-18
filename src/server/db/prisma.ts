@@ -9,6 +9,12 @@ import { PrismaPg } from "@prisma/adapter-pg";
  * (`DATABASE_URL`) is used here at runtime; Prisma migrations use the direct
  * connection through `prisma.config.ts`.
  *
+ * PII flip-reads (dekripcija JMBG / IBAN / PIB / broja racuna) se rade
+ * eksplicitno u servisima kroz `withBuyerPii` / `readBankAccountPii` /
+ * `readProjectPartyPii` iz `@/server/security/read-encrypted`, a NE kroz
+ * globalnu Prisma `result` ekstenziju — jer ta ekstenzija menja
+ * inferirani tip `$transaction(tx)` u desetinama internih servisa.
+ *
  * No Neon-specific feature is used - swapping the connection string is
  * enough to move to a different Postgres host.
  */

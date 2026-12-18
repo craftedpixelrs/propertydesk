@@ -7,6 +7,7 @@ import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 import { normalizeEmail, normalizePhone } from "@/lib/normalize";
 import { buyerPiiPatch } from "@/server/security/pii-dual-write";
+import { withBuyerPii } from "@/server/security/read-encrypted";
 
 /**
  * Buyers (CRM) service.
@@ -117,7 +118,7 @@ export async function listBuyers(input: ListBuyersInput) {
     }),
   ]);
 
-  return { items: rows, total };
+  return { items: rows.map(withBuyerPii), total };
 }
 
 export async function getBuyerById(organizationId: string, buyerId: string) {
@@ -164,7 +165,7 @@ export async function getBuyerById(organizationId: string, buyerId: string) {
     },
   });
   if (!buyer) throw DomainErrors.notFound("Kupac");
-  return buyer;
+  return withBuyerPii(buyer);
 }
 
 /** Payments recorded on this buyer's sales, newest first. */
@@ -310,7 +311,7 @@ export async function createBuyer(input: BuyerContactInput) {
     },
   });
 
-  return created;
+  return withBuyerPii(created);
 }
 
 export interface UpdateBuyerInput {
@@ -397,7 +398,10 @@ export async function updateBuyer(input: UpdateBuyerInput) {
     },
   });
 
-  return { updated, contactChanged: nextPhone !== existing.phone || nextEmail !== existing.email };
+  return {
+    updated: withBuyerPii(updated),
+    contactChanged: nextPhone !== existing.phone || nextEmail !== existing.email,
+  };
 }
 
 export async function archiveBuyer(input: {

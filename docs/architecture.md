@@ -47,6 +47,7 @@ flowchart LR
 | **Domain services** | Transactional business rules; the only writers to Prisma. | `src/server/services/*` |
 | **Repositories & Prisma** | Tenant-scoped helpers on top of `@prisma/client`. | `src/server/db/*`, `prisma/schema.prisma` |
 | **Cross-cutting** | Audit, notifications, email, storage, jobs, monitoring, i18n, theme. | `src/server/audit`, `src/server/email`, `src/server/storage`, `src/server/jobs`, `src/server/monitoring`, `src/lib/i18n`, `src/lib/theme` |
+| **Enkripcija podataka** | Column-level AES-256-GCM za PII polja (`jmbg`, `iban`, `taxId`, ...) + envelope enkripcija za osetljive dokumente. Detalji: [`docs/security/data-encryption.md`](./security/data-encryption.md). | `src/server/security/field-encryption.ts`, `envelope.ts`, `pii-dual-write.ts`, `read-encrypted.ts`; `src/server/documents/body-io.ts` |
 
 ## 3. Multi-tenancy
 

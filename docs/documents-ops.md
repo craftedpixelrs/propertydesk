@@ -13,6 +13,16 @@ S3: soft-delete ostavlja objekat **45 dana**; cron `purge-deleted-documents`
 ga onda briše. Bucket ne zna uploadera ni originalno ime — to je u
 `document` + `audit_log`.
 
+**Envelope enkripcija** (od PR B, dec 2026): osetljive kategorije
+(`KYC`, `BUYER`, `SALE`, `RESERVATION`, `PAYMENT`, `AGENCY`,
+`COMMISSION`, `INVOICE`, `DUES`, `TICKET`) su u S3-u kao ciphertext;
+plaintext DEK je wrap-ovan master ključem `DATA_ENCRYPTION_KEY` i
+upisan u `document.encryptedDek`. Direktno `aws s3 cp` tih fajlova
+daje binarni šum — mora se preuzeti kroz app (`/api/v1/documents/:id/download`)
+da bi se dekriptovalo. SQL query `SELECT ... WHERE "encryptedDek" IS NOT NULL`
+daje spisak envelope-enkriptovanih dokumenata. Detalji:
+[`docs/security/data-encryption.md`](./security/data-encryption.md).
+
 ---
 
 ## Tenanti i članovi

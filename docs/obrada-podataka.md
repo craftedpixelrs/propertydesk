@@ -60,14 +60,25 @@ posle anonimizacije kupca.
 
 ## Šta obrađivač radi
 
-- drži podatke u EU regionu, šifrovano u tranzitu;
+- drži podatke u EU regionu, šifrovano u tranzitu (TLS) i u mirovanju
+  (Supabase AES-256 disk-at-rest);
+- **column-level AES-256-GCM enkripcija osetljivih polja** (JMBG, broj
+  lične karte, PIB, broj računa, IBAN, SWIFT/BIC) — dump baze bez
+  master ključa ne otkriva te podatke. Detalji:
+  [`docs/security/data-encryption.md`](./security/data-encryption.md);
+- **envelope enkripcija osetljivih dokumenata** (KYC, kupoprodajni
+  ugovori, uplate, fakture, ticket priloge) — svaki fajl ima
+  sopstveni DEK ključ, wrap-ovan master ključem. Direct pristup S3
+  bucket-u daje samo binarni šum;
 - ne koristi ih za svoj marketing;
 - ne prodaje ih;
 - podizvođači: hosting/baza, skladište dokumenata (S3), Resend za
   transakcioni mejl, Sentry ako je uključen;
-- anonimizacija kupca na zahtev rukovaoca (`buyer.anonymize`, vlasnik i admin investitora);
+- anonimizacija kupca na zahtev rukovaoca (`buyer.anonymize`, vlasnik i admin investitora) —
+  briše `jmbg`, `identityNumber`, `taxId` kao i `*Enc`/`*Hash` kolone;
 - JSON izvoz za vlasnika (`organization.export`), uključujući period
-  kad je nalog ograničen.
+  kad je nalog ograničen — PII polja se **dekriptuju** pre predaje
+  (korisnik dobija čiste vrednosti, ne ciphertext).
 
 ## Šta još nije automatski
 

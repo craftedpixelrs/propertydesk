@@ -19,12 +19,12 @@ Migrations live under `prisma/migrations/`. Domain models:
 | **Tenant profile / billing** | `OrganizationProfile`, `SaaSPlan` (investor SKUs + hidden `partner` for agencies), `OrganizationSubscription` |
 | **Platform** | `AuditLog`, `Notification`, `SystemHealthCheck` |
 | **Inventory** | `Project`, `Building`, `Entrance`, `Floor`, `Unit`, `UnitPriceHistory`, `UnitStatusHistory` |
-| **CRM** | `Buyer`, `BuyerKycChecklist`, `BuyerInterest`, `Activity`, `Task`, `LeadSource` |
+| **CRM** | `Buyer` (+ `jmbgEnc`/`jmbgHash`, `identityNumberEnc`/`identityNumberHash`, `taxIdEnc`/`taxIdHash` — column-level enkripcija), `BuyerKycChecklist`, `BuyerInterest`, `Activity`, `Task`, `LeadSource` |
 | **Reservations** | `Reservation`, `ReservationStatusHistory`, `ReservationRequest` |
 | **Agencies** | `AgencyConnection` (+ `referralCode`), `AgencyProjectAccess`, `AgencyUnitAccessOverride`, `AgencyBuyerRegistration`, `AgencyCommissionRule`, `AgencyConnectionRequest` |
 | **Sales** | `Sale` (+ `contractStatus`, `vatMode`, `taxAmount`, `taxPayer`, `SaleHandover`), `SaleStatusHistory`, `SaleSettlementLine`, `SaleContractTemplate`, `BuyerNotice`, `OrgMessageTemplate` |
 | **Payments** | `PaymentPlan`, `PaymentInstallment`, `Payment`, `PaymentPlanTemplate`, `PaymentPlanTemplateItem` |
-| **Documents** | `Document` (categories now include `KYC`) |
+| **Documents** | `Document` (+ `encryptedDek` za envelope-enkripciju osetljivih kategorija; categories now include `KYC`) |
 | **Commissions** | `Commission` |
 | **Sharing** | `ShareLink` — opaque public-share tokens for `/p/[token]` pages |
 | **Collaboration** | `Comment` — threaded comments + `@mentions` on Buyer/Sale |
@@ -143,6 +143,24 @@ The 2026-08 visual/sales layer expansion added:
   verifier and future automated checks. Enum `SystemHealthCheckKind`:
   `BACKUP_VERIFY` / `DB_MIGRATE_STATUS`. Enum
   `SystemHealthCheckStatus`: `OK` / `FAIL`.
+
+## Phase 12 migrations (Nivo 1 enkripcija)
+
+Decembar 2026. Column-level AES-256-GCM za osetljiva polja i
+envelope enkripcija za osetljive dokumenta. Detalji:
+[`docs/security/data-encryption.md`](./security/data-encryption.md).
+
+- `20261218090000_encryption_foundation` — dodaje nullable kolone:
+  - `buyer.jmbgEnc` / `jmbgHash`, `identityNumberEnc` / `identityNumberHash`,
+    `taxIdEnc` / `taxIdHash`.
+  - `billing_bank_account.accountNumberEnc`, `ibanEnc` / `ibanHash`,
+    `swiftBicEnc`.
+  - `project_party.taxIdEnc` / `taxIdHash`, `ibanEnc` / `ibanHash`.
+  - `document.encryptedDek`.
+  - Indeksi `(organizationId, *Hash)` za equality lookup bez
+    dekripcije.
+
+Backfill za postojeće redove: `pnpm db:backfill:encryption`.
 
 ## Phase 11 migrations (MANAGER module — upravnici zgrada)
 

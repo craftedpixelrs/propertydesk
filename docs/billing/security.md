@@ -1,26 +1,39 @@
 # Billing security posture
 
-## Secrets
+## Secrets i enkripcija osetljivih polja
 
-Two categories of secret material are stored in the billing schema:
+Billing deli opšti okvir enkripcije sa ostatkom aplikacije (Nivo 1),
+ali ima **odvojen master ključ** (`BILLING_SECRET_KEY`) namenski za
+SEF/eInvoice API ključ — to je namerno jer billing ima drugi rotacioni
+životni ciklus.
+
+Enkriptovana polja:
 
 1. **SEF API key** — `CompanyBillingProfile.sefApiKeyEncrypted`.
-2. **Bank credentials for import** (future) — same encryption path.
+   AES-256-GCM kroz [`secrets.ts`](../../src/server/security/secrets.ts),
+   ključ `BILLING_SECRET_KEY`.
+2. **Bank račun podaci** — `BillingBankAccount.accountNumberEnc`,
+   `ibanEnc`/`ibanHash`, `swiftBicEnc`. Ovo je deo **Nivo 1
+   column-level** enkripcije (od PR A/C), koristi
+   [`field-encryption.ts`](../../src/server/security/field-encryption.ts)
+   sa ključem `DATA_ENCRYPTION_KEY`. Detalji:
+   [`docs/security/data-encryption.md`](../security/data-encryption.md).
 
-Both are encrypted using AES-256-GCM through
-[`secrets.ts`](../../src/server/security/secrets.ts). Encryption uses:
+Oba kanala koriste AES-256-GCM:
 
-- 32-byte key derived from `BILLING_SECRET_KEY` (env var, required at
-  boot in production; the boot code refuses to start without it).
+- 32-byte ključ iz env promenljive (obavezno u produkciji; boot pada bez nje).
 - Fresh 12-byte IV per record.
 - 16-byte GCM auth tag.
 - Concatenated as `iv | tag | ciphertext`, then base64.
 
-Rotation is done by:
+Rotacija SEF ključa:
 1. Set both `BILLING_SECRET_KEY_PREVIOUS` and a new `BILLING_SECRET_KEY`.
 2. Run `scripts/rotate-billing-secrets.ts` (todo — reads all encrypted
    fields, decrypts with previous key, re-encrypts with new one).
 3. Remove the previous key.
+
+Rotacija `DATA_ENCRYPTION_KEY` (koji prekriva bank račune i PII kupaca):
+videti [glavni dokument](../security/data-encryption.md#6-rotacija-kljuceva-v1--v2).
 
 ## RBAC
 
@@ -57,7 +70,8 @@ full list). We deliberately do not truncate `previousValues` /
 
 - Invoice PDFs contain payer name and reference. They're served through
   a signed, short-lived route protected by RBAC — never stored in
-  publicly-readable cloud storage.
+  publicly-readable cloud storage. Kategorija `INVOICE` je u listi
+  envelope-enkriptovanih (PR B), tako da sam PDF u S3 je ciphertext.
 - Bank statement imports may include third-party personal names (payer
   side). Retention is 7 years (Serbian bookkeeping law); everything is
   deleted when the parent `BankStatementImport` row is purged.
