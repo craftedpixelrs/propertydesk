@@ -6,6 +6,9 @@ Ovaj dokument opisuje kako čuvamo osetljive podatke u bazi i u
 object-storage-u. Održavamo ga uz svaku promenu šeme ili biblioteke
 ključeva.
 
+**Vezani dokumenti:**
+- [`plan-enkripcije.md`](./plan-enkripcije.md) — detaljan plan PR D (drop plaintext), PR E (AWS KMS), PR F (per-tenant KMS + RLS) i prateće mikrofaze (log scrubbing, field RBAC, retention, incident runbook).
+
 ## 1. Pretnja i cilj
 
 | Scenario | Šta brani |

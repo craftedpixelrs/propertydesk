@@ -65,6 +65,7 @@ Ceo operator + developer runbook je u [`docs/`](./docs/):
 - [`import-format.md`](./docs/import-format.md)
 - [`security.md`](./docs/security.md)
 - [`security/data-encryption.md`](./docs/security/data-encryption.md) — Nivo 1 enkripcija (dual-write + envelope + flip reads)
+- [`security/plan-enkripcije.md`](./docs/security/plan-enkripcije.md) — plan: PR D (drop plaintext), PR E (AWS KMS), PR F (per-tenant KMS + RLS)
 - [`backup.md`](./docs/backup.md)
 - [`restore.md`](./docs/restore.md)
 - [`cron-jobs.md`](./docs/cron-jobs.md)
