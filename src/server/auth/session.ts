@@ -48,6 +48,31 @@ export async function requireSession(): Promise<AppSession> {
   if (!s) {
     throw new AuthError("UNAUTHENTICATED", "Neophodna je prijava.");
   }
+
+  // Bezbednosna ispravka C4 (audit nalaz): aplikativna deaktivacija
+  // korisnika (`User.deactivatedAt`) mora da gasi sesiju, a ne samo da
+  // skida članstva. Ako je korisnik deaktiviran ili ban-ovan kroz
+  // Better Auth, odmah bacamo auth gresku.
+  const userRow = await prisma.user.findUnique({
+    where: { id: s.user.id },
+    select: {
+      deactivatedAt: true,
+      banned: true,
+      banExpires: true,
+    },
+  });
+  if (userRow) {
+    const isBanActive =
+      userRow.banned === true &&
+      (!userRow.banExpires || userRow.banExpires.getTime() > Date.now());
+    if (userRow.deactivatedAt || isBanActive) {
+      throw new AuthError(
+        "USER_DEACTIVATED",
+        "Vaš nalog je deaktiviran. Kontaktirajte administratora organizacije.",
+      );
+    }
+  }
+
   const impersonatedBy = (s.session as { impersonatedBy?: string | null }).impersonatedBy;
   if (!impersonatedBy && (await getTwoFactorRequired())) {
     const enrolled = await userHasTwoFactor(s.user.id);
@@ -216,7 +241,12 @@ export type AuthErrorCode =
   | "ORGANIZATION_RESTRICTED"
   | "NO_ACTIVE_ORGANIZATION"
   | "PLATFORM_ADMIN_REQUIRED"
-  | "TWO_FACTOR_SETUP_REQUIRED";
+  | "TWO_FACTOR_SETUP_REQUIRED"
+  // Modularna platforma (Faza 3):
+  | "MODULE_INACTIVE"
+  | "FEATURE_DISABLED"
+  // Bezbednosna ispravka (Faza 3, C4):
+  | "USER_DEACTIVATED";
 
 export class AuthError extends Error {
   readonly code: AuthErrorCode;

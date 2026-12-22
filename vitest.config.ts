@@ -11,7 +11,17 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
-    exclude: ["node_modules", ".next", "e2e", "playwright-report", "test-results"],
+    exclude: [
+      "node_modules",
+      ".next",
+      "e2e",
+      "playwright-report",
+      "test-results",
+      // Integracioni testovi traže pravu bazu — pokreću se posebnom
+      // konfiguracijom (vitest.integration.config.ts) kroz
+      // `pnpm test:integration`.
+      "src/tests/integration/**",
+    ],
     setupFiles: ["./src/tests/setup.ts"],
     coverage: {
       reporter: ["text", "html"],

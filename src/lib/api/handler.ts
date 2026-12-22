@@ -126,6 +126,11 @@ function toApiError(err: unknown, locale: Locale): ApiError {
       ORGANIZATION_RESTRICTED: { code: "ORGANIZATION_RESTRICTED", status: 402 },
       PLATFORM_ADMIN_REQUIRED: { code: "PLATFORM_ADMIN_REQUIRED", status: 403 },
       TWO_FACTOR_SETUP_REQUIRED: { code: "TWO_FACTOR_SETUP_REQUIRED", status: 403 },
+      // Modularna platforma (Faza 3)
+      MODULE_INACTIVE: { code: "MODULE_INACTIVE", status: 403 },
+      FEATURE_DISABLED: { code: "FEATURE_DISABLED", status: 403 },
+      // Bezbednosna ispravka (Faza 3, C4)
+      USER_DEACTIVATED: { code: "USER_DEACTIVATED", status: 401 },
     };
     const mapped = map[err.code];
     return new ApiError(mapped.code, err.message, { statusCode: mapped.status });
