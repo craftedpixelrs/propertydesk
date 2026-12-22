@@ -220,6 +220,64 @@ CREATE TABLE IF NOT EXISTS "outgoing_invoice_line" (
 CREATE INDEX IF NOT EXISTS "outgoing_invoice_line_invoice_sort_idx"
   ON "outgoing_invoice_line" ("invoiceId", "sortOrder");
 
+CREATE TABLE IF NOT EXISTS "loan" (
+  "id" TEXT PRIMARY KEY,
+  "organizationId" TEXT NOT NULL,
+  "projectId" TEXT,
+  "parcelId" TEXT,
+  "partyId" TEXT,
+  "kind" "LoanKind" NOT NULL DEFAULT 'BANK_LOAN',
+  "status" "LoanStatus" NOT NULL DEFAULT 'ACTIVE',
+  "reference" TEXT NOT NULL,
+  "lender" TEXT NOT NULL,
+  "principalAmount" DECIMAL(16, 2) NOT NULL,
+  "currency" TEXT NOT NULL DEFAULT 'EUR',
+  "interestRate" DECIMAL(6, 3),
+  "startDate" DATE NOT NULL,
+  "endDate" DATE,
+  "notes" TEXT,
+  "createdByUserId" TEXT,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT "loan_org_fk"
+    FOREIGN KEY ("organizationId") REFERENCES "organization" ("id") ON DELETE CASCADE,
+  CONSTRAINT "loan_project_fk"
+    FOREIGN KEY ("projectId") REFERENCES "project" ("id") ON DELETE SET NULL,
+  CONSTRAINT "loan_parcel_fk"
+    FOREIGN KEY ("parcelId") REFERENCES "project_parcel" ("id") ON DELETE SET NULL,
+  CONSTRAINT "loan_party_fk"
+    FOREIGN KEY ("partyId") REFERENCES "project_party" ("id") ON DELETE SET NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS "loan_org_reference"
+  ON "loan" ("organizationId", "reference");
+CREATE INDEX IF NOT EXISTS "loan_org_status_idx"
+  ON "loan" ("organizationId", "status");
+CREATE INDEX IF NOT EXISTS "loan_project_idx"
+  ON "loan" ("projectId");
+CREATE INDEX IF NOT EXISTS "loan_parcel_idx"
+  ON "loan" ("parcelId");
+
+CREATE TABLE IF NOT EXISTS "loan_payment" (
+  "id" TEXT PRIMARY KEY,
+  "organizationId" TEXT NOT NULL,
+  "loanId" TEXT NOT NULL,
+  "paidAt" DATE NOT NULL,
+  "principalPart" DECIMAL(16, 2) NOT NULL,
+  "interestPart" DECIMAL(16, 2) NOT NULL DEFAULT 0,
+  "feesPart" DECIMAL(16, 2) NOT NULL DEFAULT 0,
+  "currency" TEXT NOT NULL DEFAULT 'EUR',
+  "reference" TEXT,
+  "notes" TEXT,
+  "createdByUserId" TEXT,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT "loan_payment_org_fk"
+    FOREIGN KEY ("organizationId") REFERENCES "organization" ("id") ON DELETE CASCADE,
+  CONSTRAINT "loan_payment_loan_fk"
+    FOREIGN KEY ("loanId") REFERENCES "loan" ("id") ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS "loan_payment_loan_paid_idx"
+  ON "loan_payment" ("loanId", "paidAt");
+
 CREATE TABLE IF NOT EXISTS "payable_obligation" (
   "id" TEXT PRIMARY KEY,
   "organizationId" TEXT NOT NULL,
@@ -281,64 +339,6 @@ CREATE INDEX IF NOT EXISTS "receivable_org_status_expected_idx"
   ON "receivable" ("organizationId", "status", "expectedDate");
 CREATE INDEX IF NOT EXISTS "receivable_project_idx"
   ON "receivable" ("projectId");
-
-CREATE TABLE IF NOT EXISTS "loan" (
-  "id" TEXT PRIMARY KEY,
-  "organizationId" TEXT NOT NULL,
-  "projectId" TEXT,
-  "parcelId" TEXT,
-  "partyId" TEXT,
-  "kind" "LoanKind" NOT NULL DEFAULT 'BANK_LOAN',
-  "status" "LoanStatus" NOT NULL DEFAULT 'ACTIVE',
-  "reference" TEXT NOT NULL,
-  "lender" TEXT NOT NULL,
-  "principalAmount" DECIMAL(16, 2) NOT NULL,
-  "currency" TEXT NOT NULL DEFAULT 'EUR',
-  "interestRate" DECIMAL(6, 3),
-  "startDate" DATE NOT NULL,
-  "endDate" DATE,
-  "notes" TEXT,
-  "createdByUserId" TEXT,
-  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT "loan_org_fk"
-    FOREIGN KEY ("organizationId") REFERENCES "organization" ("id") ON DELETE CASCADE,
-  CONSTRAINT "loan_project_fk"
-    FOREIGN KEY ("projectId") REFERENCES "project" ("id") ON DELETE SET NULL,
-  CONSTRAINT "loan_parcel_fk"
-    FOREIGN KEY ("parcelId") REFERENCES "project_parcel" ("id") ON DELETE SET NULL,
-  CONSTRAINT "loan_party_fk"
-    FOREIGN KEY ("partyId") REFERENCES "project_party" ("id") ON DELETE SET NULL
-);
-CREATE UNIQUE INDEX IF NOT EXISTS "loan_org_reference"
-  ON "loan" ("organizationId", "reference");
-CREATE INDEX IF NOT EXISTS "loan_org_status_idx"
-  ON "loan" ("organizationId", "status");
-CREATE INDEX IF NOT EXISTS "loan_project_idx"
-  ON "loan" ("projectId");
-CREATE INDEX IF NOT EXISTS "loan_parcel_idx"
-  ON "loan" ("parcelId");
-
-CREATE TABLE IF NOT EXISTS "loan_payment" (
-  "id" TEXT PRIMARY KEY,
-  "organizationId" TEXT NOT NULL,
-  "loanId" TEXT NOT NULL,
-  "paidAt" DATE NOT NULL,
-  "principalPart" DECIMAL(16, 2) NOT NULL,
-  "interestPart" DECIMAL(16, 2) NOT NULL DEFAULT 0,
-  "feesPart" DECIMAL(16, 2) NOT NULL DEFAULT 0,
-  "currency" TEXT NOT NULL DEFAULT 'EUR',
-  "reference" TEXT,
-  "notes" TEXT,
-  "createdByUserId" TEXT,
-  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT "loan_payment_org_fk"
-    FOREIGN KEY ("organizationId") REFERENCES "organization" ("id") ON DELETE CASCADE,
-  CONSTRAINT "loan_payment_loan_fk"
-    FOREIGN KEY ("loanId") REFERENCES "loan" ("id") ON DELETE CASCADE
-);
-CREATE INDEX IF NOT EXISTS "loan_payment_loan_paid_idx"
-  ON "loan_payment" ("loanId", "paidAt");
 
 CREATE TABLE IF NOT EXISTS "cashflow_entry" (
   "id" TEXT PRIMARY KEY,
