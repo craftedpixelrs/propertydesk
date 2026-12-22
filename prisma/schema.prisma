@@ -218,10 +218,21 @@ model TwoFactor {
 }
 
 /// Singleton (`id = "default"`). Super admin turns mandatory 2FA on or off.
+/// Jedinstvena globalna podešavanja platforme (singleton: `id = "singleton"`).
+///
+/// `twoFactorRequired` — vraćanje-ka-korenu 2FA politike.
+/// `moduleAuthzMode` — režim modularnog pipeline-a: `off` | `shadow` |
+///   `enforce`. Dodaje se u Fazi 2 sa default-om `shadow` da bi se
+///   postojeće ponašanje očuvalo (nema 403 zbog modula).
+/// `extras` — JSON kovčeg za operativne prekidače (per-tenant kill, itd.).
 model PlatformSecuritySettings {
   id                String   @id
   twoFactorRequired Boolean  @default(false)
+  /// `off` | `shadow` | `enforce`. Vidi `src/modules/types.ts`.
+  moduleAuthzMode   String   @default("shadow")
+  extras            Json     @default("{}")
   updatedAt         DateTime @updatedAt
+  updatedByUserId   String?
 
   @@map("platform_security_settings")
 }
@@ -4192,3 +4203,152 @@ model BuildingHandoverRequest {
   @@index([sourceProjectId])
   @@map("building_handover_request")
 }
+
+// =============================================================================
+// Modularna platforma (Faza 2) — Module Registry
+// =============================================================================
+//
+// Izvor istine za koja je funkcionalnost otključana po organizaciji.
+// Manifesti u `src/modules/` opisuju šta modul nosi; tabele ispod drže
+// state po tenantu i auditable događaje.
+//
+// Pravila:
+//   - Core modul uvek ima `state = "ACTIVE"` i ne može se brisati.
+//   - Komercijalni moduli imaju stanje ACTIVE / TRIAL / SUSPENDED / INACTIVE
+//     / SCHEDULED_ACTIVATION / SCHEDULED_DEACTIVATION.
+//   - Promene stanja upisuju red u `OrganizationModuleEvent` (append-only).
+//   - `PlatformFeatureFlag` je globalni on/off za feature (npr. za
+//     dark-launch ili master kill).
+//   - `OrganizationFeatureOverride` nadjača platform flag za jednu
+//     organizaciju. Super Admin ga postavlja iz Features tab-a.
+//
+// Sve tabele su ADITIVNE — migracija koja ih uvodi (20270115_module_registry)
+// ne menja postojeće redove niti briše ikakve kolone.
+
+enum ModuleState {
+  ACTIVE
+  TRIAL
+  SUSPENDED
+  INACTIVE
+  SCHEDULED_ACTIVATION
+  SCHEDULED_DEACTIVATION
+}
+
+enum ModuleEventKind {
+  ACTIVATED
+  DEACTIVATED
+  SUSPENDED
+  UNSUSPENDED
+  TRIAL_STARTED
+  TRIAL_ENDED
+  SCHEDULED
+  SCHEDULE_CANCELED
+  GRANDFATHERED
+}
+
+enum FeatureOverrideState {
+  ENABLED
+  DISABLED
+}
+
+/// Per-organizaciji stanje modula. Jedan red po (organizationId, moduleId).
+model OrganizationModule {
+  id             String      @id @default(cuid())
+  organizationId String
+  /// Stabilan ID modula iz manifesta (`core`, `sales`, `projects`,
+  /// `finance`, `manager`). Čuva se kao TEXT da bi aplikacija mogla
+  /// da uvede novi modul bez migracije sheme.
+  moduleId       String
+  state          ModuleState @default(INACTIVE)
+  /// `true` kad je modul uveden po grandfather pravilu za postojeću
+  /// organizaciju (Faza 2 backfill). Ne utiče na pipeline; koristi
+  /// Super Admin UI i Impact Preview.
+  grandfathered  Boolean     @default(false)
+
+  /// Za TRIAL stanje — istekne na ovaj datum. Posle isteka job
+  /// `expire-module-trials` prebacuje state → INACTIVE.
+  trialEndsAt    DateTime?
+  /// Za SCHEDULED_ACTIVATION / SCHEDULED_DEACTIVATION.
+  scheduledFor   DateTime?
+
+  /// Audit metapodaci.
+  activatedAt    DateTime?
+  activatedByUserId String?
+  deactivatedAt  DateTime?
+  deactivatedByUserId String?
+  suspendedReason String?
+  notes          String?
+
+  /// Optimistic locking — svaki update inkrementira version. Služi i
+  /// kao zaštita od istovremenih promena iz Super Admina.
+  version        Int         @default(1)
+
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@unique([organizationId, moduleId])
+  @@index([organizationId, state])
+  @@index([moduleId, state])
+  @@index([scheduledFor])
+  @@index([trialEndsAt])
+  @@map("organization_module")
+}
+
+/// Append-only istorija promena stanja modula. Nikad se ne menja.
+model OrganizationModuleEvent {
+  id             String          @id @default(cuid())
+  organizationId String
+  moduleId       String
+  kind           ModuleEventKind
+  previousState  ModuleState?
+  newState       ModuleState?
+  /// Opcioni datum na koji se događaj odnosi (trial end, scheduled date).
+  effectiveAt    DateTime?
+  /// Razlog iz UI-ja ili ime job-a koji je okinuo promenu.
+  reason         String?
+  actorUserId    String?
+  metadata       Json            @default("{}")
+  createdAt      DateTime        @default(now())
+
+  @@index([organizationId, createdAt])
+  @@index([moduleId, createdAt])
+  @@map("organization_module_event")
+}
+
+/// Platform-wide flag za feature. Super Admin UI (Faza 5) ga postavlja.
+/// Pipeline čita `enabled`. Ako je FALSE, feature je ugašen za SVE
+/// organizacije osim onih sa overrride-om na ENABLED.
+model PlatformFeatureFlag {
+  id          String   @id @default(cuid())
+  featureId   String   @unique
+  /// Trenutni globalni state.
+  enabled     Boolean  @default(true)
+  description String?
+  updatedByUserId String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("platform_feature_flag")
+}
+
+/// Per-organizaciji override feature state-a. Jedan red po
+/// (organizationId, featureId). Ako red ne postoji, važi platform flag
+/// (koji je po default-u TRUE); ako postoji, nadjača globalno.
+model OrganizationFeatureOverride {
+  id             String               @id @default(cuid())
+  organizationId String
+  featureId      String
+  state          FeatureOverrideState
+  /// `true` kad je override uveden po grandfather pravilu.
+  grandfathered  Boolean              @default(false)
+  reason         String?
+  setByUserId    String?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  @@unique([organizationId, featureId])
+  @@index([organizationId])
+  @@index([featureId])
+  @@map("organization_feature_override")
+}
+
