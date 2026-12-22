@@ -1092,11 +1092,24 @@ model OrganizationProfile {
   @@map("organization_profile")
 }
 
+/// Faza 9: razlikuje javne pakete od Custom/Trial/Pilot planova.
+/// STANDARD  — klasičan paket iz cenovnika.
+/// CUSTOM    — ugovoren paket za jednu organizaciju (ne prikazuje se javno).
+/// PILOT     — probni ugovor sa određenim datumom isteka, bez auto-renewal-a.
+/// TRIAL     — sistemski trial plan (ne naplaćuje se).
+enum SaaSPlanKind {
+  STANDARD
+  CUSTOM
+  PILOT
+  TRIAL
+}
+
 model SaaSPlan {
   id                   String            @id @default(cuid())
   code                 String            @unique
   name                 String
   description          String?
+  kind                 SaaSPlanKind      @default(STANDARD)
   monthlyPrice         Decimal           @db.Decimal(14, 2)
   quarterlyPrice       Decimal?          @db.Decimal(14, 2)
   semiAnnualPrice      Decimal?          @db.Decimal(14, 2)
