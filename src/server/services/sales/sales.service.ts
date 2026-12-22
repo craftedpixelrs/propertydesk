@@ -397,6 +397,7 @@ export async function createSale(input: CreateSaleInput) {
       let reservation: {
         id: string;
         status: string;
+        version: number;
         agencyOrganizationId: string | null;
         agencyAgentUserId: string | null;
         sourceType: string;
@@ -411,6 +412,7 @@ export async function createSale(input: CreateSaleInput) {
           select: {
             id: true,
             status: true,
+            version: true,
             agencyOrganizationId: true,
             agencyAgentUserId: true,
             sourceType: true,
@@ -468,6 +470,31 @@ export async function createSale(input: CreateSaleInput) {
         },
       });
 
+      // Faza 4, S12 audit fix:
+      // Ako je prodaja kreirana iz rezervacije, rezervacija mora atomično
+      // preći u CONVERTED u istoj transakciji. Inače rezervacija ostaje
+      // APPROVED i blokira UI radove nad istom jedinicom.
+      if (reservation) {
+        await tx.reservation.update({
+          where: { id: reservation.id, version: reservation.version },
+          data: {
+            status: "CONVERTED",
+            convertedAt: new Date(),
+            version: { increment: 1 },
+          },
+        });
+        await tx.reservationStatusHistory.create({
+          data: {
+            organizationId: input.organizationId,
+            reservationId: reservation.id,
+            previousStatus: "APPROVED",
+            newStatus: "CONVERTED",
+            reason: "Konverzija u prodaju (direktno)",
+            changedByUserId: input.actorUserId,
+          },
+        });
+      }
+
       return created;
     })
     .catch((err) => {
@@ -488,8 +515,18 @@ export async function createSale(input: CreateSaleInput) {
       buyerId: sale.buyerId,
       finalPrice: sale.finalPrice.toString(),
       currency: sale.currency,
+      reservationId: sale.reservationId ?? null,
     },
   });
+  if (sale.reservationId) {
+    await recordAudit({
+      action: "reservation.converted",
+      entityType: "Reservation",
+      entityId: sale.reservationId,
+      organizationId: input.organizationId,
+      actorUserId: input.actorUserId,
+    });
+  }
 
   return sale;
 }

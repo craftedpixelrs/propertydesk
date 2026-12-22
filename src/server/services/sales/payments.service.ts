@@ -183,6 +183,16 @@ export async function recordPayment(input: RecordPaymentInput) {
   const date = toDate(input.paymentDate);
 
   const payment = await prisma.$transaction(async (tx) => {
+    // Faza 4, S13 audit fix:
+    // Zaključaj sale red pre čitanja agregata — bez lock-a dve paralelne
+    // uplate mogu i jedna i druga da prođu overpayment proveru. Isto
+    // važi za rate (installment), pa i njih zaključavamo kad su
+    // navedene.
+    await tx.$queryRaw`SELECT id FROM "sale" WHERE id = ${input.saleId} AND "organizationId" = ${input.organizationId} FOR UPDATE`;
+    if (input.installmentId) {
+      await tx.$queryRaw`SELECT id FROM "payment_installment" WHERE id = ${input.installmentId} FOR UPDATE`;
+    }
+
     const sale = await tx.sale.findFirst({
       where: { id: input.saleId, organizationId: input.organizationId },
       select: { id: true, currency: true, status: true },

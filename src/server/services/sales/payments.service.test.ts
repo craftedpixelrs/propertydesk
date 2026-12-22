@@ -29,6 +29,9 @@ const prismaMock = vi.hoisted(() => ({
     update: vi.fn(),
   },
   saleStatusHistory: { create: vi.fn() },
+  // Faza 4: FOR UPDATE lockovi na sale i installment pre overpayment
+  // provere (S13 fix).
+  $queryRaw: vi.fn(),
   $transaction: vi.fn(),
 }));
 
@@ -45,6 +48,7 @@ beforeEach(() => {
   prismaMock.$transaction.mockImplementation(async (fn: (tx: unknown) => Promise<unknown>) =>
     fn(prismaMock),
   );
+  prismaMock.$queryRaw.mockResolvedValue([]);
   prismaMock.paymentInstallment.findMany.mockResolvedValue([]);
   prismaMock.paymentPlan.findUnique.mockResolvedValue({ id: "plan-1", status: "ACTIVE" });
 });

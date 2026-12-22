@@ -28,6 +28,7 @@ import {
   type DepositPayeeProfile,
 } from "@/server/services/reservations/deposit-payee";
 import type { DepositPaymentInstructions } from "@/lib/reservations/deposit-payee";
+import { isSalesPublicAccessible } from "@/modules/sales/public-guards";
 
 /**
  * ReservationRequestsService - Faza 8.1 (A2).
@@ -107,6 +108,10 @@ async function resolveOfferedUnit(token: string) {
   if (link.revokedAt) return null;
   if (link.expiresAt && link.expiresAt < new Date()) return null;
   if (link.entityType !== "Unit") return null;
+
+  // Faza 4: ako Sales modul nije aktivan za investitora, javni zahtev
+  // za rezervaciju se ne prima.
+  if (!(await isSalesPublicAccessible(link.organizationId))) return null;
 
   const unit = await prisma.unit.findFirst({
     where: {
@@ -224,14 +229,19 @@ export async function createReservationRequest(
   if (!resolved) throw DomainErrors.notFound("Ponuda");
   const { link, unit } = resolved;
 
-  const existingPending = await prisma.reservationRequest.count({
+  // Napomena (Faza 4, S9 audit fix): račun pending zahteva se izvodi
+  // UNUTAR $transaction-a posle FOR UPDATE lock-a na jedinicu, da bi se
+  // izbegla race condition u kojoj dva simultana poziva vide broj <
+  // MAX_PENDING pa oba uspeju. Pre-check pre transakcije je zadržan kao
+  // brzo odbijanje (bez lock-a) — bezbednosni gate je u transakciji.
+  const quickPending = await prisma.reservationRequest.count({
     where: {
       unitId: unit.id,
       status: "PENDING",
       expiresAt: { gt: new Date() },
     },
   });
-  if (existingPending >= MAX_PENDING_PER_UNIT) {
+  if (quickPending >= MAX_PENDING_PER_UNIT) {
     throw DomainErrors.conflict(
       "Za ovu jedinicu već postoji aktivan zahtev za rezervaciju. Pokušajte kasnije.",
     );
@@ -264,6 +274,20 @@ export async function createReservationRequest(
 
   const created = await prisma.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM "unit" WHERE id = ${unit.id} AND "organizationId" = ${unit.organizationId} FOR UPDATE`;
+
+    // Konačna provera već pod lock-om — eliminiše TOCTOU race.
+    const lockedPending = await tx.reservationRequest.count({
+      where: {
+        unitId: unit.id,
+        status: "PENDING",
+        expiresAt: { gt: new Date() },
+      },
+    });
+    if (lockedPending >= MAX_PENDING_PER_UNIT) {
+      throw DomainErrors.conflict(
+        "Za ovu jedinicu već postoji aktivan zahtev za rezervaciju. Pokušajte kasnije.",
+      );
+    }
 
     const row = await tx.reservationRequest.create({
       data: {
