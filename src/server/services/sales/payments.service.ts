@@ -23,6 +23,8 @@ import { sendViberBusinessText } from "@/server/services/messaging/viber-client"
 
 import { propagatePlanStatusFromInstallments } from "./payment-plans.service";
 import { propagateSaleStatusFromPayments } from "./sales.service";
+import { publishEvent } from "@/server/services/integrations/outbox.service";
+import { CONTRACTS } from "@/server/services/integrations/contracts";
 
 /**
  * PaymentService - record and reverse payments with atomic propagation.
@@ -195,7 +197,7 @@ export async function recordPayment(input: RecordPaymentInput) {
 
     const sale = await tx.sale.findFirst({
       where: { id: input.saleId, organizationId: input.organizationId },
-      select: { id: true, currency: true, status: true },
+      select: { id: true, currency: true, status: true, projectId: true },
     });
     if (!sale) throw DomainErrors.notFound("Prodaja");
     if (sale.status === "CANCELED") {
@@ -228,6 +230,28 @@ export async function recordPayment(input: RecordPaymentInput) {
       organizationId: input.organizationId,
       saleId: input.saleId,
       actorUserId: input.actorUserId,
+    });
+
+    // Faza 8 — objavi događaj u istoj transakciji; Finance modul će
+    // ga pokupiti kroz `drain-module-outbox` i napraviti cashflow INFLOW.
+    await publishEvent({
+      organizationId: input.organizationId,
+      idempotencyKey: `payment.recorded:${created.id}`,
+      contract: CONTRACTS.SALES_PAYMENT_RECORDED,
+      fromModuleId: "sales",
+      toModuleId: "finance",
+      aggregateType: "Payment",
+      aggregateId: created.id,
+      payload: {
+        paymentId: created.id,
+        saleId: created.saleId,
+        projectId: sale.projectId,
+        amount: amount.toString(),
+        currency: sale.currency,
+        paidAt: date.toISOString(),
+        paymentMethod: created.paymentMethod,
+      },
+      tx,
     });
 
     return created;

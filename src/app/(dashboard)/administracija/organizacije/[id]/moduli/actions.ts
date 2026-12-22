@@ -14,6 +14,7 @@ import {
   suspendModule,
   unsuspendModule,
 } from "@/server/services/modules/module-state.service";
+import { reconcileAfterReactivation } from "@/server/services/integrations/outbox.service";
 import type { ModuleId } from "@/modules/types";
 
 const MODULE_IDS: ReadonlyArray<ModuleId> = [
@@ -54,13 +55,18 @@ export async function activateModuleAction(formData: FormData): Promise<void> {
     actorUserId: ctx.session.user.id,
     reason,
   });
+  // Faza 8 — posle reaktivacije vrati SKIPPED outbox događaje u PENDING.
+  const reconcileResult = await reconcileAfterReactivation({
+    organizationId,
+    moduleId,
+  });
   await recordAudit({
     action: "platform.module_activated",
     entityType: "OrganizationModule",
     entityId: `${organizationId}:${moduleId}`,
     organizationId,
     actorUserId: ctx.session.user.id,
-    metadata: { moduleId, reason },
+    metadata: { moduleId, reason, outboxRequeued: reconcileResult.requeued },
   });
   await revalidateOrg(organizationId);
 }
@@ -122,13 +128,17 @@ export async function unsuspendModuleAction(formData: FormData): Promise<void> {
     actorUserId: ctx.session.user.id,
     reason,
   });
+  const reconcileResult = await reconcileAfterReactivation({
+    organizationId,
+    moduleId,
+  });
   await recordAudit({
     action: "platform.module_unsuspended",
     entityType: "OrganizationModule",
     entityId: `${organizationId}:${moduleId}`,
     organizationId,
     actorUserId: ctx.session.user.id,
-    metadata: { moduleId, reason },
+    metadata: { moduleId, reason, outboxRequeued: reconcileResult.requeued },
   });
   await revalidateOrg(organizationId);
 }

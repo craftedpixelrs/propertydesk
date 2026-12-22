@@ -15,6 +15,7 @@ import { expireEndedSubscriptions } from "@/server/services/subscriptions/expire
 import { runBackupVerify } from "@/server/services/monitoring/backup-verify.service";
 import { purgeExpiredDeletedDocuments } from "@/server/services/documents-purge.service";
 import { generateMonthlyDuesForAllOrganizations } from "@/server/services/manager/dues.service";
+import { drainOutbox } from "@/server/services/integrations/outbox.service";
 // Side-effect import: registers all billing cron jobs into the shared registry.
 import "@/server/services/billing/jobs/definitions";
 
@@ -185,6 +186,26 @@ ensure("purge-deleted-documents", () =>
     run: async () => {
       const { processed, errors } = await purgeExpiredDeletedDocuments();
       return { processed, updated: processed, errors };
+    },
+  }),
+);
+
+ensure("drain-module-outbox", () =>
+  registerJob({
+    name: "drain-module-outbox",
+    description:
+      "Faza 8: isporučuje outbox događaje između modula (sales/projects → finance, itd.). Handler mora biti registrovan; nedostajući → SKIPPED. Idempotentan po idempotencyKey.",
+    suggestedCron: "* * * * *",
+    run: async () => {
+      const { processed, delivered, failed, skipped } = await drainOutbox({
+        batchSize: 100,
+      });
+      return {
+        processed,
+        updated: delivered,
+        errors: failed,
+        details: { delivered, failed, skipped },
+      };
     },
   }),
 );

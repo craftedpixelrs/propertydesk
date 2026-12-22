@@ -6,6 +6,8 @@ import { prisma } from "@/server/db/prisma";
 import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 import { toDecimal } from "@/lib/formatters/money";
+import { publishEvent } from "@/server/services/integrations/outbox.service";
+import { CONTRACTS } from "@/server/services/integrations/contracts";
 import {
   PROJECT_EXPENSE_CATEGORIES,
   type ExpenseCategorySummary,
@@ -452,18 +454,42 @@ export async function addExpensePayment(input: {
   if (toDecimal(amount).lessThanOrEqualTo(0)) {
     throw DomainErrors.validation("Iznos uplate mora biti veći od 0.");
   }
-  await prisma.projectExpensePayment.create({
-    data: {
+  const currency = normalizeCurrency(input.currency, expense.currency);
+  const payment = await prisma.$transaction(async (tx) => {
+    const created = await tx.projectExpensePayment.create({
+      data: {
+        organizationId: input.organizationId,
+        expenseId: expense.id,
+        paidAt,
+        amount,
+        currency,
+        method: trimOrNull(input.method, 60),
+        reference: trimOrNull(input.reference, 120),
+        notes: trimOrNull(input.notes, 2000),
+        createdByUserId: input.actorUserId,
+      } satisfies Prisma.ProjectExpensePaymentUncheckedCreateInput,
+    });
+    // Faza 8 — Finance modul dobija OUTFLOW u cashflow-u.
+    await publishEvent({
       organizationId: input.organizationId,
-      expenseId: expense.id,
-      paidAt,
-      amount,
-      currency: normalizeCurrency(input.currency, expense.currency),
-      method: trimOrNull(input.method, 60),
-      reference: trimOrNull(input.reference, 120),
-      notes: trimOrNull(input.notes, 2000),
-      createdByUserId: input.actorUserId,
-    } satisfies Prisma.ProjectExpensePaymentUncheckedCreateInput,
+      idempotencyKey: `project-expense-payment.recorded:${created.id}`,
+      contract: CONTRACTS.PROJECTS_EXPENSE_RECORDED,
+      fromModuleId: "projects",
+      toModuleId: "finance",
+      aggregateType: "ProjectExpensePayment",
+      aggregateId: created.id,
+      payload: {
+        paymentId: created.id,
+        expenseId: expense.id,
+        projectId: expense.projectId,
+        amount: String(amount),
+        currency,
+        paidAt: paidAt.toISOString(),
+        legacyCategory: expense.category,
+      },
+      tx,
+    });
+    return created;
   });
   await recordAudit({
     organizationId: input.organizationId,
@@ -471,7 +497,11 @@ export async function addExpensePayment(input: {
     entityType: "ProjectExpense",
     entityId: expense.id,
     action: "project.expense_payment_created",
-    metadata: { amount, paidAt: paidAt.toISOString().slice(0, 10) },
+    metadata: {
+      amount,
+      paidAt: paidAt.toISOString().slice(0, 10),
+      paymentId: payment.id,
+    },
   });
   const reloaded = await loadExpenseOrThrow(input.organizationId, expense.id);
   return toExpenseDto(reloaded);

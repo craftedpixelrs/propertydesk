@@ -370,6 +370,9 @@ model Organization {
   loanPayments         LoanPayment[]
   cashflowEntries      CashflowEntry[]
 
+  // Faza 8 — integracije.
+  moduleOutboxEvents ModuleOutboxEvent[]
+
   @@map("organization")
 }
 
@@ -5154,6 +5157,57 @@ model LoanPayment {
 
   @@index([loanId, paidAt])
   @@map("loan_payment")
+}
+
+// =============================================================================
+// Integracije između modula (Faza 8) — outbox sa idempotentnošću i retry-jem.
+// =============================================================================
+
+enum OutboxEventStatus {
+  PENDING
+  DELIVERED
+  FAILED
+  SKIPPED
+}
+
+/// Outbox red za jedan događaj koji jedan modul objavljuje drugom.
+/// Idempotencija garantovana `idempotencyKey`-em koji producer treba da
+/// konstruiše iz stabilnih identifikatora (npr. `sale.created:<saleId>`
+/// ili `payment.recorded:<paymentId>`).
+///
+/// Worker (`drainOutbox`) uzima u paketima po `nextAttemptAt` i
+/// pokušava da izvrši handler iz runtime registra. Posle neuspeha
+/// računa exponential backoff (do `MAX_ATTEMPTS`), zatim status postaje
+/// FAILED i događaj se parkira za ručnu intervenciju.
+model ModuleOutboxEvent {
+  id             String            @id @default(cuid())
+  organizationId String
+  idempotencyKey String            @unique
+  /// Stabilno ime ugovora iz manifesta (npr. `sales-to-finance:payment-recorded`).
+  contract       String
+  fromModuleId   String
+  toModuleId     String
+  /// Agregat na koji se događaj odnosi (npr. `Sale`, `Payment`).
+  aggregateType  String?
+  aggregateId    String?
+  payload        Json              @default("{}")
+  metadata       Json              @default("{}")
+  status         OutboxEventStatus @default(PENDING)
+  attempts       Int               @default(0)
+  maxAttempts    Int               @default(10)
+  nextAttemptAt  DateTime          @default(now())
+  lastError      String?
+  deliveredAt    DateTime?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status, nextAttemptAt])
+  @@index([contract, status])
+  @@index([fromModuleId, toModuleId, status])
+  @@index([aggregateType, aggregateId])
+  @@map("module_outbox_event")
 }
 
 /// Jedan red projektovanog ili realizovanog cash-flow-a. Agregacije i
