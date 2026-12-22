@@ -21,7 +21,7 @@ import {
   resolveEffectiveFeatureState,
   resolveEffectiveModuleState,
 } from "@/server/services/modules/module-state.service";
-import { prisma } from "@/server/db/prisma";
+import { recordAudit } from "@/server/audit/audit";
 import { logger } from "@/server/logger";
 
 /**
@@ -215,31 +215,27 @@ async function enforceModuleAndFeature(args: ModuleEnforcementArgs): Promise<voi
 
   if (settings.moduleAuthzMode === "shadow") {
     // Shadow — samo zabeleži u audit log i propusti.
-    await prisma.auditLog
-      .create({
-        data: {
-          organizationId: args.organizationId,
-          actorUserId: args.actorUserId,
-          action: "module.shadow_deny",
-          entityType: "ModuleGate",
-          entityId: mapped.moduleId,
-          metadata: {
-            permission: args.permission,
-            moduleId: mapped.moduleId,
-            featureId: mapped.featureId,
-            moduleState: moduleRes.state,
-            featureState: featureRes?.state ?? null,
-            featureSource: featureRes?.source ?? null,
-            wouldThrow: errorCode,
-          },
-        },
-      })
-      .catch((err: unknown) => {
-        logger.warn("module.shadow_deny_audit_failed", {
-          action: "require_permission",
-          error: (err as Error)?.message,
-        });
+    await recordAudit({
+      organizationId: args.organizationId,
+      actorUserId: args.actorUserId,
+      action: moduleBlocked ? "module.shadow_deny" : "feature.shadow_deny",
+      entityType: "ModuleGate",
+      entityId: mapped.moduleId,
+      metadata: {
+        permission: args.permission,
+        moduleId: mapped.moduleId,
+        featureId: mapped.featureId,
+        moduleState: moduleRes.state,
+        featureState: featureRes?.state ?? null,
+        featureSource: featureRes?.source ?? null,
+        wouldThrow: errorCode,
+      },
+    }).catch((err: unknown) => {
+      logger.warn("module.shadow_deny_audit_failed", {
+        action: "require_permission",
+        error: (err as Error)?.message,
       });
+    });
     return;
   }
 

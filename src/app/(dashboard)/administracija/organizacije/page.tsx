@@ -189,10 +189,16 @@ export default async function PlatformOrganizationsPage({ searchParams }: PagePr
                             {t("admin.orgsPage.edit")}
                           </Link>
                           <Link
-                            href={`/administracija/organizacije/${row.id}/naplata`}
+                            href={`/administracija/organizacije/${row.id}/pretplata`}
                             className="text-sm text-[var(--color-foreground-muted)] hover:underline"
                           >
                             {t("admin.orgsPage.billing")}
+                          </Link>
+                          <Link
+                            href={`/administracija/organizacije/${row.id}/moduli`}
+                            className="text-sm text-[var(--color-foreground-muted)] hover:underline"
+                          >
+                            Moduli
                           </Link>
                         </div>
                       </td>
