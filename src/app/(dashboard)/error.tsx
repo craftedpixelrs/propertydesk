@@ -45,8 +45,8 @@ export default function DashboardError({
             Dogodila se greška
           </h2>
           <p className="text-[var(--color-foreground-muted)]">
-            Osvežite stranicu. Ako se greška ponovi, obavestite administratora
-            uz vreme i radnju koju ste probali.
+            Osvežite stranicu. Ako se greška ponovi, obavestite administratora uz vreme i radnju
+            koju ste probali.
           </p>
           {error.digest ? (
             <p className="pt-1 font-mono text-xs text-[var(--color-foreground-subtle)]">

@@ -100,9 +100,7 @@ export async function listLoans(args: {
     where: {
       organizationId: args.organizationId,
       ...(args.projectId ? { projectId: args.projectId } : {}),
-      ...(args.includeClosed
-        ? {}
-        : { status: { in: ["ACTIVE", "DEFAULTED"] } }),
+      ...(args.includeClosed ? {} : { status: { in: ["ACTIVE", "DEFAULTED"] } }),
     },
     include: {
       _count: { select: { payments: true, obligations: true } },

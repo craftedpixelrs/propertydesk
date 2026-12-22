@@ -53,12 +53,7 @@ export default defineModule({
       name: "Zgrade i posebni delovi",
       description:
         "Kreiranje zgrade, uvoz posebnih delova (XLSX), evidencija vlasnika i stanara, prihvatanje predaje zgrade od investitora.",
-      permissions: [
-        "building.read",
-        "building.manage",
-        "building.import",
-        "building.handover",
-      ],
+      permissions: ["building.read", "building.manage", "building.import", "building.handover"],
       defaultEnabled: true,
     },
     {
@@ -90,8 +85,7 @@ export default defineModule({
     {
       id: "manager.assemblies",
       name: "Skupštine i glasanje",
-      description:
-        "Kreiranje skupštine, dnevni red, glasanje, zapisnik PDF.",
+      description: "Kreiranje skupštine, dnevni red, glasanje, zapisnik PDF.",
       permissions: [
         "assembly.read",
         "assembly.manage",
@@ -103,8 +97,7 @@ export default defineModule({
     {
       id: "manager.notices",
       name: "Obaveštenja stanarima",
-      description:
-        "Kreiranje i objavljivanje obaveštenja za zgradu.",
+      description: "Kreiranje i objavljivanje obaveštenja za zgradu.",
       permissions: ["notice.read", "notice.manage"],
       defaultEnabled: true,
     },
@@ -176,8 +169,7 @@ export default defineModule({
   jobs: [
     {
       name: "manager-generate-dues",
-      reason:
-        "Prvog u mesecu generiše zaduženja (zajedničku taksu) za aktivne zgrade.",
+      reason: "Prvog u mesecu generiše zaduženja (zajedničku taksu) za aktivne zgrade.",
     },
   ],
 });

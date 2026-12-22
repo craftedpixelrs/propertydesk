@@ -1,10 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import {
-  getPlanFeatureValue,
-  getPlanLimit,
-  planHasFeature,
-} from "./plan-features";
+import { getPlanFeatureValue, getPlanLimit, planHasFeature } from "./plan-features";
 
 function buildPlan(overrides: Record<string, unknown> = {}): never {
   // Test koristi delimični objekat — `planHasFeature` ne dira kolone
@@ -27,9 +23,7 @@ describe("planHasFeature", () => {
   });
 
   test("vraća true kad je feature eksplicitno true", () => {
-    expect(
-      planHasFeature(buildPlan({ features: { whiteLabel: true } }), "whiteLabel"),
-    ).toBe(true);
+    expect(planHasFeature(buildPlan({ features: { whiteLabel: true } }), "whiteLabel")).toBe(true);
   });
 
   test("vraća false kad feature nedostaje", () => {
@@ -46,9 +40,9 @@ describe("planHasFeature", () => {
   });
 
   test("ne baca za pokvaren features oblik", () => {
-    expect(
-      planHasFeature(buildPlan({ features: "junk" as unknown as object }), "whiteLabel"),
-    ).toBe(false);
+    expect(planHasFeature(buildPlan({ features: "junk" as unknown as object }), "whiteLabel")).toBe(
+      false,
+    );
   });
 });
 
@@ -66,18 +60,13 @@ describe("getPlanLimit", () => {
   });
 
   test("pada na features.limits kad kolona nije postavljena", () => {
-    expect(
-      getPlanLimit(
-        buildPlan({ features: { limits: { projects: 42 } } }),
-        "projects",
-      ),
-    ).toBe(42);
+    expect(getPlanLimit(buildPlan({ features: { limits: { projects: 42 } } }), "projects")).toBe(
+      42,
+    );
   });
 
   test("podržava proizvoljne ključeve za modulske limite (npr. budgets)", () => {
-    expect(
-      getPlanLimit(buildPlan({ features: { limits: { budgets: 3 } } }), "budgets"),
-    ).toBe(3);
+    expect(getPlanLimit(buildPlan({ features: { limits: { budgets: 3 } } }), "budgets")).toBe(3);
   });
 
   test("vraća null za null plan", () => {
@@ -85,21 +74,15 @@ describe("getPlanLimit", () => {
   });
 
   test("ignoriše negativne i ne-brojeve", () => {
-    expect(
-      getPlanLimit(
-        buildPlan({ features: { limits: { projects: -1 } } }),
-        "projects",
-      ),
-    ).toBe(null);
+    expect(getPlanLimit(buildPlan({ features: { limits: { projects: -1 } } }), "projects")).toBe(
+      null,
+    );
   });
 
   test("parsira numerički string", () => {
-    expect(
-      getPlanLimit(
-        buildPlan({ features: { limits: { budgets: "10" } } }),
-        "budgets",
-      ),
-    ).toBe(10);
+    expect(getPlanLimit(buildPlan({ features: { limits: { budgets: "10" } } }), "budgets")).toBe(
+      10,
+    );
   });
 });
 

@@ -25,13 +25,7 @@ export default defineModule({
   applicableTypes: ["INVESTOR", "AGENCY", "MANAGER"],
   visibleInSwitcher: false,
   icon: "settings",
-  routePrefixes: [
-    "/administracija",
-    "/pozivi",
-    "/podesavanja",
-    "/naplata",
-    "/dashboard",
-  ],
+  routePrefixes: ["/administracija", "/pozivi", "/podesavanja", "/naplata", "/dashboard"],
   apiPrefixes: [
     "/api/auth",
     "/api/v1/organizations",
@@ -53,8 +47,7 @@ export default defineModule({
     {
       id: "core.organization",
       name: "Organizacije i članstvo",
-      description:
-        "Kreiranje organizacije, podešavanje profila, pozivi i uloge članova.",
+      description: "Kreiranje organizacije, podešavanje profila, pozivi i uloge članova.",
       permissions: [
         "organization.manage",
         "organization.read",
@@ -72,8 +65,7 @@ export default defineModule({
     {
       id: "core.audit",
       name: "Audit log",
-      description:
-        "Čitanje audit zapisa — svaka tenant-owned organizacija ima svoj deo.",
+      description: "Čitanje audit zapisa — svaka tenant-owned organizacija ima svoj deo.",
       permissions: ["audit.read"],
       defaultEnabled: true,
     },
@@ -119,11 +111,7 @@ export default defineModule({
       name: "Platforma — administracija",
       description:
         "Administracija platforme (samo SUPER_ADMIN): korisnici, impersonacija, upravljanje svim organizacijama.",
-      permissions: [
-        "platform.organization:manage",
-        "platform.impersonate",
-        "platform.user:manage",
-      ],
+      permissions: ["platform.organization:manage", "platform.impersonate", "platform.user:manage"],
       defaultEnabled: true,
     },
     {

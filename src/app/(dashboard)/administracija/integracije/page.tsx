@@ -17,7 +17,10 @@ export default async function PlatformIntegrationsPage() {
     Promise.resolve(listRegisteredContracts()),
   ]);
 
-  const byContract = new Map<string, { PENDING: number; DELIVERED: number; FAILED: number; SKIPPED: number }>();
+  const byContract = new Map<
+    string,
+    { PENDING: number; DELIVERED: number; FAILED: number; SKIPPED: number }
+  >();
   for (const row of grouped) {
     const entry = byContract.get(row.contract) ?? {
       PENDING: 0,
@@ -36,9 +39,8 @@ export default async function PlatformIntegrationsPage() {
       <div>
         <h2 className="text-xl font-semibold">Integracije između modula</h2>
         <p className="mt-1 text-sm text-neutral-600">
-          Outbox prati sve događaje koje jedan modul objavljuje drugom.
-          Nedostajući handler → status SKIPPED; biva PENDING ponovo posle
-          reaktivacije target modula.
+          Outbox prati sve događaje koje jedan modul objavljuje drugom. Nedostajući handler → status
+          SKIPPED; biva PENDING ponovo posle reaktivacije target modula.
         </p>
       </div>
 
@@ -77,8 +79,8 @@ export default async function PlatformIntegrationsPage() {
       })}
 
       <div className="text-xs text-neutral-500">
-        Ručni replay FAILED događaja i detaljan tab po organizaciji dolazi
-        u sledećem iteraciji (link sa /administracija/organizacije/[id]).
+        Ručni replay FAILED događaja i detaljan tab po organizaciji dolazi u sledećem iteraciji
+        (link sa /administracija/organizacije/[id]).
       </div>
     </section>
   );

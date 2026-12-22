@@ -63,8 +63,7 @@ export async function requireSession(): Promise<AppSession> {
   });
   if (userRow) {
     const isBanActive =
-      userRow.banned === true &&
-      (!userRow.banExpires || userRow.banExpires.getTime() > Date.now());
+      userRow.banned === true && (!userRow.banExpires || userRow.banExpires.getTime() > Date.now());
     if (userRow.deactivatedAt || isBanActive) {
       throw new AuthError(
         "USER_DEACTIVATED",

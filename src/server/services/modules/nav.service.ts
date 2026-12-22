@@ -20,7 +20,13 @@ export interface NavModuleView {
   description: string;
   icon?: string;
   badgeColor?: string;
-  state: "ACTIVE" | "SUSPENDED" | "INACTIVE" | "TRIAL" | "SCHEDULED_ACTIVATION" | "SCHEDULED_DEACTIVATION";
+  state:
+    | "ACTIVE"
+    | "SUSPENDED"
+    | "INACTIVE"
+    | "TRIAL"
+    | "SCHEDULED_ACTIVATION"
+    | "SCHEDULED_DEACTIVATION";
   active: boolean;
   visibleInSwitcher: boolean;
   firstHref: string | null;
@@ -33,8 +39,7 @@ export async function loadNavModules(args: {
   isSuperAdmin: boolean;
 }): Promise<NavModuleView[]> {
   const permSet = new Set(args.permissions);
-  const canSee = (p?: PermissionString) =>
-    !p || args.isSuperAdmin || permSet.has(p);
+  const canSee = (p?: PermissionString) => !p || args.isSuperAdmin || permSet.has(p);
 
   const [stateRows] = await Promise.all([
     args.organizationId

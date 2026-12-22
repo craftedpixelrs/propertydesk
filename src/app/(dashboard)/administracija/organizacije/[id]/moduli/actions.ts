@@ -17,13 +17,7 @@ import {
 import { reconcileAfterReactivation } from "@/server/services/integrations/outbox.service";
 import type { ModuleId } from "@/modules/types";
 
-const MODULE_IDS: ReadonlyArray<ModuleId> = [
-  "core",
-  "sales",
-  "projects",
-  "finance",
-  "manager",
-];
+const MODULE_IDS: ReadonlyArray<ModuleId> = ["core", "sales", "projects", "finance", "manager"];
 
 function assertValidModule(input: FormDataEntryValue | null): ModuleId {
   const value = String(input ?? "");
@@ -154,12 +148,10 @@ export async function startTrialAction(formData: FormData): Promise<void> {
   const reason = String(formData.get("reason") ?? "").trim() || null;
   const trialEndsAt = new Date(Date.now() + days * 86_400_000);
 
-  await startTrial(
-    organizationId,
-    moduleId,
-    trialEndsAt,
-    { actorUserId: ctx.session.user.id, reason },
-  );
+  await startTrial(organizationId, moduleId, trialEndsAt, {
+    actorUserId: ctx.session.user.id,
+    reason,
+  });
   await recordAudit({
     action: "platform.module_trial_started",
     entityType: "OrganizationModule",

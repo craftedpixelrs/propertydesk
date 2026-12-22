@@ -54,8 +54,8 @@ export default async function ProjectDefectsPage({ params }: PageProps) {
       <div>
         <h2 className="text-xl font-semibold">Nedostaci (punch list)</h2>
         <p className="mt-1 text-sm text-neutral-600">
-          Zabeleženi nedostaci po projektu {project.name}. Severity utiče na
-          sortiranje; kritični se vide prvi. Zatvoreni ostaju u evidenciji.
+          Zabeleženi nedostaci po projektu {project.name}. Severity utiče na sortiranje; kritični se
+          vide prvi. Zatvoreni ostaju u evidenciji.
         </p>
       </div>
 
@@ -64,9 +64,7 @@ export default async function ProjectDefectsPage({ params }: PageProps) {
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="text-base">
               <Badge tone={STATUS_TONE[status] ?? "neutral"}>{status}</Badge>{" "}
-              <span className="ml-2 text-sm font-normal text-neutral-500">
-                {rows.length}
-              </span>
+              <span className="ml-2 text-sm font-normal text-neutral-500">{rows.length}</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -90,13 +88,9 @@ export default async function ProjectDefectsPage({ params }: PageProps) {
                         </div>
                       </div>
                       <div className="flex flex-col items-end gap-1">
-                        <Badge tone={SEVERITY_TONE[d.severity] ?? "neutral"}>
-                          {d.severity}
-                        </Badge>
+                        <Badge tone={SEVERITY_TONE[d.severity] ?? "neutral"}>{d.severity}</Badge>
                         <div className="text-xs text-neutral-500">
-                          {d.assignedToUser?.name ??
-                            d.assignedToParty?.name ??
-                            "neraspoređen"}
+                          {d.assignedToUser?.name ?? d.assignedToParty?.name ?? "neraspoređen"}
                         </div>
                       </div>
                     </div>

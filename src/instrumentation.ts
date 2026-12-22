@@ -9,9 +9,8 @@ export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME === "nodejs") {
     await import("../sentry.server.config");
     // Faza 8 — registruj outbox handler-e za ugovore između modula.
-    const { registerDefaultOutboxHandlers } = await import(
-      "./server/services/integrations/bootstrap-handlers"
-    );
+    const { registerDefaultOutboxHandlers } =
+      await import("./server/services/integrations/bootstrap-handlers");
     registerDefaultOutboxHandlers();
   }
   if (process.env.NEXT_RUNTIME === "edge") {

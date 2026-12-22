@@ -44,10 +44,7 @@ export async function addStepDependency(args: AddDependencyArgs): Promise<string
   if (pre.projectId !== args.projectId || suc.projectId !== args.projectId) {
     throw DomainErrors.validation("Zavisnost mora biti unutar istog projekta.");
   }
-  if (
-    pre.organizationId !== args.organizationId ||
-    suc.organizationId !== args.organizationId
-  ) {
+  if (pre.organizationId !== args.organizationId || suc.organizationId !== args.organizationId) {
     throw DomainErrors.forbidden("Korak ne pripada ovoj organizaciji.");
   }
 
@@ -89,10 +86,7 @@ export async function removeStepDependency(args: {
 /**
  * Lista zavisnosti po projektu, sa pogodnim informacijama za UI.
  */
-export async function listProjectDependencies(args: {
-  organizationId: string;
-  projectId: string;
-}) {
+export async function listProjectDependencies(args: { organizationId: string; projectId: string }) {
   return prisma.projectStepDependency.findMany({
     where: {
       organizationId: args.organizationId,

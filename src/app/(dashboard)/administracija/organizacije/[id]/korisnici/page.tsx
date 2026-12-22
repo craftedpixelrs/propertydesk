@@ -54,7 +54,10 @@ export default async function OrgUsersTab({ params }: PageProps) {
               {members.map((m) => {
                 const isInactive = Boolean(m.user.deactivatedAt) || Boolean(m.user.banned);
                 return (
-                  <li key={m.id} className="flex flex-col gap-1 py-2 text-sm sm:flex-row sm:items-center sm:justify-between">
+                  <li
+                    key={m.id}
+                    className="flex flex-col gap-1 py-2 text-sm sm:flex-row sm:items-center sm:justify-between"
+                  >
                     <div>
                       <div className="font-medium">{m.user.name || m.user.email}</div>
                       <div className="text-xs text-neutral-500">{m.user.email}</div>
@@ -63,12 +66,8 @@ export default async function OrgUsersTab({ params }: PageProps) {
                       <Badge tone="info">{m.role}</Badge>
                       {m.user.twoFactorEnabled ? <Badge tone="success">2FA</Badge> : null}
                       {m.user.emailVerified ? null : <Badge tone="warning">neverifikovan</Badge>}
-                      {isInactive ? (
-                        <Badge tone="danger">deaktiviran</Badge>
-                      ) : null}
-                      <span className="text-neutral-500">
-                        od {formatDate(m.createdAt)}
-                      </span>
+                      {isInactive ? <Badge tone="danger">deaktiviran</Badge> : null}
+                      <span className="text-neutral-500">od {formatDate(m.createdAt)}</span>
                     </div>
                   </li>
                 );

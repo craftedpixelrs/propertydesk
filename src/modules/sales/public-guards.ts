@@ -22,9 +22,7 @@ import { getPlatformSecuritySettings } from "@/server/services/modules/module-st
  *     postojeće ponašanje).
  *   - `moduleAuthzMode = "enforce"` → vrati `active` iz state-a.
  */
-export async function isSalesPublicAccessible(
-  organizationId: string,
-): Promise<boolean> {
+export async function isSalesPublicAccessible(organizationId: string): Promise<boolean> {
   const settings = await getPlatformSecuritySettings();
   if (settings.moduleAuthzMode === "off") return true;
   if (settings.moduleAuthzMode === "shadow") return true;

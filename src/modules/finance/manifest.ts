@@ -30,19 +30,8 @@ export default defineModule({
   visibleInSwitcher: true,
   icon: "wallet",
   badgeColor: "amber",
-  routePrefixes: [
-    "/finansije",
-    "/budzeti",
-    "/krediti",
-    "/izvestaji",
-    "/cash-flow",
-  ],
-  apiPrefixes: [
-    "/api/v1/finance",
-    "/api/v1/budgets",
-    "/api/v1/loans",
-    "/api/v1/cash-flow",
-  ],
+  routePrefixes: ["/finansije", "/budzeti", "/krediti", "/izvestaji", "/cash-flow"],
+  apiPrefixes: ["/api/v1/finance", "/api/v1/budgets", "/api/v1/loans", "/api/v1/cash-flow"],
   features: [
     {
       id: "finance.cost-book-viewer",

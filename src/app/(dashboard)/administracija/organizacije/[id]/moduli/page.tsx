@@ -51,18 +51,14 @@ export default async function OrgModulesTab({ params }: PageProps) {
   >();
   for (const manifest of manifests) {
     if (manifest.id === "core") continue;
-    previewByModule.set(
-      manifest.id,
-      await previewModuleDeactivation(organizationId, manifest.id),
-    );
+    previewByModule.set(manifest.id, await previewModuleDeactivation(organizationId, manifest.id));
   }
 
   return (
     <section className="space-y-4">
       <p className="text-sm text-neutral-600">
-        Moduli određuju koje funkcionalnosti su dostupne ovoj organizaciji.
-        Core modul je uvek aktivan. Deaktivacija ne briše podatke — samo
-        sakriva stranice i pauzira zadatke.
+        Moduli određuju koje funkcionalnosti su dostupne ovoj organizaciji. Core modul je uvek
+        aktivan. Deaktivacija ne briše podatke — samo sakriva stranice i pauzira zadatke.
       </p>
 
       {manifests.map((manifest) => {
@@ -70,8 +66,7 @@ export default async function OrgModulesTab({ params }: PageProps) {
         const preview = previewByModule.get(manifest.id);
         const applicable =
           !manifest.applicableTypes ||
-          (org.profile?.type &&
-            manifest.applicableTypes.includes(org.profile.type));
+          (org.profile?.type && manifest.applicableTypes.includes(org.profile.type));
 
         return (
           <Card key={manifest.id}>
@@ -79,27 +74,15 @@ export default async function OrgModulesTab({ params }: PageProps) {
               <div>
                 <CardTitle className="flex items-center gap-2">
                   <span>{manifest.name}</span>
-                  <Badge tone={STATE_TONE[state.state] ?? "neutral"}>
-                    {state.state}
-                  </Badge>
-                  {state.grandfathered ? (
-                    <Badge tone="violet">grandfathered</Badge>
-                  ) : null}
-                  {!applicable ? (
-                    <Badge tone="neutral">van primene za tip</Badge>
-                  ) : null}
+                  <Badge tone={STATE_TONE[state.state] ?? "neutral"}>{state.state}</Badge>
+                  {state.grandfathered ? <Badge tone="violet">grandfathered</Badge> : null}
+                  {!applicable ? <Badge tone="neutral">van primene za tip</Badge> : null}
                 </CardTitle>
-                <div className="mt-1 text-xs text-neutral-500">
-                  {manifest.description}
-                </div>
+                <div className="mt-1 text-xs text-neutral-500">{manifest.description}</div>
                 <div className="mt-1 text-xs text-neutral-500">
                   <span className="font-mono">{manifest.id}</span>
-                  {state.trialEndsAt ? (
-                    <> · trial ističe {formatDate(state.trialEndsAt)}</>
-                  ) : null}
-                  {state.scheduledAt ? (
-                    <> · zakazano {formatDate(state.scheduledAt)}</>
-                  ) : null}
+                  {state.trialEndsAt ? <> · trial ističe {formatDate(state.trialEndsAt)}</> : null}
+                  {state.scheduledAt ? <> · zakazano {formatDate(state.scheduledAt)}</> : null}
                 </div>
               </div>
 
@@ -117,11 +100,7 @@ export default async function OrgModulesTab({ params }: PageProps) {
                       <form action={suspendModuleAction}>
                         <input type="hidden" name="organizationId" value={org.id} />
                         <input type="hidden" name="moduleId" value={manifest.id} />
-                        <input
-                          type="hidden"
-                          name="suspendedReason"
-                          value="billing-hold"
-                        />
+                        <input type="hidden" name="suspendedReason" value="billing-hold" />
                         <Button type="submit" variant="outline" size="sm">
                           Pauziraj
                         </Button>
@@ -199,15 +178,10 @@ export default async function OrgModulesTab({ params }: PageProps) {
                   <ImpactList
                     title="Čuvaju se podaci"
                     items={preview.preservedData.map((i) =>
-                      i.recordCount !== undefined
-                        ? `${i.title} (${i.recordCount})`
-                        : i.title,
+                      i.recordCount !== undefined ? `${i.title} (${i.recordCount})` : i.title,
                     )}
                   />
-                  <ImpactList
-                    title="Moduli koji zavise od ovog"
-                    items={preview.dependents}
-                  />
+                  <ImpactList title="Moduli koji zavise od ovog" items={preview.dependents} />
                 </div>
               </CardContent>
             ) : null}

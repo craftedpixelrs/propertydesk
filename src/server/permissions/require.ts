@@ -194,14 +194,8 @@ async function enforceModuleAndFeature(args: ModuleEnforcementArgs): Promise<voi
   const settings = await getPlatformSecuritySettings();
   if (settings.moduleAuthzMode === "off") return;
 
-  const moduleRes = await resolveEffectiveModuleState(
-    args.organizationId,
-    mapped.moduleId,
-  );
-  const featureRes = await resolveEffectiveFeatureState(
-    args.organizationId,
-    mapped.featureId,
-  );
+  const moduleRes = await resolveEffectiveModuleState(args.organizationId, mapped.moduleId);
+  const featureRes = await resolveEffectiveFeatureState(args.organizationId, mapped.featureId);
 
   const moduleBlocked = !moduleRes.active;
   const featureBlocked = featureRes != null && featureRes.state === "DISABLED";

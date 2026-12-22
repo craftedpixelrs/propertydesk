@@ -83,9 +83,7 @@ export default async function PlatformOrgDetailLayout({ children, params }: Layo
           </div>
           <h2 className="mt-1 text-xl font-semibold">{org.name}</h2>
           <div className="mt-1 flex flex-wrap gap-2 text-sm">
-            {org.profile?.type ? (
-              <Badge tone="info">{org.profile.type}</Badge>
-            ) : null}
+            {org.profile?.type ? <Badge tone="info">{org.profile.type}</Badge> : null}
             {org.profile?.status ? (
               <Badge
                 tone={

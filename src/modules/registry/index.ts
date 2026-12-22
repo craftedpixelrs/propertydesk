@@ -61,9 +61,7 @@ export function getFeature(id: FeatureId): FeatureDefinition | undefined {
  * svaka druga permisija pripada tačno jednom komercijalnom modulu.
  * Vraća `null` kad permisija nije mapirana (upozorenje u logu).
  */
-export function resolveModuleForPermission(
-  permission: PermissionString,
-): ModuleId | null {
+export function resolveModuleForPermission(permission: PermissionString): ModuleId | null {
   for (const manifest of getModules()) {
     for (const feature of manifest.features) {
       if (feature.permissions.includes(permission)) {
@@ -136,9 +134,7 @@ export function resolveModuleForApi(path: string): ModuleId | null {
  * Lista svih navigacionih stavki svih modula, nefiltrirana. UI sloj
  * filtrira po efektivnom module state-u, feature state-u i permisiji.
  */
-export function getAllNavigation(): Array<
-  NavigationItemDefinition & { moduleId: ModuleId }
-> {
+export function getAllNavigation(): Array<NavigationItemDefinition & { moduleId: ModuleId }> {
   const items: Array<NavigationItemDefinition & { moduleId: ModuleId }> = [];
   for (const manifest of getModules()) {
     for (const item of manifest.navigation ?? []) {
@@ -164,17 +160,13 @@ function validateRegistry(manifests: Record<ModuleId, ModuleManifest>): void {
   for (const id of MODULE_IDS) {
     const manifest = manifests[id];
     if (manifest.id !== id) {
-      throw new Error(
-        `Module registry mismatch: key ${id} but manifest.id = ${manifest.id}`,
-      );
+      throw new Error(`Module registry mismatch: key ${id} but manifest.id = ${manifest.id}`);
     }
 
     const seenNavKeys = new Set<string>();
     for (const nav of manifest.navigation ?? []) {
       if (seenNavKeys.has(nav.key)) {
-        throw new Error(
-          `Module ${id}: duplicate navigation key "${nav.key}"`,
-        );
+        throw new Error(`Module ${id}: duplicate navigation key "${nav.key}"`);
       }
       seenNavKeys.add(nav.key);
     }

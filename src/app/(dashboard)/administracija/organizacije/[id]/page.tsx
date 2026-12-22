@@ -97,10 +97,7 @@ export default async function OrgOverviewTab({ params }: PageProps) {
           />
           <div className="col-span-full pt-2 text-xs text-neutral-500">
             Više detalja o pretplati u{" "}
-            <Link
-              href={`/administracija/organizacije/${org.id}/pretplata`}
-              className="underline"
-            >
+            <Link href={`/administracija/organizacije/${org.id}/pretplata`} className="underline">
               tabu Pretplata
             </Link>
             .

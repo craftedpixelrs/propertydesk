@@ -124,10 +124,7 @@ export async function addBudgetLine(args: {
   return row.id;
 }
 
-export async function listProjectBudgets(args: {
-  organizationId: string;
-  projectId: string;
-}) {
+export async function listProjectBudgets(args: { organizationId: string; projectId: string }) {
   return prisma.projectBudget.findMany({
     where: {
       organizationId: args.organizationId,
@@ -140,10 +137,7 @@ export async function listProjectBudgets(args: {
   });
 }
 
-export async function getBudgetWithLines(args: {
-  organizationId: string;
-  budgetId: string;
-}) {
+export async function getBudgetWithLines(args: { organizationId: string; budgetId: string }) {
   const budget = await prisma.projectBudget.findUnique({
     where: { id: args.budgetId },
     include: {

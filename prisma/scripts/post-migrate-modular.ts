@@ -201,9 +201,7 @@ async function backfillOrganizationModules(prisma: PrismaClient): Promise<void> 
     });
   }
 
-  console.log(
-    `[post-migrate] moduli: orgs=${orgs.length} created=${created} skipped=${skipped}`,
-  );
+  console.log(`[post-migrate] moduli: orgs=${orgs.length} created=${created} skipped=${skipped}`);
 }
 
 async function seedSystemProjectTemplate(prisma: PrismaClient): Promise<void> {
@@ -263,7 +261,9 @@ async function seedSystemProjectTemplate(prisma: PrismaClient): Promise<void> {
     sortOrder: number,
   ): Promise<void> {
     const topLevel = parentKey ?? node.key;
-    const phaseKey = phaseKeyForTopLevel(topLevel.includes(".") ? (topLevel.split(".")[0] ?? topLevel) : topLevel);
+    const phaseKey = phaseKeyForTopLevel(
+      topLevel.includes(".") ? (topLevel.split(".")[0] ?? topLevel) : topLevel,
+    );
     const phaseId = phaseIdByKey.get(phaseKey) ?? null;
 
     const stepRow = await prisma.projectTemplateStep.upsert({

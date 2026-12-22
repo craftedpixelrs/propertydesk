@@ -15,12 +15,7 @@ if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL mora biti postavljen pre integracionih testova.");
 }
 
-const forbidden = [
-  "supabase.co",
-  "neon.tech",
-  "propertydesk.app",
-  "propertydesk.rs",
-];
+const forbidden = ["supabase.co", "neon.tech", "propertydesk.app", "propertydesk.rs"];
 const url = process.env.DATABASE_URL;
 for (const bad of forbidden) {
   if (url.includes(bad)) {

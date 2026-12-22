@@ -29,7 +29,11 @@ const prismaMock = vi.hoisted(() => ({
 
 vi.mock("@/server/db/prisma", () => ({ prisma: prismaMock }));
 
-import { publishEvent, outboxSummary, reconcileAfterReactivation } from "@/server/services/integrations/outbox.service";
+import {
+  publishEvent,
+  outboxSummary,
+  reconcileAfterReactivation,
+} from "@/server/services/integrations/outbox.service";
 import { recordCashflow, summarizeCashflow } from "@/server/services/finance/cashflow.service";
 import { assertLimit } from "@/server/services/quotas.service";
 

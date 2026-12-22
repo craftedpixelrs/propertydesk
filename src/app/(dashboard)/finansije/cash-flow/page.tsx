@@ -14,16 +14,16 @@ export default async function CashflowPage() {
         <h2 className="text-xl font-semibold">Cash flow</h2>
         <p className="mt-1 text-sm text-neutral-600">
           Finansijski pregled priliva i odliva po valuti. Finance modul
-          <strong> nije fiskalni računovodstveni sistem</strong> — vrednosti
-          su interne i služe za planiranje i praćenje.
+          <strong> nije fiskalni računovodstveni sistem</strong> — vrednosti su interne i služe za
+          planiranje i praćenje.
         </p>
       </div>
 
       {summaries.length === 0 ? (
         <Card>
           <CardContent className="p-6 text-sm text-neutral-500">
-            Nema zapisa u cash flow tabeli. Posle prvih uplata / troškova
-            ovde će se pojaviti sažetak po valuti.
+            Nema zapisa u cash flow tabeli. Posle prvih uplata / troškova ovde će se pojaviti
+            sažetak po valuti.
           </CardContent>
         </Card>
       ) : (

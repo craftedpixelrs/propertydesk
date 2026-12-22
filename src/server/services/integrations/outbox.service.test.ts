@@ -13,15 +13,8 @@ const prismaMock = vi.hoisted(() => ({
 
 vi.mock("@/server/db/prisma", () => ({ prisma: prismaMock }));
 
-import {
-  publishEvent,
-  drainOutbox,
-  reconcileAfterReactivation,
-} from "./outbox.service";
-import {
-  registerHandler,
-  __resetHandlerRegistryForTests,
-} from "./handler-registry";
+import { publishEvent, drainOutbox, reconcileAfterReactivation } from "./outbox.service";
+import { registerHandler, __resetHandlerRegistryForTests } from "./handler-registry";
 
 beforeEach(() => {
   vi.clearAllMocks();

@@ -11,17 +11,12 @@ import type {
   ModuleId,
 } from "@/modules/types";
 import { MODULE_IDS } from "@/modules/types";
-import {
-  getFeature,
-  getModule,
-  getModules,
-  resolveModuleForPermission,
-} from "@/modules/registry";
+import { getFeature, getModule, getModules, resolveModuleForPermission } from "@/modules/registry";
 import type { PermissionString } from "@/server/permissions/access-control";
 
 type TxClient = Pick<
   PrismaClient,
-  "organizationModule"
+  | "organizationModule"
   | "organizationModuleEvent"
   | "platformFeatureFlag"
   | "organizationFeatureOverride"
@@ -610,7 +605,11 @@ export async function cancelSchedule(
   //   - sa SCHEDULED_ACTIVATION → INACTIVE (nije još prebačen)
   //   - sa SCHEDULED_DEACTIVATION → ACTIVE (otkaz gašenja)
   const nextState: ModuleState =
-    prev === "SCHEDULED_ACTIVATION" ? "INACTIVE" : prev === "SCHEDULED_DEACTIVATION" ? "ACTIVE" : prev;
+    prev === "SCHEDULED_ACTIVATION"
+      ? "INACTIVE"
+      : prev === "SCHEDULED_DEACTIVATION"
+        ? "ACTIVE"
+        : prev;
 
   await tx.organizationModule.update({
     where: { organizationId_moduleId: { organizationId, moduleId } },

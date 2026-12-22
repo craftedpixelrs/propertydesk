@@ -9,18 +9,13 @@ import { getModules } from "@/modules/registry";
 import { resolveEffectiveFeatureState } from "@/server/services/modules/module-state.service";
 import type { ModuleManifest } from "@/modules/types";
 
-import {
-  clearFeatureOverrideAction,
-  setFeatureOverrideAction,
-} from "./actions";
+import { clearFeatureOverrideAction, setFeatureOverrideAction } from "./actions";
 
 interface PageProps {
   params: Promise<{ id: string }>;
 }
 
-type OverrideRow = Awaited<
-  ReturnType<typeof prisma.organizationFeatureOverride.findMany>
->[number];
+type OverrideRow = Awaited<ReturnType<typeof prisma.organizationFeatureOverride.findMany>>[number];
 
 type EffectiveRow = Awaited<ReturnType<typeof resolveEffectiveFeatureState>>;
 
@@ -58,18 +53,12 @@ export default async function OrgFeaturesTab({ params }: PageProps) {
   return (
     <section className="space-y-4">
       <p className="text-sm text-neutral-600">
-        Funkcionalnosti su pod kontrolom pojedinačnih modula. Ako je modul
-        INACTIVE, funkcionalnost je blokirana bez obzira na override.
-        Override ima prioritet nad globalnim platform flag-om.
+        Funkcionalnosti su pod kontrolom pojedinačnih modula. Ako je modul INACTIVE, funkcionalnost
+        je blokirana bez obzira na override. Override ima prioritet nad globalnim platform flag-om.
       </p>
 
       {featuresByModule.map(({ manifest, rows }) => (
-        <ModuleCard
-          key={manifest.id}
-          manifest={manifest}
-          rows={rows}
-          organizationId={org.id}
-        />
+        <ModuleCard key={manifest.id} manifest={manifest} rows={rows} organizationId={org.id} />
       ))}
     </section>
   );
@@ -105,26 +94,20 @@ function ModuleCard({ manifest, organizationId, rows }: ModuleCardProps) {
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2 text-sm">
                 <span className="font-medium">{feature.name}</span>
-                <Badge
-                  tone={effective?.state === "ENABLED" ? "success" : "danger"}
-                >
+                <Badge tone={effective?.state === "ENABLED" ? "success" : "danger"}>
                   {effective?.state ?? "n/a"}
                 </Badge>
                 <Badge tone="neutral" className="text-[10px]">
                   src: {effective?.source ?? "—"}
                 </Badge>
-                {override ? (
-                  <Badge tone="violet">override: {override.state}</Badge>
-                ) : null}
+                {override ? <Badge tone="violet">override: {override.state}</Badge> : null}
               </div>
               <div className="text-xs text-neutral-500">
                 <span className="font-mono">{feature.id}</span>
                 {" · "}
                 default: {feature.defaultEnabled ? "enabled" : "disabled"}
               </div>
-              <div className="mt-1 text-xs text-neutral-500">
-                {feature.description}
-              </div>
+              <div className="mt-1 text-xs text-neutral-500">{feature.description}</div>
             </div>
             <div className="flex gap-2">
               <form action={setFeatureOverrideAction}>

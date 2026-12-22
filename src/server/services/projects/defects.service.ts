@@ -109,10 +109,6 @@ export async function listProjectDefects(args: {
       assignedToUser: { select: { id: true, name: true, email: true } },
       assignedToParty: { select: { id: true, name: true } },
     },
-    orderBy: [
-      { status: "asc" },
-      { severity: "desc" },
-      { createdAt: "desc" },
-    ],
+    orderBy: [{ status: "asc" }, { severity: "desc" }, { createdAt: "desc" }],
   });
 }

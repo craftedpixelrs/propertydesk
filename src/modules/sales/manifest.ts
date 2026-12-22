@@ -76,8 +76,7 @@ export default defineModule({
     {
       id: "sales.inventory",
       name: "Inventar jedinica",
-      description:
-        "Jedinice, cene, statusi, istorijat promena, uvoz/izvoz, bulk operacije.",
+      description: "Jedinice, cene, statusi, istorijat promena, uvoz/izvoz, bulk operacije.",
       permissions: [
         "inventory.read",
         "inventory.manage",
@@ -93,16 +92,14 @@ export default defineModule({
     {
       id: "sales.leads",
       name: "Kupci i CRM",
-      description:
-        "Evidencija kupaca, interesovanja, aktivnosti, zadaci vezani za kupce.",
+      description: "Evidencija kupaca, interesovanja, aktivnosti, zadaci vezani za kupce.",
       permissions: ["lead.read", "lead.manage", "buyer.anonymize"],
       defaultEnabled: true,
     },
     {
       id: "sales.reservations",
       name: "Rezervacije",
-      description:
-        "Kreiranje, odobravanje i otkazivanje rezervacija, upravljanje istekom.",
+      description: "Kreiranje, odobravanje i otkazivanje rezervacija, upravljanje istekom.",
       permissions: [
         "reservation.read",
         "reservation.create",
@@ -138,8 +135,7 @@ export default defineModule({
     {
       id: "sales.payments",
       name: "Uplate (rate otplate)",
-      description:
-        "Evidencija uplata po planovima otplate, deo prodajnog toka.",
+      description: "Evidencija uplata po planovima otplate, deo prodajnog toka.",
       permissions: ["payment.read", "payment.manage"],
       defaultEnabled: true,
     },
@@ -148,23 +144,14 @@ export default defineModule({
       name: "Agencijski partnerski kanal",
       description:
         "Agencije koje prodaju investitorske jedinice: registracija kupaca, zaštita, dozvoljene jedinice, obračun provizije.",
-      permissions: [
-        "agency.read",
-        "agency.manage",
-        "agency.customer:register",
-      ],
+      permissions: ["agency.read", "agency.manage", "agency.customer:register"],
       defaultEnabled: true,
     },
     {
       id: "sales.commissions",
       name: "Provizije",
-      description:
-        "Obračun i izvodi provizija agencijama. Izvod se može poslati PDF-om.",
-      permissions: [
-        "commission.read",
-        "commission.manage",
-        "commission.statement",
-      ],
+      description: "Obračun i izvodi provizija agencijama. Izvod se može poslati PDF-om.",
+      permissions: ["commission.read", "commission.manage", "commission.statement"],
       defaultEnabled: true,
     },
     {
@@ -179,8 +166,7 @@ export default defineModule({
     {
       id: "sales.buyer-share-link",
       name: "Javni link za kupca",
-      description:
-        "Share link kupca (`/p/kupac/<token>`) sa pregledom njegovih jedinica i uplata.",
+      description: "Share link kupca (`/p/kupac/<token>`) sa pregledom njegovih jedinica i uplata.",
       permissions: [],
       defaultEnabled: true,
       tags: ["public"],

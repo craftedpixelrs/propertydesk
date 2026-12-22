@@ -39,8 +39,7 @@ export interface ContractDescriptor {
 export const CONTRACT_CATALOG: ContractDescriptor[] = [
   {
     id: CONTRACTS.SALES_PAYMENT_RECORDED,
-    description:
-      "Nova uplata kupca → Finance dobija red u cash-flow-u (ACTUAL INFLOW).",
+    description: "Nova uplata kupca → Finance dobija red u cash-flow-u (ACTUAL INFLOW).",
     from: "sales",
     to: "finance",
   },

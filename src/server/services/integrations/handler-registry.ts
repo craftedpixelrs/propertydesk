@@ -36,9 +36,7 @@ export function registerHandler(contract: string, handler: OutboxHandler): void 
   if (HANDLERS.has(contract)) {
     // Dupli registration — upozori, ali zameni.
     // eslint-disable-next-line no-console
-    console.warn(
-      `[outbox] duplicate handler for contract "${contract}" — replacing.`,
-    );
+    console.warn(`[outbox] duplicate handler for contract "${contract}" — replacing.`);
   }
   HANDLERS.set(contract, handler);
 }

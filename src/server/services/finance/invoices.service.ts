@@ -29,9 +29,7 @@ export interface CreateOutgoingInvoiceArgs {
  * stavki — ne prihvatamo direktne iznose da bi UI i backend ostali
  * konzistentni.
  */
-export async function createOutgoingInvoice(
-  args: CreateOutgoingInvoiceArgs,
-): Promise<string> {
+export async function createOutgoingInvoice(args: CreateOutgoingInvoiceArgs): Promise<string> {
   if (args.lines.length === 0) {
     throw DomainErrors.validation("Dokument mora imati bar jednu stavku.");
   }
@@ -93,9 +91,7 @@ export async function createOutgoingInvoice(
     });
   } catch (err) {
     if ((err as { code?: string }).code === "P2002") {
-      throw DomainErrors.conflict(
-        `Dokument sa brojem "${args.number}" već postoji.`,
-      );
+      throw DomainErrors.conflict(`Dokument sa brojem "${args.number}" već postoji.`);
     }
     throw err;
   }

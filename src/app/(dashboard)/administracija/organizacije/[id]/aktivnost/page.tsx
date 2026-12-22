@@ -68,7 +68,10 @@ export default async function OrgActivityTab({ params, searchParams }: PageProps
           ) : (
             <ul className="divide-y divide-[var(--color-border)]">
               {moduleEvents.map((e) => (
-                <li key={e.id} className="flex flex-col gap-1 py-2 text-sm sm:flex-row sm:items-center sm:justify-between">
+                <li
+                  key={e.id}
+                  className="flex flex-col gap-1 py-2 text-sm sm:flex-row sm:items-center sm:justify-between"
+                >
                   <div className="flex items-center gap-2">
                     <Badge tone="info">{e.kind}</Badge>
                     <span className="font-mono text-xs">{e.moduleId}</span>
@@ -77,9 +80,7 @@ export default async function OrgActivityTab({ params, searchParams }: PageProps
                         {e.previousState} → {e.newState ?? "—"}
                       </span>
                     ) : (
-                      <span className="text-xs text-neutral-500">
-                        → {e.newState ?? "—"}
-                      </span>
+                      <span className="text-xs text-neutral-500">→ {e.newState ?? "—"}</span>
                     )}
                   </div>
                   <div className="flex items-center gap-2 text-xs text-neutral-500">

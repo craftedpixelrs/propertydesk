@@ -63,10 +63,7 @@ export async function addDocumentVersion(args: AddDocumentVersionArgs): Promise<
   });
 }
 
-export async function listDocumentVersions(args: {
-  organizationId: string;
-  documentId: string;
-}) {
+export async function listDocumentVersions(args: { organizationId: string; documentId: string }) {
   return prisma.documentVersion.findMany({
     where: {
       organizationId: args.organizationId,

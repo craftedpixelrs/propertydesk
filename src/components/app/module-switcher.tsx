@@ -51,7 +51,10 @@ const STATE_LABEL: Record<ModuleSwitcherItem["state"], string> = {
   SCHEDULED_DEACTIVATION: "Zakazana deaktivacija",
 };
 
-const STATE_TONE: Record<ModuleSwitcherItem["state"], "success" | "info" | "warning" | "neutral" | "brand"> = {
+const STATE_TONE: Record<
+  ModuleSwitcherItem["state"],
+  "success" | "info" | "warning" | "neutral" | "brand"
+> = {
   ACTIVE: "success",
   TRIAL: "info",
   SUSPENDED: "warning",
@@ -94,9 +97,7 @@ export function ModuleSwitcher({
           disabled={!hasItems}
         >
           <Grid3x3 aria-hidden className="size-4 text-[var(--color-foreground-muted)]" />
-          <span className="truncate text-left">
-            {current?.name ?? "Moduli"}
-          </span>
+          <span className="truncate text-left">{current?.name ?? "Moduli"}</span>
           <ChevronDown aria-hidden className="size-4 opacity-60" />
         </Button>
       </DropdownMenuTrigger>
@@ -129,13 +130,7 @@ export function ModuleSwitcher({
   );
 }
 
-function ModuleRow({
-  item,
-  isCurrent,
-}: {
-  item: ModuleSwitcherItem;
-  isCurrent: boolean;
-}) {
+function ModuleRow({ item, isCurrent }: { item: ModuleSwitcherItem; isCurrent: boolean }) {
   return (
     <div className="flex w-full flex-col gap-0.5">
       <div className="flex items-center justify-between gap-2">
@@ -150,7 +145,7 @@ function ModuleRow({
         </div>
       </div>
       {item.description ? (
-        <span className="text-[11px] leading-snug text-[var(--color-foreground-muted)] line-clamp-2">
+        <span className="line-clamp-2 text-[11px] leading-snug text-[var(--color-foreground-muted)]">
           {item.description}
         </span>
       ) : null}

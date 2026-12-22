@@ -54,12 +54,7 @@ export function Providers({
         <ThemeProvider theme={theme}>
           <CommandPaletteProvider>{children}</CommandPaletteProvider>
           {/* Faza 10 — montiran Toaster, do sad su pozivi `toast(...)` ćutali. */}
-          <Toaster
-            position="top-right"
-            richColors
-            closeButton
-            toastOptions={{ duration: 5_000 }}
-          />
+          <Toaster position="top-right" richColors closeButton toastOptions={{ duration: 5_000 }} />
         </ThemeProvider>
       </I18nProvider>
     </QueryClientProvider>

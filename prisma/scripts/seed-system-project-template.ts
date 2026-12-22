@@ -18,9 +18,7 @@ async function main() {
     process.exit(2);
   }
   if (/supabase\.co|neon\.tech|propertydesk\.(app|rs)/i.test(dbUrl)) {
-    console.error(
-      "Odbijam pokretanje nad produkcijom. Postavite lokalni DATABASE_URL (Docker).",
-    );
+    console.error("Odbijam pokretanje nad produkcijom. Postavite lokalni DATABASE_URL (Docker).");
     process.exit(3);
   }
 
@@ -31,8 +29,7 @@ async function main() {
   );
 }
 
-main()
-  .catch((err) => {
-    console.error("seed failed:", err);
-    process.exit(1);
-  });
+main().catch((err) => {
+  console.error("seed failed:", err);
+  process.exit(1);
+});

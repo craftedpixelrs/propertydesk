@@ -50,10 +50,7 @@ export async function removeParticipant(args: {
   await prisma.projectParticipant.delete({ where: { id: args.participantId } });
 }
 
-export async function listProjectParticipants(args: {
-  organizationId: string;
-  projectId: string;
-}) {
+export async function listProjectParticipants(args: { organizationId: string; projectId: string }) {
   return prisma.projectParticipant.findMany({
     where: {
       organizationId: args.organizationId,

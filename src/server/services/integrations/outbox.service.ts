@@ -220,9 +220,7 @@ export async function requeueEvent(args: {
 /**
  * Agregirani sažetak za Super Admin panel.
  */
-export async function outboxSummary(args: {
-  organizationId: string;
-}): Promise<
+export async function outboxSummary(args: { organizationId: string }): Promise<
   Array<{
     contract: string;
     status: OutboxEventStatus;
@@ -276,9 +274,7 @@ export async function reconcileAfterReactivation(args: {
 
 function exponentialBackoff(attempts: number): Date {
   // 1min, 2min, 5min, 15min, 1h, 4h, 24h, 24h, 24h ...
-  const schedule = [
-    60, 120, 300, 900, 3600, 14_400, 86_400, 86_400, 86_400, 86_400,
-  ];
+  const schedule = [60, 120, 300, 900, 3600, 14_400, 86_400, 86_400, 86_400, 86_400];
   const seconds = schedule[Math.min(attempts, schedule.length - 1)] ?? 86_400;
   return new Date(Date.now() + seconds * 1000);
 }

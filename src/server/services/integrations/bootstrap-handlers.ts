@@ -85,14 +85,8 @@ export function registerDefaultOutboxHandlers(): void {
   };
 
   registerHandler(CONTRACTS.SALES_SALE_CREATED, stub(CONTRACTS.SALES_SALE_CREATED));
-  registerHandler(
-    CONTRACTS.PROJECTS_PHASE_APPROVED,
-    stub(CONTRACTS.PROJECTS_PHASE_APPROVED),
-  );
-  registerHandler(
-    CONTRACTS.SALES_UNIT_HANDOVER,
-    stub(CONTRACTS.SALES_UNIT_HANDOVER),
-  );
+  registerHandler(CONTRACTS.PROJECTS_PHASE_APPROVED, stub(CONTRACTS.PROJECTS_PHASE_APPROVED));
+  registerHandler(CONTRACTS.SALES_UNIT_HANDOVER, stub(CONTRACTS.SALES_UNIT_HANDOVER));
 }
 
 function payloadAs<T>(payload: Record<string, unknown>, name: string): T {

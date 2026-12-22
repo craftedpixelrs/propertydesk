@@ -28,13 +28,7 @@ import type { PermissionString } from "@/server/permissions/access-control";
  *   2) uvoz manifesta u `src/modules/registry/index.ts`,
  *   3) ažurirani `docs/MODULE_REGISTRY.md`.
  */
-export const MODULE_IDS = [
-  "core",
-  "sales",
-  "projects",
-  "finance",
-  "manager",
-] as const;
+export const MODULE_IDS = ["core", "sales", "projects", "finance", "manager"] as const;
 
 export type ModuleId = (typeof MODULE_IDS)[number];
 
@@ -109,9 +103,11 @@ export interface SearchProviderDefinition {
   label: string;
   /** Fetcher funkcija (dinamički import). */
   load: () => Promise<{
-    default: (args: { organizationId: string; q: string; limit?: number }) => Promise<
-      Array<{ id: string; title: string; subtitle?: string; href: string }>
-    >;
+    default: (args: {
+      organizationId: string;
+      q: string;
+      limit?: number;
+    }) => Promise<Array<{ id: string; title: string; subtitle?: string; href: string }>>;
   }>;
   /** Permisija koju član mora imati. */
   requiredPermission?: PermissionString | null;

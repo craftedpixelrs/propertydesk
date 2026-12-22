@@ -30,8 +30,8 @@ export default async function LoansPage() {
       <div>
         <h2 className="text-xl font-semibold">Krediti i hipoteke</h2>
         <p className="mt-1 text-sm text-neutral-600">
-          Finansijsko praćenje kredita i hipoteka: glavnica, kamata, uplate,
-          rate. Finance modul nije fiskalni sistem.
+          Finansijsko praćenje kredita i hipoteka: glavnica, kamata, uplate, rate. Finance modul
+          nije fiskalni sistem.
         </p>
       </div>
 
@@ -72,9 +72,7 @@ export default async function LoansPage() {
                 {loan.interestRate ? (
                   <div className="mt-1 flex items-center justify-between">
                     <span className="text-neutral-500">Kamatna stopa</span>
-                    <span className="tabular-nums">
-                      {loan.interestRate.toString()} %
-                    </span>
+                    <span className="tabular-nums">{loan.interestRate.toString()} %</span>
                   </div>
                 ) : null}
               </CardContent>

@@ -105,10 +105,7 @@ export async function listCategories(args: {
   });
 }
 
-export async function archiveCategory(args: {
-  organizationId: string;
-  categoryId: string;
-}) {
+export async function archiveCategory(args: { organizationId: string; categoryId: string }) {
   const row = await prisma.financeCategory.findUnique({
     where: { id: args.categoryId },
     select: { organizationId: true },

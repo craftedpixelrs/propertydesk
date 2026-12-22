@@ -50,10 +50,7 @@ export default async function OrgSubscriptionTab({ params }: PageProps) {
           <Row label="Plan" value={sub?.plan?.name ?? sub?.plan?.code ?? "—"} />
           <Row label="Status" value={sub?.status ?? "—"} />
           <Row label="Ciklus" value={sub?.billingCycle ?? "—"} />
-          <Row
-            label="Cena"
-            value={sub ? `${sub.price.toString()} ${sub.currency}` : "—"}
-          />
+          <Row label="Cena" value={sub ? `${sub.price.toString()} ${sub.currency}` : "—"} />
           <Row label="Trial od" value={sub?.trialStartsAt ? formatDate(sub.trialStartsAt) : "—"} />
           <Row label="Trial do" value={sub?.trialEndsAt ? formatDate(sub.trialEndsAt) : "—"} />
           <Row
@@ -68,10 +65,7 @@ export default async function OrgSubscriptionTab({ params }: PageProps) {
             label="Sledeća faktura"
             value={sub?.nextBillingDate ? formatDate(sub.nextBillingDate) : "—"}
           />
-          <Row
-            label="Otkazuje se na kraju perioda"
-            value={sub?.cancelAtPeriodEnd ? "Da" : "Ne"}
-          />
+          <Row label="Otkazuje se na kraju perioda" value={sub?.cancelAtPeriodEnd ? "Da" : "Ne"} />
         </CardContent>
       </Card>
       <div className="text-xs text-neutral-500">
@@ -79,8 +73,8 @@ export default async function OrgSubscriptionTab({ params }: PageProps) {
         <Link href="/administracija/naplata" className="underline">
           Naplata
         </Link>{" "}
-        sekciji administracije. Faza 9 (paketi i limiti) će ovde dodati
-        direktnu promenu plana i trial produženja.
+        sekciji administracije. Faza 9 (paketi i limiti) će ovde dodati direktnu promenu plana i
+        trial produženja.
       </div>
     </section>
   );

@@ -2,11 +2,7 @@ import "server-only";
 
 import { prisma } from "@/server/db/prisma";
 import type { ModuleId } from "@/modules/types";
-import {
-  getModule,
-  getModules,
-  getSharedPermissions,
-} from "@/modules/registry";
+import { getModule, getModules, getSharedPermissions } from "@/modules/registry";
 
 /**
  * Impact preview — šta će se dogoditi kad se modul aktivira ili
@@ -102,10 +98,7 @@ export async function previewModuleDeactivation(
   }));
 
   // Preserved data — konzervativne procene po modulu (count query).
-  const preservedData: ImpactItem[] = await collectPreservedCounts(
-    organizationId,
-    moduleId,
-  );
+  const preservedData: ImpactItem[] = await collectPreservedCounts(organizationId, moduleId);
 
   // Za svaku permisiju feature-a, proveri da li je i drugi modul čita.
   const shared = getSharedPermissions();
@@ -171,8 +164,7 @@ export async function previewModuleActivation(
       where: { organizationId_moduleId: { organizationId, moduleId: dep } },
       select: { state: true },
     });
-    const active =
-      row?.state === "ACTIVE" || row?.state === "TRIAL" || dep === "core";
+    const active = row?.state === "ACTIVE" || row?.state === "TRIAL" || dep === "core";
     if (!active) missing.push(dep);
   }
 
@@ -182,7 +174,8 @@ export async function previewModuleActivation(
     select: { profile: { select: { type: true } } },
   });
   const type = org?.profile?.type ?? null;
-  const applicable = !manifest.applicableTypes || (type ? manifest.applicableTypes.includes(type) : false);
+  const applicable =
+    !manifest.applicableTypes || (type ? manifest.applicableTypes.includes(type) : false);
 
   return {
     moduleId,

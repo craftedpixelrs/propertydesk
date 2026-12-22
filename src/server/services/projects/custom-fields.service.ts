@@ -16,13 +16,9 @@ export interface UpsertFieldDefinitionArgs {
   options?: Prisma.InputJsonValue;
 }
 
-export async function upsertFieldDefinition(
-  args: UpsertFieldDefinitionArgs,
-): Promise<string> {
+export async function upsertFieldDefinition(args: UpsertFieldDefinitionArgs): Promise<string> {
   if (!/^[a-z0-9_]+$/.test(args.key)) {
-    throw DomainErrors.validation(
-      "Šifra polja sme da sadrži samo mala slova, cifre i donju crtu.",
-    );
+    throw DomainErrors.validation("Šifra polja sme da sadrži samo mala slova, cifre i donju crtu.");
   }
   const row = await prisma.projectCustomFieldDefinition.upsert({
     where: {
@@ -124,10 +120,7 @@ export async function setFieldValue(args: {
   });
 }
 
-export async function listProjectFieldValues(args: {
-  organizationId: string;
-  projectId: string;
-}) {
+export async function listProjectFieldValues(args: { organizationId: string; projectId: string }) {
   return prisma.projectCustomFieldValue.findMany({
     where: {
       organizationId: args.organizationId,

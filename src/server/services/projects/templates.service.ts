@@ -111,7 +111,9 @@ export async function seedSystemProjectTemplate(opts?: Options): Promise<{
     sortOrder: number,
   ): Promise<void> {
     const topLevel = parentKey ?? node.key;
-    const phaseKey = phaseKeyForTopLevel(topLevel.includes(".") ? topLevel.split(".")[0] ?? topLevel : topLevel);
+    const phaseKey = phaseKeyForTopLevel(
+      topLevel.includes(".") ? (topLevel.split(".")[0] ?? topLevel) : topLevel,
+    );
     const phaseId = phaseIdByKey.get(phaseKey) ?? null;
 
     await client.projectTemplateStep.upsert({
@@ -274,7 +276,7 @@ export async function cloneSystemTemplateToOrganization(args: {
       const newStep = await tx.projectTemplateStep.create({
         data: {
           templateId: clone.id,
-          phaseId: step.phaseId ? phaseIdMap.get(step.phaseId) ?? null : null,
+          phaseId: step.phaseId ? (phaseIdMap.get(step.phaseId) ?? null) : null,
           key: step.key,
           name: step.name,
           description: step.description,

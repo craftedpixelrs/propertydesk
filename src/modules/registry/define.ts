@@ -28,15 +28,11 @@ export function defineFeature(feature: FeatureDefinition): FeatureDefinition {
   return feature;
 }
 
-export function defineNavigation(
-  items: NavigationItemDefinition[],
-): NavigationItemDefinition[] {
+export function defineNavigation(items: NavigationItemDefinition[]): NavigationItemDefinition[] {
   return items;
 }
 
-export function defineDashboardCards(
-  cards: DashboardCardDefinition[],
-): DashboardCardDefinition[] {
+export function defineDashboardCards(cards: DashboardCardDefinition[]): DashboardCardDefinition[] {
   return cards;
 }
 

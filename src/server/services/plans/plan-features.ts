@@ -123,10 +123,7 @@ export function getPlanLimit(
   }
 }
 
-function readFeature(
-  plan: PlanLike | null | undefined,
-  key: string,
-): PlanFeatureValue {
+function readFeature(plan: PlanLike | null | undefined, key: string): PlanFeatureValue {
   if (!plan || !plan.features || typeof plan.features !== "object") return null;
   const features = plan.features as Record<string, unknown>;
   const raw = features[key];
@@ -139,10 +136,7 @@ function readFeature(
   return true;
 }
 
-function readLimitFromFeatures(
-  plan: PlanLike,
-  key: string,
-): number | null {
+function readLimitFromFeatures(plan: PlanLike, key: string): number | null {
   if (!plan.features || typeof plan.features !== "object") return null;
   const features = plan.features as Record<string, unknown>;
   const limits = features.limits;

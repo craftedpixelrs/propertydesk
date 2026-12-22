@@ -9,8 +9,9 @@ interface PageProps {
 export default async function OrgIntegrationsTab({ params: _params }: PageProps) {
   await requireSuperAdmin();
 
-  const contracts = getModules()
-    .flatMap((m) => (m.contracts ?? []).map((c) => ({ module: m.id, ...c })));
+  const contracts = getModules().flatMap((m) =>
+    (m.contracts ?? []).map((c) => ({ module: m.id, ...c })),
+  );
 
   return (
     <section className="space-y-4">
@@ -26,7 +27,10 @@ export default async function OrgIntegrationsTab({ params: _params }: PageProps)
           ) : (
             <ul className="divide-y divide-[var(--color-border)] text-sm">
               {contracts.map((c) => (
-                <li key={`${c.module}:${c.contract}`} className="flex items-center justify-between py-2">
+                <li
+                  key={`${c.module}:${c.contract}`}
+                  className="flex items-center justify-between py-2"
+                >
                   <div>
                     <span className="font-mono">{c.contract}</span>
                     <div className="text-xs text-neutral-500">
@@ -41,8 +45,7 @@ export default async function OrgIntegrationsTab({ params: _params }: PageProps)
         </CardContent>
       </Card>
       <div className="text-xs text-neutral-500">
-        Faza 8 materijalizuje outbox tabelu, reconcile posao i per-org
-        toggle integracija.
+        Faza 8 materijalizuje outbox tabelu, reconcile posao i per-org toggle integracija.
       </div>
     </section>
   );

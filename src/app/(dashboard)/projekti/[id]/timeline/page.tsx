@@ -68,9 +68,8 @@ export default async function ProjectTimelinePage({ params }: PageProps) {
       <div>
         <h2 className="text-xl font-semibold">Timeline — {project.name}</h2>
         <p className="mt-1 text-sm text-neutral-600">
-          Hronološki pregled koraka i planiranih rokova. Opseg:{" "}
-          {formatDate(anchorStart)} — {formatDate(anchorEnd)}. Grafička Gantt
-          vizualizacija sa zavisnostima dolazi u Fazi 10.
+          Hronološki pregled koraka i planiranih rokova. Opseg: {formatDate(anchorStart)} —{" "}
+          {formatDate(anchorEnd)}. Grafička Gantt vizualizacija sa zavisnostima dolazi u Fazi 10.
         </p>
       </div>
 
@@ -81,8 +80,7 @@ export default async function ProjectTimelinePage({ params }: PageProps) {
         <CardContent>
           {steps.length === 0 ? (
             <div className="text-sm text-neutral-500">
-              Projekat nema pokrenut tok. Otvorite karticu „Tok projekta“ da
-              pokrenete korake.
+              Projekat nema pokrenut tok. Otvorite karticu „Tok projekta“ da pokrenete korake.
             </div>
           ) : (
             <ul className="divide-y divide-[var(--color-border)] text-sm">
@@ -100,9 +98,7 @@ export default async function ProjectTimelinePage({ params }: PageProps) {
                   <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-500">
                     <span>status: {s.status}</span>
                     {s.startedAt ? <span>start: {formatDate(s.startedAt)}</span> : null}
-                    {s.completedAt ? (
-                      <span>kraj: {formatDate(s.completedAt)}</span>
-                    ) : null}
+                    {s.completedAt ? <span>kraj: {formatDate(s.completedAt)}</span> : null}
                     {s.dueDate ? <span>rok: {formatDate(s.dueDate)}</span> : null}
                   </div>
                 </li>

@@ -27,8 +27,8 @@ export default async function BudgetsIndexPage() {
       <div>
         <h2 className="text-xl font-semibold">Budžeti projekata</h2>
         <p className="mt-1 text-sm text-neutral-600">
-          Jedan projekat može imati više budžeta (original + rebalansi); aktivan
-          je samo jedan. Stavke idu po fazi, kategoriji i troškovnom centru.
+          Jedan projekat može imati više budžeta (original + rebalansi); aktivan je samo jedan.
+          Stavke idu po fazi, kategoriji i troškovnom centru.
         </p>
       </div>
 
@@ -45,10 +45,7 @@ export default async function BudgetsIndexPage() {
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between">
                   <CardTitle className="text-base">
-                    <Link
-                      href={`/projekti/${p.id}`}
-                      className="hover:underline"
-                    >
+                    <Link href={`/projekti/${p.id}`} className="hover:underline">
                       {p.code} · {p.name}
                     </Link>
                   </CardTitle>
@@ -63,8 +60,8 @@ export default async function BudgetsIndexPage() {
       )}
 
       <div className="rounded-md border border-dashed border-[var(--color-border)] p-3 text-xs text-neutral-500">
-        Dodavanje novog budžeta, aktivacija i stavke idu kroz Faza 10 UI
-        reorganizaciju; servis za sada postoji u <code>budgets.service.ts</code>.
+        Dodavanje novog budžeta, aktivacija i stavke idu kroz Faza 10 UI reorganizaciju; servis za
+        sada postoji u <code>budgets.service.ts</code>.
       </div>
     </section>
   );

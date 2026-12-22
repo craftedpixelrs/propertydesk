@@ -103,10 +103,7 @@ export function Breadcrumbs({
           {item.last ? (
             <span className="text-[var(--color-foreground)]">{item.label}</span>
           ) : (
-            <Link
-              href={item.href}
-              className="hover:text-[var(--color-foreground)]"
-            >
+            <Link href={item.href} className="hover:text-[var(--color-foreground)]">
               {item.label}
             </Link>
           )}

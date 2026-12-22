@@ -67,11 +67,7 @@ export default async function OrgLimitsTab({ params }: PageProps) {
             current={activeProjects}
             limit={plan?.maxActiveProjects ?? null}
           />
-          <Row
-            label="Jedinice"
-            current={activeUnits}
-            limit={plan?.maxUnits ?? null}
-          />
+          <Row label="Jedinice" current={activeUnits} limit={plan?.maxUnits ?? null} />
           <Row label="Članovi" current={members} limit={plan?.maxMembers ?? null} />
           <Row
             label="Agencijske veze"
@@ -91,9 +87,8 @@ export default async function OrgLimitsTab({ params }: PageProps) {
         </CardContent>
       </Card>
       <div className="text-xs text-neutral-500">
-        Prekoračenje limita ne briše podatke — i dalje se čitaju. UI
-        prikazuje warning banner kad se limit pređe. Faza 9 dodaje
-        per-organizaciji override limita i Custom/Pilot pakete.
+        Prekoračenje limita ne briše podatke — i dalje se čitaju. UI prikazuje warning banner kad se
+        limit pređe. Faza 9 dodaje per-organizaciji override limita i Custom/Pilot pakete.
       </div>
     </section>
   );
@@ -109,18 +104,19 @@ interface RowProps {
 function Row({ label, value, current, limit }: RowProps) {
   let display: React.ReactNode = value ?? "—";
   if (value === undefined && typeof current === "number") {
-    display = limit != null ? (
-      <span>
-        {current} / {limit}
-        {current > limit ? (
-          <span className="ml-2 rounded bg-orange-100 px-1.5 py-0.5 text-[10px] text-orange-700">
-            prekoračeno
-          </span>
-        ) : null}
-      </span>
-    ) : (
-      <span>{current}</span>
-    );
+    display =
+      limit != null ? (
+        <span>
+          {current} / {limit}
+          {current > limit ? (
+            <span className="ml-2 rounded bg-orange-100 px-1.5 py-0.5 text-[10px] text-orange-700">
+              prekoračeno
+            </span>
+          ) : null}
+        </span>
+      ) : (
+        <span>{current}</span>
+      );
   }
   return (
     <div className="flex items-center justify-between gap-4 border-b border-[var(--color-border)] py-1 last:border-b-0">

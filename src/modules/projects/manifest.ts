@@ -26,10 +26,7 @@ export default defineModule({
   visibleInSwitcher: true,
   icon: "workflow",
   badgeColor: "indigo",
-  routePrefixes: [
-    "/projekti",
-    "/zemljista",
-  ],
+  routePrefixes: ["/projekti", "/zemljista"],
   apiPrefixes: [
     "/api/v1/project-process",
     "/api/v1/project-costs",
@@ -160,8 +157,7 @@ export default defineModule({
   jobs: [
     {
       name: "project-deadline-reminders",
-      reason:
-        "Pravi zadatke za rokove iz toka projekta i istek dozvola. Idempotentan.",
+      reason: "Pravi zadatke za rokove iz toka projekta i istek dozvola. Idempotentan.",
     },
   ],
   dependsOn: ["sales"],
