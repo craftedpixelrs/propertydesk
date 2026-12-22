@@ -246,7 +246,11 @@ export type AuthErrorCode =
   | "MODULE_INACTIVE"
   | "FEATURE_DISABLED"
   // Bezbednosna ispravka (Faza 3, C4):
-  | "USER_DEACTIVATED";
+  | "USER_DEACTIVATED"
+  // Opšte greške servisnih slojeva (Faza 6):
+  | "INVALID_INPUT"
+  | "NOT_FOUND"
+  | "CONFLICT";
 
 export class AuthError extends Error {
   readonly code: AuthErrorCode;

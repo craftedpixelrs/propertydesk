@@ -131,6 +131,10 @@ function toApiError(err: unknown, locale: Locale): ApiError {
       FEATURE_DISABLED: { code: "FEATURE_DISABLED", status: 403 },
       // Bezbednosna ispravka (Faza 3, C4)
       USER_DEACTIVATED: { code: "USER_DEACTIVATED", status: 401 },
+      // Opšte servisne greške (Faza 6)
+      INVALID_INPUT: { code: "VALIDATION_ERROR", status: 422 },
+      NOT_FOUND: { code: "NOT_FOUND", status: 404 },
+      CONFLICT: { code: "CONFLICT", status: 409 },
     };
     const mapped = map[err.code];
     return new ApiError(mapped.code, err.message, { statusCode: mapped.status });

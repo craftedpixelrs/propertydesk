@@ -25,6 +25,7 @@
     "db:seed:demo": "tsx prisma/demo-seed.ts",
     "db:backfill:encryption": "tsx prisma/scripts/encrypt-pii-backfill.ts",
     "db:backfill:modules": "tsx prisma/scripts/backfill-organization-modules.ts",
+    "db:seed:project-template": "tsx prisma/scripts/seed-system-project-template.ts",
     "auth:generate": "better-auth generate --output prisma/schema.prisma --config src/server/auth/auth.ts",
     "docs:swagger": "node --experimental-strip-types scripts/generate-swagger-docs.ts",
     "docs:swagger:dry": "node --experimental-strip-types scripts/generate-swagger-docs.ts --dry-run",
