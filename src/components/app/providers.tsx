@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "sonner";
 import { ApiClientError } from "@/lib/api-client";
 import { CommandPaletteProvider } from "@/components/app/command-palette";
 import { I18nProvider } from "@/components/app/i18n-provider";
@@ -52,6 +53,13 @@ export function Providers({
       <I18nProvider locale={locale}>
         <ThemeProvider theme={theme}>
           <CommandPaletteProvider>{children}</CommandPaletteProvider>
+          {/* Faza 10 — montiran Toaster, do sad su pozivi `toast(...)` ćutali. */}
+          <Toaster
+            position="top-right"
+            richColors
+            closeButton
+            toastOptions={{ duration: 5_000 }}
+          />
         </ThemeProvider>
       </I18nProvider>
     </QueryClientProvider>

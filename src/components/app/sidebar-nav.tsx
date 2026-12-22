@@ -17,6 +17,7 @@ import type { PermissionString } from "@/server/permissions/access-control";
 import { OrganizationSwitcher } from "@/components/app/organization-switcher";
 import { NotificationBell } from "@/features/notifications/notification-bell";
 import { SearchButton } from "@/components/app/search-button";
+import { ModuleSwitcher, type ModuleSwitcherItem } from "@/components/app/module-switcher";
 
 export interface SidebarNavProps {
   organizationType: "INVESTOR" | "AGENCY" | "MANAGER" | null;
@@ -25,6 +26,8 @@ export interface SidebarNavProps {
   hasPropertyDeskAccess: boolean;
   lockNav?: boolean;
   branding?: OrgBranding | null;
+  /** Faza 10 — moduli za Module Switcher. Prazan niz = switcher sakriven. */
+  modules?: ModuleSwitcherItem[];
 }
 
 /**
@@ -99,6 +102,7 @@ export function SidebarNav({
   hasPropertyDeskAccess,
   lockNav = false,
   branding = null,
+  modules = [],
 }: SidebarNavProps) {
   const pathname = usePathname();
   const t = useT();
@@ -128,6 +132,11 @@ export function SidebarNav({
       <div className="border-b border-[var(--color-border)] p-3">
         <OrganizationSwitcher className="w-full" />
       </div>
+      {lockNav || modules.length === 0 ? null : (
+        <div className="border-b border-[var(--color-border)] p-3">
+          <ModuleSwitcher items={modules} className="w-full" />
+        </div>
+      )}
       {lockNav ? null : (
         <>
           <div className="border-b border-[var(--color-border)] p-3">
