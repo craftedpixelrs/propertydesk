@@ -53,20 +53,107 @@ export default defineModule({
       defaultEnabled: true,
       tags: ["shared-with-projects"],
     },
-    // Faza 7 proširuje ovaj modul novim feature-ima i permisijama:
-    //   - finance.budgets
-    //   - finance.categories
-    //   - finance.cost-centers
-    //   - finance.outgoing-invoices
-    //   - finance.obligations
-    //   - finance.loans
-    //   - finance.cash-flow
-    //   - finance.plan-vs-actual
-    //   - finance.pl
+    {
+      id: "finance.categories",
+      name: "Finansijske kategorije",
+      description:
+        "Per-organizaciji kategorije troškova i prihoda. Default se seeduje iz postojećeg ProjectExpenseCategory enum-a; operator može dodati sopstvene.",
+      permissions: ["project.costs"],
+      defaultEnabled: true,
+    },
+    {
+      id: "finance.cost-centers",
+      name: "Troškovni centri",
+      description:
+        "Grupisanje stavki po objektu, fazi ili departmanu. Potrebno za izveštaje po centru odgovornosti.",
+      permissions: ["project.costs"],
+      defaultEnabled: false,
+    },
+    {
+      id: "finance.budgets",
+      name: "Budžeti projekta",
+      description:
+        "Jedan ili više budžeta po projektu (rebalansi). Stavke budžeta po kategoriji, fazi i troškovnom centru. Aktivan je samo jedan.",
+      permissions: ["project.costs"],
+      defaultEnabled: false,
+    },
+    {
+      id: "finance.outgoing-invoices",
+      name: "Izlazni dokumenti",
+      description:
+        "Profakture i interni dokumenti koje tenant izdaje spoljnoj strani. NIJE fiskalna faktura — za zakonsku fakturu koristiti eksterni sistem.",
+      permissions: ["project.costs"],
+      defaultEnabled: false,
+    },
+    {
+      id: "finance.obligations",
+      name: "Obaveze (payables)",
+      description:
+        "Obaveze koje nisu vezane za konkretan ProjectExpense: operativni troškovi, kamate po kreditu, porezi.",
+      permissions: ["project.costs"],
+      defaultEnabled: false,
+    },
+    {
+      id: "finance.receivables",
+      name: "Potraživanja",
+      description:
+        "Očekivani prilivi van kupovine stana (subvencije, prodaja materijala). Status prati procenat naplate.",
+      permissions: ["project.costs"],
+      defaultEnabled: false,
+    },
+    {
+      id: "finance.loans",
+      name: "Krediti i hipoteke",
+      description:
+        "Evidencija kredita (BANK_LOAN/MORTGAGE/PRIVATE_LOAN/LEASING), uplata glavnice/kamate, preostalog duga po valuti.",
+      permissions: ["project.costs"],
+      defaultEnabled: false,
+    },
+    {
+      id: "finance.cash-flow",
+      name: "Cash flow sa odlivima",
+      description:
+        "Jedinstvena tabela planiranog/realizovanog priliva i odliva. Agregati se nikad ne sabiraju preko valuta.",
+      permissions: ["project.costs"],
+      defaultEnabled: false,
+    },
+    {
+      id: "finance.plan-vs-actual",
+      name: "Plan vs realizacija",
+      description:
+        "Poređenje budžetiranog iznosa i stvarnih troškova po projektu, fazi i kategoriji. Varijansa po valuti.",
+      permissions: ["project.costs"],
+      defaultEnabled: false,
+    },
   ],
   navigation: [
-    // Navigacija će se materijalizovati u Fazi 7, ali ostavljamo
-    // placeholder "Finansije" koji pokazuje kuda će sadržaj ići.
+    {
+      key: "finance-budzeti",
+      label: "Budžeti",
+      href: "/finansije/budzeti",
+      requiredPermission: "project.costs",
+      group: "finance",
+      icon: "pie-chart",
+      order: 50,
+    },
+    {
+      key: "finance-cashflow",
+      label: "Cash flow",
+      href: "/finansije/cash-flow",
+      requiredPermission: "project.costs",
+      group: "finance",
+      icon: "trending-up",
+      order: 51,
+    },
+    {
+      key: "finance-krediti",
+      label: "Krediti",
+      href: "/finansije/krediti",
+      requiredPermission: "project.costs",
+      group: "finance",
+      icon: "landmark",
+      order: 52,
+    },
   ],
   dependsOn: ["sales", "projects"],
   contracts: [

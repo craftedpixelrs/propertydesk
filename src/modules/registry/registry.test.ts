@@ -63,8 +63,9 @@ describe("module registry", () => {
 
   it("getFeaturesByPermission podržava deljenje između modula", () => {
     const matches = getFeaturesByPermission("project.costs");
-    const owners = matches.map((m) => m.moduleId).sort();
-    // project.costs je deljeno između Projects i Finance (Faza 2 postavka).
+    const owners = [...new Set(matches.map((m) => m.moduleId))].sort();
+    // project.costs je deljeno između Projects i Finance (više feature-a
+    // sa iste permisije dolazi iz Faze 7).
     expect(owners).toEqual(["finance", "projects"]);
   });
 

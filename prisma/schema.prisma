@@ -357,6 +357,19 @@ model Organization {
   documentVersions         DocumentVersion[]
   projectStatusDefinitions ProjectStatusDefinition[]
 
+  // Faza 7 — Finance modul.
+  financeCategories    FinanceCategory[]
+  costCenters          CostCenter[]
+  projectBudgets       ProjectBudget[]
+  projectBudgetLines   ProjectBudgetLine[]
+  outgoingInvoices     OutgoingInvoice[]
+  outgoingInvoiceLines OutgoingInvoiceLine[]
+  payableObligations   PayableObligation[]
+  receivables          Receivable[]
+  loans                Loan[]
+  loanPayments         LoanPayment[]
+  cashflowEntries      CashflowEntry[]
+
   @@map("organization")
 }
 
@@ -1270,6 +1283,14 @@ model Project {
   defects           ProjectDefect[]
   automationRules   ProjectAutomationRule[]
 
+  // Faza 7 — Finance modul (opcioni entiteti).
+  budgets            ProjectBudget[]
+  outgoingInvoices   OutgoingInvoice[]
+  payableObligations PayableObligation[] @relation("PayableObligationProject")
+  receivables        Receivable[]        @relation("ReceivableProject")
+  loans              Loan[]              @relation("LoanProject")
+  cashflowEntries    CashflowEntry[]     @relation("CashflowProject")
+
   @@unique([organizationId, code])
   @@unique([organizationId, slug])
   @@index([organizationId, projectStatus])
@@ -1432,6 +1453,9 @@ model ProjectParcel {
   project      Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
   deals        LandSellerDeal[]
 
+  // Faza 7 — Finance modul: hipoteke kao krediti sa `parcelId`.
+  loans Loan[] @relation("LoanParcel")
+
   @@index([organizationId, projectId])
   @@index([projectId, mortgageStatus])
   @@map("project_parcel")
@@ -1536,6 +1560,12 @@ model ProjectParty {
   // Faza 6.
   participantRoles ProjectParticipant[] @relation("ProjectParticipantParty")
   assignedDefects  ProjectDefect[]      @relation("ProjectDefectParty")
+
+  // Faza 7 — Finance modul.
+  outgoingInvoices   OutgoingInvoice[]   @relation("OutgoingInvoiceParty")
+  payableObligations PayableObligation[] @relation("PayableObligationParty")
+  receivables        Receivable[]        @relation("ReceivableParty")
+  loans              Loan[]              @relation("LoanParty")
 
   @@index([organizationId, name])
   @@index([organizationId, kind])
@@ -4758,4 +4788,406 @@ model ProjectStatusDefinition {
   @@unique([organizationId, key])
   @@index([organizationId, archivedAt])
   @@map("project_status_definition")
+}
+
+// =============================================================================
+// Finance modul (Faza 7) — budžeti, kategorije, troškovni centri, izlazni
+// dokumenti, obaveze, potraživanja, krediti, cash flow.
+//
+// NAPOMENA: Finance modul NIJE zakonski usklađen računovodstveni sistem.
+// Služi za interno praćenje novca investitora: planirani vs stvarni
+// troškovi, obaveze prema izvođačima, potraživanja od kupaca, krediti i
+// hipoteke, cash flow sa odlivima i prilivima. Za usklađeno računovodstvo
+// podaci se izvoze u spoljne alate.
+// =============================================================================
+
+enum FinanceCategoryKind {
+  EXPENSE
+  REVENUE
+  TRANSFER
+}
+
+enum CostCenterKind {
+  PROJECT
+  DEPARTMENT
+  BUILDING
+  PHASE
+  OTHER
+}
+
+enum BudgetScope {
+  PROJECT
+  PHASE
+  BUILDING
+  COST_CENTER
+}
+
+enum BudgetStatus {
+  DRAFT
+  APPROVED
+  CLOSED
+}
+
+enum OutgoingInvoiceStatus {
+  DRAFT
+  ISSUED
+  SENT
+  PAID
+  PARTIALLY_PAID
+  CANCELED
+}
+
+enum ObligationStatus {
+  OPEN
+  SCHEDULED
+  SETTLED
+  OVERDUE
+  WRITTEN_OFF
+}
+
+enum ReceivableStatus {
+  OPEN
+  INVOICED
+  PARTIALLY_RECEIVED
+  RECEIVED
+  OVERDUE
+  WRITTEN_OFF
+}
+
+enum LoanKind {
+  BANK_LOAN
+  MORTGAGE
+  PRIVATE_LOAN
+  LEASING
+}
+
+enum LoanStatus {
+  ACTIVE
+  PAID_OFF
+  DEFAULTED
+  CANCELED
+}
+
+enum CashflowDirection {
+  INFLOW
+  OUTFLOW
+}
+
+enum CashflowKind {
+  PLAN
+  ACTUAL
+}
+
+/// Kategorija finansijskog zapisa (per-org). Zamenjuje statičan
+/// `ProjectExpenseCategory` enum. Podrazumevano se seeduje iz enuma
+/// da bi postojeći redovi mogli da se mapiraju (preko `legacyEnum`).
+model FinanceCategory {
+  id             String              @id @default(cuid())
+  organizationId String
+  kind           FinanceCategoryKind @default(EXPENSE)
+  key            String
+  label          String
+  parentId       String?
+  /// Mapiranje na postojeći `ProjectExpenseCategory` enum. Null za nove
+  /// kategorije. Koristi se u izveštajima da pokupi istorijske troškove.
+  legacyEnum     String?
+  color          String              @default("#94a3b8")
+  sortOrder      Int                 @default(0)
+  archivedAt     DateTime?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  organization Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  parent       FinanceCategory?    @relation("FinanceCategoryParent", fields: [parentId], references: [id], onDelete: SetNull)
+  children     FinanceCategory[]   @relation("FinanceCategoryParent")
+  budgetLines  ProjectBudgetLine[]
+  cashflow     CashflowEntry[]
+
+  @@unique([organizationId, kind, key])
+  @@index([organizationId, kind, archivedAt])
+  @@index([parentId])
+  @@map("finance_category")
+}
+
+/// Troškovni centar (projekat, faza, zgrada, departman).
+model CostCenter {
+  id             String         @id @default(cuid())
+  organizationId String
+  kind           CostCenterKind @default(OTHER)
+  key            String
+  label          String
+  projectId      String?
+  buildingId     String?
+  archivedAt     DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  organization Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  budgetLines  ProjectBudgetLine[]
+  cashflow     CashflowEntry[]
+
+  @@unique([organizationId, key])
+  @@index([organizationId, kind, archivedAt])
+  @@map("cost_center")
+}
+
+/// Budžet projekta. Jedan projekat može imati više budžeta (rebalansi);
+/// aktivan je samo onaj sa `isActive = true`.
+model ProjectBudget {
+  id               String       @id @default(cuid())
+  organizationId   String
+  projectId        String
+  scope            BudgetScope  @default(PROJECT)
+  name             String
+  description      String?
+  status           BudgetStatus @default(DRAFT)
+  totalAmount      Decimal      @db.Decimal(16, 2)
+  currency         String       @default("EUR")
+  startDate        DateTime?    @db.Date
+  endDate          DateTime?    @db.Date
+  isActive         Boolean      @default(false)
+  approvedByUserId String?
+  approvedAt       DateTime?
+  createdByUserId  String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  version          Int          @default(1)
+
+  organization Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project      Project             @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  lines        ProjectBudgetLine[]
+
+  @@index([organizationId, projectId, isActive])
+  @@index([organizationId, status])
+  @@map("project_budget")
+}
+
+model ProjectBudgetLine {
+  id             String   @id @default(cuid())
+  organizationId String
+  budgetId       String
+  phaseKey       String?
+  buildingId     String?
+  categoryId     String?
+  costCenterId   String?
+  description    String
+  plannedAmount  Decimal  @db.Decimal(16, 2)
+  currency       String   @default("EUR")
+  notes          String?
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  budget       ProjectBudget    @relation(fields: [budgetId], references: [id], onDelete: Cascade)
+  category     FinanceCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  costCenter   CostCenter?      @relation(fields: [costCenterId], references: [id], onDelete: SetNull)
+
+  @@index([budgetId, sortOrder])
+  @@index([organizationId, categoryId])
+  @@index([organizationId, costCenterId])
+  @@map("project_budget_line")
+}
+
+/// Izlazni dokument koji tenant izdaje spoljnoj strani (npr. profaktura
+/// za izvođača). Odvojeno od `Invoice` koja pokriva SaaS pretplatu.
+model OutgoingInvoice {
+  id             String                @id @default(cuid())
+  organizationId String
+  projectId      String?
+  partyId        String?
+  number         String
+  issueDate      DateTime              @db.Date
+  dueDate        DateTime?             @db.Date
+  status         OutgoingInvoiceStatus @default(DRAFT)
+  currency       String                @default("EUR")
+  subtotal       Decimal               @db.Decimal(16, 2)
+  vatAmount      Decimal               @default(0) @db.Decimal(16, 2)
+  totalAmount    Decimal               @db.Decimal(16, 2)
+  notes          String?
+  issuedByUserId String?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  organization Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project      Project?              @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  party        ProjectParty?         @relation("OutgoingInvoiceParty", fields: [partyId], references: [id], onDelete: SetNull)
+  lines        OutgoingInvoiceLine[]
+  receivables  Receivable[]
+
+  @@unique([organizationId, number])
+  @@index([organizationId, status, issueDate])
+  @@index([projectId])
+  @@map("outgoing_invoice")
+}
+
+model OutgoingInvoiceLine {
+  id             String   @id @default(cuid())
+  organizationId String
+  invoiceId      String
+  description    String
+  quantity       Decimal  @default(1) @db.Decimal(14, 4)
+  unitPrice      Decimal  @db.Decimal(16, 4)
+  vatRate        Decimal  @default(0) @db.Decimal(5, 2)
+  lineTotal      Decimal  @db.Decimal(16, 2)
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  invoice      OutgoingInvoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId, sortOrder])
+  @@map("outgoing_invoice_line")
+}
+
+/// Obaveza plaćanja koja nije vezana za konkretni `ProjectExpense`
+/// (npr. operativni troškovi, porezi, kamate po kreditu).
+model PayableObligation {
+  id              String           @id @default(cuid())
+  organizationId  String
+  projectId       String?
+  loanId          String?
+  partyId         String?
+  description     String
+  dueDate         DateTime         @db.Date
+  amount          Decimal          @db.Decimal(16, 2)
+  currency        String           @default("EUR")
+  status          ObligationStatus @default(OPEN)
+  settledAt       DateTime?
+  settlementNote  String?
+  createdByUserId String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  organization Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project      Project?      @relation("PayableObligationProject", fields: [projectId], references: [id], onDelete: SetNull)
+  loan         Loan?         @relation("PayableObligationLoan", fields: [loanId], references: [id], onDelete: SetNull)
+  party        ProjectParty? @relation("PayableObligationParty", fields: [partyId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, status, dueDate])
+  @@index([projectId])
+  @@index([loanId])
+  @@map("payable_obligation")
+}
+
+/// Potraživanje — očekivani priliv koji nije pokriven postojećom
+/// `Payment` tabelom (npr. subvencije, povraćaji, prodaja materijala).
+model Receivable {
+  id                String           @id @default(cuid())
+  organizationId    String
+  projectId         String?
+  partyId           String?
+  outgoingInvoiceId String?
+  description       String
+  expectedDate      DateTime?        @db.Date
+  amount            Decimal          @db.Decimal(16, 2)
+  currency          String           @default("EUR")
+  status            ReceivableStatus @default(OPEN)
+  receivedAt        DateTime?
+  receivedAmount    Decimal?         @db.Decimal(16, 2)
+  createdByUserId   String?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  organization    Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project         Project?         @relation("ReceivableProject", fields: [projectId], references: [id], onDelete: SetNull)
+  party           ProjectParty?    @relation("ReceivableParty", fields: [partyId], references: [id], onDelete: SetNull)
+  outgoingInvoice OutgoingInvoice? @relation(fields: [outgoingInvoiceId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, status, expectedDate])
+  @@index([projectId])
+  @@map("receivable")
+}
+
+/// Kredit ili hipoteka. Uplate kao `LoanPayment`, buduće rate kao
+/// `PayableObligation` sa `loanId`.
+model Loan {
+  id              String     @id @default(cuid())
+  organizationId  String
+  projectId       String?
+  parcelId        String?
+  partyId         String?
+  kind            LoanKind   @default(BANK_LOAN)
+  status          LoanStatus @default(ACTIVE)
+  reference       String
+  lender          String
+  principalAmount Decimal    @db.Decimal(16, 2)
+  currency        String     @default("EUR")
+  interestRate    Decimal?   @db.Decimal(6, 3)
+  startDate       DateTime   @db.Date
+  endDate         DateTime?  @db.Date
+  notes           String?
+  createdByUserId String?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  organization Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project      Project?            @relation("LoanProject", fields: [projectId], references: [id], onDelete: SetNull)
+  parcel       ProjectParcel?      @relation("LoanParcel", fields: [parcelId], references: [id], onDelete: SetNull)
+  party        ProjectParty?       @relation("LoanParty", fields: [partyId], references: [id], onDelete: SetNull)
+  payments     LoanPayment[]
+  obligations  PayableObligation[] @relation("PayableObligationLoan")
+
+  @@unique([organizationId, reference])
+  @@index([organizationId, status])
+  @@index([projectId])
+  @@index([parcelId])
+  @@map("loan")
+}
+
+model LoanPayment {
+  id              String   @id @default(cuid())
+  organizationId  String
+  loanId          String
+  paidAt          DateTime @db.Date
+  principalPart   Decimal  @db.Decimal(16, 2)
+  interestPart    Decimal  @default(0) @db.Decimal(16, 2)
+  feesPart        Decimal  @default(0) @db.Decimal(16, 2)
+  currency        String   @default("EUR")
+  reference       String?
+  notes           String?
+  createdByUserId String?
+  createdAt       DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  loan         Loan         @relation(fields: [loanId], references: [id], onDelete: Cascade)
+
+  @@index([loanId, paidAt])
+  @@map("loan_payment")
+}
+
+/// Jedan red projektovanog ili realizovanog cash-flow-a. Agregacije i
+/// izveštaji (plan vs actual) rade nad ovom tabelom.
+///
+/// `kind = PLAN` se puni iz `project_budget_line` + `payable_obligation`
+/// + `receivable` sa `expectedDate`. `kind = ACTUAL` se puni iz
+/// `project_expense_payment`, `payment` (sales), `loan_payment` i
+/// `outgoing_invoice` sa `status = PAID`.
+model CashflowEntry {
+  id             String            @id @default(cuid())
+  organizationId String
+  projectId      String?
+  kind           CashflowKind      @default(ACTUAL)
+  direction      CashflowDirection
+  categoryId     String?
+  costCenterId   String?
+  occurredAt     DateTime          @db.Date
+  amount         Decimal           @db.Decimal(16, 2)
+  currency       String            @default("EUR")
+  description    String?
+  /// Izvor zapisa (project_expense_payment, payment, loan_payment, ...).
+  sourceType     String?
+  sourceId       String?
+  createdAt      DateTime          @default(now())
+
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project      Project?         @relation("CashflowProject", fields: [projectId], references: [id], onDelete: SetNull)
+  category     FinanceCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  costCenter   CostCenter?      @relation(fields: [costCenterId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, kind, occurredAt])
+  @@index([organizationId, direction, occurredAt])
+  @@index([projectId, kind, occurredAt])
+  @@index([sourceType, sourceId])
+  @@map("cashflow_entry")
 }
