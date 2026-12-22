@@ -3,6 +3,14 @@
 Ovaj dokument opisuje kako super-admin uređuje **role i dozvole** i kako se
 kreiraju/uređuju **SaaS planovi** za organizacije.
 
+> **Modularna platforma (Faza 9):** Paketi se sada razlikuju po `kind`
+> (`STANDARD` / `CUSTOM` / `PILOT` / `TRIAL`), limiti i feature flag-ovi
+> se čitaju kroz `getPlanLimit()` i `planHasFeature()` iz
+> `src/server/services/plans/plan-features.ts`. Za celovit pregled vidi
+> [SUBSCRIPTION_ARCHITECTURE.md](./SUBSCRIPTION_ARCHITECTURE.md).
+> Permisije po modulima su u [PERMISSION_MATRIX.md](./PERMISSION_MATRIX.md)
+> i [FEATURE_REGISTRY.md](./FEATURE_REGISTRY.md).
+
 ---
 
 ## 0. Dva sloja autorizacije

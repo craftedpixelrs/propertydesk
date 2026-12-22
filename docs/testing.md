@@ -1,5 +1,10 @@
 # Testing Strategy
 
+> **Modularna platforma (Faza 11):** Za matricu 8 kombinacija modula,
+> izolaciju tenanta, scenario testove aktivacije/trial/scheduling i
+> postupak probe migracije na kopiji produkcije vidi
+> [TESTING_REPORT.md](./TESTING_REPORT.md).
+
 ## Layers
 
 | Layer | Tool | Location |

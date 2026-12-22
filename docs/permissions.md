@@ -7,6 +7,12 @@ and roles are declared in
 Do **not** hard-code role names in feature code — always ask
 `requirePermission("resource.action")`.
 
+> **Modularna platforma (Faza 3):** Pipeline u `requirePermission` sada
+> prolazi i proveru modula + feature state-a. Permisije su mapirane na
+> module u manifestima (`src/modules/*/manifest.ts`). Za kompletnu
+> mapu vidi [PERMISSION_MATRIX.md](./PERMISSION_MATRIX.md) i
+> [FEATURE_REGISTRY.md](./FEATURE_REGISTRY.md).
+
 ## Resources & Actions
 
 | Resource | Actions |
