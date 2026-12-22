@@ -7,6 +7,7 @@ import { DomainErrors } from "@/lib/errors";
 import { recordAudit } from "@/server/audit/audit";
 import { referralUnlocksProject } from "@/server/services/agencies/referral-catalog.service";
 import { listedUnitTotal } from "@/server/services/unit-price";
+import { isSalesPublicAccessible } from "@/modules/sales/public-guards";
 
 /**
  * Share-link service - creates opaque public tokens for the `/p/[token]`
@@ -276,6 +277,11 @@ export async function resolvePublicUnitOffer(token: string): Promise<PublicUnitO
   if (link.revokedAt) return null;
   if (link.expiresAt && link.expiresAt < new Date()) return null;
   if (link.entityType !== "Unit") return null;
+
+  // Faza 4: ako Sales modul nije aktivan za vlasničku organizaciju,
+  // javni link vraća isto što i nepostojeći token — 404. Posetilac ne
+  // treba da razlikuje "ne postoji" i "modul isključen".
+  if (!(await isSalesPublicAccessible(link.organizationId))) return null;
 
   const [unit, orgProfile, images] = await Promise.all([
     prisma.unit.findFirst({
@@ -562,6 +568,10 @@ export async function resolvePublicProjectSite(
     });
     if (!unlocked) return null;
   }
+
+  // Faza 4: Sales modul mora biti aktivan za investitora. U suprotnom
+  // mikrosajt odgovara kao da projekat ne postoji.
+  if (!(await isSalesPublicAccessible(project.organizationId))) return null;
 
   const [orgProfile, units] = await Promise.all([
     prisma.organizationProfile.findUnique({

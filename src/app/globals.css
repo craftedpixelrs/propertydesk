@@ -428,10 +428,25 @@ html[data-theme="dark"] .bg-rose-100 {
   background-color: var(--color-danger-bg);
 }
 
+html[data-theme="dark"] .bg-slate-50,
+html[data-theme="dark"] .hover\:bg-slate-50:hover,
+html[data-theme="dark"] .disabled\:bg-slate-50:disabled,
 html[data-theme="dark"] .bg-slate-100,
 html[data-theme="dark"] .bg-slate-200,
 html[data-theme="dark"] .bg-neutral-200 {
   background-color: var(--color-surface-inset);
+}
+html[data-theme="dark"] .text-slate-400,
+html[data-theme="dark"] .text-slate-500,
+html[data-theme="dark"] .disabled\:text-slate-500:disabled {
+  color: var(--color-foreground-subtle);
+}
+html[data-theme="dark"] .text-slate-700,
+html[data-theme="dark"] .text-slate-800 {
+  color: var(--color-foreground);
+}
+html[data-theme="dark"] .border-slate-200 {
+  border-color: var(--color-border);
 }
 html[data-theme="dark"] .bg-neutral-100.text-neutral-700,
 html[data-theme="dark"] .bg-neutral-200.text-neutral-700,

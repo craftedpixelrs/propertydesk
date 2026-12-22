@@ -13,6 +13,11 @@ export type ApiErrorCode =
   | "ORGANIZATION_RESTRICTED"
   | "PLATFORM_ADMIN_REQUIRED"
   | "TWO_FACTOR_SETUP_REQUIRED"
+  // Modularna platforma (Faza 3):
+  | "MODULE_INACTIVE"
+  | "FEATURE_DISABLED"
+  // Bezbednosna ispravka (Faza 3, C4):
+  | "USER_DEACTIVATED"
   | "VALIDATION_ERROR"
   | "NOT_FOUND"
   | "CONFLICT"

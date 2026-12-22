@@ -14,13 +14,14 @@ describe("planAllowsWhiteLabel", () => {
     expect(planAllowsWhiteLabel(null)).toBe(false);
   });
 
-  it("keeps Growth and Scale white-label even if features.whiteLabel is false", () => {
-    expect(planAllowsWhiteLabel("growth", { whiteLabel: false })).toBe(true);
-    expect(planAllowsWhiteLabel("scale", { whiteLabel: false })).toBe(true);
+  it("features.whiteLabel = true uvek pobeđuje — izvor istine su podaci (Faza 9)", () => {
+    expect(planAllowsWhiteLabel("starter", { whiteLabel: true })).toBe(true);
+    expect(planAllowsWhiteLabel(null, { whiteLabel: true })).toBe(true);
   });
 
-  it("allows an explicit features.whiteLabel flag on other plans", () => {
-    expect(planAllowsWhiteLabel("starter", { whiteLabel: true })).toBe(true);
+  it("eksplicitno features.whiteLabel = false gasi i legacy code fallback (Faza 9)", () => {
+    expect(planAllowsWhiteLabel("growth", { whiteLabel: false })).toBe(false);
+    expect(planAllowsWhiteLabel("scale", { whiteLabel: false })).toBe(false);
   });
 });
 

@@ -1,6 +1,7 @@
 import "server-only";
 import { prisma } from "@/server/db/prisma";
 import { DomainErrors } from "@/lib/errors";
+import { getPlanLimit } from "@/server/services/plans/plan-features";
 
 /**
  * Plan-based quota enforcement.
@@ -15,6 +16,11 @@ import { DomainErrors } from "@/lib/errors";
  *   "managedBuildings" | "managedUnits")`
  * before persisting. When the quota is exceeded, a domain `QUOTA_EXCEEDED`
  * error is raised with a Serbian message.
+ *
+ * Faza 9 — dodati su proizvoljni modulski limiti kroz `assertLimit` fasadu:
+ * plan može u `features.limits.<key>` definisati npr. `budgets: 5`,
+ * `outgoingInvoices: 100`. `assertLimit` radi za bilo koji `key`, dok
+ * `assertQuota` koristi `usage[resource]` koji servis izračuna.
  */
 
 export type QuotaResource =
@@ -69,12 +75,12 @@ export async function loadQuotaSnapshot(organizationId: string): Promise<QuotaSn
   return {
     plan: plan ? { code: plan.code, name: plan.name } : null,
     limits: {
-      projects: plan?.maxActiveProjects ?? null,
-      units: plan?.maxUnits ?? null,
-      members: plan?.maxMembers ?? null,
-      agencies: plan?.maxAgencyConnections ?? null,
-      managedBuildings: plan?.maxManagedBuildings ?? null,
-      managedUnits: plan?.maxManagedUnits ?? null,
+      projects: getPlanLimit(plan, "projects"),
+      units: getPlanLimit(plan, "units"),
+      members: getPlanLimit(plan, "members"),
+      agencies: getPlanLimit(plan, "agencies"),
+      managedBuildings: getPlanLimit(plan, "managedBuildings"),
+      managedUnits: getPlanLimit(plan, "managedUnits"),
     },
     usage: {
       projects: projectsCount,
@@ -108,6 +114,48 @@ export async function assertQuota(
   if (used + extra > limit) {
     throw DomainErrors.quotaExceeded(
       `Dostigli ste ograničenje plana (${limit} ${RESOURCE_LABELS[resource]}). Kontaktirajte administratora za nadogradnju.`,
+    );
+  }
+}
+
+/**
+ * Generička verzija `assertQuota` koja radi za bilo koji limit ključ.
+ * Servis sam računa trenutno `currentUsage` — korisno za modulske resurse
+ * koji nisu u `QuotaSnapshot` (npr. broj aktivnih budžeta po projektu).
+ *
+ * Primer:
+ *
+ * ```ts
+ * const activeBudgets = await prisma.projectBudget.count({
+ *   where: { organizationId, status: "ACTIVE" },
+ * });
+ * await assertLimit({
+ *   organizationId,
+ *   limitKey: "budgets",
+ *   currentUsage: activeBudgets,
+ *   label: "aktivnih budžeta",
+ * });
+ * ```
+ */
+export async function assertLimit(args: {
+  organizationId: string;
+  limitKey: string;
+  currentUsage: number;
+  extra?: number;
+  label?: string;
+}): Promise<void> {
+  const extra = args.extra ?? 1;
+  const subscription = await prisma.organizationSubscription.findUnique({
+    where: { organizationId: args.organizationId },
+    include: { plan: true },
+  });
+  const plan = subscription?.plan ?? null;
+  const limit = getPlanLimit(plan, args.limitKey);
+  if (limit == null) return;
+  if (args.currentUsage + extra > limit) {
+    const label = args.label ?? args.limitKey;
+    throw DomainErrors.quotaExceeded(
+      `Dostigli ste ograničenje plana (${limit} ${label}). Kontaktirajte administratora za nadogradnju.`,
     );
   }
 }

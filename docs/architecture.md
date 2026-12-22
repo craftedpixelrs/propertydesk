@@ -1,5 +1,12 @@
 # Architecture
 
+> **Modularna platforma (Faza 1):** Ovaj dokument daje viši nivo
+> pregleda. Za novu modularnu dekompoziciju (Core + Sales + Projects +
+> Finance + Manager) vidi [MODULAR_ARCHITECTURE.md](./MODULAR_ARCHITECTURE.md),
+> [MODULE_REGISTRY.md](./MODULE_REGISTRY.md), i
+> [DATA_OWNERSHIP.md](./DATA_OWNERSHIP.md). Za integracije između modula
+> vidi [INTEGRATION_ARCHITECTURE.md](./INTEGRATION_ARCHITECTURE.md).
+
 ## 1. Overview
 
 PropertyDesk is a multi-tenant SaaS platform for real-estate investors and

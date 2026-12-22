@@ -15,6 +15,14 @@ import {
   isManagerOrgSetupComplete,
 } from "@/server/services/organization-admin.service";
 import { getRestrictedModeAllowlist } from "@/server/permissions/restricted-mode";
+import {
+  findModuleAndFeatureForPermission,
+  getPlatformSecuritySettings,
+  resolveEffectiveFeatureState,
+  resolveEffectiveModuleState,
+} from "@/server/services/modules/module-state.service";
+import { recordAudit } from "@/server/audit/audit";
+import { logger } from "@/server/logger";
 
 /**
  * Deny-by-default authorization primitives.
@@ -144,7 +152,95 @@ export async function requirePermission(permission: PermissionString): Promise<A
     throw new AuthError("FORBIDDEN", "Nemate ovlašćenje za ovu radnju.");
   }
 
+  // Modularna provera (Faza 3).
+  // Dodajemo korake: modul state → feature state. Pipeline se ponaša po
+  // `platform_security_settings.moduleAuthzMode`:
+  //   - "off": preskače se (postojeće ponašanje).
+  //   - "shadow": računa, upisuje shadow-deny u audit log, ali propušta.
+  //   - "enforce": odbija sa MODULE_INACTIVE / FEATURE_DISABLED.
+  // Core modul i Core permisije NIKAD ne gase pristup (resolveEffectiveModuleState
+  // za `core` uvek vraća ACTIVE).
+  await enforceModuleAndFeature({
+    permission,
+    organizationId: org.organizationId,
+    actorUserId: session.user.id,
+  });
+
   return { session, organization: org, isSuperAdmin: false };
+}
+
+interface ModuleEnforcementArgs {
+  permission: PermissionString;
+  organizationId: string;
+  actorUserId: string;
+}
+
+async function enforceModuleAndFeature(args: ModuleEnforcementArgs): Promise<void> {
+  const mapped = findModuleAndFeatureForPermission(args.permission);
+  if (!mapped) {
+    // Permisija nije mapirana u registru. Ne blokiramo, ali upozorenje
+    // pomaže rano u razvoju: svaka nova permisija mora da uđe u manifest
+    // modula (osim prelaznog perioda).
+    logger.warn("module.permission_unmapped", {
+      action: "require_permission",
+      permission: args.permission,
+    });
+    return;
+  }
+
+  // Core modul uvek prolazi — nema potrebe zvati servis.
+  if (mapped.moduleId === "core") return;
+
+  const settings = await getPlatformSecuritySettings();
+  if (settings.moduleAuthzMode === "off") return;
+
+  const moduleRes = await resolveEffectiveModuleState(
+    args.organizationId,
+    mapped.moduleId,
+  );
+  const featureRes = await resolveEffectiveFeatureState(
+    args.organizationId,
+    mapped.featureId,
+  );
+
+  const moduleBlocked = !moduleRes.active;
+  const featureBlocked = featureRes != null && featureRes.state === "DISABLED";
+
+  if (!moduleBlocked && !featureBlocked) return;
+
+  const errorCode = moduleBlocked ? "MODULE_INACTIVE" : "FEATURE_DISABLED";
+  const errorMessage = moduleBlocked
+    ? `Modul "${mapped.moduleId}" nije aktivan za ovu organizaciju.`
+    : `Funkcionalnost nije dostupna u trenutnom paketu.`;
+
+  if (settings.moduleAuthzMode === "shadow") {
+    // Shadow — samo zabeleži u audit log i propusti.
+    await recordAudit({
+      organizationId: args.organizationId,
+      actorUserId: args.actorUserId,
+      action: moduleBlocked ? "module.shadow_deny" : "feature.shadow_deny",
+      entityType: "ModuleGate",
+      entityId: mapped.moduleId,
+      metadata: {
+        permission: args.permission,
+        moduleId: mapped.moduleId,
+        featureId: mapped.featureId,
+        moduleState: moduleRes.state,
+        featureState: featureRes?.state ?? null,
+        featureSource: featureRes?.source ?? null,
+        wouldThrow: errorCode,
+      },
+    }).catch((err: unknown) => {
+      logger.warn("module.shadow_deny_audit_failed", {
+        action: "require_permission",
+        error: (err as Error)?.message,
+      });
+    });
+    return;
+  }
+
+  // enforce
+  throw new AuthError(errorCode, errorMessage);
 }
 
 /**

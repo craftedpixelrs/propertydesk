@@ -1,109 +1,121 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { NewOrganizationForm } from "@/features/platform-admin/new-organization-form";
-import { AgencyVerificationActions } from "@/features/platform-admin/agency-verification-actions";
+import { prisma } from "@/server/db/prisma";
 import { requireSuperAdmin } from "@/server/permissions/require";
-import { getOrganizationForPlatformAdmin, listSaaSPlans } from "@/server/services/platform.service";
-import { DomainError } from "@/lib/errors";
-import { Button } from "@/components/ui/button";
-import { createT, type TranslationKey } from "@/lib/i18n";
-import { resolveRequestLocale } from "@/lib/i18n/resolve-locale";
-import { belgradeDateString } from "@/lib/billing/activation";
-import { originalTrialDays, remainingTrialDays } from "@/server/services/subscriptions/trial-days";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { formatDate } from "@/lib/formatters/date";
 
-export const dynamic = "force-dynamic";
-
-export default async function EditOrganizationPage({
-  params,
-}: {
+interface PageProps {
   params: Promise<{ id: string }>;
-}) {
+}
+
+export default async function OrgOverviewTab({ params }: PageProps) {
   await requireSuperAdmin();
-  const t = createT(await resolveRequestLocale());
   const { id } = await params;
 
-  let org;
-  try {
-    org = await getOrganizationForPlatformAdmin(id);
-  } catch (err) {
-    if (err instanceof DomainError && err.code === "NOT_FOUND") notFound();
-    throw err;
-  }
-
-  const plans = await listSaaSPlans();
-  const currentPlanCode = org.subscription?.plan.code;
-  const planOptions = plans
-    .filter((p) => p.active || p.code === currentPlanCode)
-    .map((p) => ({ code: p.code, name: p.name }));
-
-  const VERIFICATION_KEYS: Record<string, TranslationKey> = {
-    UNVERIFIED: "admin.verification.statusValue.UNVERIFIED",
-    PENDING: "admin.verification.statusValue.PENDING",
-    VERIFIED: "admin.verification.statusValue.VERIFIED",
-    REJECTED: "admin.verification.statusValue.REJECTED",
-  };
-
-  const trialEndsAt = org.subscription?.trialEndsAt ?? null;
-  const trialStartsAt = org.subscription?.trialStartsAt ?? null;
+  const [org, memberCount] = await Promise.all([
+    prisma.organization.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        createdAt: true,
+        profile: {
+          select: {
+            type: true,
+            status: true,
+            verificationStatus: true,
+            legalName: true,
+            taxNumber: true,
+            city: true,
+            country: true,
+            phone: true,
+            email: true,
+            website: true,
+          },
+        },
+        subscription: {
+          select: {
+            status: true,
+            trialEndsAt: true,
+            currentPeriodEnd: true,
+          },
+        },
+      },
+    }),
+    prisma.member.count({ where: { organizationId: id } }),
+  ]);
+  if (!org) notFound();
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">
-          {t("admin.orgsPage.editTitle", { name: org.name })}
-        </h2>
-        <Button asChild size="sm" variant="outline">
-          <Link href={`/administracija/organizacije/${org.id}/naplata`}>
-            {t("admin.orgsPage.billing")}
-          </Link>
-        </Button>
-      </div>
-      {org.profile?.type === "AGENCY" ? (
-        <div className="space-y-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
-          <p className="text-sm font-medium">{t("admin.verification.title")}</p>
-          <p className="text-sm text-[var(--color-foreground-muted)]">
-            {t("admin.verification.status")}:{" "}
-            {t(
-              VERIFICATION_KEYS[org.profile.verificationStatus] ??
-                "admin.verification.statusValue.UNVERIFIED",
-            )}
-          </p>
-          <AgencyVerificationActions
-            organizationId={org.id}
-            status={org.profile.verificationStatus}
+      <Card>
+        <CardHeader>
+          <CardTitle>Osnovne informacije</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+          <Row label="ID" value={<span className="font-mono text-xs">{org.id}</span>} />
+          <Row label="Slug" value={org.slug ?? "—"} />
+          <Row label="Naziv" value={org.name} />
+          <Row label="Pravno ime" value={org.profile?.legalName ?? "—"} />
+          <Row label="PIB" value={org.profile?.taxNumber ?? "—"} />
+          <Row
+            label="Grad"
+            value={
+              org.profile?.city
+                ? `${org.profile.city}${org.profile.country ? `, ${org.profile.country}` : ""}`
+                : "—"
+            }
           />
-        </div>
-      ) : null}
-      <NewOrganizationForm
-        mode="edit"
-        organizationId={org.id}
-        plans={planOptions}
-        initialValues={{
-          name: org.name,
-          slug: org.slug ?? "",
-          type: org.profile?.type ?? "INVESTOR",
-          legalName: org.profile?.legalName ?? org.name,
-          displayName: org.profile?.displayName ?? org.name,
-          registrationNumber: org.profile?.registrationNumber ?? "",
-          taxNumber: org.profile?.taxNumber ?? "",
-          address: org.profile?.address ?? "",
-          city: org.profile?.city ?? "",
-          postalCode: org.profile?.postalCode ?? "",
-          country: org.profile?.country ?? "RS",
-          phone: org.profile?.phone ?? "",
-          email: org.profile?.email ?? "",
-          website: org.profile?.website ?? "",
-          planCode: currentPlanCode ?? planOptions[0]?.code ?? "trial",
-          status: org.profile?.status ?? "TRIAL",
-          trialDays: trialStartsAt
-            ? (originalTrialDays(trialStartsAt, trialEndsAt) ?? undefined)
-            : (remainingTrialDays(trialEndsAt) ?? undefined),
-          trialEndsAt: trialEndsAt?.toISOString() ?? null,
-          originalTrialDays: originalTrialDays(trialStartsAt, trialEndsAt),
-          activatesAt: trialStartsAt ? belgradeDateString(trialStartsAt) : "",
-        }}
-      />
+          <Row label="Telefon" value={org.profile?.phone ?? "—"} />
+          <Row label="E-mail" value={org.profile?.email ?? "—"} />
+          <Row label="Veb sajt" value={org.profile?.website ?? "—"} />
+          <Row label="Kreirano" value={formatDate(org.createdAt)} />
+          <Row label="Broj članova" value={memberCount.toString()} />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Pretplata</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+          <Row label="Status" value={org.subscription?.status ?? "—"} />
+          <Row
+            label="Trial ističe"
+            value={org.subscription?.trialEndsAt ? formatDate(org.subscription.trialEndsAt) : "—"}
+          />
+          <Row
+            label="Period do"
+            value={
+              org.subscription?.currentPeriodEnd
+                ? formatDate(org.subscription.currentPeriodEnd)
+                : "—"
+            }
+          />
+          <div className="col-span-full pt-2 text-xs text-neutral-500">
+            Više detalja o pretplati u{" "}
+            <Link
+              href={`/administracija/organizacije/${org.id}/pretplata`}
+              className="underline"
+            >
+              tabu Pretplata
+            </Link>
+            .
+          </div>
+        </CardContent>
+      </Card>
     </section>
+  );
+}
+
+function Row({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-4 border-b border-[var(--color-border)] py-1 last:border-b-0">
+      <span className="text-neutral-500">{label}</span>
+      <span className="text-right">{value}</span>
+    </div>
   );
 }

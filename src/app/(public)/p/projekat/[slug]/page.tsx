@@ -16,6 +16,7 @@ import {
 } from "@/server/services/sharing/share-links.service";
 import { prisma } from "@/server/db/prisma";
 import { ProjectMap } from "@/features/projects/project-map-loader";
+import { isSalesPublicAccessible } from "@/modules/sales/public-guards";
 
 export const dynamic = "force-dynamic";
 
@@ -88,6 +89,13 @@ export default async function PublicProjectMicrosite({ params, searchParams }: P
     select: { organizationId: true },
   });
   if (!project) return notFound();
+
+  // Faza 4: Sales modul mora biti ACTIVE za vlasničku organizaciju da
+  // bi se javni mikrosajt renderovao. U enforce režimu vraćamo 404 da
+  // javni posetilac ne vidi razliku između "ne postoji" i "modul isključen".
+  if (!(await isSalesPublicAccessible(project.organizationId))) {
+    return notFound();
+  }
 
   const unitsWithTokens = await Promise.all(
     site.units.map(async (u) => {

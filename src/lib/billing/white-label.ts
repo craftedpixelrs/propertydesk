@@ -2,13 +2,21 @@ export function planAllowsWhiteLabel(
   planCode: string | null | undefined,
   features?: unknown,
 ): boolean {
-  const code = (planCode ?? "").trim().toLowerCase();
-  // Product rule: Growth and Scale are always white-label. A stale
-  // `features.whiteLabel: false` on those plans must not keep PropertyDesk chrome.
-  if (code === "growth" || code === "scale") return true;
+  // Faza 9 — primarni izvor istine je `features.whiteLabel` na SaaSPlan-u.
+  // Hardkodovani `growth`/`scale` kodovi ostaju kao legacy fallback da se
+  // produkciono ponašanje ne promeni dok se seed-ovi ne ažuriraju
+  // (plan.features.whiteLabel = true). Treba ukloniti u Fazi 12 kad su
+  // svi planovi migrirani.
   if (features && typeof features === "object" && !Array.isArray(features)) {
-    return (features as Record<string, unknown>).whiteLabel === true;
+    const flag = (features as Record<string, unknown>).whiteLabel;
+    if (flag === true) return true;
+    if (flag === false) {
+      // Eksplicitno gašenje preko podataka — ignoriši legacy code check.
+      return false;
+    }
   }
+  const code = (planCode ?? "").trim().toLowerCase();
+  if (code === "growth" || code === "scale") return true;
   return false;
 }
 

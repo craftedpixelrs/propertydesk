@@ -20,6 +20,7 @@ import { OrganizationProfileForm } from "@/features/settings/organization-profil
 import { NotYetActivePanel } from "@/features/settings/not-yet-active-panel";
 import { RestrictedAccessPanel } from "@/features/settings/restricted-access-panel";
 import { loadOrganizationBranding } from "@/server/services/organization-logo.service";
+import { loadNavModules } from "@/server/services/modules/nav.service";
 import { PageGuide } from "@/features/guides/page-guide";
 import { SessionToolbar } from "@/components/app/session-toolbar";
 import { TwoFactorSettings } from "@/features/settings/two-factor-settings";
@@ -122,12 +123,30 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     ? await loadOrganizationBranding(ctx.activeOrganization.id)
     : null;
 
+  const moduleViews = await loadNavModules({
+    organizationId: ctx.activeOrganization?.id ?? null,
+    permissions: ctx.permissions,
+    isSuperAdmin: ctx.isSuperAdmin,
+  });
+  const switcherModules = moduleViews
+    .filter((m) => m.visibleInSwitcher && m.moduleId !== "core")
+    .map((m) => ({
+      moduleId: m.moduleId,
+      name: m.name,
+      description: m.description,
+      state: m.state,
+      active: m.active,
+      firstHref: m.firstHref,
+      badgeColor: m.badgeColor,
+    }));
+
   const navProps = {
     organizationType: ctx.activeOrganization?.type ?? null,
     permissions: ctx.permissions,
     isSuperAdmin: ctx.isSuperAdmin,
     hasPropertyDeskAccess,
     branding,
+    modules: switcherModules,
   };
 
   return (
@@ -159,7 +178,14 @@ export default async function DashboardLayout({ children }: { children: ReactNod
             </div>
           </main>
         </div>
-        {lockNav ? null : <BottomNav {...navProps} />}
+        {lockNav ? null : (
+          <BottomNav
+            organizationType={navProps.organizationType}
+            permissions={navProps.permissions}
+            isSuperAdmin={navProps.isSuperAdmin}
+            hasPropertyDeskAccess={navProps.hasPropertyDeskAccess}
+          />
+        )}
         {lockNav ? null : <PageGuide />}
       </div>
     </UserContextProvider>

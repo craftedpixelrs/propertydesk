@@ -14,7 +14,9 @@ const createSchema = z.object({
     .min(2)
     .max(60)
     .regex(/^[a-z0-9-]+$/, "Slug može sadržati samo mala slova, brojeve i crticu."),
-  type: z.enum(["INVESTOR", "AGENCY"]),
+  // Faza 3 (A3 audit fix): MANAGER je ravnopravan tip organizacije u
+  // Super Adminu, isto kao INVESTOR i AGENCY.
+  type: z.enum(["INVESTOR", "AGENCY", "MANAGER"]),
   legalName: z.string().min(2).max(200),
   displayName: z.string().min(2).max(120),
   registrationNumber: z.string().max(60).optional().nullable(),

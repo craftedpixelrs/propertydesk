@@ -316,7 +316,21 @@ export type AuditAction =
   | "manager.handover_accepted"
   | "manager.handover_rejected"
   | "manager.handover_canceled"
-  | "manager.import_batch";
+  | "manager.import_batch"
+  // Faza 2-5: modularna platforma (module/feature state management)
+  | "platform.module_activated"
+  | "platform.module_deactivated"
+  | "platform.module_suspended"
+  | "platform.module_unsuspended"
+  | "platform.module_trial_started"
+  | "platform.module_scheduled"
+  | "platform.module_schedule_canceled"
+  | "platform.feature_override_set"
+  | "platform.feature_override_cleared"
+  | "platform.rollback_triggered"
+  // Faza 3: modularni pipeline shadow deny
+  | "module.shadow_deny"
+  | "feature.shadow_deny";
 
 export interface RecordAuditInput {
   action: AuditAction;

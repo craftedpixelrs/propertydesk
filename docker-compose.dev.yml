@@ -1,0 +1,34 @@
+# Local development Postgres for the modularization work.
+#
+# Runs isolated from production (port 55432 to avoid clashes). Use
+# `.env.local.docker` (copy from `.env.example`) with:
+#   DATABASE_URL="postgresql://pd:pd@localhost:55432/propertydesk?schema=public"
+#   DIRECT_URL="postgresql://pd:pd@localhost:55432/propertydesk?schema=public"
+#
+# Start:   docker compose -f docker-compose.dev.yml up -d
+# Reset:   docker compose -f docker-compose.dev.yml down -v
+#
+# Data lives in a named volume; never share the password with production.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pd-dev-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pd
+      POSTGRES_PASSWORD: pd
+      POSTGRES_DB: propertydesk
+      TZ: Europe/Belgrade
+    ports:
+      - "55432:5432"
+    volumes:
+      - pd_dev_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pd -d propertydesk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pd_dev_postgres:
+    name: pd_dev_postgres

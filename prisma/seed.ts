@@ -25,6 +25,7 @@ import { randomBytes } from "node:crypto";
 import "dotenv/config";
 import { PrismaClient, Prisma } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { runPostMigrateModular } from "./scripts/post-migrate-modular";
 
 function createId() {
   return randomBytes(16).toString("hex");
@@ -492,6 +493,7 @@ async function main() {
 
   if (SEED_MODE === "platform") {
     await seedBilling("platform");
+    await runPostMigrateModular(prisma);
     console.log("PropertyDesk seed: done (platform - plans + super-admin only)");
     console.log(`  SUPER_ADMIN: ${SUPER_ADMIN_EMAIL}`);
     return;
@@ -631,6 +633,7 @@ async function main() {
   }
 
   await seedBilling("full");
+  await runPostMigrateModular(prisma);
 
   console.log("PropertyDesk seed: done");
   console.log("");

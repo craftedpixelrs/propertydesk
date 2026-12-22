@@ -55,3 +55,6 @@ docs-live.json
 scripts/.swagger-perms-report.json
 scripts/i18n-audit-output.json
 scripts/i18n-audit-summary.txt
+
+# Local baseline logs from modularization work
+.tmp-baseline-*.log
